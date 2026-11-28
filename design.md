@@ -86,6 +86,7 @@ Animate transform and opacity only — never layout properties.
 - storm-bg.js — pixel cloud/lightning canvas, reads --bg/--bdr/--accent tokens
 - terminal.js — Ctrl+Shift+L, snake game, fastfetch
 - pokemon-battle.js + pb/*.js — Gen 5 battle vs N at N's Castle, started from the terminal (`sudo apt install pokemon`)
+- segfault.js — Segfault, the daily CS trivia game (`sudo apt install segfault`, or `?segfault`): opens the game full-screen in an iframe. The game itself is its own Cloudflare Worker + D1 at segfault.zaidahmad.dev (repo ~/Documents/GitHub/Projects/Segfault, built on OpenKrillion, MIT); COMP 2401/2402/2404/2406 prompts plus general ones; pixel machine world in the site's greys + accent; theme follows the site's toggle
 - Theme toggle — SVG sun/moon morph, audio tick
 
 The sprite toggle (Zekrom dark ↔ Reshiram light) is part of the brand identity.

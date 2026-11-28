@@ -151,6 +151,7 @@
         line('  htop                      what\'s running right now', 'tl');
         line('  sudo apt install snake    unlock a mini-game',      'tl');
         line('  sudo apt install pokemon  start a Pokémon battle',  'tl');
+        line('  sudo apt install segfault trivia game', 'tl');
         line('');
         break;
 
@@ -258,7 +259,12 @@
 
       case 'snake':
         line("Command 'snake' not found \u2014 installing it with: sudo apt install snake", 'tl-dim');
-        fakeAptInstall();
+        installSnake();
+        break;
+
+      case 'segfault':
+        line("Command 'segfault' not found \u2014 installing it with: sudo apt install segfault", 'tl-dim');
+        installSegfault();
         break;
 
       case 'apt':
@@ -270,9 +276,11 @@
         if (args[0] === 'htop' || args[0] === 'top') {
           startHtop();
         } else if (args[0] === 'apt' && args[1] === 'install' && args[2] === 'snake') {
-          fakeAptInstall();
+          installSnake();
         } else if (args[0] === 'apt' && args[1] === 'install' && args[2] === 'pokemon') {
-          fakeAptInstallPokemon();
+          installPokemon();
+        } else if (args[0] === 'apt' && args[1] === 'install' && args[2] === 'segfault') {
+          installSegfault();
         } else if (args[0] === 'apt' && args[1] === 'install') {
           setTimeout(function () {
             line('E: Unable to locate package ' + (args[2] || ''), 'tl-err');
@@ -360,73 +368,47 @@
   }
 
   // ── Fake apt install ──────────────────────────────────────────
-  function fakeAptInstall() {
+  function fakeAptInstall(pkg, ver, kb, launchLine, onDone) {
     termInputRow.style.display = 'none';
-
+    var size = kb.toLocaleString('en-US', { minimumFractionDigits: 1 });
     var steps = [
-      [0,    'Reading package lists... Done',                                           'tl'],
-      [350,  'Building dependency tree... Done',                                        'tl'],
-      [600,  'Reading state information... Done',                                       'tl'],
-      [850,  'The following NEW packages will be installed:',                           'tl'],
-      [1000, '  snake',                                                                 'tl-acc'],
-      [1250, '0 upgraded, 1 newly installed, 0 to remove and 212 not upgraded.',        'tl'],
-      [1480, 'Need to get 42.0 kB of archives.',                                        'tl'],
-      [1620, 'After this operation, 128 kB of additional disk space will be used.',     'tl'],
-      [1880, 'Get:1 http://packages.linuxmint.com xia/universe amd64 snake 1.0.4 [42.0 kB]', 'tl-dim'],
-      [2500, 'Fetched 42.0 kB in 0s (168 kB/s)',                                       'tl-dim'],
-      [2700, 'Selecting previously unselected package snake.',                          'tl'],
-      [2900, '(Reading database ... 347,682 files currently installed.)',               'tl-dim'],
-      [3150, 'Preparing to unpack .../snake_1.0.4_amd64.deb ...',                      'tl'],
-      [3500, 'Unpacking snake (1.0.4) ...',                                             'tl'],
-      [3950, 'Setting up snake (1.0.4) ...',                                            'tl'],
-      [4350, 'Processing triggers for man-db (2.10.2-1) ...',                          'tl-dim'],
+      [0,    'Reading package lists... Done',                                        'tl'],
+      [350,  'Building dependency tree... Done',                                     'tl'],
+      [600,  'Reading state information... Done',                                    'tl'],
+      [850,  'The following NEW packages will be installed:',                        'tl'],
+      [1000, '  ' + pkg,                                                             'tl-acc'],
+      [1250, '0 upgraded, 1 newly installed, 0 to remove and 212 not upgraded.',     'tl'],
+      [1480, 'Need to get ' + size + ' kB of archives.',                             'tl'],
+      [1620, 'After this operation, ' + Math.round(kb * 3).toLocaleString('en-US') + ' kB of additional disk space will be used.', 'tl'],
+      [1880, 'Get:1 http://packages.linuxmint.com xia/universe amd64 ' + pkg + ' ' + ver + ' [' + size + ' kB]', 'tl-dim'],
+      [2500, 'Fetched ' + size + ' kB in 0s (1,337 kB/s)',                           'tl-dim'],
+      [2700, 'Selecting previously unselected package ' + pkg + '.',                 'tl'],
+      [2900, '(Reading database ... 347,682 files currently installed.)',            'tl-dim'],
+      [3150, 'Preparing to unpack .../' + pkg + '_' + ver + '_amd64.deb ...',        'tl'],
+      [3500, 'Unpacking ' + pkg + ' (' + ver + ') ...',                              'tl'],
+      [3950, 'Setting up ' + pkg + ' (' + ver + ') ...',                             'tl'],
+      [4350, 'Processing triggers for man-db (2.10.2-1) ...',                        'tl-dim'],
       [4700, ''],
-      [4800, 'Launching snake...',                                                      'tl-acc'],
+      [4800, launchLine,                                                             'tl-acc'],
     ];
-
     steps.forEach(function (s) {
       setTimeout(function () { line(s[1], s[2]); }, s[0]);
     });
-
-    setTimeout(startSnake, 5300);
+    setTimeout(onDone, 5300);
   }
 
-  // ── Fake apt install — pokemon ────────────────────────────────
-  function fakeAptInstallPokemon() {
-    termInputRow.style.display = 'none';
-
-    var steps = [
-      [0,    'Reading package lists... Done',                                              'tl'],
-      [350,  'Building dependency tree... Done',                                           'tl'],
-      [600,  'Reading state information... Done',                                          'tl'],
-      [850,  'The following NEW packages will be installed:',                              'tl'],
-      [1000, '  pokemon',                                                                  'tl-acc'],
-      [1250, '0 upgraded, 1 newly installed, 0 to remove and 212 not upgraded.',           'tl'],
-      [1480, 'Need to get 649.0 kB of archives.',                                          'tl'],
-      [1620, 'After this operation, 1,024 kB of additional disk space will be used.',      'tl'],
-      [1880, 'Get:1 http://packages.linuxmint.com xia/universe amd64 pokemon 1.0.0 [649.0 kB]', 'tl-dim'],
-      [2500, 'Fetched 649.0 kB in 0s (1,337 kB/s)',                                       'tl-dim'],
-      [2700, 'Selecting previously unselected package pokemon.',                           'tl'],
-      [2900, '(Reading database ... 347,682 files currently installed.)',                  'tl-dim'],
-      [3150, 'Preparing to unpack .../pokemon_1.0.0_amd64.deb ...',                       'tl'],
-      [3500, 'Unpacking pokemon (1.0.0) ...',                                              'tl'],
-      [3950, 'Setting up pokemon (1.0.0) ...',                                             'tl'],
-      [4350, 'Processing triggers for man-db (2.10.2-1) ...',                             'tl-dim'],
-      [4700, ''],
-      [4800, 'Launching Pokémon battle...',                                                'tl-acc'],
-    ];
-
-    steps.forEach(function (s) {
-      setTimeout(function () { line(s[1], s[2]); }, s[0]);
-    });
-
-    setTimeout(function () {
+  // Full-screen eggs close the terminal first and give the prompt back for next time
+  function launchOverlay(fnName) {
+    return function () {
+      termInputRow.style.display = '';
       closeTerm();
-      if (typeof window.startPokemonBattle === 'function') {
-        window.startPokemonBattle();
-      }
-    }, 5600);
+      if (typeof window[fnName] === 'function') window[fnName]();
+    };
   }
+
+  function installSnake()    { fakeAptInstall('snake', '1.0.4', 42, 'Launching snake...', startSnake); }
+  function installPokemon()  { fakeAptInstall('pokemon', '1.0.0', 649, 'Launching Pok\u00e9mon battle...', launchOverlay('startPokemonBattle')); }
+  function installSegfault() { fakeAptInstall('segfault', '1.0.0', 700, 'Reading memory ...', launchOverlay('startSegfault')); }
 
   // ── Snake (static/js/snake.js draws it inside this terminal) ──
   function startSnake() {
