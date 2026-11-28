@@ -56,5 +56,12 @@ function startSegfault() {
 
 window.startSegfault = startSegfault;
 window.Segfault = { open: startSegfault, close: function () { if (open) open.close(); }, running: function () { return !!open; } };
-if (/[?&]segfault\b/.test(location.search)) window.addEventListener('load', startSegfault);
+// ?segfault opens it once; drop the param so a refresh (or a later #anchor) doesn't reopen the game
+if (/[?&]segfault\b/.test(location.search)) {
+  var params = new URLSearchParams(location.search);
+  params.delete('segfault');
+  var q = params.toString();
+  history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
+  window.addEventListener('load', startSegfault);
+}
 })();
