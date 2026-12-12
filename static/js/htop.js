@@ -9,9 +9,7 @@ var HIDDEN = { 'linux-kernel-patch': 1 };   // projects that never show up here
 
 // Command lines for the projects that exist today; new ones get one built from their stack pills
 var COMMANDS = {
-  'duely':                  'python3 -m duely --sync brightspace',
   'ontario-drive-test-map': 'wrangler dev --site ontariodrivetestmap.fyi',
-  'salah':                  'salah-applet --notify adhan',
   'rpi-packet-analyzer':    'pktan -i eth0 --live',
   'carleton-course-map':    'node coursemap/build.js --watch',
   'nintendo-ds':            'melonDS business-card.nds',
@@ -20,9 +18,7 @@ var COMMANDS = {
 var RETIRED = { 'rpi-packet-analyzer': 1 };  // shown as zombies
 
 var TERM_JOKES = {
-  'duely':                  'duely: SIGTERM ignored — deadlines don\'t stop for anyone',
   'ontario-drive-test-map': 'wrangler: can\'t stop now, mid three-point turn',
-  'salah':                  'salah-applet: busy — try again after Asr',
   'carleton-course-map':    'coursemap: prerequisite not met: SIGTERM requires COMP 2401',
   'nintendo-ds':            'melonDS: the business card has no power button',
   'c-simulation':           'ghost_hunt: you can\'t kill what\'s already dead',

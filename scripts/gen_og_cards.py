@@ -7,7 +7,7 @@ light and dark cards stay visually matched without hand-picked hex values.
 
 Usage:
     python3 scripts/gen_og_cards.py            # writes both themes for all projects
-    python3 scripts/gen_og_cards.py --theme light --slug duely
+    python3 scripts/gen_og_cards.py --theme light --slug carleton-course-map
 """
 import argparse
 import math
@@ -29,15 +29,9 @@ HOOK_MAX_WIDTH = 900
 ACCENT_BAR_W = 5
 
 PROJECTS = [
-    dict(slug="duely", eyebrow="2026 · desktop · windows · macos · linux", title="Duely",
-         hook="Keeps Brightspace deadlines, tests and classes in Google Calendar, synced from the student's own Google account.",
-         path="zaidahmad.dev/projects/duely"),
     dict(slug="ontario-drive-test-map", eyebrow="map · python · react", title="OntarioDriveTestMap",
          hook="Ontario's road test routes, rebuilt from Reddit posts and OCR on dashcam video, with a confidence level for every segment.",
          path="zaidahmad.dev/projects/ontario-drive-test-map"),
-    dict(slug="salah", eyebrow="2026 · linux desktop", title="Salah",
-         hook="A prayer-times app and panel applet that shows my mosque's own timetable, and reproduces it to the minute offline.",
-         path="zaidahmad.dev/projects/salah"),
     dict(slug="rpi-packet-analyzer", eyebrow="2026 · networking", title="RPi Network Packet Analyzer",
          hook="A packet analyzer for my Raspberry Pi 5, written from raw sockets up with no dependencies.",
          path="zaidahmad.dev/projects/rpi-packet-analyzer"),
@@ -56,6 +50,9 @@ PROJECTS = [
     dict(slug="c-simulation", eyebrow="2024 · c · posix threads", title="Ghost Hunting Simulation",
          hook="Every actor is its own POSIX thread on shared memory. Zero deadlocks across 1,000+ ticks.",
          path="zaidahmad.dev/projects/c-simulation"),
+    dict(slug="loan-default-bayesian-network", eyebrow="2026 · machine learning · explainability", title="Explainable Bayesian Networks for Loan Default",
+         hook="A Bayesian network learned from scratch, testing whether a fixed variable ordering keeps accuracy while making it easier to trust.",
+         path="zaidahmad.dev/projects/loan-default-bayesian-network"),
 ]
 
 # ── OKLCH -> sRGB (matches tokens.css values exactly) ──────────────────────
