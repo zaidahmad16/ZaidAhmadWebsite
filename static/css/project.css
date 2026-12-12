@@ -352,6 +352,11 @@ code {
 }
 .pp-images figure:hover img { transform: scale(1.012); }
 
+/* ── Theme-swapped figures (e.g. generated charts) ── */
+.pp-images img.pp-theme-img--dark { display: none; }
+[data-theme="dark"] .pp-images img.pp-theme-img--light { display: none; }
+[data-theme="dark"] .pp-images img.pp-theme-img--dark { display: block; }
+
 .pp-images figcaption {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -360,6 +365,36 @@ code {
   border-top: 1px solid var(--color-rule);
   background: var(--color-paper-2);
 }
+
+/* ── Data table ─────────────────────────── */
+.pp-table-wrap {
+  overflow-x: auto;
+  margin: var(--space-md) 0;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+}
+.pp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.pp-table th,
+.pp-table td {
+  padding: var(--space-xs) var(--space-sm);
+  text-align: left;
+  border-bottom: 1px solid var(--color-rule);
+}
+.pp-table thead th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-ink-3);
+  background: var(--color-paper-2);
+  font-weight: 500;
+}
+.pp-table td { color: var(--color-ink-2); }
+.pp-table tbody tr:last-child td { border-bottom: 0; }
+.pp-table tr.pp-table-best td { color: var(--color-ink); font-weight: 600; }
 
 /* ── Section stagger ────────────────────── */
 .pp-section:nth-child(2)  { --delay: 0.05s; }
