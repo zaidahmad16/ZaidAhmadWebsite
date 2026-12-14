@@ -2,9 +2,10 @@
    then the resume is revealed out of the scene's white ending: a purple shockwave, and the page
    sharpening into place. The resume loads behind the clip so it's ready when the white clears.
    Skippable with a click, Esc or the skip button; skipped entirely under reduced motion (it flashes).
-   The resume is drawn with PDF.js (static/vendor/pdfjs) as clean white pages on the site's own
-   background: selectable text, clickable links, no browser PDF toolbar. It reads the PDF itself,
-   so swapping the resume is just replacing static/docs/ZaidAhmadResume.pdf.
+   The resume is drawn with PDF.js (static/vendor/pdfjs, via the shared engine in pdf-core.js) as
+   clean white pages on the site's own background: selectable text, clickable links, no browser
+   PDF toolbar. It reads the PDF itself, so swapping the resume is just replacing
+   static/docs/ZaidAhmadResume.pdf.
    The host doesn't answer byte-range requests, which Safari needs to stream video, so the clip is
    fetched in the background when someone points at a Resume link and played from memory. */
 (function () {
@@ -12,10 +13,9 @@
 
   var PDF = 'static/docs/ZaidAhmadResume.pdf';
   var CLIP = 'static/video/hollow-purple.mp4';
-  var PDFJS = 'static/vendor/pdfjs/pdf.min.js', PDFJS_WORKER = 'static/vendor/pdfjs/pdf.worker.min.js';
   var ov = null, video = null, view = null, frameReady = false, stage = 'off';
-  var pdfLib = null, pdfDoc = null, renderToken = 0, resizeTimer = null, lastWidth = 0;
-  var zoom = 1, renderedZoom = 1, zoomTimer = null, zoomLabel = null;
+  var renderer = null, resizeTimer = null;
+  var zoomTimer = null, zoomLabel = null;
   var ZOOM_MIN = 0.5, ZOOM_MAX = 3;
   var blobUrl = null, blobPromise = null;
 
@@ -55,15 +55,16 @@
     frameReady = false;
     view = el('div', 'ri-view', ov);
     var bar = el('div', 'ri-bar', view);
-    el('span', 'ri-title', bar, 'Resume — Zaid Ahmad');
+    var titleEl = el('span', 'ri-title', bar, 'Resume — Zaid Ahmad');
+    titleEl.setAttribute('data-mobile-label', 'Resume');
     // zoom: − / 100% / +, plus ctrl+scroll (and trackpad pinch) on the page, ctrl +/−/0 on the keyboard
-    zoom = 1; renderedZoom = 1;
+    renderer = window.PDFViewerCore.createRenderer(PDF);
     var zg = el('div', 'ri-zoom', bar);
     var zOut = el('button', 'ri-zbtn', zg, '−'); zOut.type = 'button'; zOut.setAttribute('aria-label', 'Zoom out');
     zoomLabel = el('button', 'ri-zlabel', zg, '100%'); zoomLabel.type = 'button'; zoomLabel.setAttribute('aria-label', 'Reset zoom');
     var zIn = el('button', 'ri-zbtn', zg, '+'); zIn.type = 'button'; zIn.setAttribute('aria-label', 'Zoom in');
-    zOut.addEventListener('click', function () { setZoom(zoom / 1.2); });
-    zIn.addEventListener('click', function () { setZoom(zoom * 1.2); });
+    zOut.addEventListener('click', function () { setZoom(renderer.getZoom() / 1.2); });
+    zIn.addEventListener('click', function () { setZoom(renderer.getZoom() * 1.2); });
     zoomLabel.addEventListener('click', function () { setZoom(1); });
     var dl = el('a', 'ri-btn ri-btn--primary', bar, 'Download ↓');
     dl.href = PDF; dl.setAttribute('download', 'ZaidAhmadResume.pdf');
@@ -74,12 +75,14 @@
     close.addEventListener('click', teardown);
     var pages = el('div', 'ri-pages', view);
     pages.setAttribute('tabindex', '0');
-    // the mouse wheel zooms around the cursor (no modifier key); drag the page to move around it
+    // the mouse wheel scrolls; drag the page to move around it too
     pages.addEventListener('wheel', function (e) {
-      if (pages.classList.contains('ri-pages--fallback')) return;
+      // plain wheel scrolls the page normally; ctrl+wheel (and trackpad pinch, which the
+      // browser reports as ctrl+wheel) zooms around the cursor
+      if (pages.classList.contains('ri-pages--fallback') || !e.ctrlKey) return;
       e.preventDefault();
       var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-      setZoom(zoom * Math.exp(-dy * 0.0022), e.clientX, e.clientY);
+      setZoom(renderer.getZoom() * Math.exp(-dy * 0.0022), e.clientX, e.clientY);
     }, { passive: false });
     var drag = null;
     pages.addEventListener('pointerdown', function (e) {
@@ -102,77 +105,13 @@
     renderPdf(pages);
   }
 
-  // ── PDF.js ──────────────────────────────────────────────────────────────
-  function abs(u) { return new URL(u, document.baseURI).href; }
-  function loadPdf() {
-    if (pdfDoc) return Promise.resolve(pdfDoc);
-    return import(abs(PDFJS)).then(function (lib) {
-      pdfLib = lib;
-      lib.GlobalWorkerOptions.workerSrc = abs(PDFJS_WORKER);
-      return lib.getDocument({ url: abs(PDF), isEvalSupported: false }).promise;
-    }).then(function (doc) { pdfDoc = doc; return doc; });
-  }
-
-  // Draw every page at the width that fits, sharp on high-DPI screens, with a selectable text
-  // layer and the PDF's own links on top
+  // ── PDF.js (engine shared with pdf-viewer.js, in pdf-core.js) ─────────────
   function renderPdf(pages) {
-    var token = ++renderToken;
-    loadPdf().then(function (doc) {
-      if (token !== renderToken || !pages.isConnected) return;
-      var avail = pages.clientWidth - (pages.clientWidth < 600 ? 24 : 64);
-      var cssW = Math.max(280, Math.min(860, avail)) * zoom;
-      var drawnZoom = zoom;
-      lastWidth = pages.clientWidth;
-      var dpr = Math.min((window.devicePixelRatio || 1) * Math.max(1, Math.min(zoom, 1.5)), 4);
-      var frag = document.createDocumentFragment(), jobs = [];
-      for (var n = 1; n <= doc.numPages; n++) jobs.push(doc.getPage(n));
-      return Promise.all(jobs).then(function (list) {
-        return list.reduce(function (chain, page, i) {
-          return chain.then(function () {
-            if (token !== renderToken) return;
-            var base = page.getViewport({ scale: 1 }), scale = cssW / base.width;
-            var vp = page.getViewport({ scale: scale });
-            var sheet = el('div', 'ri-sheet', frag);
-            sheet.style.width = vp.width + 'px'; sheet.style.height = vp.height + 'px';
-            sheet.style.setProperty('--total-scale-factor', scale);
-            sheet.setAttribute('aria-label', 'Resume page ' + (i + 1));
-            var canvas = el('canvas', 'ri-canvas', sheet);
-            canvas.width = Math.floor(vp.width * dpr); canvas.height = Math.floor(vp.height * dpr);
-            canvas.style.width = vp.width + 'px'; canvas.style.height = vp.height + 'px';
-            var text = el('div', 'textLayer', sheet);
-            var links = el('div', 'ri-links', sheet);
-            var done = page.render({ canvas: canvas, viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null }).promise;
-            var tl = new pdfLib.TextLayer({ textContentSource: page.streamTextContent(), container: text, viewport: vp }).render().catch(function () {});
-            var an = page.getAnnotations().then(function (anns) {
-              anns.forEach(function (a) {
-                if (a.subtype !== 'Link' || !a.url) return;
-                // PDF space -> page pixels through the viewport's transform (works across PDF.js versions)
-                var m = vp.transform, q = a.rect;
-                var r = [m[0] * q[0] + m[2] * q[1] + m[4], m[1] * q[0] + m[3] * q[1] + m[5],
-                         m[0] * q[2] + m[2] * q[3] + m[4], m[1] * q[2] + m[3] * q[3] + m[5]];
-                var x = Math.min(r[0], r[2]), y = Math.min(r[1], r[3]);
-                var link = el('a', 'ri-link', links);
-                link.href = a.url; link.target = '_blank'; link.rel = 'noopener';
-                link.setAttribute('aria-label', a.url.replace(/^mailto:/, ''));
-                link.style.left = x + 'px'; link.style.top = y + 'px';
-                link.style.width = Math.abs(r[2] - r[0]) + 'px'; link.style.height = Math.abs(r[3] - r[1]) + 'px';
-              });
-            }).catch(function (err) { if (window.console) console.warn('[resume] links:', err); });
-            return Promise.all([done, tl, an]);
-          });
-        }, Promise.resolve());
-      }).then(function () {
-        if (token !== renderToken || !pages.isConnected) return;
-        var sl = pages.scrollLeft, st = pages.scrollTop;   // the zoomed preview already sits where the new pages land
-        pages.innerHTML = '';
-        pages.appendChild(frag);
-        pages.scrollLeft = sl; pages.scrollTop = st;
-        renderedZoom = drawnZoom;
-        frameReady = true;
-      });
+    renderer.render(pages).then(function (ok) {
+      if (ok) frameReady = true;
     }).catch(function () {
       // PDF.js couldn't load: fall back to the browser's own viewer
-      if (token !== renderToken || !pages.isConnected) return;
+      if (!pages.isConnected) return;
       pages.innerHTML = '';
       pages.classList.add('ri-pages--fallback');
       var frame = el('iframe', 'ri-frame', pages);
@@ -186,15 +125,17 @@
   // then re-draw sharp at the new size once zooming pauses
   function setZoom(z, cx, cy) {
     z = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
+    var curZoom = renderer.getZoom();
     var pages = view && view.querySelector('.ri-pages:not(.ri-pages--fallback)');
-    if (!pages || Math.abs(z - zoom) < 0.001) return;
+    if (!pages || Math.abs(z - curZoom) < 0.001) return;
     var r = pages.getBoundingClientRect();
     if (cx == null) { cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
     var ox = cx - r.left, oy = cy - r.top;
-    var px = pages.scrollLeft + ox, py = pages.scrollTop + oy, k = z / zoom;
-    zoom = z;
+    var px = pages.scrollLeft + ox, py = pages.scrollTop + oy, k = z / curZoom;
+    renderer.setZoom(z);
     if (zoomLabel) zoomLabel.textContent = Math.round(z * 100) + '%';
-    Array.prototype.forEach.call(pages.querySelectorAll('.ri-sheet'), function (s) { s.style.zoom = zoom / renderedZoom; });
+    var renderedZoom = renderer.getRenderedZoom();
+    Array.prototype.forEach.call(pages.querySelectorAll('.ri-sheet'), function (s) { s.style.zoom = z / renderedZoom; });
     pages.scrollLeft = px * k - ox;
     pages.scrollTop = py * k - oy;
     clearTimeout(zoomTimer);
@@ -205,7 +146,7 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       var pages = view && view.querySelector('.ri-pages:not(.ri-pages--fallback)');
-      if (pages && Math.abs(pages.clientWidth - lastWidth) > 40) renderPdf(pages);
+      if (pages && Math.abs(pages.clientWidth - renderer.getLastWidth()) > 40) renderPdf(pages);
     }, 200);
   }
 
@@ -459,12 +400,11 @@
   function teardown() {
     document.removeEventListener('keydown', onKey, true);
     window.removeEventListener('resize', onResize);
-    renderToken++;
     stopPre();
     document.documentElement.classList.remove('ri-open');
     if (video) { video.pause(); video.removeAttribute('src'); video.load(); video = null; }
     if (ov) ov.remove();
-    ov = null; view = null; stage = 'off';
+    ov = null; view = null; renderer = null; stage = 'off';
   }
 
   // Every plain click on a resume link goes through the intro; ctrl/cmd/middle-click still open the PDF

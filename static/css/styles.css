@@ -1831,7 +1831,7 @@ html.ri-open { overflow: hidden; }
   .ri-btn { height: 38px; padding: 0 14px; }
   .ri-btn--wide { display: none; }
   .ri-title { font-size: 0; }
-  .ri-title::before { content: 'Resume'; font-size: var(--text-sm); }
+  .ri-title::before { content: attr(data-mobile-label); font-size: var(--text-sm); }
 }
 
 /* PDF.js selectable text layer (from pdfjs-dist web/pdf_viewer.css, trimmed to what's used) */
