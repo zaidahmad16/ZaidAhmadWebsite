@@ -48,6 +48,8 @@ function initHighlights() {
 
   var current = 0;
   var total   = slides.length;
+  var totalEl = document.querySelector('.hl-total');
+  if (totalEl) totalEl.textContent = String(total).padStart(2, '0');
 
   function show(next) {
     var old = slides[current];
