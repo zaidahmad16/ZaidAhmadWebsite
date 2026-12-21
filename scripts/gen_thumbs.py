@@ -20,6 +20,7 @@ THUMBS = {
     "ontario-drive-test-map": ("odtm/side-by-side.webp", "cover", 0.5),
     "rpi-packet-analyzer":    ("rpi-packet-analyzer/dashboard-v2.webp", "cover", 0.0),
     "esp32-tamagotchi":       ("esp32-tamagotchi/page.webp", "fit", None),
+    "home-media-server":      ("home-media-server/fastfetch.webp", "cover", 0.0),
     "carleton-course-map":    ("coursemap/coursemap-screenshot-1.png", "cover", 0.0),
     "linux-kernel-patch":     ("after.png", "cover", 0.0),
     "nintendo-ds":            ("ds.jpg", "cover", 0.45),
