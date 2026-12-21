@@ -14,7 +14,7 @@
       });
 
       rows.forEach(function (row) {
-        var show = filter === 'all' || row.dataset.cat === filter;
+        var show = filter === 'all' || row.dataset.cat.split(' ').indexOf(filter) !== -1;
         row.classList.toggle('is-hidden', !show);
       });
     });

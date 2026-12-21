@@ -618,6 +618,7 @@ html.is-paged body { overflow: hidden; height: 100%; }
 [data-theme="dark"] .icon-dark { filter: invert(1) brightness(0.85); }
 .icon-light { filter: invert(1); }
 [data-theme="dark"] .icon-light { filter: brightness(0.85); }
+[data-theme="dark"] .icon-lift-dark { filter: brightness(1.9) saturate(0.9); }
 
 /* ── Contact ───────────────────────────── */
 .contact-links { max-width: 520px; }

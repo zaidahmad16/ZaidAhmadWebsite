@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Media Server — Zaid Ahmad</title>
+  <meta name="description" content="An old Dell laptop running 24/7 as a home media server. I built it with Docker, WireGuard and a layered firewall, so the internet can only see one encrypted door.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zaid Ahmad">
+  <meta property="og:title" content="Home Media Server — Zaid Ahmad">
+  <meta property="og:description" content="An old Dell laptop running 24/7 as a home media server. I built it with Docker, WireGuard and a layered firewall, so the internet can only see one encrypted door.">
+  <meta property="og:url" content="https://zaidahmad.dev/projects/home-media-server">
+  <meta property="og:image" content="https://zaidahmad.dev/static/images/og/home-media-server.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230d0d0d'/><text x='50' y='62' text-anchor='middle' dominant-baseline='middle' font-size='46' font-family='system-ui,sans-serif' font-weight='700' letter-spacing='-2' fill='%23ffffff'>ZA</text><rect x='22' y='74' width='56' height='4' rx='2' fill='%238ab4f8'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../static/css/styles.css?v=22">
+  <link rel="stylesheet" href="../static/css/project.css?v=8">
+</head>
+<body>
+  <div class="proj-page">
+
+    <div class="pp-topbar">
+      <a href="../index.html#work" class="back-link">&#8592; Back</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+        <svg class="att-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible">
+          <defs><mask id="att-mask"><rect x="0" y="0" width="24" height="24" fill="white"/><circle class="att-mc" cx="33" cy="0" r="9" fill="black"/></mask></defs>
+          <circle class="att-body" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#att-mask)"/>
+          <g class="att-rays">
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="5.64" y1="5.64" x2="4.22" y2="4.22"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            <line x1="5.64" y1="18.36" x2="4.22" y2="19.78"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+
+    <header class="pp-header">
+      <div class="pp-header-kicker">
+        <span>2026</span>
+        <span class="pp-sep" aria-hidden="true">·</span>
+        <span>linux &middot; docker &middot; security</span>
+      </div>
+      <h1 class="pp-title">Home Media Server</h1>
+      <p class="pp-lead">I turned an old Dell laptop into a home media server that runs day and night. It works like a private Netflix for my house. Someone picks something to watch on their phone, and a little later it's ready on the TV. It's locked down so the internet can only see one encrypted door. Building it taught me Linux administration, Docker networking, firewalls and VPNs, and most of that came from debugging it when things broke.</p>
+      <div class="pp-meta">
+        <span class="pp-tag">Arch Linux</span>
+        <span class="pp-tag">Docker</span>
+        <span class="pp-tag">Jellyfin</span>
+        <span class="pp-tag">WireGuard</span>
+        <span class="pp-tag">ufw</span>
+        <span class="pp-tag">iptables</span>
+        <span class="pp-tag">fail2ban</span>
+        <span class="pp-tag">systemd</span>
+      </div>
+    </header>
+
+    <section class="pp-section">
+      <p>It's an ordinary Dell Inspiron 15 with a two-core Intel i5 processor, 8 GB of memory, a 500 GB hard drive, and Wi-Fi that only works on the older, slower 2.4 GHz band. I wiped it, installed Arch Linux, and changed its settings so that closing the lid or tapping the power button does nothing. The only way to turn it off is to hold the power button down, so nobody switches it off by accident.</p>
+    </section>
+
+    <section class="pp-section">
+      <h2>What it's built from</h2>
+      <p>Everything runs on the one laptop, and almost all of it is free, open source software. The only costs are three subscriptions.</p>
+      <div class="pp-table-wrap">
+        <table class="pp-table pp-table--wrap pp-table--stack">
+          <thead>
+            <tr><th>Part</th><th>What it does</th><th>Cost</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--dell" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.963 14.6V9.324h1.222v4.204h2.14v1.07h-3.362zm-9.784-3.288l2.98-2.292c.281.228.56.458.841.687l-2.827 2.14.611.535 2.827-2.216c.281.228.56.458.841.688a295.83 295.83 0 0 1-2.827 2.216l.61.536 2.83-2.295-.001-1.986h1.223v4.204h2.216v1.07h-3.362v-1.987c-.995.763-1.987 1.529-2.981 2.292l-2.981-2.292c-.144.729-.653 1.36-1.312 1.694-.285.147-.597.24-.915.276-.183.022-.367.017-.551.017H3.516V9.325H5.69a2.544 2.544 0 0 1 1.563.557c.454.36.778.872.927 1.43m-3.516-.917v3.21l.953-.001a1.377 1.377 0 0 0 1.036-.523 1.74 1.74 0 0 0 .182-1.889 1.494 1.494 0 0 0-.976-.766c-.166-.04-.338-.03-.507-.032h-.688zM11.82 0h.337a11.94 11.94 0 0 1 5.405 1.373 12.101 12.101 0 0 1 4.126 3.557A11.93 11.93 0 0 1 24 11.82v.36a11.963 11.963 0 0 1-3.236 8.033A11.967 11.967 0 0 1 12.182 24h-.361a11.993 11.993 0 0 1-4.145-.806 12.04 12.04 0 0 1-4.274-2.836A12.057 12.057 0 0 1 .576 15.67 12.006 12.006 0 0 1 0 12.181v-.361a11.924 11.924 0 0 1 1.992-6.396 12.211 12.211 0 0 1 4.71-4.172A11.875 11.875 0 0 1 11.82 0m-.153 1.23a10.724 10.724 0 0 0-6.43 2.375 10.78 10.78 0 0 0-3.319 4.573 10.858 10.858 0 0 0 .193 8.12 10.788 10.788 0 0 0 3.546 4.421 10.698 10.698 0 0 0 4.786 1.946c1.456.209 2.955.124 4.376-.26a10.756 10.756 0 0 0 5.075-3.062 10.742 10.742 0 0 0 2.686-5.28 10.915 10.915 0 0 0-.122-4.682 10.77 10.77 0 0 0-7.098-7.626 10.78 10.78 0 0 0-3.693-.525z"/></svg>Dell Inspiron 15</span></td><td>The laptop everything runs on, switched on day and night.</td><td>Already owned</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--arch" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.39.605C10.376 3.092 9.764 4.72 8.635 7.132c.693.734 1.543 1.589 2.923 2.554-1.484-.61-2.496-1.224-3.252-1.86C6.86 10.842 4.596 15.138 0 23.395c3.612-2.085 6.412-3.37 9.021-3.862a6.61 6.61 0 01-.171-1.547l.003-.115c.058-2.315 1.261-4.095 2.687-3.973 1.426.12 2.534 2.096 2.478 4.409a6.52 6.52 0 01-.146 1.243c2.58.505 5.352 1.787 8.914 3.844-.702-1.293-1.33-2.459-1.929-3.57-.943-.73-1.926-1.682-3.933-2.713 1.38.359 2.367.772 3.137 1.234-6.09-11.334-6.582-12.84-8.67-17.74zM22.898 21.36v-.623h-.234v-.084h.562v.084h-.234v.623h.331v-.707h.142l.167.5.034.107a2.26 2.26 0 01.038-.114l.17-.493H24v.707h-.091v-.593l-.206.593h-.084l-.205-.602v.602h-.091"/></svg>Arch Linux</span></td><td>The operating system. It does the job Windows does on most laptops.</td><td>Free</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--docker" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg>Docker</span></td><td>Runs each program in its own sealed box, so one can't break another.</td><td>Free</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--seerr" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="seerr-grad" x1="48" x2="117.5" y1="0" y2="69.5" gradientUnits="userSpaceOnUse"><stop stop-color="#C395FC"/><stop offset="1" stop-color="#4F65F5"/></linearGradient></defs><path fill="url(#seerr-grad)" fill-rule="evenodd" d="M48 96C74.5097 96 96 74.5097 96 48C96 21.4903 74.5097 0 48 0C21.4903 0 0 21.4903 0 48C0 74.5097 21.4903 96 48 96ZM80.0001 52C80.0001 67.464 67.4641 80 52.0001 80C36.5361 80 24.0001 67.464 24.0001 52C24.0001 49.1303 24.4318 46.3615 25.2338 43.7548C27.4288 48.6165 32.3194 52 38.0001 52C45.7321 52 52.0001 45.732 52.0001 38C52.0001 32.3192 48.6166 27.4287 43.755 25.2337C46.3616 24.4317 49.1304 24 52.0001 24C67.4641 24 80.0001 36.536 80.0001 52Z"/></svg>Seerr</span></td><td>The request website people use on their phones.</td><td>Free</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--sonarr" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.212 4.282c1.851 2.204 2.777 4.776 2.777 7.718 0 2.848-.867 5.344-2.602 7.489a934.355 934.355 0 0 1-2.101-2.095c-1.477-1.477-1.792-3.293-1.792-5.278 0-2.224.127-3.486 1.577-4.935l2.478-2.478a13.209 13.209 0 0 0-.337-.421Zm-17.7 16.193C1.708 18.678.6 16.59.188 14.213A11.84 11.84 0 0 1 .011 12c0-.28.006-.548.017-.802 0-.026.007-.052.022-.078.153-2.601 1.076-4.889 2.767-6.865-.108.127-.214.256-.316.387 0 0 1.351 1.346 2.329 2.323 1.408 1.409 1.726 3.215 1.726 5.151 0 1.985-.249 3.762-1.781 5.295-1.035 1.035-2.119 2.124-2.119 2.124.112.136.229.271.349.404.029-.027 1.297-1.348 2.123-2.175 1.638-1.637 1.928-3.528 1.928-5.648 0-2.072-.365-3.997-1.873-5.504a620.045 620.045 0 0 0-2.366-2.357c.168-.196.342-.388.523-.576l3.117 3.106-.194.195 1.903 1.898.547-.549L6.81 6.432l-.196.196L3.495 3.52c.01-.009.436-.416.643-.597.009.011 2.28 2.283 2.28 2.283 1.538 1.537 3.5 1.955 5.621 1.955 2.18 0 4.134-.442 5.731-2.038.907-.908 2.153-2.149 2.162-2.16.17.151.491.461.56.528l.013.013-3.111 3.028-.001.002-.197-.194-1.876 1.903.552.543 1.875-1.903-.197-.194 3.109-3.026c.193.203.377.41.553.619-.03.025-2.495 2.546-2.495 2.546-1.556 1.556-1.723 2.9-1.723 5.288 0 2.121.361 4.054 1.939 5.632a576.91 576.91 0 0 0 2.133 2.124c-.183.208-.599.645-.613.66l-3.066-3.174.195-.196-1.995-1.986-.546.549 1.995 1.986.195-.196 3.065 3.172c-.021.019-.385.362-.552.506-.01-.013-1.974-1.978-1.974-1.978-1.842-1.842-3.299-2.039-5.731-2.039-2.338 0-3.92.239-5.632 1.95-.944.944-2.078 2.085-2.089 2.099-.275-.23-.649-.594-.649-.594l3.019-3.024.199.192 1.854-1.925-.558-.538-1.854 1.926.199.191-3.016 3.022ZM12 8.672A3.33 3.33 0 0 0 8.672 12 3.33 3.33 0 0 0 12 15.328 3.33 3.33 0 0 0 15.328 12 3.33 3.33 0 0 0 12 8.672ZM4.52 2.6C6.665.867 9.162 0 12.011 0c2.88 0 5.394.88 7.541 2.639 0 0-1.215 1.209-2.136 2.13-1.496 1.496-3.334 1.892-5.377 1.892-1.985 0-3.829-.37-5.267-1.809L4.52 2.6Zm14.837 18.909a9.507 9.507 0 0 1-.342.256C16.994 23.255 14.659 24 12.011 24c-2.652 0-4.983-.745-6.993-2.235-.104-.074-.208-.15-.31-.227 0 0 1.096-1.101 2.053-2.058 1.602-1.602 3.09-1.804 5.278-1.804 2.28 0 3.651.166 5.377 1.892l1.941 1.941Z"/></svg>Sonarr</span></td><td>Looks after TV shows. It finds new episodes, then renames and files them.</td><td>Free</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--radarr" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.274 0C3.189.039 1.19 1.547 1.19 4.705l.184 14.518c0 1.47 1.103 2.205 2.573 2.021L3.764 3.786c0-1.654.919-1.838 2.022-1.103l14.7 8.27c1.103.734 1.655 1.47 1.838 2.756.92-1.654.552-4.043-1.286-5.33L7.991.846A4.559 4.559 0 0 0 5.274.001zm1.982 6.91-.184 10.107 9.004-5.146Zm13.598 6.064-15.068 8.82c-.92.552-2.022.736-3.124.368.918 1.47 3.307 2.389 5.145 1.47l12.68-7.35c1.102-.736 1.286-2.022.367-3.308z"/></svg>Radarr</span></td><td>Does the same job as Sonarr, for movies.</td><td>Free</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--generic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>Usenet indexer</span></td><td>A search engine for Usenet. It tells Sonarr and Radarr where a file is stored.</td><td>US$30 a year</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--generic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>Usenet provider</span></td><td>The servers that hold the files.</td><td>&euro;1.64 a month</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--nzbget" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><rect x="9.5" y="5.2" width="5" height="1.2"/><rect x="9.5" y="7.1" width="5" height="1.2"/><rect x="9.5" y="9" width="5" height="1.2"/><path d="M9.5 10.9h5v2.4h3L12 19l-5.5-5.7h3z"/></g></svg>nzbget</span></td><td>The downloader. It pulls a file down piece by piece, then checks and repairs it.</td><td>Free</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--mullvad" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.371 0 0 5.362 0 12c0 6.629 5.381 12 12 12s12-5.371 12-12S18.629 0 12 0zm1.651 3.363c1.908-.02 4.059 1.28 4.701 2.951.381 1 .267 2.086-.057 3.086-.266.819-1.238 2-.876 2.886-.143-.038-3.124-1.048-3.98-1.505-1.344-.838-2.544-1.867-3.448-2.657l-.03-.029-3.047-1.447a1.037 1.037 0 0 1-.104-.058c.419.029 2.085.23 2.828.058-.143-.39-.105-.896.095-1.372.286-.657.83-1.095 1.343-1.095.105 0 .2.019.296.057A3.411 3.411 0 0 1 12.39 3.6a3.49 3.49 0 0 1 1.26-.237zm-2.499.97c-.457 0-.962.42-1.228 1.02-.2.447-.229.933-.086 1.304a.813.813 0 0 0 .41.457.696.696 0 0 0 .285.058c.457 0 .962-.42 1.22-1.02.161-.362.209-.742.152-1.076a.91.91 0 0 0-.467-.676.6.6 0 0 0-.286-.067zm0 .286c.057 0 .115.01.172.038.152.067.266.238.304.467.048.276.01.6-.133.905-.21.485-.619.838-.962.838a.444.444 0 0 1-.162-.029c-.142-.057-.219-.19-.257-.295-.114-.286-.085-.705.076-1.086.21-.495.62-.838.962-.838zM3.01 6.362 2.943 7.79l.133.037.943-1.123-.648 1.104c1.01-.2 2.658-.247 4.42-.114l1.837.895c.915.8 2.124 1.839 3.486 2.686l3.553 1.4.438.638h-.372l.781.943-.714-.114c.01.066.714.876.714.876l-.562.076c.02.067.572.753.572.753l-.42-.03c.03.106.677 1.153.677 1.163 0 .01-.229-.057-.381-.105.543 1.21 1.324 1.448 1.362 1.943-2.667 3.419-9.667 3.952-12.771.124-.067-.314.619-.838 1.057-1.429.21-.286.4-.59.533-.905.19-.58-.21-.533-.476-1.028-.047-.086-.086-.2-.047-.305.057-.19.38-.324.438-.286 1.314.877 3.762.59 5.266-1.142 0 0 .458.114.696.18l-.686-.457-.048-.028c-.028.019-.067.038-.095.057-3.124 2.38-5.152 1.352-5.152 1.352a3.243 3.243 0 0 0-.438-.39c-2.124-1.495-3.639-3.505-4.324-4.81l-.257 1.381.057-1.838-.914 1.276.676-1.371c-.505-.067-.79-.572-.676-.981.094-.426.63-.738 1.096-.527z"/></svg>Gluetun and Mullvad</span></td><td>Gluetun keeps an encrypted tunnel open to Mullvad, a paid VPN, and every download goes through it.</td><td>&euro;5 a month</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--jellyfin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .002C8.826.002-1.398 18.537.16 21.666c1.56 3.129 22.14 3.094 23.682 0C25.384 18.573 15.177 0 12 0zm7.76 18.949c-1.008 2.028-14.493 2.05-15.514 0C3.224 16.9 9.92 4.755 12.003 4.755c2.081 0 8.77 12.166 7.759 14.196zM12 9.198c-1.054 0-4.446 6.15-3.93 7.189.518 1.04 7.348 1.027 7.86 0 .511-1.027-2.874-7.19-3.93-7.19z"/></svg>Jellyfin</span></td><td>The app you watch on. It works like Netflix, for my own library.</td><td>Free</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--wireguard" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.98 11.645S24.533 0 11.735 0C.418 0 .064 11.17.064 11.17S-1.6 24 11.997 24C25.04 24 23.98 11.645 23.98 11.645zM8.155 7.576c2.4-1.47 5.469-.571 6.618 1.638.218.419.246 1.063.108 1.503-.477 1.516-1.601 2.366-3.145 2.728.455-.39.817-.832.933-1.442a2.112 2.112 0 0 0-.364-1.677 2.14 2.14 0 0 0-2.465-.75c-.95.36-1.47 1.228-1.377 2.294.087.99.839 1.632 2.245 1.876-.21.111-.372.193-.53.281a5.113 5.113 0 0 0-1.644 1.43c-.143.192-.24.208-.458.075-2.827-1.729-3.009-6.067.078-7.956zM6.04 18.258c-.455.116-.895.286-1.359.438.227-1.532 2.021-2.943 3.539-2.782a3.91 3.91 0 0 0-.74 2.072c-.504.093-.98.155-1.44.272zM15.703 3.3c.448.017.898.01 1.347.02a2.324 2.324 0 0 1 .334.047 3.249 3.249 0 0 1-.34.434c-.16.15-.341.296-.573.069-.055-.055-.187-.042-.283-.044-.447-.005-.894-.02-1.34-.003a8.323 8.323 0 0 0-1.154.118c-.072.013-.178.25-.146.338.078.207.191.435.359.567.619.49 1.277.928 1.9 1.413.604.472 1.167.99 1.51 1.7.446.928.46 1.9.267 2.877-.322 1.63-1.147 2.98-2.483 3.962-.538.395-1.205.62-1.821.903-.543.25-1.1.465-1.644.712-.98.446-1.53 1.51-1.369 2.615.149 1.015 1.04 1.862 2.059 2.037 1.223.21 2.486-.586 2.785-1.83.336-1.397-.423-2.646-1.845-3.024l-.256-.066c.38-.17.708-.291 1.012-.458q.793-.437 1.558-.925c.15-.096.231-.096.36.014.977.846 1.56 1.898 1.724 3.187.27 2.135-.74 4.096-2.646 5.101-2.948 1.555-6.557-.215-7.208-3.484-.558-2.8 1.418-5.34 3.797-5.83 1.023-.211 1.958-.637 2.685-1.425.47-.508.697-.944.775-1.141a3.165 3.165 0 0 0 .217-1.158 2.71 2.71 0 0 0-.237-.992c-.248-.566-1.2-1.466-1.435-1.656l-2.24-1.754c-.079-.065-.168-.06-.36-.047-.23.016-.815.048-1.067-.018.204-.155.76-.38 1-.56-.726-.49-1.554-.314-2.315-.46.176-.328 1.046-.831 1.541-.888a7.323 7.323 0 0 0-.135-.822c-.03-.111-.154-.22-.263-.283-.262-.154-.541-.281-.843-.434a1.755 1.755 0 0 1 .906-.28 3.385 3.385 0 0 1 .908.088c.54.123.97.042 1.399-.324-.338-.136-.676-.26-1.003-.407a9.843 9.843 0 0 1-.942-.493c.85.118 1.671.437 2.54.32l.022-.118-2.018-.47c1.203-.11 2.323-.128 3.384.388.299.146.61.266.897.432.14.08.233.24.348.365.09.098.164.23.276.29.424.225.89.234 1.366.223l.01-.16c.479.15 1.017.702 1.017 1.105-.776 0-1.55-.003-2.325.004-.083 0-.165.061-.247.094.078.046.155.128.235.131z M14.703 2.153a.118.118 0 0 0-.016.19.179.179 0 0 0 .246.065c.075-.038.148-.078.238-.125-.072-.062-.13-.114-.19-.163-.106-.087-.193-.032-.278.033z"/></svg>WireGuard</span></td><td>My own VPN, for reaching the server from outside the house.</td><td>Free</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--generic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>ufw</span></td><td>The firewall. It decides who's allowed to connect.</td><td>Free</td></tr>
+            <tr><td><span class="pp-part"><svg class="pp-logo pp-logo--generic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></svg>fail2ban</span></td><td>Bans any device that keeps failing to log in.</td><td>Free</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>That comes to about CA$14 a month, and about half of it is the VPN.</p>
+    </section>
+
+    <section class="pp-section">
+      <h2>How it works</h2>
+      <p>Five programs pass each request along, like a relay race.</p>
+      <figure class="pp-flow">
+        <ol class="pp-flow-steps">
+          <li class="pp-flow-step">
+            <span class="pp-flow-num">1</span>
+            <strong>Ask</strong>
+            <span class="pp-flow-app">Seerr</span>
+            <p>Pick a movie or show on your phone.</p>
+          </li>
+          <li class="pp-flow-step">
+            <span class="pp-flow-num">2</span>
+            <strong>Find</strong>
+            <span class="pp-flow-app">Sonarr / Radarr</span>
+            <p>Search for it in the quality I've set.</p>
+          </li>
+          <li class="pp-flow-step pp-flow-step--vpn">
+            <span class="pp-flow-badge">inside the VPN</span>
+            <span class="pp-flow-num">3</span>
+            <strong>Download</strong>
+            <span class="pp-flow-app">nzbget</span>
+            <p>Download it through an encrypted tunnel.</p>
+          </li>
+          <li class="pp-flow-step">
+            <span class="pp-flow-num">4</span>
+            <strong>Sort</strong>
+            <span class="pp-flow-app">Sonarr / Radarr</span>
+            <p>Rename it and file it in the library.</p>
+          </li>
+          <li class="pp-flow-step">
+            <span class="pp-flow-num">5</span>
+            <strong>Watch</strong>
+            <span class="pp-flow-app">Jellyfin</span>
+            <p>Stream it to the TV, a phone or a browser.</p>
+          </li>
+        </ol>
+        <figcaption>All five steps run on the one laptop. Only the download goes through the VPN.</figcaption>
+      </figure>
+      <p>Downloads come from Usenet. It started in 1980 as a network of discussion boards, and today it's mostly used to store files. You pay a provider for access to its servers and use an indexer to find things on them. Here's what happens to one request, from start to finish.</p>
+      <ol class="pp-list">
+        <li>Someone opens Seerr on their phone, searches for a show and taps Request. Seerr passes the request to Sonarr, or to Radarr if it's a movie.</li>
+        <li>Sonarr works out which episodes are missing and asks the indexer for them. The indexer sends back a small file called an NZB, which lists where every piece of the episode is stored. Sonarr picks the best match for the quality I've set, like 1080p.</li>
+        <li>Sonarr hands the NZB to nzbget. nzbget downloads every piece from the Usenet provider through the VPN tunnel, checks that nothing is broken, rebuilds any missing pieces and unpacks the finished file.</li>
+        <li>Sonarr gives the file a tidy name with the show, season and episode number, and moves it into the library folder.</li>
+        <li>Jellyfin picks up the new file and adds its poster and description, so it's ready to watch. Seerr notices too and marks the request as available.</li>
+      </ol>
+      <p>Jellyfin runs directly on the laptop instead of in Docker, so it can use the laptop's graphics chip. When a TV can't play a file as it is, Jellyfin converts it on the fly on that chip, which handles video much faster than the processor can.</p>
+    </section>
+
+    <section class="pp-section">
+      <h2>The result</h2>
+      <div class="pp-stats">
+        <div class="pp-stat"><strong>165 GB</strong><span>library on a 500 GB drive</span></div>
+        <div class="pp-stat"><strong>1 port</strong><span>open to the internet</span></div>
+        <div class="pp-stat"><strong>CA$14</strong><span>a month to run</span></div>
+      </div>
+      <div class="pp-images pp-images--single">
+        <figure>
+          <img src="../static/images/home-media-server/fastfetch.webp" alt="fastfetch output on archserver, with the Arch Linux logo in ASCII art beside the specs. Arch Linux on a Dell Inspiron 15-3567 with an Intel i5-7200U, Intel HD Graphics 620, 7.61 GiB of memory and a 449 GiB disk" loading="lazy">
+          <figcaption>The server describing itself. This is fastfetch running on it, captured over SSH.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="pp-section">
+      <h2>Locking it down</h2>
+      <p>A computer that's always on and always online is a target, so this one is protected in layers. If one fails, the next still keeps people out.</p>
+
+      <h3>Only one door to the internet</h3>
+      <p>Almost everything on the server can only be reached from inside my house. From the internet, the only thing that answers is WireGuard, a VPN I run on the laptop itself. A VPN is an encrypted tunnel. My phone connects to it from anywhere and then acts as if it were at home. Anything else sent to the server from outside is silently ignored, so a stranger scanning for weak spots finds nothing to knock on.</p>
+      <div class="pp-table-wrap">
+        <table class="pp-table pp-table--wrap pp-table--stack">
+          <thead>
+            <tr><th>Coming from</th><th>What it can reach</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>The internet</td><td>Only the WireGuard door. Everything else is ignored.</td></tr>
+            <tr><td>My phone over WireGuard</td><td>Jellyfin, the request site and the media programs.</td></tr>
+            <tr><td>Inside the house</td><td>The same, plus the command line and remote desktop.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Two quirks of my home internet got in the way. My internet provider blocks the door number (the port) that WireGuard normally uses, so the router uses a different number on the outside and passes that traffic along. And the router's automatic door-opening feature, UPnP, switches itself off every so often, which would close that door. A timer on the laptop asks the router to open it again two minutes after every start-up, and every eight hours after that.</p>
+
+      <h3>Downloads can't skip the VPN</h3>
+      <p>This is a second, separate VPN that goes the other way. For privacy, every download leaves through an encrypted tunnel to a paid VPN service instead of straight from my home connection. A program called Gluetun holds the tunnel. The downloader doesn't get its own internet connection at all. It's plugged into Gluetun's, so the tunnel is the only way out it has. If the tunnel ever drops, downloads stop instead of falling back to my normal connection.</p>
+      <p>To check, I ask the internet what address the downloader is coming from. The answer is the VPN's address in Virginia, not mine.</p>
+
+      <h3>Docker was ignoring the firewall</h3>
+      <p>The laptop has a firewall called ufw, which is a list of rules for who's allowed in. Mine only lets in devices from my house and my WireGuard connections. Then I found out that Docker writes its own rules without asking, and they're checked before the firewall's. Every Docker program was open to anyone who could reach the laptop.</p>
+      <p>Docker has a spot for your own rules, and it took three tries to get them right. Each mistake looked like a different problem. First, the rules also cut off the programs' own internet access. Then the firewall turned out to block all Docker traffic by default. Then the replies coming back from the internet were thrown away, because they weren't on the guest list.</p>
+      <p>That last fix came back to bite me. It had never been saved into the instructions that rebuild the rules every time the laptop starts. After one restart, the download tunnel could send but couldn't receive anything, and downloads were down for hours before I found the cause. The fix is in those start-up instructions now, and I re-ran them to make sure it sticks.</p>
+      <p>These are the rules as they run on the server. The first two let in my home network and my WireGuard clients. The third lets replies back in, and the last one drops everything else that arrives over Wi-Fi.</p>
+      <div class="pp-code">ExecStart=iptables -I DOCKER-USER -i wlan0 -s 10.0.0.0/24 -j RETURN
+ExecStart=iptables -I DOCKER-USER -i wlan0 -s 10.8.0.0/24 -j RETURN
+ExecStart=iptables -I DOCKER-USER -i wlan0 -m conntrack \
+            --ctstate ESTABLISHED,RELATED -j ACCEPT
+ExecStart=iptables -A DOCKER-USER -i wlan0 -j DROP</div>
+
+      <h3>Who can log in</h3>
+      <p>To change anything, I log in over SSH, a secure command line. It only accepts my account, and only with a digital key stored on my own computer. Passwords don't work at all, and root, the all-powerful admin account, can't log in. SSH and remote desktop only answer from inside the house.</p>
+      <p>A program called fail2ban watches the login attempts. Four failures within ten minutes and that device is banned for an hour, for both SSH and remote desktop. Remote desktop also uses its own account, which can't change system settings, can't touch Docker and can't use SSH.</p>
+
+      <h3>Checks and updates</h3>
+      <p>One command, <code>security-check.sh</code>, looks over everything at once. It checks that the VPN tunnel is up, that the downloader really is coming from the VPN's address, and that all six programs are running. It also confirms that fail2ban and the firewall are on, that SSH still has its safe settings, and lists everything that's listening for connections.</p>
+      <p>Once a week the laptop updates itself, with a safety check first. Arch Linux posts a notice when an update needs a person to do something by hand. If there's a notice the laptop hasn't seen, it skips the upgrade and waits for me to read it. Otherwise it installs everything, keeps the previous version of each package in case I need to go back, and makes a note when it needs a restart.</p>
+    </section>
+
+    <section class="pp-section">
+      <h2>How the programs find each other</h2>
+      <p>Inside Docker, every program gets a numbered address, a bit like an apartment number, and those numbers get shuffled when programs restart. Sonarr had saved the downloader's address as number 5. After one round of restarts, number 5 was Radarr, so Sonarr was sending its downloads to the wrong program.</p>
+      <p>The usual fix is letting programs find each other by name, but the VPN program's own firewall blocked that. Now every program sends its requests to the laptop's own address inside Docker, which never changes. Docker forwards each request to wherever that program is living now, and one extra firewall rule lets it through.</p>
+    </section>
+
+    <section class="pp-section">
+      <h2>When downloads filled up the Wi-Fi</h2>
+      <p>The laptop's Wi-Fi gets about 65 Mbit/s to the router. When nzbget downloaded flat out, it used the whole connection, and everything else had to wait in line behind it. Ping, the time it takes a message to reach the router and come back, went up to 660 milliseconds. Searches in Seerr came back empty because they gave up waiting.</p>
+      <div class="pp-table-wrap">
+        <table class="pp-table">
+          <thead>
+            <tr><th>Download speed</th><th>Ping to the router</th><th>Seerr searches</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Flat out, 4.3 MB/s</td><td>481 to 839 ms, average 662</td><td>Failed 5 out of 5 times</td></tr>
+            <tr><td>Capped at 2.5 MB/s</td><td>4 to 110 ms, average 52</td><td>Answered in under half a second</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Capping downloads at 2.5 MB/s fixed it. Keeping the cap on all the time would waste the night, when nobody's watching, so the downloader runs at full speed from 1 a.m. to 5 a.m. and caps itself again after that.</p>
+    </section>
+
+    <section class="pp-section">
+      <h2>What I'd change next</h2>
+      <ul class="pp-list">
+        <li>Move the containers into a Docker Compose file. Each one was started by hand, so rebuilding the server today means remembering every setting.</li>
+        <li>Add backups. The app settings and the whole library live on one hard drive, and nothing copies them anywhere else.</li>
+        <li>Run a network cable to the router. The Wi-Fi is the bottleneck, and a cable would make the download schedule unnecessary.</li>
+      </ul>
+    </section>
+
+    <section class="pp-section">
+      <div class="pp-images">
+        <figure>
+          <img src="../static/images/home-media-server/arch-btw.webp" alt="The Arch Linux logo on a black background above the words I use Arch btw" loading="lazy">
+        </figure>
+        <figure>
+          <img src="../static/images/home-media-server/no-limit-to-the-larp.webp" alt="A parody motivational poster of a laughing man holding a basketball, captioned There's no limit to the LARP" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+  </div>
+  <script src="../static/js/cinematic.js?v=2"></script>
+  <script src="../static/js/cursor.js"></script>
+  <script src="../static/js/script.js"></script>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+</body>
+</html>

@@ -90,14 +90,14 @@
       <h2>What it does</h2>
       <p>Every packet takes the same path. A raw socket hands over the bytes, the decoder peels off one header at a time, a filter decides whether you care about it, and a stats object adds it to the running totals: bandwidth per second, protocol mix, top hosts, conversations, DNS lookups, and the devices on the LAN.</p>
       <div class="pp-code">$ sudo python3 -m pktan sniff -f "dns or https"
-12:42:54.945 DNS       [2001:db8:ab:cd:68de:36f2:8889:7a2b]:43941 -&gt; [2607:f798:18:10:0:640:7125:5204]:53 len=101 query A github.com
-12:42:54.968 DNS       [2607:f798:18:10:0:640:7125:5204]:53 -&gt; [2001:db8:ab:cd:68de:36f2:8889:7a2b]:43941 len=117 response A github.com -&gt; 140.82.114.3
+12:42:54.945 DNS       [2001:db8:ab:cd:68de:36f2:8889:7a2b]:43941 -&gt; [2001:db8:ffff::53]:53 len=101 query A github.com
+12:42:54.968 DNS       [2001:db8:ffff::53]:53 -&gt; [2001:db8:ab:cd:68de:36f2:8889:7a2b]:43941 len=117 response A github.com -&gt; 140.82.114.3
 12:42:54.998 HTTPS     10.0.0.249:56012 -&gt; 140.82.112.3:443 len=1490 [A] SNI=github.com
 12:43:27.929 HTTPS     10.0.0.249:42860 -&gt; 134.117.206.206:443 len=1434 [A] SNI=carleton.ca</div>
       <p>My favourite part is the names. IP headers don't contain any, so pktan picks them up wherever they leak out. A DNS answer says which address github.com lives at. The first packet of an HTTPS connection carries the site's name in plain text, in a field called SNI. Phones and PCs announce their own hostnames over mDNS, and DHCP requests often include one too. Put all of that together and a wall of IP addresses turns into github.com, carleton.ca and "the Windows PC in the other room".</p>
       <div class="pp-images pp-images--single">
         <figure>
-          <img src="../static/images/rpi-packet-analyzer/devices-v2.webp" alt="The Devices on the network table listing eight devices with vendors such as Raspberry Pi, AzureWave, Hon Hai and Hikvision, two devices with randomised MAC addresses (usually phones), and the IP addresses each one used" loading="lazy">
+          <img src="../static/images/rpi-packet-analyzer/devices-v2.webp?v=2" alt="The Devices on the network table listing eight devices with vendors such as Raspberry Pi, AzureWave, Hon Hai and Espressif, two devices with randomised MAC addresses (usually phones), and the IP addresses each one used" loading="lazy">
           <figcaption>Devices on my network, labelled by manufacturer (names appear when a device announces one). I scrubbed the MAC and IPv6 addresses in these screenshots.</figcaption>
         </figure>
       </div>
@@ -220,7 +220,7 @@ live service: pktcap 9 MB + python 39 MB of memory</div>
 
 Seen by pktan on raspberrypi (wlan0) at 2026-07-29 13:55:51.</div>
       <p>That's a real alert email, from a test where I knocked on 30 ports of the Pi from my laptop. Even the test taught me something. The first try produced nothing, because <code>raspberrypi.local</code> pointed at the Pi's Ethernet port while pktan was listening on its Wi-Fi.</p>
-      <p><span class="pp-label">The struggle</span> The next emails were wrong. They said a new device had joined, but one was a Hikvision device I'd already seen in a capture an hour and a half earlier, and another was the Pi's own Ethernet port. pktan forgot the whole network every time it restarted, and I'd restarted it three times while testing. After a restart it only waited 90 seconds before calling a device new. Quiet devices like cameras and smart plugs can go minutes without saying anything, so each one got announced the moment it spoke. My tests had caught a similar problem earlier that day: a port scan that touched ports 21 and 23 also raised "unencrypted Telnet/FTP" alerts.</p>
+      <p><span class="pp-label">The struggle</span> The next emails were wrong. They said a new device had joined, but one was a smart plug I'd already seen in a capture an hour and a half earlier, and another was the Pi's own Ethernet port. pktan forgot the whole network every time it restarted, and I'd restarted it three times while testing. After a restart it only waited 90 seconds before calling a device new. Quiet devices like cameras and smart plugs can go minutes without saying anything, so each one got announced the moment it spoke. My tests had caught a similar problem earlier that day: a port scan that touched ports 21 and 23 also raised "unencrypted Telnet/FTP" alerts.</p>
       <p><span class="pp-label">The fix</span> pktan now keeps the list of every device it has ever seen in a small file in its state folder, so a reboot doesn't re-announce anything. The Pi's own network cards count as known from the start. On a first run with no saved list, it learns for 10 minutes before it alerts. The Telnet and FTP alert now waits for the server to accept the connection, so a scan's knocking doesn't count.</p>
     </section>
 
