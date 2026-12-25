@@ -1,6 +1,0 @@
-{
-  "files": ["*.html", "projects/*.html"],
-  "insertBefore": "</body>",
-  "commentSyntax": "html",
-  "cspChecked": true
-}

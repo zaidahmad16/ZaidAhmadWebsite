@@ -241,7 +241,6 @@ function sorted() {
   return list;
 }
 
-function tableTop() { return headerH; }
 var headerH = 0, listH = 0, visible = [];
 
 function drawTable() {
