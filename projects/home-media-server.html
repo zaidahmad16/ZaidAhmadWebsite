@@ -18,15 +18,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../tokens.css">
-  <link rel="stylesheet" href="../static/css/styles.css?v=22">
-  <link rel="stylesheet" href="../static/css/project.css?v=8">
+  <link rel="stylesheet" href="../tokens.css?v=3">
+  <link rel="stylesheet" href="../static/css/styles.css?v=49">
+  <link rel="stylesheet" href="../static/css/project.css?v=11">
 </head>
 <body>
   <div class="proj-page">
 
     <div class="pp-topbar">
-      <a href="../index.html#work" class="back-link">&#8592; Back</a>
+      <a href="../index.html#work" class="back-link">&#8592; All projects</a>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
         <svg class="att-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible">
           <defs><mask id="att-mask"><rect x="0" y="0" width="24" height="24" fill="white"/><circle class="att-mc" cx="33" cy="0" r="9" fill="black"/></mask></defs>
@@ -42,31 +42,39 @@
     </div>
 
     <header class="pp-header">
-      <div class="pp-header-kicker">
-        <span>2026</span>
-        <span class="pp-sep" aria-hidden="true">·</span>
-        <span>linux &middot; docker &middot; security</span>
-      </div>
       <h1 class="pp-title">Home Media Server</h1>
       <p class="pp-lead">I turned an old Dell laptop into a home media server that runs day and night. It works like a private Netflix for my house. Someone picks something to watch on their phone, and a little later it's ready on the TV. It's locked down so the internet can only see one encrypted door. Building it taught me Linux administration, Docker networking, firewalls and VPNs, and most of that came from debugging it when things broke.</p>
-      <div class="pp-meta">
-        <span class="pp-tag">Arch Linux</span>
-        <span class="pp-tag">Docker</span>
-        <span class="pp-tag">Jellyfin</span>
-        <span class="pp-tag">WireGuard</span>
-        <span class="pp-tag">ufw</span>
-        <span class="pp-tag">iptables</span>
-        <span class="pp-tag">fail2ban</span>
-        <span class="pp-tag">systemd</span>
-      </div>
     </header>
 
+    <figure class="pp-model">
+      <div class="model" data-model="firewall"><noscript>This working model needs JavaScript.</noscript></div>
+      <figcaption>Who can reach what on the real server. The timing is made up.</figcaption>
+    </figure>
+
+    <div class="pp-body">
+      <aside class="pp-rail">
+        <p class="pp-facts">2026<br>linux &middot; docker &middot; security</p>
+        <p class="pp-built"><span class="pp-label">Built with</span>Arch Linux, Docker, Jellyfin, WireGuard, ufw, iptables, fail2ban, systemd</p>
+        <details class="pp-toc" open>
+          <summary class="pp-label">On this page</summary>
+          <ol>
+            <li><a href="#what-its-built-from">What it's built from</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#the-result">The result</a></li>
+            <li><a href="#locking-it-down">Locking it down</a></li>
+            <li><a href="#how-the-programs-find-each-other">How the programs find each other</a></li>
+            <li><a href="#when-downloads-filled-up-the-wi-fi">When downloads filled up the Wi-Fi</a></li>
+            <li><a href="#what-id-change-next">What I'd change next</a></li>
+          </ol>
+        </details>
+      </aside>
+      <main class="pp-main">
     <section class="pp-section">
       <p>It's an ordinary Dell Inspiron 15 with a two-core Intel i5 processor, 8 GB of memory, a 500 GB hard drive, and Wi-Fi that only works on the older, slower 2.4 GHz band. I wiped it, installed Arch Linux, and changed its settings so that closing the lid or tapping the power button does nothing. The only way to turn it off is to hold the power button down, so nobody switches it off by accident.</p>
     </section>
 
     <section class="pp-section">
-      <h2>What it's built from</h2>
+      <h2 id="what-its-built-from">What it's built from</h2>
       <p>Everything runs on the one laptop, and almost all of it is free, open source software. The only costs are three subscriptions.</p>
       <div class="pp-table-wrap">
         <table class="pp-table pp-table--wrap pp-table--stack">
@@ -95,7 +103,7 @@
     </section>
 
     <section class="pp-section">
-      <h2>How it works</h2>
+      <h2 id="how-it-works">How it works</h2>
       <p>Five programs pass each request along, like a relay race.</p>
       <figure class="pp-flow">
         <ol class="pp-flow-steps">
@@ -145,7 +153,7 @@
     </section>
 
     <section class="pp-section">
-      <h2>The result</h2>
+      <h2 id="the-result">The result</h2>
       <div class="pp-stats">
         <div class="pp-stat"><strong>165 GB</strong><span>library on a 500 GB drive</span></div>
         <div class="pp-stat"><strong>1 port</strong><span>open to the internet</span></div>
@@ -160,7 +168,7 @@
     </section>
 
     <section class="pp-section">
-      <h2>Locking it down</h2>
+      <h2 id="locking-it-down">Locking it down</h2>
       <p>A computer that's always on and always online is a target, so this one is protected in layers. If one fails, the next still keeps people out.</p>
 
       <h3>Only one door to the internet</h3>
@@ -204,13 +212,13 @@ ExecStart=iptables -A DOCKER-USER -i wlan0 -j DROP</div>
     </section>
 
     <section class="pp-section">
-      <h2>How the programs find each other</h2>
+      <h2 id="how-the-programs-find-each-other">How the programs find each other</h2>
       <p>Inside Docker, every program gets a numbered address, a bit like an apartment number, and those numbers get shuffled when programs restart. Sonarr had saved the downloader's address as number 5. After one round of restarts, number 5 was Radarr, so Sonarr was sending its downloads to the wrong program.</p>
       <p>The usual fix is letting programs find each other by name, but the VPN program's own firewall blocked that. Now every program sends its requests to the laptop's own address inside Docker, which never changes. Docker forwards each request to wherever that program is living now, and one extra firewall rule lets it through.</p>
     </section>
 
     <section class="pp-section">
-      <h2>When downloads filled up the Wi-Fi</h2>
+      <h2 id="when-downloads-filled-up-the-wi-fi">When downloads filled up the Wi-Fi</h2>
       <p>The laptop's Wi-Fi gets about 65 Mbit/s to the router. When nzbget downloaded flat out, it used the whole connection, and everything else had to wait in line behind it. Ping, the time it takes a message to reach the router and come back, went up to 660 milliseconds. Searches in Seerr came back empty because they gave up waiting.</p>
       <div class="pp-table-wrap">
         <table class="pp-table">
@@ -227,7 +235,7 @@ ExecStart=iptables -A DOCKER-USER -i wlan0 -j DROP</div>
     </section>
 
     <section class="pp-section">
-      <h2>What I'd change next</h2>
+      <h2 id="what-id-change-next">What I'd change next</h2>
       <ul class="pp-list">
         <li>Move the containers into a Docker Compose file. Each one was started by hand, so rebuilding the server today means remembering every setting.</li>
         <li>Add backups. The app settings and the whole library live on one hard drive, and nothing copies them anywhere else.</li>
@@ -245,11 +253,18 @@ ExecStart=iptables -A DOCKER-USER -i wlan0 -j DROP</div>
         </figure>
       </div>
     </section>
+      </main>
+    </div>
 
+    <a class="pp-next" href="loan-default-bayesian-network.html">
+      <span class="pp-label">Next project</span>
+      <span class="pp-next-name">Explainable Bayesian Networks for Loan Default <span aria-hidden="true">&#8594;</span></span>
+    </a>
   </div>
-  <script src="../static/js/cinematic.js?v=2"></script>
-  <script src="../static/js/cursor.js"></script>
-  <script src="../static/js/script.js"></script>
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <script src="../static/js/models-data.js?v=1"></script>
+  <script src="../static/js/models.js?v=1"></script>
+  <script src="../static/js/project.js?v=1"></script>
+  <script src="../static/js/cinematic.js?v=4"></script>
+  <script src="../static/js/script.js?v=11"></script>
 </body>
 </html>

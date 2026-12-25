@@ -82,8 +82,20 @@ document.addEventListener('DOMContentLoaded', function () {
     _playTick();
   }
 
+  // Flattens as if pressed, stretches on the way back up, settles. The icon keeps its own spin inside.
+  var _calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function _squash(btn) {
+    if (_calm.matches || !btn.animate) return;
+    btn.animate([
+      { transform: 'scale(1, 1)', easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      { transform: 'scale(1.1, 0.8)', offset: 0.28, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' },
+      { transform: 'scale(0.95, 1.07)', offset: 0.62, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' },
+      { transform: 'scale(1, 1)' }
+    ], { duration: 380 });
+  }
+
   [themeBtn, document.getElementById('hero-theme-toggle')].forEach(function (btn) {
-    if (btn) btn.addEventListener('click', _toggleTheme);
+    if (btn) btn.addEventListener('click', function () { _toggleTheme(); _squash(btn); });
   });
 
 
@@ -176,21 +188,43 @@ document.addEventListener('DOMContentLoaded', function () {
   var contactForm = document.getElementById('contact-form');
   var cfStatus    = document.getElementById('cf-status');
   if (contactForm) {
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    // a very fast reply still lets the button finish turning into the bar
+    var settle = function (since) { return wait(Math.max(0, 520 - (performance.now() - since))); };
+
+    // Each field says what it needs, under itself. Nothing is sent until all three are fine.
+    var cfFields = Array.prototype.slice.call(contactForm.querySelectorAll('.cf-input'));
+    var NEEDS = { name: 'Add your name.', email: 'Add your email so I can reply.', message: 'Write a message first.' };
+    var check = function (f) {
+      var msg = !f.value.trim() ? NEEDS[f.name] : f.validity.typeMismatch ? 'That email doesn\u2019t look right. Check for a typo.' : '';
+      document.getElementById(f.id + '-err').textContent = msg;
+      if (msg) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
+      return !msg;
+    };
+    cfFields.forEach(function (f) { f.addEventListener('input', function () { if (f.hasAttribute('aria-invalid')) check(f); }); });
+
     contactForm.addEventListener('submit', async function (e) {
       e.preventDefault();
-      var submitBtn = contactForm.querySelector('button[type="submit"]');
-      var original  = submitBtn.textContent;
+      var firstBad = null;
+      cfFields.forEach(function (f) { if (!check(f) && !firstBad) firstBad = f; });
+      if (firstBad) { firstBad.focus(); return; }
 
-      submitBtn.textContent = 'Sending…';
-      submitBtn.disabled    = true;
+      var submitBtn = contactForm.querySelector('button[type="submit"]');
+      var started   = performance.now();
+      var sent      = false;
+
+      submitBtn.dataset.state = 'sending';
+      submitBtn.disabled      = true;
       if (cfStatus) { cfStatus.textContent = ''; cfStatus.style.color = ''; }
 
       try {
         var formData = new FormData(contactForm);
         var response = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData });
         var data     = await response.json();
+        await settle(started);
 
         if (response.ok) {
+          sent = true;
           if (cfStatus) {
             cfStatus.textContent = 'Message sent.';
             cfStatus.style.color = 'var(--color-accent)';
@@ -200,17 +234,22 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
           if (cfStatus) {
             cfStatus.textContent = data.message || 'Something went wrong.';
-            cfStatus.style.color = 'oklch(60% 0.18 25)';
+            cfStatus.style.color = 'var(--color-danger)';
           }
         }
       } catch (err) {
+        await settle(started);
         if (cfStatus) {
-          cfStatus.textContent = 'Could not send. Try the email link below.';
-          cfStatus.style.color = 'oklch(60% 0.18 25)';
+          cfStatus.textContent = 'Could not send. Email me at zaidahmad8060@gmail.com instead.';
+          cfStatus.style.color = 'var(--color-danger)';
         }
       } finally {
-        submitBtn.textContent = original;
-        submitBtn.disabled    = false;
+        if (sent) {
+          submitBtn.dataset.state = 'sent';
+          await wait(2200);
+        }
+        delete submitBtn.dataset.state;
+        submitBtn.disabled = false;
       }
     });
   }

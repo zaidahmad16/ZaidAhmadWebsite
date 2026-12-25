@@ -18,15 +18,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../tokens.css">
-  <link rel="stylesheet" href="../static/css/styles.css?v=22">
-  <link rel="stylesheet" href="../static/css/project.css?v=2">
+  <link rel="stylesheet" href="../tokens.css?v=3">
+  <link rel="stylesheet" href="../static/css/styles.css?v=49">
+  <link rel="stylesheet" href="../static/css/project.css?v=11">
 </head>
 <body>
   <div class="proj-page">
 
     <div class="pp-topbar">
-      <a href="../index.html#work" class="back-link">&#8592; Back</a>
+      <a href="../index.html#work" class="back-link">&#8592; All projects</a>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
         <svg class="att-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible">
           <defs><mask id="att-mask"><rect x="0" y="0" width="24" height="24" fill="white"/><circle class="att-mc" cx="33" cy="0" r="9" fill="black"/></mask></defs>
@@ -41,24 +41,35 @@
     </div>
 
     <header class="pp-header">
-      <div class="pp-header-kicker">
-        <span>2024</span>
-        <span class="pp-sep" aria-hidden="true">·</span>
-        <span>systems &middot; concurrency</span>
-      </div>
       <h1 class="pp-title">Ghost Hunting Simulation</h1>
       <p class="pp-lead">A ghost hunting simulation in C. Every actor is its own POSIX thread on shared memory. Zero deadlocks across 1,000+ ticks, verified with Valgrind.</p>
-      <div class="pp-meta">
-        <span class="pp-tag">C</span>
-        <span class="pp-tag">POSIX Threads</span>
-        <span class="pp-tag">Semaphores</span>
-        <span class="pp-tag">Linux</span>
-      </div>
-      <a href="https://github.com/zaidahmad16/COMP2401-Final-Project" target="_blank" rel="noopener" class="pp-github">View on GitHub &#8599;</a>
     </header>
 
+    <figure class="pp-model">
+      <div class="model" data-model="ghost"><noscript>This working model needs JavaScript.</noscript></div>
+      <figcaption>The same 13 rooms, doors and 24 ghost types as the C program. How the hunters walk is simplified.</figcaption>
+    </figure>
+
+    <div class="pp-body">
+      <aside class="pp-rail">
+        <p class="pp-facts">2024<br>systems &middot; concurrency</p>
+        <div class="pp-links">
+          <a href="https://github.com/zaidahmad16/COMP2401-Final-Project" target="_blank" rel="noopener" class="pp-link">GitHub &#8599;</a>
+        </div>
+        <p class="pp-built"><span class="pp-label">Built with</span>C, POSIX Threads, Semaphores, Linux</p>
+        <details class="pp-toc" open>
+          <summary class="pp-label">On this page</summary>
+          <ol>
+            <li><a href="#by-the-numbers">By the numbers</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#deadlock-prevention">Deadlock prevention</a></li>
+            <li><a href="#output">Output</a></li>
+          </ol>
+        </details>
+      </aside>
+      <main class="pp-main">
     <section class="pp-section">
-      <h2>By the numbers</h2>
+      <h2 id="by-the-numbers">By the numbers</h2>
       <div class="pp-stats">
         <div class="pp-stat"><strong>13</strong><span>rooms</span></div>
         <div class="pp-stat"><strong>5</strong><span>concurrent threads</span></div>
@@ -68,19 +79,19 @@
     </section>
 
     <section class="pp-section">
-      <h2>How it works</h2>
+      <h2 id="how-it-works">How it works</h2>
       <p>A team of hunters explores Willow House, a 13-room building, while a ghost moves around dropping evidence. Hunters collect it and the program uses bitwise ops to match evidence against ghost types.</p>
       <p>Each hunter and the ghost run on their own POSIX thread. Every room has a semaphore that a thread must acquire before entering. The shared evidence file and stdin have their own semaphores too.</p>
       <p>Hunters navigate with a breadcrumb stack, pushing rooms as they go and popping back when they need to return to the van. The ghost wanders randomly and speeds up when hunters are close.</p>
     </section>
 
     <section class="pp-section">
-      <h2>Deadlock prevention</h2>
+      <h2 id="deadlock-prevention">Deadlock prevention</h2>
       <p>When a thread needs to lock multiple rooms, it sorts them by memory address first, then locks in that order. Every thread follows the same sequence, so circular waits can't form. No retry logic, no backoff &mdash; just a consistent locking order that makes deadlocks structurally impossible.</p>
     </section>
 
     <section class="pp-section pp-images-section">
-      <h2>Output</h2>
+      <h2 id="output">Output</h2>
       <div class="pp-images">
         <figure>
           <a href="../static/images/c2401.png" target="_blank" rel="noopener">
@@ -108,11 +119,18 @@
         </figure>
       </div>
     </section>
+      </main>
+    </div>
 
+    <a class="pp-next" href="ontario-drive-test-map.html">
+      <span class="pp-label">Next project</span>
+      <span class="pp-next-name">OntarioDriveTestMap <span aria-hidden="true">&#8594;</span></span>
+    </a>
   </div>
-  <script src="../static/js/cinematic.js?v=2"></script>
-  <script src="../static/js/cursor.js"></script>
-  <script src="../static/js/script.js"></script>
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <script src="../static/js/models-data.js?v=1"></script>
+  <script src="../static/js/models.js?v=1"></script>
+  <script src="../static/js/project.js?v=1"></script>
+  <script src="../static/js/cinematic.js?v=4"></script>
+  <script src="../static/js/script.js?v=11"></script>
 </body>
 </html>

@@ -18,15 +18,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../tokens.css">
-  <link rel="stylesheet" href="../static/css/styles.css?v=22">
-  <link rel="stylesheet" href="../static/css/project.css?v=2">
+  <link rel="stylesheet" href="../tokens.css?v=3">
+  <link rel="stylesheet" href="../static/css/styles.css?v=49">
+  <link rel="stylesheet" href="../static/css/project.css?v=11">
 </head>
 <body>
   <div class="proj-page">
 
     <div class="pp-topbar">
-      <a href="../index.html#work" class="back-link">&#8592; Back</a>
+      <a href="../index.html#work" class="back-link">&#8592; All projects</a>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
         <svg class="att-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible">
           <defs><mask id="att-mask"><rect x="0" y="0" width="24" height="24" fill="white"/><circle class="att-mc" cx="33" cy="0" r="9" fill="black"/></mask></defs>
@@ -42,35 +42,36 @@
     </div>
 
     <header class="pp-header">
-      <div class="pp-header-kicker">
-        <span>2025</span>
-        <span class="pp-sep" aria-hidden="true">·</span>
-        <span>embedded &middot; homebrew</span>
-      </div>
       <h1 class="pp-title">Nintendo DS Business Card</h1>
       <p class="pp-lead">My business card is a Nintendo DS cartridge. Plug it in, play a short game, find my contact info at the end. Pure C &mdash; no game engine, no operating system.</p>
-      <div class="pp-meta">
-        <span class="pp-tag">C</span>
-        <span class="pp-tag">ARM9 / ARM7</span>
-        <span class="pp-tag">NDS SDK</span>
-        <span class="pp-tag">Homebrew</span>
-        <span class="pp-tag">Bare-metal</span>
-      </div>
-      <a href="https://github.com/zaidahmad16/DS_Business_Card" target="_blank" rel="noopener" class="pp-github">View on GitHub &#8599;</a>
     </header>
 
+    <figure class="pp-model">
+      <div class="model" data-model="ds"><noscript>This working model needs JavaScript.</noscript></div>
+      <figcaption>The same sort and picture as the cartridge, minus the old graduation date.</figcaption>
+    </figure>
+
+    <div class="pp-body">
+      <aside class="pp-rail">
+        <p class="pp-facts">2025<br>embedded &middot; homebrew</p>
+        <div class="pp-links">
+          <a href="https://github.com/zaidahmad16/DS_Business_Card" target="_blank" rel="noopener" class="pp-link">GitHub &#8599;</a>
+        </div>
+        <p class="pp-built"><span class="pp-label">Built with</span>C, ARM9 / ARM7, NDS SDK, Homebrew, Bare-metal</p>
+      </aside>
+      <main class="pp-main">
     <section class="pp-section pp-images-section">
-      <h2>Running on real hardware</h2>
+      <h2 id="running-on-real-hardware">Running on real hardware</h2>
       <div class="pp-images pp-images--single">
         <figure>
-          <img src="../static/images/ds.jpg" alt="Nintendo DS showing the business card program running">
-          <figcaption>Running on a real DS Lite via flash cart</figcaption>
+          <img src="../static/images/ds-3ds.webp" width="1869" height="981" alt="A Nintendo 3DS running the business card: colourful bars on the top screen, Zaid Ahmad, Computer Science Student on the bottom">
+          <figcaption>Running on a real Nintendo 3DS</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="pp-section">
-      <h2>How it works</h2>
+      <h2 id="how-it-works">How it works</h2>
       <p>Built against the NDS SDK targeting bare-metal ARM9/ARM7. No OS, no game engine &mdash; just direct hardware register access. The top screen runs an animated sequence; the bottom shows contact info.</p>
       <p>Works on any DS or DS Lite with a flash cart. Hand someone the cartridge and they plug it in like a regular game. The dual-processor setup (ARM9 for main logic, ARM7 for audio and wifi) is managed entirely in C with no abstraction layer.</p>
       <div class="pp-stats">
@@ -79,11 +80,18 @@
         <div class="pp-stat"><strong>C</strong><span>no engine, no OS</span></div>
       </div>
     </section>
+      </main>
+    </div>
 
+    <a class="pp-next" href="c-simulation.html">
+      <span class="pp-label">Next project</span>
+      <span class="pp-next-name">Ghost Hunting Simulation <span aria-hidden="true">&#8594;</span></span>
+    </a>
   </div>
-  <script src="../static/js/cinematic.js?v=2"></script>
-  <script src="../static/js/cursor.js"></script>
-  <script src="../static/js/script.js"></script>
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <script src="../static/js/models-data.js?v=1"></script>
+  <script src="../static/js/models.js?v=1"></script>
+  <script src="../static/js/project.js?v=1"></script>
+  <script src="../static/js/cinematic.js?v=4"></script>
+  <script src="../static/js/script.js?v=11"></script>
 </body>
 </html>

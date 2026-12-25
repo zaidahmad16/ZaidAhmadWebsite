@@ -18,15 +18,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../tokens.css">
-  <link rel="stylesheet" href="../static/css/styles.css?v=22">
-  <link rel="stylesheet" href="../static/css/project.css?v=2">
+  <link rel="stylesheet" href="../tokens.css?v=3">
+  <link rel="stylesheet" href="../static/css/styles.css?v=49">
+  <link rel="stylesheet" href="../static/css/project.css?v=11">
 </head>
 <body>
   <div class="proj-page">
 
     <div class="pp-topbar">
-      <a href="../index.html#work" class="back-link">&#8592; Back</a>
+      <a href="../index.html#work" class="back-link">&#8592; All projects</a>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
         <svg class="att-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible">
           <defs><mask id="att-mask"><rect x="0" y="0" width="24" height="24" fill="white"/><circle class="att-mc" cx="33" cy="0" r="9" fill="black"/></mask></defs>
@@ -42,33 +42,46 @@
     </div>
 
     <header class="pp-header">
-      <div class="pp-header-kicker">
-        <span>2026</span>
-        <span class="pp-sep" aria-hidden="true">·</span>
-        <span>data &middot; maps &middot; fullstack</span>
-      </div>
       <h1 class="pp-title">Building a map of routes nobody publishes</h1>
       <p class="pp-lead">Four weeks reconstructing Ontario's road test routes from Reddit posts and dashcam videos, and everything that broke on the way.</p>
-      <div class="pp-meta">
-        <span class="pp-tag">Python</span>
-        <span class="pp-tag">PaddleOCR</span>
-        <span class="pp-tag">OpenStreetMap</span>
-        <span class="pp-tag">OSRM</span>
-        <span class="pp-tag">HDBSCAN</span>
-        <span class="pp-tag">FastAPI</span>
-        <span class="pp-tag">PostgreSQL</span>
-        <span class="pp-tag">React</span>
-        <span class="pp-tag">Leaflet</span>
-        <span class="pp-tag">Railway</span>
-      </div>
-      <div class="pp-links">
-        <a href="https://ontariodrivetestmap.fyi" target="_blank" rel="noopener" class="pp-github">ontariodrivetestmap.fyi &#8599;</a>
-        <a href="https://github.com/zaidahmad16/OntarioDriveTestMap" target="_blank" rel="noopener" class="pp-github">View on GitHub &#8599;</a>
-        <a href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" class="pp-github pdf-view-link" data-pdf-title="OntarioDriveTestMap — Project Report" data-pdf-short="Report">Project report (PDF) &#8599;</a>
-        <a href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" class="pp-github pdf-view-link" data-pdf-title="OntarioDriveTestMap — Statistical Report" data-pdf-short="Report">Statistical report (PDF) &#8599;</a>
-      </div>
     </header>
 
+    <figure class="pp-model">
+      <div class="model" data-model="route"><noscript>This working model needs JavaScript.</noscript></div>
+      <figcaption>A real 8.8 km test route from Canotek. The numbers are how many of the 17 public accounts name each street.</figcaption>
+    </figure>
+
+    <div class="pp-body">
+      <aside class="pp-rail">
+        <p class="pp-facts">2026<br>data &middot; maps &middot; fullstack</p>
+        <div class="pp-links">
+          <a href="https://ontariodrivetestmap.fyi" target="_blank" rel="noopener" class="pp-link">ontariodrivetestmap.fyi &#8599;</a>
+          <a href="https://github.com/zaidahmad16/OntarioDriveTestMap" target="_blank" rel="noopener" class="pp-link">GitHub &#8599;</a>
+          <a href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" class="pp-link pdf-view-link" data-pdf-title="OntarioDriveTestMap — Project Report" data-pdf-short="Report">Project report (PDF) &#8599;</a>
+          <a href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" class="pp-link pdf-view-link" data-pdf-title="OntarioDriveTestMap — Statistical Report" data-pdf-short="Report">Statistical report (PDF) &#8599;</a>
+        </div>
+        <p class="pp-built"><span class="pp-label">Built with</span>Python, PaddleOCR, OpenStreetMap, OSRM, HDBSCAN, FastAPI, PostgreSQL, React, Leaflet, Railway</p>
+        <details class="pp-toc" open>
+          <summary class="pp-label">On this page</summary>
+          <ol>
+            <li><a href="#the-idea">The idea</a></li>
+            <li><a href="#the-stack-and-how-far-it-drifted-from-the-plan">The stack, and how far it drifted from the plan</a></li>
+            <li><a href="#getting-the-data-at-all">Getting the data at all</a></li>
+            <li><a href="#the-silent-failures">The silent failures</a></li>
+            <li><a href="#when-a-line-on-a-map-lies">When a line on a map lies</a></li>
+            <li><a href="#the-same-bug-five-times">The same bug, five times</a></li>
+            <li><a href="#the-street-every-camera-drove-past">The street every camera drove past</a></li>
+            <li><a href="#pictures-from-the-community">Pictures from the community</a></li>
+            <li><a href="#does-it-actually-work-the-numbers">Does it actually work? The numbers</a></li>
+            <li><a href="#from-dots-to-something-you-can-follow">From dots to something you can follow</a></li>
+            <li><a href="#shipping-it">Shipping it</a></li>
+            <li><a href="#whats-on-the-site-now">What's on the site now</a></li>
+            <li><a href="#what-id-keep">What I'd keep</a></li>
+            <li><a href="#the-full-reports">The full reports</a></li>
+          </ol>
+        </details>
+      </aside>
+      <main class="pp-main">
     <section class="pp-section">
       <p>If you've taken a road test in Ontario, you probably went looking for the route first. You'll have found a handful of sites that claim to show it. Some charge per centre. When I went through the main ones, none of them had real route data. The best-known paid site says in its own disclaimer that its free sample route isn't an actual test route. Another labels its map a schematic, not to scale.</p>
       <p>The routes aren't secret, exactly. They just aren't published. DriveTest centres are run by Serco on behalf of the Ministry of Transportation, and the ministry doesn't release them. The information is scattered across the internet: people write up their test on Reddit, sometimes turn by turn, and instructors and test-takers upload dashcam recordings to YouTube.</p>
@@ -87,14 +100,14 @@
     </section>
 
     <section class="pp-section">
-      <h2>The idea</h2>
+      <h2 id="the-idea">The idea</h2>
       <p>No single account of a route is trustworthy. A Reddit post covers part of the route. A dashcam video misses the first few minutes. Someone posts their own route, then pastes three more they got from YouTube. Nothing official confirms any of it.</p>
       <p>The bet was that many weak accounts, handled honestly, add up to something useful. That only works if the site always shows its confidence. A segment that four independent people describe should look different from one that a single person mentioned once, and a road the software filled in should never look like a road someone actually reported.</p>
       <p>I started with four centres: Walkley and Canotek in Ottawa, which have lots of public material, and Smiths Falls and Winchester, two small rural centres picked to test what happens when data is thin.</p>
     </section>
 
     <section class="pp-section">
-      <h2>The stack, and how far it drifted from the plan</h2>
+      <h2 id="the-stack-and-how-far-it-drifted-from-the-plan">The stack, and how far it drifted from the plan</h2>
       <p>The plan on day one was Nominatim for geocoding, self-hosted OSRM in Docker, Postgres with PostGIS, Next.js with MapLibre, and Google Street View. Almost none of that survived.</p>
       <p>What actually runs:</p>
       <ul class="pp-list">
@@ -113,14 +126,14 @@
     </section>
 
     <section class="pp-section">
-      <h2>Getting the data at all</h2>
+      <h2 id="getting-the-data-at-all">Getting the data at all</h2>
       <p>Reddit came first, and it failed three times in two days. The public JSON search endpoints returned 403. Then creating an API app failed silently: the form returned HTTP 200 with <code>"success": true</code>, and nothing appeared. I spent three guesses on form validation and ad blockers before reading the actual response body, which said app creation now needs approval. The approval request was rejected overnight. So I saved the threads by hand and parsed them offline. That turned out better anyway, because the saved pages had the full comment text that an earlier export had cut short.</p>
       <p>YouTube had its own problems. All 112 Walkley videos came back with "no transcript", which looked like a finding. It was a library update that had changed its interface, plus an error handler that swallowed the error and returned "none". Even once transcripts worked, they were useless for routes. Drivers say "turn left here", not "turn left onto Heron Road".</p>
       <p>That left reading street signs straight off the video. Colab could only download 144p, because YouTube serves datacenter IP addresses degraded video. So I split the job: download and extract frames at home, where a normal internet connection gets full 1080p, upload the frames, and run only the OCR on Colab's GPU.</p>
     </section>
 
     <section class="pp-section">
-      <h2>The silent failures</h2>
+      <h2 id="the-silent-failures">The silent failures</h2>
       <p>These cost the most time, because each one looked like a result.</p>
       <p>The first full OCR run reported 1,095 frames processed, zero with any text. That would have meant signs aren't readable from dashcam footage and the whole approach was dead. In fact three things were broken at once. The OCR library crashed on every single frame, and a bare <code>except: continue</code> hid all 1,095 crashes. Downscaling the frames destroyed the small text on street signs. And cropping to the top of the frame cut off signs that sit lower than I assumed. After fixing all three, the same video went from 2 street readings to 114.</p>
       <p>The clue had been there from the start. Dashcam footage always contains some text, so "zero frames with any text" was physically impossible. The lesson I kept relearning: a number that's too clean is a bug report, not a finding.</p>
@@ -137,7 +150,7 @@
     </section>
 
     <section class="pp-section">
-      <h2>When a line on a map lies</h2>
+      <h2 id="when-a-line-on-a-map-lies">When a line on a map lies</h2>
       <p>The first route I drew was missing a whole street. Every automated check said it was perfect: 10 of 10 junctions found, plausible length, no warnings. I caught it by looking at the map, because I know that neighbourhood and Fairlea Crescent wasn't on it.</p>
       <p>Fixing it took five rounds. Walkley Road is a divided road, so a rule picked the nearest matching junction, and for a crescent you enter and leave, that collapsed both ends into one point. The fix for that fired on every turn. The next fix picked the wrong midpoint. Then a routing setting I'd added without thinking allowed a U-turn at every waypoint. A road test never asks for a U-turn.</p>
       <p>Other bugs showed up the same way. The router happily joined two separate routes into one smooth, believable 15 km loop that went back to the test centre twice. Airport Parkway had only two junctions in the whole index, because highway ramps usually have no name and a rule built to count named roads was throwing them away.</p>
@@ -146,12 +159,12 @@
     </section>
 
     <section class="pp-section">
-      <h2>The same bug, five times</h2>
+      <h2 id="the-same-bug-five-times">The same bug, five times</h2>
       <p>Street-name cleanup lived in five scripts under five different function names. The same bug turned up in each one: stripping "Parkway" off the end turned Airport Parkway into "airport", a completely different road inside the airport grounds. I fixed it locally every time, until the fifth occurrence made one script decide that "airport" and "airport parkway" were two competing streets at the same junction. The real fix was one shared module that everything imports. I should have made it the second time the bug appeared.</p>
     </section>
 
     <section class="pp-section">
-      <h2>The street every camera drove past</h2>
+      <h2 id="the-street-every-camera-drove-past">The street every camera drove past</h2>
       <p>The best-supported street in the whole Walkley data set was Colliston: seven independent sources and fifteen video sightings. The route never turns onto it.</p>
       <div class="pp-images pp-images--single">
         <figure>
@@ -164,7 +177,7 @@
     </section>
 
     <section class="pp-section">
-      <h2>Pictures from the community</h2>
+      <h2 id="pictures-from-the-community">Pictures from the community</h2>
       <p>Some of the most useful evidence came as maps people had drawn on and shared. I read those by hand and checked every street pair against the index before using anything.</p>
       <div class="pp-images">
         <figure>
@@ -186,7 +199,7 @@
     </section>
 
     <section class="pp-section">
-      <h2>Does it actually work? The numbers</h2>
+      <h2 id="does-it-actually-work-the-numbers">Does it actually work? The numbers</h2>
       <p>Most of this project isn't code. It's deciding how much to trust what strangers wrote on the internet, and then checking whether those decisions were any good.</p>
       <p><strong>How much of the internet is usable.</strong> I saved 1,259 Reddit posts and comments, mostly about Walkley, from 532 different people. Only 18 of them, 1.4%, described a route in order with street names. Most were about nerves, booking, or which manoeuvre someone failed. For Canotek I searched on purpose instead of stumbling across posts, and the rate roughly doubled to 2.7%. Video was the opposite: once turned into a route, 0 of 20 video traces failed to match the road network, against 11 of 20 written ones. A camera passes every street. A person remembering their test skips the boring connecting ones.</p>
       <p><strong>How I scored it.</strong> There's no official answer to check against, so I used a trick called leave-one-out. Hide one person's account, build the route from everyone else, and see how much of the hidden account the rest predicts. Repeat for every account. The score is F1, which runs from 0 to 1 and rewards finding the right streets without adding wrong ones.</p>
@@ -211,7 +224,7 @@
     </section>
 
     <section class="pp-section">
-      <h2>From dots to something you can follow</h2>
+      <h2 id="from-dots-to-something-you-can-follow">From dots to something you can follow</h2>
       <p>The first working version of the app was bare HTML: a list of centres and a map of blue dots.</p>
       <div class="pp-images pp-images--single">
         <figure>
@@ -265,20 +278,20 @@
     </section>
 
     <section class="pp-section">
-      <h2>Shipping it</h2>
+      <h2 id="shipping-it">Shipping it</h2>
       <p>The first backend deploy crashed three times in a row. There was no Python 3.13 build of the Postgres driver, the auth library needed a package that had only ever been installed by accident on my laptop, and the service had no environment variables at all.</p>
       <p>Then the backend imported files from outside its own folder, including an 18.6 MB database that had never been committed, and Railway builds only that folder. The frontend served every page as the home page because of one flag on the static server. And the moment the site moved to its real domain, every user looked logged out after every click. The session cookie was blocked on cross-site requests, and it had only worked locally because two localhost ports count as the same site. The fix was putting the API on <code>api.ontariodrivetestmap.fyi</code>, the same site as the frontend, rather than loosening the cookie.</p>
       <p>A security audit found one real problem. A public analytics endpoint accepted a page path that ended up unescaped in an admin email, which meant anyone could inject HTML into my inbox. That's fixed, along with rate limiting across the API and length limits on every text field.</p>
     </section>
 
     <section class="pp-section">
-      <h2>What's on the site now</h2>
+      <h2 id="whats-on-the-site-now">What's on the site now</h2>
       <p>Three centres and 13 routes, with turn-by-turn directions, real stop signs and speed limits, and numbered turn pins on the map. There's route playback, a mobile practice mode that follows your GPS in the car, community route submissions checked against the real road network as you type, a discussion board, and English and French. It's free, there are no ads, and you don't need an account to read anything.</p>
       <p>What's next: spoken turn-by-turn guidance in the practice drive, held back until every turn has a verified position on the map. More centres, starting with a second try at Winchester using searches scoped to Ontario. And official data, through a pending freedom-of-information request to the Ministry for current pass rates and failure reasons. Nothing on the map comes from the Ministry today.</p>
     </section>
 
     <section class="pp-section">
-      <h2>What I'd keep</h2>
+      <h2 id="what-id-keep">What I'd keep</h2>
       <p>Check the instrument before you believe the result. The worst bugs never crashed. They returned zero, or "none", or a route that looked right.</p>
       <p>Look at the map. Automated checks measure what they were written to measure. A person who knows the area catches the missing crescent.</p>
       <p>A new place is the best test. Every centre broke an assumption the last one hid.</p>
@@ -288,19 +301,26 @@
     </section>
 
     <section class="pp-section">
-      <h2>The full reports</h2>
+      <h2 id="the-full-reports">The full reports</h2>
       <p>This post is the short version. Two longer write-ups cover the rest.</p>
       <p><a href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" class="pdf-view-link" data-pdf-title="OntarioDriveTestMap — Project Report" data-pdf-short="Report">Building OntarioDriveTestMap &#8599;</a><br>The engineering story in 19 pages: planned stack against what was built, the architecture, a week-by-week timeline, and every failure grouped by kind, with what broke and what fixed it.</p>
       <p><a href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" class="pdf-view-link" data-pdf-title="OntarioDriveTestMap — Statistical Report" data-pdf-short="Report">Estimating Road-Test Routes from Partial, Non-Independent Crowd Reports &#8599;</a><br>The statistics: the per-segment support estimator, leave-one-trace-out validation against frequency and random baselines at three centres, threshold sweeps, intervals under author dependence, the drive-past bias, and threats to validity.</p>
       <p><a href="https://ontariodrivetestmap.fyi" target="_blank" rel="noopener">ontariodrivetestmap.fyi &#8599;</a></p>
     </section>
+      </main>
+    </div>
 
+    <a class="pp-next" href="home-media-server.html">
+      <span class="pp-label">Next project</span>
+      <span class="pp-next-name">Home Media Server <span aria-hidden="true">&#8594;</span></span>
+    </a>
   </div>
-  <script src="../static/js/cinematic.js?v=2"></script>
-  <script src="../static/js/cursor.js"></script>
-  <script src="../static/js/script.js"></script>
-  <script src="../static/js/pdf-core.js?v=1"></script>
+  <script src="../static/js/models-data.js?v=1"></script>
+  <script src="../static/js/models.js?v=1"></script>
+  <script src="../static/js/project.js?v=1"></script>
+  <script src="../static/js/cinematic.js?v=4"></script>
+  <script src="../static/js/script.js?v=11"></script>
+  <script src="../static/js/pdf-core.js?v=2"></script>
   <script src="../static/js/pdf-viewer.js?v=1"></script>
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 </body>
 </html>

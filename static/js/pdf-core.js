@@ -96,6 +96,10 @@
         }).then(function () {
           if (token !== renderToken || !pages.isConnected) return false;
           var sl = pages.scrollLeft, st = pages.scrollTop;   // the zoomed preview already sits where the new pages land
+          // first draw: the text fades in on the same white sheet the skeleton was, instead of popping
+          if (pages.querySelector('.ri-sheet--loading')) {
+            frag.querySelectorAll('.ri-canvas').forEach(function (c) { c.classList.add('ri-canvas--handoff'); });
+          }
           pages.innerHTML = '';
           pages.appendChild(frag);
           pages.scrollLeft = sl; pages.scrollTop = st;

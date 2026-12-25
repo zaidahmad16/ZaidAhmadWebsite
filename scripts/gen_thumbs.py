@@ -17,13 +17,13 @@ OUT = IMG / "thumbs"
 W, H = 960, 504  # 1200:630, 2x a ~480px card
 
 THUMBS = {
-    "ontario-drive-test-map": ("odtm/side-by-side.webp", "cover", 0.5),
+    "ontario-drive-test-map": ("odtm/confirmed-solid.webp", "cover", 0.5),
     "rpi-packet-analyzer":    ("rpi-packet-analyzer/dashboard-v2.webp", "cover", 0.0),
     "esp32-tamagotchi":       ("esp32-tamagotchi/page.webp", "fit", None),
     "home-media-server":      ("home-media-server/fastfetch.webp", "cover", 0.0),
     "carleton-course-map":    ("coursemap/coursemap-screenshot-1.png", "cover", 0.0),
     "linux-kernel-patch":     ("after.png", "cover", 0.0),
-    "nintendo-ds":            ("ds.jpg", "cover", 0.45),
+    "nintendo-ds":            ("ds-3ds.webp", "cover", 0.5),
     "c-simulation":           ("c2401pt2.png", "fit", None),
     "loan-default-bayesian-network": ("loan-default-bayesian-network/auc-chart.png", "fit", None),
 }
