@@ -136,33 +136,6 @@
   .pp-toc a { padding: var(--space-2xs) 0; }
 }
 
-/* ── Download block ─────────────────────── */
-.pp-download {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-md);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-sm);
-  background: var(--color-paper-2);
-}
-.pp-download-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-ink-3);
-}
-.pp-dl-size { color: var(--color-ink-3); font-size: var(--text-xs); }
-.pp-download-note {
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
-  line-height: 1.6;
-  max-width: 68ch;
-}
-.pp-download-note a { color: var(--color-accent); }
-.pp-download-note a:hover { text-decoration: underline; text-underline-offset: 2px; }
-
 /* "Why / The struggle / The fix" lead-ins in stack sections */
 .pp-label {
   display: block;
@@ -391,7 +364,6 @@ code {
 }
 .pp-table td { color: var(--color-ink-2); }
 .pp-table tbody tr:last-child td { border-bottom: 0; }
-.pp-table tr.pp-table-best td { color: var(--color-ink); font-weight: 600; }
 .pp-table--wrap { white-space: normal; }
 .pp-table--wrap td:first-child { color: var(--color-ink); font-weight: 500; white-space: nowrap; }
 .pp-table--stack td:nth-child(3) { white-space: nowrap; }
@@ -549,8 +521,7 @@ code {
     padding-left: var(--space-lg);
     padding-right: var(--space-lg);
   }
-  .pp-images,
-  .pp-images--grid { grid-template-columns: minmax(0, 1fr); }
+  .pp-images { grid-template-columns: minmax(0, 1fr); }
   .pp-title { font-size: clamp(2rem, 10vw, 2.5rem); }
   .pp-topbar { margin-bottom: var(--space-xl); }
   .pp-stats { gap: var(--space-lg); }

@@ -1,11 +1,6 @@
 /* pokemon-battle.css — Pokémon Black/White battle at N's Castle.
    The DS screens are laid out in native pixels (256×192 each) and scaled up as one block. */
 
-.pb-battle-active {
-  --cursor-dot-color:  #e8e8e8;
-  --cursor-ring-color: rgba(232, 232, 232, 0.18);
-}
-
 /* ── Overlay & DS frame ─────────────────────── */
 .pb-overlay {
   position: fixed;
