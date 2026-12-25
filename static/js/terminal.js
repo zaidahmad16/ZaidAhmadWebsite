@@ -136,22 +136,22 @@
     switch (cmd) {
       case 'help':
         line('');
-        line('  ls                        list directory',          'tl');
-        line('  pwd                       print working directory', 'tl');
-        line('  whoami                    current user',            'tl');
-        line('  uname -a                  system info',             'tl');
-        line('  date                      current date/time',       'tl');
-        line('  cat <file>                print file contents',     'tl');
-        line('  git log                   recent commits',          'tl');
-        line('  git status                working tree status',     'tl');
-        line('  fastfetch                 system info (ascii art)', 'tl');
-        line('  echo <text>               print text',              'tl');
-        line('  clear                     clear terminal',          'tl');
-        line('  exit                      close terminal',          'tl');
-        line('  htop                      what\'s running right now', 'tl');
-        line('  sudo apt install snake    unlock a mini-game',      'tl');
-        line('  sudo apt install pokemon  start a Pokémon battle',  'tl');
-        line('  sudo apt install segfault trivia game', 'tl');
+        line('  ls                            list directory',          'tl');
+        line('  pwd                           print working directory', 'tl');
+        line('  whoami                        current user',            'tl');
+        line('  uname -a                      system info',             'tl');
+        line('  date                          current date/time',       'tl');
+        line('  cat <file>                    print file contents',     'tl');
+        line('  git log                       recent commits',          'tl');
+        line('  git status                    working tree status',     'tl');
+        line('  fastfetch                     system info (ascii art)', 'tl');
+        line('  echo <text>                   print text',              'tl');
+        line('  clear                         clear terminal',          'tl');
+        line('  exit                          close terminal',          'tl');
+        line('  htop                          what\'s running right now', 'tl');
+        line('  sudo apt install snake        unlock a mini-game',      'tl');
+        line('  sudo apt install pokemon      start a Pokémon battle',  'tl');
+        line('  sudo apt install nullion      trivia game', 'tl');
         line('');
         break;
 
@@ -262,9 +262,10 @@
         installSnake();
         break;
 
-      case 'segfault':
-        line("Command 'segfault' not found \u2014 installing it with: sudo apt install segfault", 'tl-dim');
-        installSegfault();
+      case 'nullion':
+      case 'segfault':   // the game's first name
+        line("Command 'nullion' not found \u2014 installing it with: sudo apt install nullion", 'tl-dim');
+        installNullion();
         break;
 
       case 'apt':
@@ -279,8 +280,8 @@
           installSnake();
         } else if (args[0] === 'apt' && args[1] === 'install' && args[2] === 'pokemon') {
           installPokemon();
-        } else if (args[0] === 'apt' && args[1] === 'install' && args[2] === 'segfault') {
-          installSegfault();
+        } else if (args[0] === 'apt' && args[1] === 'install' && (args[2] === 'nullion' || args[2] === 'segfault')) {
+          installNullion();
         } else if (args[0] === 'apt' && args[1] === 'install') {
           setTimeout(function () {
             line('E: Unable to locate package ' + (args[2] || ''), 'tl-err');
@@ -408,7 +409,7 @@
 
   function installSnake()    { fakeAptInstall('snake', '1.0.4', 42, 'Launching snake...', startSnake); }
   function installPokemon()  { fakeAptInstall('pokemon', '1.0.0', 649, 'Launching Pok\u00e9mon battle...', launchOverlay('startPokemonBattle')); }
-  function installSegfault() { fakeAptInstall('segfault', '1.0.0', 700, 'Reading memory ...', launchOverlay('startSegfault')); }
+  function installNullion() { fakeAptInstall('nullion', '1.0.0', 700, 'Reading memory ...', launchOverlay('startNullion')); }
 
   // ── Snake (static/js/snake.js draws it inside this terminal) ──
   function startSnake() {

@@ -18,15 +18,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../tokens.css">
-  <link rel="stylesheet" href="../static/css/styles.css?v=22">
-  <link rel="stylesheet" href="../static/css/project.css?v=2">
+  <link rel="stylesheet" href="../tokens.css?v=3">
+  <link rel="stylesheet" href="../static/css/styles.css?v=49">
+  <link rel="stylesheet" href="../static/css/project.css?v=11">
 </head>
 <body>
   <div class="proj-page">
 
     <div class="pp-topbar">
-      <a href="../index.html#work" class="back-link">&#8592; Back</a>
+      <a href="../index.html#work" class="back-link">&#8592; All projects</a>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
         <svg class="att-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible">
           <defs><mask id="att-mask"><rect x="0" y="0" width="24" height="24" fill="white"/><circle class="att-mc" cx="33" cy="0" r="9" fill="black"/></mask></defs>
@@ -42,24 +42,35 @@
     </div>
 
     <header class="pp-header">
-      <div class="pp-header-kicker">
-        <span>2024</span>
-        <span class="pp-sep" aria-hidden="true">·</span>
-        <span>kernel &middot; networking</span>
-      </div>
       <h1 class="pp-title">Linux Wireless Kernel Patch</h1>
       <p class="pp-lead">Following a bug through the Linux kernel's mac80211 Wi-Fi stack, from a connection stuck at 54 Mbps to the patch that brought it to 1 Gbps.</p>
-      <div class="pp-meta">
-        <span class="pp-tag">C</span>
-        <span class="pp-tag">Linux Kernel</span>
-        <span class="pp-tag">mac80211</span>
-        <span class="pp-tag">Wireless Networking</span>
-      </div>
-      <a href="https://github.com/zaidahmad16/mac80211-ht-downgrade-fix" target="_blank" rel="noopener" class="pp-github">View on GitHub &#8599;</a>
     </header>
 
+    <figure class="pp-model">
+      <div class="model" data-model="speed"><noscript>This working model needs JavaScript.</noscript></div>
+      <figcaption>Based on the two speeds I measured.</figcaption>
+    </figure>
+
+    <div class="pp-body">
+      <aside class="pp-rail">
+        <p class="pp-facts">2024<br>kernel &middot; networking</p>
+        <div class="pp-links">
+          <a href="https://github.com/zaidahmad16/mac80211-ht-downgrade-fix" target="_blank" rel="noopener" class="pp-link">GitHub &#8599;</a>
+        </div>
+        <p class="pp-built"><span class="pp-label">Built with</span>C, Linux Kernel, mac80211, Wireless Networking</p>
+        <details class="pp-toc" open>
+          <summary class="pp-label">On this page</summary>
+          <ol>
+            <li><a href="#the-result">The result</a></li>
+            <li><a href="#before-after">Before &amp; after</a></li>
+            <li><a href="#the-problem">The problem</a></li>
+            <li><a href="#how-i-fixed-it">How I fixed it</a></li>
+          </ol>
+        </details>
+      </aside>
+      <main class="pp-main">
     <section class="pp-section">
-      <h2>The result</h2>
+      <h2 id="the-result">The result</h2>
       <div class="pp-stats">
         <div class="pp-stat"><strong>54 Mbps</strong><span>before</span></div>
         <div class="pp-stat"><strong>1020 Mbps</strong><span>after</span></div>
@@ -68,7 +79,7 @@
     </section>
 
     <section class="pp-section pp-images-section">
-      <h2>Before &amp; after</h2>
+      <h2 id="before-after">Before &amp; after</h2>
       <div class="pp-images">
         <figure>
           <a href="../static/images/before.png" target="_blank" rel="noopener">
@@ -86,22 +97,29 @@
     </section>
 
     <section class="pp-section">
-      <h2>The problem</h2>
+      <h2 id="the-problem">The problem</h2>
       <p>Intel AX200 cards and Rogers XB10 routers have a beacon frame incompatibility that causes the mac80211 driver to silently downgrade from 802.11ac to 802.11n. The result is a 54 Mbps connection instead of 1000+ Mbps with no error, no log entry, nothing.</p>
     </section>
 
     <section class="pp-section">
-      <h2>How I fixed it</h2>
+      <h2 id="how-i-fixed-it">How I fixed it</h2>
       <p>Traced through the mac80211 wireless stack until I found where the speed negotiation breaks. The driver was accepting the downgrade without validating it against actual hardware capabilities. Patched it to hold the correct HT mode and reject invalid downgrades.</p>
       <div class="pp-code">drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
 + validate HT capability before accepting downgrade
 + reject beacon-induced mode switch when incompatible</div>
     </section>
+      </main>
+    </div>
 
+    <a class="pp-next" href="nintendo-ds.html">
+      <span class="pp-label">Next project</span>
+      <span class="pp-next-name">Nintendo DS Business Card <span aria-hidden="true">&#8594;</span></span>
+    </a>
   </div>
-  <script src="../static/js/cinematic.js?v=2"></script>
-  <script src="../static/js/cursor.js"></script>
-  <script src="../static/js/script.js"></script>
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <script src="../static/js/models-data.js?v=1"></script>
+  <script src="../static/js/models.js?v=1"></script>
+  <script src="../static/js/project.js?v=1"></script>
+  <script src="../static/js/cinematic.js?v=4"></script>
+  <script src="../static/js/script.js?v=11"></script>
 </body>
 </html>

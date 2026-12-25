@@ -18,15 +18,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../tokens.css">
-  <link rel="stylesheet" href="../static/css/styles.css?v=22">
-  <link rel="stylesheet" href="../static/css/project.css?v=2">
+  <link rel="stylesheet" href="../tokens.css?v=3">
+  <link rel="stylesheet" href="../static/css/styles.css?v=49">
+  <link rel="stylesheet" href="../static/css/project.css?v=11">
 </head>
 <body>
   <div class="proj-page">
 
     <div class="pp-topbar">
-      <a href="../index.html#work" class="back-link">&#8592; Back</a>
+      <a href="../index.html#work" class="back-link">&#8592; All projects</a>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
         <svg class="att-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible">
           <defs><mask id="att-mask"><rect x="0" y="0" width="24" height="24" fill="white"/><circle class="att-mc" cx="33" cy="0" r="9" fill="black"/></mask></defs>
@@ -42,32 +42,41 @@
     </div>
 
     <header class="pp-header">
-      <div class="pp-header-kicker">
-        <span>2026</span>
-        <span class="pp-sep" aria-hidden="true">·</span>
-        <span>embedded &middot; micropython &middot; esp32</span>
-      </div>
       <h1 class="pp-title">ESP32 Tamagotchi</h1>
       <p class="pp-lead">A virtual pet dragon that lives on a bare ESP32 dev board. The board keeps it alive, saves it to flash, and serves its LCD screen as a web page on my home Wi-Fi. No extra parts, and it picks up where it left off after being unplugged.</p>
-      <div class="pp-meta">
-        <span class="pp-tag">MicroPython</span>
-        <span class="pp-tag">ESP32</span>
-        <span class="pp-tag">asyncio</span>
-        <span class="pp-tag">HTTP</span>
-        <span class="pp-tag">NTP</span>
-        <span class="pp-tag">mDNS</span>
-        <span class="pp-tag">Canvas</span>
-      </div>
-      <a href="https://github.com/zaidahmad16/esp32-tamagotchi" target="_blank" rel="noopener" class="pp-github">View on GitHub &#8599;</a>
     </header>
 
+    <figure class="pp-model">
+      <div class="model" data-model="pet"><noscript>This working model needs JavaScript.</noscript></div>
+      <figcaption>The same dragon, screen and hunger rates as the board. Time runs 30 times faster here.</figcaption>
+    </figure>
+
+    <div class="pp-body">
+      <aside class="pp-rail">
+        <p class="pp-facts">2026<br>embedded &middot; micropython &middot; esp32</p>
+        <div class="pp-links">
+          <a href="https://github.com/zaidahmad16/esp32-tamagotchi" target="_blank" rel="noopener" class="pp-link">GitHub &#8599;</a>
+        </div>
+        <p class="pp-built"><span class="pp-label">Built with</span>MicroPython, ESP32, asyncio, HTTP, NTP, mDNS, Canvas</p>
+        <details class="pp-toc" open>
+          <summary class="pp-label">On this page</summary>
+          <ol>
+            <li><a href="#the-result">The result</a></li>
+            <li><a href="#one-loop-six-jobs">One loop, six jobs</a></li>
+            <li><a href="#time-while-its-unplugged">Time while it's unplugged</a></li>
+            <li><a href="#sick-never-dead">Sick, never dead</a></li>
+            <li><a href="#saving-without-wearing-out-the-flash">Saving without wearing out the flash</a></li>
+          </ol>
+        </details>
+      </aside>
+      <main class="pp-main">
     <section class="pp-section">
       <p>I had an ESP32 dev board with nothing attached to it: a dual-core 240 MHz chip, 520 KB of RAM, 4 MB of flash, Wi-Fi, one button and one LED. That's far too little memory for Linux, but plenty for something small that lives entirely on the board.</p>
       <p>So it runs a pet. Plug the board into any USB charger and a dragon comes back to life. Open <code>boardpet.local</code> on a laptop and you get its screen: feed it, play with it, clean up after it, put it to bed. It hatches from an egg, grows up over a few days, and gets hungry while you're away, even if the board was unplugged the whole time.</p>
     </section>
 
     <section class="pp-section">
-      <h2>The result</h2>
+      <h2 id="the-result">The result</h2>
       <div class="pp-stats">
         <div class="pp-stat"><strong>520 KB</strong><span>RAM, no external memory</span></div>
         <div class="pp-stat"><strong>6 KB</strong><span>whole page, gzipped</span></div>
@@ -82,7 +91,7 @@
     </section>
 
     <section class="pp-section">
-      <h2>One loop, six jobs</h2>
+      <h2 id="one-loop-six-jobs">One loop, six jobs</h2>
       <p>The board runs MicroPython, which starts <code>main.py</code> on every power-up. There are no threads to lean on, so everything shares one asyncio loop: the web server, a Wi-Fi reconnect loop, the internet clock, a once-a-second simulation tick, the LED blink pattern and the BOOT button. Each task yields often enough that a page request never waits on the others.</p>
       <p>The page is a single HTML file with its CSS and JavaScript inline. The dragon is drawn on a canvas from bitmaps written as strings, one per growth stage, mirrored when it turns around. Gzipped, the whole page is 5.9 KB, and the board streams it in 1 KB chunks so it never holds the file in RAM.</p>
       <p>The pet's rules live in a separate file with no hardware imports. The same <code>pet.py</code> runs on the board, in 11 desktop tests, and behind a mock server I used to work on the page without flashing anything.</p>
@@ -95,7 +104,7 @@
     </section>
 
     <section class="pp-section">
-      <h2>Time while it's unplugged</h2>
+      <h2 id="time-while-its-unplugged">Time while it's unplugged</h2>
       <p>The ESP32 has no clock battery. Pull the plug and it forgets what time it is, so on its own it can't know whether it was off for a minute or a week. Every save records the time, and on boot the board gets the real time from the internet over NTP. It works out when it booted (now minus its uptime), takes the gap since the last save, and replays that gap through the simulation in one-minute steps, capped at seven days.</p>
       <p>My first version got this wrong in a way that only showed up on real hardware. Before the clock syncs, the pet still runs on the chip's internal timer, and those seconds were meant to be subtracted from the gap so they wouldn't count twice. But it subtracted the seconds from the current boot, which aren't part of the gap at all. After a hard reset the board reported being unplugged for &minus;27 seconds. The fix was to subtract only what the previous run had simulated without a clock.</p>
       <p>To test it without waiting hours, I rewound the saved timestamp by three hours and hard-reset the board:</p>
@@ -109,7 +118,7 @@ after: age 3.05h  stage hatchling  hunger 43</div>
     </section>
 
     <section class="pp-section">
-      <h2>Sick, never dead</h2>
+      <h2 id="sick-never-dead">Sick, never dead</h2>
       <p>Real Tamagotchis die. This one doesn't: I wanted unplugging it for a week to feel like coming home to a grumpy pet, not a funeral. The meters stop at zero. If one stays there for an hour, or three poops pile up, the dragon gets sick, the LED on the board blinks fast, and happiness drains twice as quickly until it gets medicine. Asleep, everything drains four times slower while energy refills.</p>
       <div class="pp-images pp-images--single">
         <figure>
@@ -120,14 +129,21 @@ after: age 3.05h  stage hatchling  hunger 43</div>
     </section>
 
     <section class="pp-section">
-      <h2>Saving without wearing out the flash</h2>
+      <h2 id="saving-without-wearing-out-the-flash">Saving without wearing out the flash</h2>
       <p>Flash memory wears out with writes, so the board doesn't save every second. It saves after every action and every five minutes. Losing up to five minutes of idle time on a power cut costs nothing, because the next boot replays from the last saved timestamp anyway. Each save writes to a temporary file and renames it over the old one, so pulling the plug halfway through a write leaves the previous save intact instead of a corrupt one.</p>
     </section>
+      </main>
+    </div>
 
+    <a class="pp-next" href="carleton-course-map.html">
+      <span class="pp-label">Next project</span>
+      <span class="pp-next-name">Carleton Course Map <span aria-hidden="true">&#8594;</span></span>
+    </a>
   </div>
-  <script src="../static/js/cinematic.js?v=2"></script>
-  <script src="../static/js/cursor.js"></script>
-  <script src="../static/js/script.js"></script>
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <script src="../static/js/models-data.js?v=1"></script>
+  <script src="../static/js/models.js?v=1"></script>
+  <script src="../static/js/project.js?v=1"></script>
+  <script src="../static/js/cinematic.js?v=4"></script>
+  <script src="../static/js/script.js?v=11"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
-/* segfault.js — opens Segfault, the daily CS trivia game, over the page. The game runs on its own Worker
-   (segfault.zaidahmad.dev, source in ~/Documents/GitHub/Projects/Segfault) and is framed here full-screen.
-   Started from the terminal (`sudo apt install segfault`); `?segfault` in the URL opens it on load. */
+/* nullion.js — opens Nullion, the daily CS trivia game, over the page. The game runs on its own Worker
+   (source in ~/Documents/GitHub/Projects/Segfault) and is framed here full-screen. It was called Segfault first:
+   the 'segfault:' message names are kept, and so is the address until nullion.zaidahmad.dev is live.
+   Started from the terminal (`sudo apt install nullion`); `?nullion` (or the old `?segfault`) opens it on load. */
 (function () {
 'use strict';
 
@@ -10,16 +11,16 @@ var open = null;
 
 function theme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
 
-function startSegfault() {
+function startNullion() {
   if (open) return;
   var wrap = document.createElement('div');
   wrap.setAttribute('role', 'dialog');
   wrap.setAttribute('aria-modal', 'true');
-  wrap.setAttribute('aria-label', 'Segfault: the daily read into memory');
+  wrap.setAttribute('aria-label', 'Nullion: the daily CS trivia zoom');
   wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#0d0a24';  // the game is dark-only
   var frame = document.createElement('iframe');
   frame.src = ORIGIN + '/?embed=1&theme=' + theme();
-  frame.title = 'Segfault';
+  frame.title = 'Nullion';
   frame.setAttribute('allow', 'clipboard-write; fullscreen');
   frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;display:block';
   wrap.appendChild(frame);
@@ -54,14 +55,15 @@ function startSegfault() {
   frame.focus();
 }
 
-window.startSegfault = startSegfault;
-window.Segfault = { open: startSegfault, close: function () { if (open) open.close(); }, running: function () { return !!open; } };
-// ?segfault opens it once; drop the param so a refresh (or a later #anchor) doesn't reopen the game
-if (/[?&]segfault\b/.test(location.search)) {
+window.startNullion = startNullion;
+window.Nullion = { open: startNullion, close: function () { if (open) open.close(); }, running: function () { return !!open; } };
+// ?nullion opens it once; drop the param so a refresh (or a later #anchor) doesn't reopen the game
+if (/[?&](nullion|segfault)\b/.test(location.search)) {
   var params = new URLSearchParams(location.search);
+  params.delete('nullion');
   params.delete('segfault');
   var q = params.toString();
   history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
-  window.addEventListener('load', startSegfault);
+  window.addEventListener('load', startNullion);
 }
 })();

@@ -27,7 +27,7 @@ function initIndices() {
   document.querySelectorAll('.proj-list .proj-row').forEach(function (r, i) {
     r.style.setProperty('--ci', i);
   });
-  document.querySelectorAll('.cin-skills .ts-item').forEach(function (it, i) {
+  document.querySelectorAll('.cin-skills .ts-group').forEach(function (it, i) {
     it.style.setProperty('--si', i);
   });
   document.querySelectorAll('.exp-entry').forEach(function (el, i) {
