@@ -55,8 +55,7 @@
 
     <section class="step step--open" id="about" data-step="all"><div class="step-text">
       <h1>Zaid Ahmad</h1>
-      <p class="lead">I turn messy data into things people can use.</p>
-      <p class="meta">Computer science at Carleton University,<br>AI and machine learning stream.</p>
+      <p class="lead">Computer science student at Carleton University,<br>AI and machine learning stream.</p>
       <p><b>Looking for a data science internship for summer 2027.</b></p>
       <p class="acts"><a class="btn" href="static/docs/ZaidAhmadResume.pdf">View resume</a><a class="btn btn--plain" href="#contact">Get in touch</a></p>
       <p class="small charts-only">Every square is one real record from a project of mine.</p>
@@ -67,7 +66,7 @@
       <p>Each lane is a practice drive someone posted online, playing from top to bottom. I ran text recognition on every second of 53 of them. A square is a second where it thought it saw a street name.</p>
     </div></section>
     <section class="step" data-step="sift"><div class="step-text">
-      <h3>Then I threw out 92% of it.</h3>
+      <h3>I threw out 92% of it.</h3>
       <ul class="counts"><li><b>5,024</b> were from the wrong Winchester, the one in England.</li><li><b>3,433</b> were maps drawn over the video.</li><li><b>2,180</b> were logos that never left the screen.</li><li><b>1,825</b> were streets that don&rsquo;t meet the ones around them.</li></ul>
       <p>That left <b>1,011</b> real signs.</p>
       <p class="charts-only"><button class="quiet" type="button" data-query="verdicts">See the query</button></p>
@@ -87,7 +86,7 @@
     </div></section>
 
     <section class="step" id="loans" data-step="loans"><div class="step-text">
-      <h2>Can a model spot a bad loan and say why?</h2>
+      <h2>Predicting which loans go bad.</h2>
       <p>These are 1,000 real loans from a German bank. 300 of them went bad.</p>
     </div></section>
     <section class="step" data-step="answers"><div class="step-text">
@@ -96,12 +95,12 @@
       <p>Each percentage is its answer for that box. On loans it had never seen, it did about as well as methods that used all 20.</p>
     </div></section>
     <section class="step" data-step="risk"><div class="step-text">
-      <h3>Now line them up by risk.</h3>
-      <p>Every loan here was scored by a version of the model that never saw it. The blue ones should be on the right. Plenty aren&rsquo;t.</p>
+      <h3>The same loans, sorted by risk.</h3>
+      <p>Every loan here was scored by a version of the model that never saw it. A perfect model would put every blue square on the right.</p>
       <p class="charts-only"><button class="quiet" type="button" data-query="risk">See the query</button></p>
     </div></section>
     <section class="step" data-step="cutoff"><div class="step-text" data-cutoff>
-      <h3>So where do you draw the line?</h3>
+      <h3>Choosing the cutoff.</h3>
       <label class="range charts-only"><span>Turn down any loan above <b data-cut>50%</b></span><input type="range" min="1" max="17" value="10"></label>
       <dl class="tally"><div><dt>Bad loans stopped</dt><dd data-out="stopped">114</dd></div><div><dt>Bad loans that got through</dt><dd data-out="missed">186</dd></div><div><dt>Good customers turned away</dt><dd data-out="refused">111</dd></div></dl>
       <p>The data comes with a rule. A bad loan costs five times what a lost customer does.<span class="charts-only"> Drag the line and find the cheapest spot.</span></p>

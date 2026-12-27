@@ -17,7 +17,6 @@ html:not(.charts) .step + .step { margin-top: 44px; }
 html:not(.charts) .step[id] { margin-top: 90px; }
 .step--open { padding-top: clamp(104px, 15vh, 180px); }
 .lead { font-size: clamp(21px, 1.9vw, 30px); line-height: 1.25; letter-spacing: -0.018em; color: var(--color-ink); }
-.step-text .meta { margin-top: 10px; }
 .counts { padding: 0; list-style: none; }
 .counts li + li { margin-top: 8px; }
 
