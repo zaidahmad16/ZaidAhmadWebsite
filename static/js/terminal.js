@@ -4,7 +4,7 @@
 (function () {
 'use strict';
 
-var root = document.documentElement, COMMANDS = TermCommands.all, MOST = 240, LONGEST = 1500;    // lines from one command, and letters in one line
+var COMMANDS = TermCommands.all, MOST = 240, LONGEST = 1500;    // lines from one command, and letters in one line
 var win, body, out, line, who, input, path;
 var past = recall(), step = -1, draft = '', busy = null, sub = null, skip = null, closing = 0;
 
@@ -31,7 +31,7 @@ function build() {
   line.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value; input.value = ''; run(t); });
   input.addEventListener('keydown', onKey);
   win.addEventListener('cancel', function (e) { e.preventDefault(); if (!playing()) close(); });
-  win.addEventListener('close', function () { root.classList.remove('locked'); });
+  win.addEventListener('close', function () { Site.lock('terminal', false); });
   win.addEventListener('pointerdown', function (e) { if (e.target === win && !playing() && e.clientY < win.getBoundingClientRect().top) close(); });
   win.addEventListener('click', function (e) {
     var b = e.target.closest('[data-run]');
@@ -56,14 +56,16 @@ function build() {
 /* keep the prompt above an on-screen keyboard */
 function fit() {
   if (!win.open) return;
-  var v = window.visualViewport, covered = v && v.scale === 1 && root.clientHeight - v.height > 120;
+  var v = window.visualViewport, covered = v && v.scale === 1 && document.documentElement.clientHeight - v.height > 120;
   win.style.height = covered ? v.height + 'px' : ''; win.style.top = covered ? v.offsetTop + 'px' : ''; if (covered) body.scrollTop = body.scrollHeight;
 }
-function open() {
+/* `command` is run right away, for search */
+function open(command) {
   if (!win) build();
   if (closing) { clearTimeout(closing); closing = 0; win.classList.remove('is-closing'); }
-  if (!win.open) { win.showModal(); root.classList.add('locked'); }
+  if (!win.open) { win.showModal(); Site.lock('terminal', true); }
   if (!matchMedia('(pointer: coarse)').matches) input.focus({ preventScroll: true });     // no keyboard over a phone until it's wanted
+  if (typeof command === 'string') { if (sub) { sub = null; prompt(); } run(command); }
 }
 function close(then) {
   if (!win || !win.open || closing) { if (typeof then === 'function') then(); return; }

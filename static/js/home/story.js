@@ -22,7 +22,7 @@ var layout = {
       return { right: box.right - from.left, bottom: box.bottom - from.top };
     });
     /* columns keep clear of the text above them */
-    function clear(x) { return lines.reduce(function (y, l) { return l.right > x || !wide ? Math.max(y, l.bottom + (wide ? 18 : 24)) : y; }, 0); }
+    function clear(x) { return lines.reduce(function (y, l) { return l.right > x || !wide ? Math.max(y, l.bottom + (wide ? 18 : 14)) : y; }, 0); }
     return { x: g, y: 96, w: W - g * 2, h: H - 96 - (wide ? 112 : 40), clear: clear, caption: wide ? 104 : 52 };
   }
 };
@@ -54,9 +54,9 @@ Site.staged = Records.load().then(function (R) {
   ], turn = 0, timer = 0, pointed = false;
   function tour(first) {
     clearTimeout(timer);
-    if (pointed || stage.scene() !== 'all') return;
+    if (pointed || stage.scene() !== 'all' || innerHeight < 600) return;
     timer = setTimeout(function () {
-      if (!document.hidden && window.scrollY < innerHeight / 2) stage.point(examples[turn++ % examples.length]);
+      if (!document.hidden && !root.classList.contains('locked') && window.scrollY < innerHeight / 2) stage.point(examples[turn++ % examples.length]);
       timer = setTimeout(function () { stage.point(-1); tour(); }, 4200);
     }, first || 2600);
   }

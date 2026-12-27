@@ -56,9 +56,9 @@ Field.prototype.put = function (i, x, y, size, rgb, alpha) {
   this.c1[j] = rgb[0]; this.c1[j + 1] = rgb[1]; this.c1[j + 2] = rgb[2]; this.c1[j + 3] = alpha === undefined ? 1 : alpha;
 };
 
-/* Move everything there over `time` ms, each square after its own wait */
-Field.prototype.go = function (time, waitOf) {
-  var longest = 0;
+/* Move everything there over `time` ms, each square after its own wait. `burst` starts fast and only slows down. */
+Field.prototype.go = function (time, waitOf, burst) {
+  var longest = 0; this.burst = burst;
   this.x0.set(this.x); this.y0.set(this.y); this.s0.set(this.s); this.c0.set(this.c);
   for (var i = 0; i < this.n; i++) { var w = waitOf ? waitOf(i) : 0; this.wait[i] = w; if (w > longest) longest = w; }
   this.start = performance.now(); this.time = Math.max(1, time); this.end = this.start + time + longest;
@@ -89,7 +89,7 @@ Field.prototype.step = function (now) {
   var x = this.x, y = this.y, s = this.s, c = this.c, x0 = this.x0, y0 = this.y0, s0 = this.s0, c0 = this.c0, x1 = this.x1, y1 = this.y1, s1 = this.s1, c1 = this.c1;
   for (var i = 0, j = 0, t = now - this.start; i < this.n; i++, j += 4) {
     var k = (t - this.wait[i]) / this.time; k = k < 0 ? 0 : k > 1 ? 1 : k;
-    var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2;
+    var e = this.burst ? 1 - Math.pow(1 - k, 4) : k < 0.5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2;
     if (this.fall[i]) {
       x[i] = x0[i] + (x1[i] - x0[i]) * k; y[i] = y0[i] + (y1[i] - y0[i]) * k * k;
       c[j + 3] = c0[j + 3] * (k < 0.8 ? 1 : 1 - (k - 0.8) * 5);

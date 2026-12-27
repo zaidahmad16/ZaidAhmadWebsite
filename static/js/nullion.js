@@ -26,8 +26,7 @@ function startNullion() {
   wrap.appendChild(frame);
   document.body.appendChild(wrap);
   var lastFocus = document.activeElement;
-  var prevOverflow = document.documentElement.style.overflow;
-  document.documentElement.style.overflow = 'hidden';
+  Site.lock('nullion', true);
   // keep the game's theme in step with the site's toggle
   var obs = new MutationObserver(function () {
     if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'segfault:theme', theme: theme() }, ORIGIN);
@@ -45,7 +44,7 @@ function startNullion() {
     document.removeEventListener('keydown', onKey, true);
     obs.disconnect();
     wrap.remove();
-    document.documentElement.style.overflow = prevOverflow;
+    Site.lock('nullion', false);
     open = null;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }

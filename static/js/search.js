@@ -1,0 +1,131 @@
+/* search.js — Ctrl+K. Finds projects, places on the home page, jobs, skills, every course in the calendar and the few things
+   the site can do. The arrow keys move, Enter goes, Ctrl+Enter goes in a new tab. */
+(function () {
+'use strict';
+
+var root = document.documentElement, win, input, list, note, items = null, shown = [], at = -1, closing = 0, courses = null;
+var ORDER = ['Projects', 'On this site', 'Do something', 'Experience', 'Skills', 'Courses'], MOST = { Courses: 8, Skills: 6 };
+
+function make(parent, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+function home(id) { return (Site.home ? '' : Site.root) + '#' + id; }
+
+/* ── What can be found ──   { group, name, note, also: more words that find it, href or run, first: shown before typing } */
+function build() {
+  var l = [], places = Site.projects.concat(Site.jobs), copy = document.querySelector('[data-copy]');
+  function add(group, name, note, also, act, first) { l.push(Object.assign({ group: group, name: name, note: note, also: also, first: first }, typeof act === 'string' ? { href: act } : { run: act })); }
+  Site.projects.forEach(function (p) {
+    add('Projects', p.name, p.line, p.short + ' ' + p.year, Site.projectUrl(p), true);
+    if (p.live) add('Projects', p.name + ', live site', p.live.replace('https://', ''), p.short, p.live);
+    if (p.code) add('Projects', p.name + ', code', 'GitHub', p.short + ' repo source', p.code);
+  });
+  [['Experience', 'experience', 'jobs work education school commits', true], ['Contact', 'contact', 'email hire message form', true], ['Where I\u2019ve used what', 'skills', 'skills tools stack', true], ['Ask the data in SQL', 'sql', 'database query sqlite', true],
+    ['Road tests', 'road-tests', 'ontario ottawa walkley canotek signs map'], ['Loans', 'loans', 'risk cutoff default'], ['Courses', 'courses', 'prerequisites graph'], ['Smaller builds', 'nintendo-ds', 'dragon ds ghost']
+  ].forEach(function (s) { add('On this site', s[0], '', s[2], home(s[1]), s[3]); });
+  Site.jobs.forEach(function (j) { add('Experience', j.name, j.at, j.short, home(j.id)); });
+  Site.skills.forEach(function (g) { g.list.forEach(function (s) {
+    add('Skills', s[0], s[1].split(' ').map(function (k) { return places.filter(function (p) { return p.key === k; })[0].short; }).join(', '), '', home(Site.skillId(s[0])));
+  }); });
+  add('Do something', 'Open the resume', 'PDF', 'cv', function () { Site.open('resume'); }, true);
+  add('Do something', 'Open the terminal', 'Ctrl Shift L', 'shell command line bash', function () { Site.open('terminal'); }, true);
+  add('Do something', root.getAttribute('data-theme') === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', '', 'theme dark light', Site.toggleTheme, true);
+  if (copy) add('Do something', 'Copy my email address', copy.dataset.copy, 'contact mail', function () { copy.click(); });
+  [['snake', 'Play Snake', 'eat the letters of my name'], ['htop', 'Open htop', 'my projects as running processes'], ['pokemon', 'Battle N', 'the last battle of Pok\u00e9mon Black', 'pokemon game'], ['nullion', 'Play Nullion', 'my computer science trivia game', 'segfault']].forEach(function (g) {
+    add('Do something', g[1], g[2], (g[3] || '') + ' game easter egg ' + g[0], function () { if (g[0] === 'snake' || g[0] === 'htop') Site.open('terminal', g[0]); else Site.open(g[0]); });
+  });
+  l.forEach(function (i) { i.low = i.name.toLowerCase(); i.keys = (i.name + ' ' + i.note + ' ' + i.also + ' ' + i.group).toLowerCase(); });
+  return l;
+}
+/* the courses are a bigger file, so they join in once somebody types */
+function loadCourses() {
+  if (!courses) courses = Site.load(['static/js/viz/records.js']).then(function () { return Records.load(['courses']); }).then(function (R) {
+    var C = R.courses; courses.list = C.code.map(function (code, k) {
+      var n = C.next[k].length, low = (code + ' ' + C.name[k]).toLowerCase();
+      return { group: 'Courses', name: code, note: C.name[k], low: low, keys: low + ' ' + code.replace(' ', '').toLowerCase(), weight: n, href: home(code.toLowerCase().replace(' ', '-')) };
+    });
+    if (win.open) search();
+  }, function () { courses = null; });
+}
+
+/* ── Looking ── */
+function score(it, words, all) {
+  if (!words.every(function (w) { return it.keys.indexOf(w) >= 0; })) return 0;
+  if (it.low === all) return 100;
+  if (it.low.indexOf(all) === 0 || it.keys.indexOf(' ' + all.replace(' ', '')) >= 0 && it.group === 'Courses') return 80;
+  if ((' ' + it.low).indexOf(' ' + all) >= 0) return 60;
+  return words.every(function (w) { return (' ' + it.low).indexOf(' ' + w) >= 0; }) ? 40 : words.every(function (w) { return (' ' + it.keys).indexOf(' ' + w) >= 0; }) ? 20 : 8;
+}
+function find(text) {
+  var all = text.trim().toLowerCase().replace(/\s+/g, ' '), words = all.split(' '), groups = {}, best = {};
+  if (!all) return items.filter(function (i) { return i.first; });
+  items.concat(courses && courses.list || []).forEach(function (i) {
+    var s = score(i, words, all); if (!s) return;
+    (groups[i.group] = groups[i.group] || []).push([s, i]); best[i.group] = Math.max(best[i.group] || 0, s);
+  });
+  return Object.keys(groups).sort(function (a, b) { return best[b] - best[a] || ORDER.indexOf(a) - ORDER.indexOf(b); }).reduce(function (l, g) {
+    return l.concat(groups[g].sort(function (a, b) { return b[0] - a[0] || (b[1].weight || 0) - (a[1].weight || 0); }).slice(0, MOST[g] || 12).map(function (x) { return x[1]; }));
+  }, []);
+}
+function search() {
+  var group = null, box; shown = find(input.value); list.textContent = '';
+  shown.forEach(function (it, k) {
+    if (it.group !== group) { group = it.group; box = make(list, 'div', 'search-group'); box.setAttribute('role', 'group'); var h = make(box, 'p', '', group); h.id = 'search-' + k + '-group'; box.setAttribute('aria-labelledby', h.id); }
+    var e = make(box, it.href ? 'a' : 'div', 'search-item'); if (it.href) { e.href = it.href; e.tabIndex = -1; } e.id = 'search-' + k; e.setAttribute('role', 'option');
+    make(e, 'b', '', it.name); if (it.note) make(e, 'span', '', it.note);
+  });
+  note.textContent = !shown.length ? 'Nothing matches that.' : input.value.trim() ? '' : 'Type to look through ' + Site.projects.length + ' projects, every skill and 3,218 courses.'; note.hidden = !note.textContent;
+  input.setAttribute('aria-expanded', String(!!shown.length)); mark(shown.length ? 0 : -1); list.scrollTop = 0;
+}
+function mark(k, seen) {
+  var was = list.querySelector('[aria-selected="true"]'), e = document.getElementById('search-' + k); at = k;
+  if (was) was.removeAttribute('aria-selected');
+  if (!e) { input.removeAttribute('aria-activedescendant'); return; }
+  e.setAttribute('aria-selected', 'true'); input.setAttribute('aria-activedescendant', e.id);
+  if (!seen) e.scrollIntoView({ block: 'nearest' }); if (!k && !seen) list.scrollTop = 0;
+}
+function choose(k, away) {
+  var it = shown[k]; if (!it) return;
+  var out = it.href && !/^#/.test(it.href) && it.href.indexOf(Site.root) !== 0;
+  if (it.href && (away || out)) { window.open(it.href, '_blank', 'noopener'); if (!away) close(); return; }
+  close(function () {
+    if (it.run) it.run(); else if (location.hash === it.href) { dispatchEvent(new HashChangeEvent('hashchange')); var e = document.getElementById(it.href.slice(1)); if (e) e.scrollIntoView(); } else location.href = it.href;
+  });
+}
+
+/* ── The panel ── */
+function start() {
+  win = make(document.body, 'dialog', 'search'); win.setAttribute('aria-label', 'Search');
+  var top = make(win, 'div', 'search-top'); input = make(top, 'input'); input.type = 'text'; input.placeholder = 'Search projects, skills and courses'; input.autocomplete = 'off'; input.spellcheck = false; input.enterKeyHint = 'go';
+  input.setAttribute('aria-label', 'Search the site'); input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-controls', 'search-list'); input.setAttribute('autocapitalize', 'none');
+  var shut = make(top, 'button', 'quiet', 'Close'); shut.type = 'button'; shut.addEventListener('click', function () { close(); });
+  list = make(win, 'div', 'search-list'); list.id = 'search-list'; list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Results');
+  note = make(win, 'p', 'search-note'); note.setAttribute('role', 'status');
+  input.addEventListener('input', function () { if (input.value.trim()) loadCourses(); search(); });
+  input.addEventListener('keydown', function (e) {
+    var n = shown.length; if (!n && e.key !== 'Escape') return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mark((at + (e.key === 'ArrowDown' ? 1 : -1) + n) % n); }
+    else if (e.key === 'PageDown' || e.key === 'PageUp') { e.preventDefault(); mark(Math.max(0, Math.min(n - 1, at + (e.key === 'PageDown' ? 6 : -6)))); }
+    else if (e.key === 'Enter') { e.preventDefault(); choose(at, e.ctrlKey || e.metaKey); }
+  });
+  list.addEventListener('pointermove', function (e) { var i = e.target.closest('.search-item'); if (i && e.pointerType === 'mouse') mark(+i.id.slice(7), true); });
+  list.addEventListener('click', function (e) { var i = e.target.closest('.search-item'); if (!i) return; if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); choose(+i.id.slice(7)); });
+  win.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+  win.addEventListener('close', function () { Site.lock('search', false); });
+  win.addEventListener('pointerdown', function (e) { var r = win.getBoundingClientRect(); if (e.target === win && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) close(); });
+}
+function open() {
+  if (window.closePortfolioTerm) { var term = document.querySelector('.term[open]'); if (term) { window.closePortfolioTerm(open); return; } }
+  if (!win) start();
+  if (closing) { clearTimeout(closing); closing = 0; win.classList.remove('is-closing'); }
+  if (!win.open) { win.showModal(); Site.lock('search', true); }
+  items = build(); input.value = ''; search(); input.focus();
+}
+function close(then) {
+  if (!win.open || closing) return;
+  win.classList.add('is-closing');
+  closing = setTimeout(function () { closing = 0; win.classList.remove('is-closing'); win.close(); if (then) then(); }, Site.calm.matches ? 0 : 110);
+}
+document.addEventListener('keydown', function (e) {
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); if (win && win.open) close(); else open(); }
+});
+window.openSearch = open;
+}());

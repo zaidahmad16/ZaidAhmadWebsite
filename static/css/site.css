@@ -9,6 +9,7 @@
   --gutter: clamp(20px, 4.5vw, 400px);
   --bar: 64px;
   --press: 120ms ease-out;
+  --sel: color-mix(in oklab, var(--color-ink) 10%, transparent);             /* the row the arrow keys are on */
   /* what sits above what */
   --z-chart: 1;
   --z-text: 2;
@@ -43,7 +44,10 @@ a { color: inherit; }
 
 .skip { position: fixed; top: 12px; left: var(--gutter); z-index: 40; padding: 8px 14px; background: var(--color-ink); color: var(--color-paper); border-radius: 6px; }
 .skip:not(:focus) { transform: translateY(-80px); }
-.locked { overflow: hidden; scrollbar-gutter: stable; }                     /* while something covers the page */
+/* While something covers the page it can't scroll, and the room the scrollbar had is kept (Site.lock) */
+.locked { overflow: hidden; }
+.locked body { padding-right: var(--sb); }
+.locked .bar { padding-right: calc(var(--gutter) + var(--sb)); }
 
 /* ── Buttons and quiet links ── */
 button { font: inherit; color: inherit; }
@@ -104,7 +108,7 @@ button { font: inherit; color: inherit; }
 }
 .finder li { display: flex; gap: 10px; padding: 6px 8px; font-size: 14px; line-height: 1.4; border-radius: 4px; cursor: pointer; }
 .finder li b { flex: none; font-variant-numeric: tabular-nums; }
-.finder li[aria-selected="true"] { background: var(--color-paper-3); color: var(--color-ink); }
+.finder li[aria-selected="true"] { background: var(--sel); color: var(--color-ink); }
 .finder li.none { cursor: default; color: var(--color-ink-3); }
 
 /* ── The bar ── */

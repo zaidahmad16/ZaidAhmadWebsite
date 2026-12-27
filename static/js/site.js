@@ -24,15 +24,16 @@ function load(paths) { return Promise.all(paths.map(function (p) { return fetchO
 var PARTS = {
   search: { files: ['static/css/search.css', 'static/js/search.js'], open: 'openSearch' },
   terminal: { files: ['static/css/terminal.css', 'static/css/term-apps.css', 'static/js/term-screen.js', 'static/js/snake.js', 'static/js/htop.js', 'static/js/db.js', 'static/js/term-commands.js', 'static/js/terminal.js'], open: 'openPortfolioTerm' },
-  resume: { files: ['static/css/resume.css', 'static/js/pdf-core.js', 'static/js/hollow-purple-fx.js', 'static/js/resume-intro.js'], open: 'openResume' },
-  pdf: { files: ['static/css/resume.css', 'static/js/pdf-core.js', 'static/js/pdf-viewer.js'], open: 'openPdf' },
+  resume: { files: ['static/css/viewer.css', 'static/js/viewer.js', 'static/js/viz/field.js', 'static/js/hollow-purple-fx.js', 'static/js/resume.js'], open: 'openResume' },
+  pdf: { files: ['static/css/viewer.css', 'static/js/viewer.js'], open: 'openPdf' },
   pokemon: { files: ['static/css/pokemon-battle.css'].concat(['data', 'engine', 'audio', 'scene', 'fx', 'menu'].map(function (n) { return 'static/js/pb/' + n + '.js'; }), 'static/js/pokemon-battle.js'), open: 'startPokemonBattle' },
   nullion: { files: ['static/js/nullion.js'], open: 'startNullion' }
 };
 function part(name) { return load(PARTS[name].files).then(function () { return window[PARTS[name].open]; }); }
+/* right away when it's all here, because sound may only start inside the click */
 function open(name) {
-  var args = Array.prototype.slice.call(arguments, 1);
-  return part(name).then(function (f) { return f.apply(null, args); });
+  var args = Array.prototype.slice.call(arguments, 1), f = window[PARTS[name].open];
+  return f ? Promise.resolve(f.apply(null, args)) : part(name).then(function (f) { return f.apply(null, args); });
 }
 
 /* ── Light and dark ── */
@@ -69,6 +70,15 @@ $$('.theme-toggle').forEach(function (b) {
   });
 });
 paintChrome();
+
+/* Hold the page still under whatever covers it, without it moving by the width of the scrollbar. Everybody has their own
+   lock, because one panel often opens while another is still closing. */
+var locks = {};
+function lock(who, on) {
+  if (on && !root.classList.contains('locked')) root.style.setProperty('--sb', innerWidth - root.clientWidth + 'px');
+  if (on) locks[who] = true; else delete locks[who];
+  root.classList.toggle('locked', Object.keys(locks).length > 0);
+}
 
 /* ── Where things are ── */
 function projectUrl(p) { return ROOT + 'projects/' + p.id + '.html'; }
@@ -118,14 +128,13 @@ document.addEventListener('pointerdown', function (e) { if (opener && !e.target.
 document.addEventListener('focusin', function (e) { if (opener && !e.target.closest('.menu, .bar')) closeMenu(); });
 
 /* ── Links and buttons that open one of the parts ── */
-function openers(e) { return e.target.closest('[data-open], a[href$="ZaidAhmadResume.pdf"], a.pdf-view-link'); }
+function openers(e) { return e.target.closest('[data-open], a[href$="ZaidAhmadResume.pdf"]:not([download]):not([target]), a.pdf-view-link'); }
 function nameOf(a) { return a.dataset.open || (/ZaidAhmadResume\.pdf$/.test(a.getAttribute('href')) ? 'resume' : 'pdf'); }
 document.addEventListener('click', function (e) {
   if (opener && e.target.closest('.menu a, .menu button')) closeMenu();
   var a = openers(e); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
-  var name = nameOf(a); if (name === 'resume' && window.openResume || name === 'pdf' && window.openPdf) return;   // it listens for itself by now
   e.preventDefault();
-  open(name, a).catch(function () { if (a.href) location.href = a.href; });
+  open(nameOf(a), a).catch(function () { if (a.href) location.href = a.href; });
 });
 document.addEventListener('pointerover', function (e) { var a = openers(e); if (a && e.pointerType === 'mouse') part(nameOf(a)).catch(function () {}); });
 document.addEventListener('keydown', function (e) {
@@ -135,7 +144,7 @@ document.addEventListener('keydown', function (e) {
   if (k === 'l' && e.shiftKey && !window.openPortfolioTerm) { e.preventDefault(); open('terminal'); }
 });
 
-Site.root = ROOT; Site.home = HOME; Site.calm = calm; Site.load = load; Site.open = open; Site.toggleTheme = toggleTheme; Site.theme = theme;
+Site.root = ROOT; Site.home = HOME; Site.calm = calm; Site.load = load; Site.open = open; Site.lock = lock; Site.toggleTheme = toggleTheme; Site.theme = theme;
 Site.projectUrl = projectUrl; Site.chapterUrl = chapterUrl;
 Site.skillId = function (name) { return 'skill-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'); };
 

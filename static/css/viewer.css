@@ -1,0 +1,69 @@
+/* viewer.css — PDFs on top of the page (viewer.js), and the scene that plays before the resume (resume.js) */
+.viewer {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden;
+  color: var(--color-ink); background: var(--color-paper-2);
+}
+.viewer[open] { display: flex; flex-direction: column; animation: viewer-in 150ms ease-out; }
+.viewer.is-closing { animation: viewer-in 110ms ease-in reverse forwards; }
+.viewer::backdrop { background: none; }
+@keyframes viewer-in { from { opacity: 0; } }
+
+.viewer-bar { flex: none; display: flex; align-items: center; gap: 10px; height: var(--bar); padding: 0 var(--gutter); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
+.viewer-bar b { margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 650; }
+.viewer-zoom { display: flex; margin-right: 10px; }
+.viewer-zoom button { min-width: 39px; height: 39px; padding: 0; font: 500 15px/1 var(--font-body); font-variant-numeric: tabular-nums; color: var(--color-ink-2); background: none; border: 0; border-radius: 6px; cursor: pointer; transition: color var(--press), background-color var(--press); }
+.viewer-zoom button:nth-child(2) { min-width: 52px; }
+.viewer-zoom button:nth-child(odd) { font-size: 19px; }
+.viewer-zoom button:active { background: var(--color-paper-3); }
+@media (hover: hover) { .viewer-zoom button:hover { color: var(--color-ink); } }
+
+.viewer-desk { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 28px 32px 64px; cursor: grab; }
+.viewer-desk:focus-visible { outline: none; }                              /* it's the whole window, and it has focus from the start */
+.viewer-desk.is-held { cursor: grabbing; }
+.viewer-desk--plain { padding: 0; cursor: auto; }
+.viewer-desk iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+.sheet { position: relative; flex: none; margin: 0 auto; background: #fff; outline: 1px solid var(--color-rule); --scale-round-x: 1px; --scale-round-y: 1px; }
+.sheet canvas { display: block; width: 100%; height: 100%; }
+.sheet-link { position: absolute; z-index: 2; border-radius: 2px; transition: background-color var(--press); }
+.sheet-link:focus-visible { outline-color: oklch(52% 0.19 264); outline-offset: 1px; }
+@media (hover: hover) { .sheet-link:hover { background: oklch(52% 0.19 264 / 0.13); } }
+
+@media (max-width: 760px) {
+  .viewer-desk { padding: 12px 12px 40px; gap: 14px; }
+  .viewer-zoom, .viewer-tab { display: none; }                             /* phones pinch */
+}
+
+/* the words over each page, see-through, so they can be selected (from PDF.js's own stylesheet) */
+.textLayer {
+  position: absolute; inset: 0; z-index: 1; overflow: clip; color-scheme: only light; line-height: 1; letter-spacing: normal; word-spacing: normal; text-align: initial;
+  -webkit-text-size-adjust: none; text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0;
+  --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.textLayer :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0% 0%; -webkit-user-select: text; user-select: text; }
+.textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) {
+  --font-height: 0; --scale-x: 1; --rotate: 0deg;
+  z-index: 1; font-size: calc(var(--text-scale-factor) * var(--font-height)); transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.textLayer .markedContent { display: contents; }
+.textLayer ::selection { color: transparent; background: oklch(52% 0.19 264 / 0.28); }
+.textLayer br::selection { background: transparent; }
+.textLayer .endOfContent { position: absolute; inset: 100% 0 0; z-index: 0; display: block; cursor: default; user-select: none; }
+.textLayer.selecting .endOfContent { top: 0; }
+
+/* ── The scene ── */
+.viewer[data-scene] { animation: none; }
+.viewer[data-scene="pull"] { background: none; cursor: pointer; }
+.viewer[data-scene="clip"] { background: #000; cursor: pointer; }
+.viewer-bar, .sheet canvas { transition: opacity 240ms ease-out; }
+.viewer:is([data-scene="pull"], [data-scene="clip"]) :is(.viewer-bar, .viewer-desk) { opacity: 0; pointer-events: none; }
+.viewer[data-scene="land"] .sheet canvas { opacity: 0; }
+.viewer-fx, .viewer-clip, .viewer-white, .viewer-squares { position: absolute; inset: 0; width: 100%; height: 100%; }
+.viewer-clip { z-index: 2; object-fit: contain; background: #000; opacity: 0; transition: opacity 250ms ease-out; }
+.viewer[data-scene="clip"] .viewer-clip { opacity: 1; }
+@media (min-aspect-ratio: 3/2) { .viewer-clip { object-fit: cover; } }
+.stage.is-gone { opacity: 0; transition: opacity 500ms ease-out; }
+.viewer-white { z-index: 3; background: #fff; }
+.viewer-squares { z-index: 4; pointer-events: none; }
+.viewer-skip { position: absolute; right: 20px; bottom: 20px; z-index: 5; min-height: 39px; padding: 0 16px; font: 550 15px/1.3 var(--font-body); color: #ededed; background: rgb(0 0 0 / 0.72); border: 1px solid rgb(255 255 255 / 0.32); border-radius: 6px; cursor: pointer; transition: transform var(--press), background-color var(--press); }
+.viewer-skip:active { transform: scale(0.97); }
+@media (hover: hover) { .viewer-skip:hover { background: #000; } }

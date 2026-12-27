@@ -275,7 +275,7 @@ function startBattle() {
   var battle = PB.engine.createBattle(pKey, oKey);
   var refs = buildFrame();
   running = Object.assign(refs, { battle: battle, token: {}, back: back });
-  document.documentElement.classList.add('pb-battle-active');
+  Site.lock('pokemon', true);
   PB.scene.build(refs.top, battle);
   PB.menu.build(refs.bot, battle);
   PB.audio.preload(battle.opp.mon.species.cry);
@@ -293,7 +293,7 @@ function closeBattle() {
   PB.fx.reset();
   PB.scene.destroy();
   if (r.overlay) r.overlay.remove();
-  document.documentElement.classList.remove('pb-battle-active');
+  Site.lock('pokemon', false);
   if (r.back && r.back.focus) r.back.focus({ preventScroll: true });
 }
 

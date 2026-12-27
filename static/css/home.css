@@ -49,10 +49,13 @@ html:not(.charts) .step[id] { margin-top: 90px; }
   .charts .story .stage { z-index: var(--z-text); height: var(--chart); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
   .charts .steps { z-index: var(--z-chart); margin-top: calc(var(--chart) * -1); }
   .charts .step { justify-content: flex-start; min-height: 104svh; padding-top: calc(var(--chart) + 26px); }
-  .charts .step--open { min-height: 100svh; padding-top: 96px; }
-  .charts .story .stage[data-scene="all"] { z-index: var(--z-chart); height: 100svh; margin-bottom: calc(var(--chart) - 100svh); border: 0; }
+  .charts .step--open { min-height: 100svh; padding-top: clamp(82px, 12svh, 96px); }
+  .charts .step--open .step-text > * + * { margin-top: 15px; }
+  /* full height here, and the text still starts at the top. This margin and the one on .steps overlap, so the larger counts alone. */
+  .charts .story .stage[data-scene="all"] { z-index: var(--z-chart); height: 100svh; margin-bottom: -100svh; border: 0; }
   .charts .stage[data-scene="all"] ~ .steps { z-index: var(--z-text); }
 }
+@media (max-height: 480px) { .charts .step--open .small { display: none; } }          /* a phone on its side */
 
 /* ── The sections after it ── */
 .band { padding: clamp(80px, 13vh, 150px) var(--gutter) 0; }

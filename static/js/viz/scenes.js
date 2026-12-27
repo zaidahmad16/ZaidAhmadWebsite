@@ -49,17 +49,20 @@ function Stage(host, R, options) {
 var o = options || {}, S = R.signs, L = R.loans, C = R.courses, M = R.map, N = R.n, LOANS = R.firstLoan, COURSES = R.firstCourse;
 var under = add(host, 'canvas').getContext('2d'), marks = add(host, 'canvas', 'marks'), over = add(host, 'canvas').getContext('2d');
 var labels = add(host, 'div', 'labels'), grip = add(host, 'div', 'grip'), ring = add(host, 'div', 'ring'), tip = add(host, 'div', 'tip');
-var F = new Field(marks, N), W = 0, H = 0, D = 1, wide = true, now = null, col, i;
+var F = new Field(marks, N), W = 0, H = 0, D = 1, U = 1, wide = true, now = null, col, i;
 var cut = 10, course = C.code.indexOf('COMP 3105'), lit = null, lines = [], heard = {}, scene = {}, dragging = false;
 [under.canvas, marks, over.canvas, grip, ring, tip].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); });
 grip.hidden = ring.hidden = tip.hidden = true;
 
 function emit(name, data) { (heard[name] || []).forEach(function (f) { f(data); }); }
 function area() { return o.area ? o.area(W, H, wide) : { x: 0, y: 0, w: W, h: H }; }
+/* D is real pixels to one CSS pixel for the squares. Lines are drawn with fewer on a phone, where they would cost the most. */
+function density() { return Math.min(window.devicePixelRatio || 1, host.clientWidth < 700 ? 3 : 2); }
+function whole(v) { return Math.max(1, Math.round(v * D)) / D; }                    // a size that is a whole number of real pixels
 function size() {
-  W = host.clientWidth; H = host.clientHeight; D = Math.min(window.devicePixelRatio || 1, 2); wide = W >= (o.wide || 760); cams = {};
+  W = host.clientWidth; H = host.clientHeight; D = density(); U = Math.min(D, 2); wide = W >= (o.wide || 760); cams = {};
   F.size(W, H, D);
-  [under, over].forEach(function (c) { c.canvas.width = Math.round(W * D); c.canvas.height = Math.round(H * D); });
+  [under, over].forEach(function (c) { c.canvas.width = Math.round(W * U); c.canvas.height = Math.round(H * U); });
 }
 function label(html, x, y, cls) {
   var e = add(labels, 'div', 'lab ' + (cls || '')); e.innerHTML = html; e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px';
@@ -103,15 +106,15 @@ var hot = function (i) { return i < LOANS ? !S.why[i] : i < COURSES ? L.bad[i - 
 
 /* b.clear(x), when given, is how far down something else already reaches at x */
 function skyline(b, dim) {
-  var tries = D > 1 ? [6, 5, 4, 3.5, 3, 2.5, 2, 1.5, 1] : [6, 5, 4, 3, 2, 1], floor = b.y + b.h, p, gap, slots, minutes, x, k, i;
+  var floor = b.y + b.h, p, gap, slots, minutes, x, k, i;
   function low(list, left) { return floor - Math.ceil((list || []).length / 2) * p >= Math.max(b.y, b.clear ? b.clear(left - 10) : 0); }
-  for (k = 0; k < tries.length; k++) {                                    // the biggest squares that fit
-    p = tries[k]; gap = Math.max(10, p * 8); x = [b.x, b.x + bySubject.length * 2 * p + gap]; x.push(x[1] + Math.max(STEPS * 2 * p, b.caption || 0) + gap);
+  for (k = Math.floor(6 * D); k > 0; k--) {                               // the biggest squares that fit
+    p = k / D; gap = Math.max(10, p * 8); x = [b.x, b.x + bySubject.length * 2 * p + gap]; x.push(x[1] + Math.max(STEPS * 2 * p, b.caption || 0) + gap);
     slots = Math.floor((b.x + b.w - x[2]) / p / 2); if (slots < 20) continue;
     minutes = []; for (i = 0; i < S.n; i++) { var m = Math.min(slots - 1, Math.floor(S.second[i] / longest * slots)); (minutes[m] = minutes[m] || []).push(i); }
     if ([bySubject, byRisk, minutes].every(function (group, g) { return group.every(function (l, n) { return low(l, x[g] + n * 2 * p); }); })) break;
   }
-  var s = p > 1.5 ? p - (p >= 3 ? 1 : 0.5) : p;
+  var s = p > 1.5 ? p - whole(p >= 3 ? 1 : 0.5) : p;
   function stack(list, left) {
     (list || []).forEach(function (i, n) {
       var on = !dim && hot(i);
@@ -139,9 +142,9 @@ scene.all = function () {
 
 /* ═══ Road tests. One lane per video, time runs down, one square for each second with a street name ═══ */
 function lanes() {
-  var b = area(), V = S.videos, gap = wide ? 20 : 6, width = (b.w - gap * 3) / V.length, tries = D > 1 ? [4, 3.5, 3, 2.5, 2, 1.5] : [4, 3, 2], p = 0, across = 0, x = [], at = b.x;
-  tries.forEach(function (q) { if (!p && Math.floor((width - 2) / q) >= 3 && longest / Math.floor((width - 2) / q) * q <= b.h) { p = q; across = Math.max(3, Math.ceil(longest * q / b.h)); } });
-  if (!p) { p = width > 9 ? 2 : 1; across = Math.max(2, Math.floor((width - 1.5) / p)); }
+  var b = area(), V = S.videos, gap = wide ? 20 : 6, width = (b.w - gap * 3) / V.length, p = 0, across = 0, x = [], at = b.x, q;
+  for (q = whole(4); q >= 1.5 && !p; q -= 1 / D) if (Math.floor((width - 2) / q) >= 3 && longest / Math.floor((width - 2) / q) * q <= b.h) { p = q; across = Math.max(3, Math.ceil(longest * q / b.h)); }
+  if (!p) { p = whole(width > 9 ? 2 : 1); across = Math.max(2, Math.floor((width - 1.5) / p)); }
   var row = Math.max(across, longest * p / b.h);                          // seconds in one row of a lane
   V.forEach(function (v, k) { if (k && v.centre !== V[k - 1].centre) at += gap; x[k] = at; at += width; });
   under.fillStyle = css(col.rule, col.dark ? 0.5 : 0.45);
@@ -187,12 +190,12 @@ function camera(name) {
 function X(cam, m) { return cam.x + m * cam.k; }
 function Y(cam, m) { return cam.y - m * cam.k; }
 function strokeRoads(ctx, cam, kinds) {
-  ctx.setTransform(cam.k * D, 0, 0, -cam.k * D, cam.x * D, cam.y * D); ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.setTransform(cam.k * U, 0, 0, -cam.k * U, cam.x * U, cam.y * U); ctx.lineCap = ctx.lineJoin = 'round';
   kinds.forEach(function (k) {
     ctx.strokeStyle = css(k === 1 ? col.line : col.rule); ctx.lineWidth = (k === 1 ? 2 : k === 2 ? 1.5 : 1) * Math.max(1, Math.sqrt(cam.k / 0.13)) / cam.k;
     ctx.stroke(roads[k]);
   });
-  ctx.setTransform(D, 0, 0, D, 0, 0);
+  ctx.setTransform(U, 0, 0, U, 0, 0);
 }
 /* Side streets are too many to draw on every frame, so each view keeps a picture of them. While the camera moves only
    the main roads are drawn live, and the side streets fade out and back in. */
@@ -204,14 +207,14 @@ function sideStreets(cam) {
   return cam.side;
 }
 function drawMap(cam, from, to, e, seconds) {
-  under.setTransform(D, 0, 0, D, 0, 0); under.clearRect(0, 0, W, H);
+  under.setTransform(U, 0, 0, U, 0, 0); under.clearRect(0, 0, W, H);
   [[from, 1 - e / 0.3], [to, from ? (e - 0.7) / 0.3 : 1]].forEach(function (q) {
     if (!q[0] || q[1] <= 0) return;
     var z = cam.k / q[0].k; under.globalAlpha = Math.min(1, q[1]);
     under.drawImage(sideStreets(q[0]), cam.x - q[0].x * z, cam.y - q[0].y * z, W * z, H * z); under.globalAlpha = 1;
   });
   strokeRoads(under, cam, [2, 1]); fade(under);
-  over.setTransform(D, 0, 0, D, 0, 0); over.clearRect(0, 0, W, H);
+  over.setTransform(U, 0, 0, U, 0, 0); over.clearRect(0, 0, W, H);
   if (!seconds) return;
   over.lineCap = over.lineJoin = 'round'; over.strokeStyle = css(col.ink); over.lineWidth = 2;
   routes.forEach(function (r) {                                           // each one drawn like a pen would
@@ -384,7 +387,7 @@ scene.pick = function () {
 /* ═══ Every record in one block, with words written in it. write() gives the words and sizes the host. ═══ */
 var block = null;
 function write(text, tall) {
-  lines = text; W = host.clientWidth; D = Math.min(window.devicePixelRatio || 1, 2);
+  lines = text; W = host.clientWidth; D = density();
   var p = Math.max(1, Math.round(Math.sqrt(W * tall / N) * D) / D), across = Math.floor(W / p), down = Math.ceil(N / across), fine = 4, on = [];
   var ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), px; ctx.canvas.width = across * fine; ctx.canvas.height = down * fine;
   var font = function (z) { ctx.font = '700 ' + z + 'px ' + SANS; }; font(100);
@@ -431,7 +434,7 @@ function show(id, still) {
   var from = now, again = from === id, onMap = id === 'map' || id === 'route'; still = still || calm.matches;
   now = id; col = readColours(); host.dataset.scene = id; labels.textContent = ''; labels.classList.toggle('now', again || still); labels.setAttribute('aria-hidden', id !== 'all');
   tip.hidden = ring.hidden = grip.hidden = true; F.fall.fill(0); F.onframe = F.busy = null;
-  [under, over].forEach(function (c) { c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); });
+  [under, over].forEach(function (c) { c.setTransform(U, 0, 0, U, 0, 0); c.clearRect(0, 0, W, H); });
   camFrom = !again && onMap && (from === 'map' || from === 'route') ? camera(from) : null;
   over.canvas.hidden = id !== 'route'; labels.style.setProperty('--late', camFrom ? '1080ms' : '420ms');     // street names wait for the map to stop
   scene[id]();
@@ -493,7 +496,7 @@ function scatter() {
 }
 col = readColours(); size(); scatter();
 new ResizeObserver(function () {
-  if (host.clientWidth === W && host.clientHeight === H && Math.min(window.devicePixelRatio || 1, 2) === D) return;
+  if (host.clientWidth === W && host.clientHeight === H && density() === D) return;
   emit('resize'); size(); if (now) show(now, true); else F.paint();
 }).observe(host);
 
@@ -511,6 +514,8 @@ var stage = {
     F.fall.fill(1); F.go(1100, function (i) { return noise(i + 0.3) * 600; });
     setTimeout(function () { if (now === was) { now = null; show(was); } }, 2400);
   },
+  /* loose, and back into place */
+  again: function () { var was = now; if (!was) return; now = null; col = readColours(); scatter(); show(was); },
   showing: function () { var r = host.getBoundingClientRect(); return !!now && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7; },
   light: function (ids) { lit = ids && ids.filter(function (i) { return i >= 0 && i < N; }); if (now === 'pick') show('pick'); },
   on: function (name, f) { (heard[name] = heard[name] || []).push(f); return stage; }
