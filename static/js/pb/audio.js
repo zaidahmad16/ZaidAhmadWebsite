@@ -95,7 +95,7 @@ function play(name, arg) { try { if (SFX[name]) SFX[name](arg); } catch (e) {} }
 
 function startMusic() {
   if (bgm) return;
-  bgm = new Audio('static/audio/battle-music.mp3');
+  bgm = new Audio(Site.root + 'static/audio/battle-music.mp3');
   bgm.loop = true;
   bgm.volume = muted ? 0 : 0.4;
   bgm.play().catch(function () {});

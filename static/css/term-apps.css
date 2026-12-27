@@ -16,6 +16,7 @@
   flex: 1;
   min-height: 0;
   margin: 0;
+  padding-block: 3px;   /* the highlight behind a letter is taller than its line */
   overflow: hidden;
   /* A system monospace: the site's web-font JetBrains Mono has no box-drawing or block glyphs,
      and mixing in a fallback font for those breaks the column grid */
@@ -95,11 +96,19 @@
 
 /* ── htop ───────────────────────────────────── */
 .hp-root {
-  --hp-cyan: oklch(72% 0.11 210);
-  --hp-blue: oklch(62% 0.15 255);
-  --hp-yellow: oklch(72% 0.15 80);
-  --hp-magenta: oklch(62% 0.19 330);
+  --hp-cyan: oklch(50% 0.09 215);
+  --hp-blue: oklch(50% 0.17 260);
+  --hp-yellow: oklch(53% 0.12 75);
+  --hp-magenta: oklch(50% 0.2 330);
+  --hp-bar: oklch(76% 0.1 210);     /* behind dark text */
+  --hp-head: oklch(76% 0.13 150);
   --hp-on-bar: #0b0b0e;
+}
+[data-theme="dark"] .hp-root {
+  --hp-cyan: oklch(76% 0.1 210);
+  --hp-blue: oklch(70% 0.14 255);
+  --hp-yellow: oklch(78% 0.14 80);
+  --hp-magenta: oklch(70% 0.18 330);
 }
 .hp-root .ts-screen { line-height: 1.2; }
 
@@ -117,11 +126,11 @@
 .hp-proj   { color: var(--color-accent); font-weight: 700; }
 .hp-zombie { color: var(--hp-magenta); }
 
-.hp-thead      { background: var(--term-green); color: var(--hp-on-bar); }
-.hp-thead-sort { background: var(--hp-cyan); }
-.hp-sel        { background: var(--hp-cyan); color: var(--hp-on-bar); }
+.hp-thead      { background: var(--hp-head); color: var(--hp-on-bar); }
+.hp-thead-sort { background: var(--hp-bar); }
+.hp-sel        { background: var(--hp-bar); color: var(--hp-on-bar); }
 .hp-panel      { background: color-mix(in oklab, var(--term-bg) 88%, var(--term-ink)); }
 .hp-fkey       { color: var(--term-ink); font-weight: 700; }
-.hp-flabel     { background: var(--hp-cyan); color: var(--hp-on-bar); }
+.hp-flabel     { background: var(--hp-bar); color: var(--hp-on-bar); }
 .hp-msg        { background: var(--color-accent); color: var(--term-bg); }
 .hp-root [data-act^="row:"] { cursor: pointer; }

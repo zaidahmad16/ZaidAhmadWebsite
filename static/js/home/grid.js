@@ -88,4 +88,6 @@ Site.pickSkill = function (name) {
   var k = skills.findIndex(function (s) { return s.name.toLowerCase() === name.toLowerCase(); }); if (k < 0) return false;
   picked = k; draw(); say(); document.getElementById('skills').scrollIntoView(); return true;
 };
+function address() { skills.forEach(function (s) { if (location.hash === '#' + Site.skillId(s.name)) Site.pickSkill(s.name); }); }     // #skill-python
+addEventListener('hashchange', address); address();
 }());

@@ -1,0 +1,67 @@
+/* terminal.css — the terminal that slides up from the bottom of the page. Snake and htop draw inside it and take their
+   colours from the --term-* names (term-apps.css). */
+.term {
+  --term-bg: var(--color-paper);
+  --term-ink: var(--color-ink);
+  --term-ink-dim: var(--color-ink-3);
+  --term-border: var(--color-line);
+  --term-green: oklch(50% 0.13 150);
+  --term-red: oklch(54% 0.2 27);
+  position: fixed; inset: auto 0 0; width: 100%; max-width: none; height: min(76dvh, 860px); max-height: none; margin: 0; padding: 0; overflow: hidden;
+  color: var(--term-ink); background: var(--term-bg); border: 0; border-top: 1px solid var(--color-line);
+}
+[data-theme="dark"] .term { --term-green: oklch(76% 0.15 150); --term-red: oklch(70% 0.17 25); }
+.term[open] { display: flex; flex-direction: column; animation: term-in 340ms cubic-bezier(0.16, 1, 0.3, 1); }
+.term::backdrop { background: rgb(0 0 0 / 0.32); animation: term-dim 240ms ease-out; }
+[data-theme="dark"] .term::backdrop { background: rgb(0 0 0 / 0.62); }
+.term.is-closing { animation: term-in 190ms cubic-bezier(0.7, 0, 0.84, 0) reverse forwards; }
+.term.is-closing::backdrop { animation: term-dim 190ms ease-in reverse forwards; }
+@keyframes term-in { from { transform: translateY(100%); } }
+@keyframes term-dim { from { opacity: 0; } }
+.term:focus { outline: none; }
+
+.term-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 var(--gutter); border-bottom: 1px solid var(--color-rule); }
+.term-top p { font-size: 14px; font-weight: 550; color: var(--color-ink); }
+.term-top .quiet { height: 40px; }
+
+.term-body {
+  flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; padding: 18px var(--gutter) 24px; overflow-y: auto; overscroll-behavior: contain;
+  font: 400 14px/1.6 var(--font-mono); color: var(--color-ink-2); cursor: text;
+}
+.term-body.ts-on { overflow: hidden; padding-block: 14px; cursor: default; }
+.term-body .ts-root:focus { outline: none; }
+
+.term-block { flex: none; max-width: 104ch; margin-bottom: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.term-block.is-table { max-width: none; white-space: pre; overflow-x: auto; }
+.term-block .hangs { padding-left: var(--col); text-indent: calc(var(--col) * -1); }
+.term-block .hangs > * { text-indent: 0; }
+.term-block .under { display: block; padding-left: 2ch; }
+.term-typed { margin-bottom: 4px; color: var(--color-ink-3); }
+.term-typed b { font-weight: 500; color: inherit; }
+.term-typed b:last-child { color: var(--color-ink); }
+.term-out .strong { font-weight: 500; color: var(--color-ink); }
+.term-out .dim { color: var(--color-ink-3); }
+.term-out .found { color: var(--color-accent-ink); background: var(--color-accent); }
+.term-out .art { font-family: ui-monospace, 'SF Mono', Menlo, 'DejaVu Sans Mono', Consolas, monospace; line-height: 1; color: var(--color-accent); }
+.is-wrong { color: var(--term-red); }
+.term-out button, .term-out a {
+  display: inline; padding: 0; font: inherit; text-align: left; color: var(--color-ink); background: none; border: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--color-line); text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.term-out button.strong { font-weight: 500; }
+@media (hover: hover) { .term-out button:hover, .term-out a:hover { text-decoration-color: currentColor; } }
+
+.term-line.is-waiting { opacity: 0; }
+.term-line { flex: none; display: flex; align-items: baseline; gap: 1ch; }
+.term-line label { flex: none; color: var(--color-ink-3); }
+.term-line label b { font-weight: 500; color: var(--color-accent); }
+.term-line input { flex: 1; min-width: 0; padding: 0; font: inherit; color: var(--color-ink); caret-color: var(--color-accent); background: none; border: 0; outline: none; }
+
+@media (max-width: 760px) {
+  .term { height: 100dvh; border-top: 0; }
+  .term-top { height: var(--bar); }
+  .term-body { font-size: 13px; padding-top: 14px; }
+  .term-line input { font-size: 16px; }                                   /* or iOS zooms in on it */
+  .term-who { display: none; }
+  .term-out button, .term-out a { padding-block: 5px; }
+}

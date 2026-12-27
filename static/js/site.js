@@ -9,12 +9,12 @@ var HOME = !!document.querySelector('[data-home]');
 var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
 /* ── Files that wait until they are needed ── */
-var V = { css: 1, js: 1 }, got = {};
+var V = 30, got = {};                                                     // raise it when any of these files change
 function fetchOne(path) {
   if (!got[path] && document.querySelector('script[src*="' + path + '"], link[href*="' + path + '"]')) got[path] = Promise.resolve();   // the page has it already
   return got[path] || (got[path] = new Promise(function (done, fail) {
     var css = /\.css$/.test(path), e = document.createElement(css ? 'link' : 'script');
-    if (css) { e.rel = 'stylesheet'; e.href = ROOT + path + '?v=' + V.css; } else { e.async = false; e.src = ROOT + path + '?v=' + V.js; }
+    if (css) { e.rel = 'stylesheet'; e.href = ROOT + path + '?v=' + V; } else { e.async = false; e.src = ROOT + path + '?v=' + V; }
     e.onload = done; e.onerror = function () { delete got[path]; e.remove(); fail(new Error(path)); };
     document.head.appendChild(e);
   }));
@@ -22,10 +22,12 @@ function fetchOne(path) {
 function load(paths) { return Promise.all(paths.map(function (p) { return fetchOne(p); })); }
 
 var PARTS = {
-  search: { files: ['static/css/cmd-palette.css', 'static/js/cmd-palette.js'], open: 'openCommandPalette' },
-  terminal: { files: ['static/css/terminal.css', 'static/css/term-apps.css', 'static/js/term-screen.js', 'static/js/snake.js', 'static/js/htop.js', 'static/js/db.js', 'static/js/terminal.js'], open: 'openPortfolioTerm' },
+  search: { files: ['static/css/search.css', 'static/js/search.js'], open: 'openSearch' },
+  terminal: { files: ['static/css/terminal.css', 'static/css/term-apps.css', 'static/js/term-screen.js', 'static/js/snake.js', 'static/js/htop.js', 'static/js/db.js', 'static/js/term-commands.js', 'static/js/terminal.js'], open: 'openPortfolioTerm' },
   resume: { files: ['static/css/resume.css', 'static/js/pdf-core.js', 'static/js/hollow-purple-fx.js', 'static/js/resume-intro.js'], open: 'openResume' },
-  pdf: { files: ['static/css/resume.css', 'static/js/pdf-core.js', 'static/js/pdf-viewer.js'], open: 'openPdf' }
+  pdf: { files: ['static/css/resume.css', 'static/js/pdf-core.js', 'static/js/pdf-viewer.js'], open: 'openPdf' },
+  pokemon: { files: ['static/css/pokemon-battle.css'].concat(['data', 'engine', 'audio', 'scene', 'fx', 'menu'].map(function (n) { return 'static/js/pb/' + n + '.js'; }), 'static/js/pokemon-battle.js'), open: 'startPokemonBattle' },
+  nullion: { files: ['static/js/nullion.js'], open: 'startNullion' }
 };
 function part(name) { return load(PARTS[name].files).then(function () { return window[PARTS[name].open]; }); }
 function open(name) {
@@ -129,10 +131,18 @@ document.addEventListener('pointerover', function (e) { var a = openers(e); if (
 document.addEventListener('keydown', function (e) {
   if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
   var k = e.key.toLowerCase();
-  if (k === 'k' && !e.shiftKey && !window.openCommandPalette) { e.preventDefault(); open('search'); }
+  if (k === 'k' && !e.shiftKey && !window.openSearch) { e.preventDefault(); open('search'); }
   if (k === 'l' && e.shiftKey && !window.openPortfolioTerm) { e.preventDefault(); open('terminal'); }
 });
 
 Site.root = ROOT; Site.home = HOME; Site.calm = calm; Site.load = load; Site.open = open; Site.toggleTheme = toggleTheme; Site.theme = theme;
 Site.projectUrl = projectUrl; Site.chapterUrl = chapterUrl;
+Site.skillId = function (name) { return 'skill-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'); };
+
+/* zaidahmad.dev/?nullion goes straight to the game (it was called Segfault first). A refresh doesn't bring it back. */
+var asked = new URLSearchParams(location.search);
+if (asked.has('nullion') || asked.has('segfault')) {
+  asked.delete('nullion'); asked.delete('segfault');
+  history.replaceState(history.state, '', location.pathname + (String(asked) ? '?' + asked : '') + location.hash); open('nullion');
+}
 }());

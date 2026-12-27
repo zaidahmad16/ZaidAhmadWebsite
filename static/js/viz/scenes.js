@@ -458,11 +458,11 @@ function prepare(name) {
 /* ── Pointing at a square says what it is ── */
 function point(i) {
   if (i < 0) { tip.hidden = ring.hidden = true; return; }
-  var t = R.tell(i), z = Math.max(9, F.s[i] + 6); tip.textContent = ''; add(tip, 'b').textContent = t[0]; add(tip, 'span').textContent = t[1]; tip.hidden = ring.hidden = false;
+  var t = R.tell(i), z = Math.max(9, F.s[i] + 6); tip.textContent = ''; add(tip, 'b').textContent = t[0]; add(tip, 'span').textContent = t[1]; tip.style.visibility = 'hidden'; tip.hidden = ring.hidden = false;
   ring.style.cssText = 'width:' + z + 'px;height:' + z + 'px;transform:translate(' + (F.x[i] - z / 2) + 'px,' + (F.y[i] - z / 2) + 'px)';
   var w = tip.offsetWidth, h = tip.offsetHeight, x = Math.max(12, Math.min(W - w - 12, F.x[i] - w / 2)), y = F.y[i] - h - 14;
   if (y < (o.top || 0) + 6 && !o.loose) y = F.y[i] + 16;
-  tip.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+  tip.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; tip.style.visibility = '';     // measured first, shown once it's in place
 }
 function where(e) { var r = host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
 host.addEventListener('pointermove', function (e) {
@@ -503,6 +503,15 @@ var stage = {
   redraw: function () { cams = {}; if (now) show(now, true); },
   cutoff: function (step) { if (step === undefined) return cut; setCut(Math.max(1, Math.min(STEPS - 1, step))); },
   trace: function (k) { if (k === undefined) return course; if (k >= 0 && k !== course) { course = k; if (now === 'trace') show('trace'); } },
+  /* every square falls off the page, and then they come back */
+  drop: function () {
+    if (!now || calm.matches) return;
+    var was = now; col = readColours(); labels.textContent = ''; tip.hidden = ring.hidden = grip.hidden = over.canvas.hidden = true; F.onframe = F.busy = null; under.clearRect(0, 0, W, H);
+    for (var i = 0; i < N; i++) { F.x1[i] = F.x[i]; F.y1[i] = H + 20 + noise(i) * 200; F.s1[i] = F.s[i]; for (var k = i * 4; k < i * 4 + 4; k++) F.c1[k] = F.c[k]; }
+    F.fall.fill(1); F.go(1100, function (i) { return noise(i + 0.3) * 600; });
+    setTimeout(function () { if (now === was) { now = null; show(was); } }, 2400);
+  },
+  showing: function () { var r = host.getBoundingClientRect(); return !!now && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7; },
   light: function (ids) { lit = ids && ids.filter(function (i) { return i >= 0 && i < N; }); if (now === 'pick') show('pick'); },
   on: function (name, f) { (heard[name] = heard[name] || []).push(f); return stage; }
 };

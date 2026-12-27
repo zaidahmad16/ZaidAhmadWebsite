@@ -1,540 +1,205 @@
+/* terminal.js — the terminal's window, prompt and printing. What the commands do is in term-commands.js. It slides up
+   from the bottom of any page, keeps what it printed until the page is closed, and lends its screen to Snake and htop.
+   Opened with openPortfolioTerm(), from the bar, search or Ctrl+Shift+L. */
 (function () {
-  'use strict';
+'use strict';
 
-  var overlay      = document.getElementById('term-overlay');
-  var termWindow   = document.getElementById('term-window');
-  var termOutput   = document.getElementById('term-output');
-  var termCanvas   = document.getElementById('term-canvas');
-  var termInputRow = document.getElementById('term-input-row');
-  var termInput    = document.getElementById('term-input');
+var root = document.documentElement, COMMANDS = TermCommands.all, MOST = 240, LONGEST = 1500;    // lines from one command, and letters in one line
+var win, body, out, line, who, input, path;
+var past = recall(), step = -1, draft = '', busy = null, sub = null, skip = null, closing = 0;
 
-  if (!overlay) return;
+function make(parent, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+function recall() { try { return JSON.parse(sessionStorage.getItem('typed')) || []; } catch (e) { return []; } }
+function remember(text) {
+  if (past[past.length - 1] !== text) past.push(text);
+  past = past.slice(-100); step = -1;
+  try { sessionStorage.setItem('typed', JSON.stringify(past)); } catch (e) { /* only for this page then */ }
+}
 
-  // ── State ─────────────────────────────────────────────────────
-  var cmdHistory   = [];
-  var histIdx      = -1;
-  var snakeRunning = false;
+/* ── The window ── */
+function build() {
+  win = make(document.body, 'dialog', 'term'); win.setAttribute('aria-label', 'Terminal');
+  var top = make(win, 'div', 'term-top'), shut; path = make(top, 'p', '', 'Terminal');
+  shut = make(top, 'button', 'quiet', 'Close'); shut.type = 'button'; shut.addEventListener('click', close);
+  body = make(win, 'div', 'term-body'); body.id = 'term-body';
+  out = make(body, 'div', 'term-out'); out.setAttribute('role', 'log'); out.setAttribute('aria-label', 'What the terminal printed');
+  line = make(body, 'form', 'term-line'); who = make(line, 'label'); who.htmlFor = 'term-input';
+  input = make(line, 'input'); input.id = 'term-input'; input.type = 'text'; input.autocomplete = 'off'; input.spellcheck = false; input.enterKeyHint = 'go';
+  input.setAttribute('autocapitalize', 'none'); input.setAttribute('autocorrect', 'off'); input.setAttribute('aria-label', 'Command');
+  prompt();
 
-  // ── Open / Close ──────────────────────────────────────────────
-  // The window grows out of the hero terminal and shrinks back into it (FLIP: measure both boxes,
-  // start the window at the hero's box with a transform, then animate the transform away).
-  var termBody = document.getElementById('term-body');
-  var closeBtn = overlay.querySelector('.term-close');
-  var reduced  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var OPEN_MS = 480, CLOSE_MS = 380;
-  var closing = false, closeTimer = null;
-
-  // the hero terminal's box, only while it's on screen (About page showing)
-  function heroBox() {
-    var hero = document.querySelector('.hero-term');
-    var about = document.getElementById('about');
-    if (!hero || (about && !about.classList.contains('page--active'))) return null;
-    var r = hero.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 ? { el: hero, r: r } : null;
-  }
-  // the transform that puts the window exactly over a box
-  function onto(r) {
-    var t = termWindow.getBoundingClientRect();
-    return 'translate(' + (r.left - t.left) + 'px,' + (r.top - t.top) + 'px) scale(' + (r.width / t.width) + ',' + (r.height / t.height) + ')';
-  }
-  function resetStyles() {
-    termWindow.style.transition = termWindow.style.transform = termWindow.style.opacity = '';
-    termBody.style.transition = termBody.style.opacity = '';
-  }
-
-  function openTerm() {
-    if (overlay.classList.contains('open') && !closing) return;
-    if (closing) { clearTimeout(closeTimer); closing = false; }
-    overlay.classList.add('open');
-    if (termOutput.children.length === 0) continueFromHero();
-    resetStyles();
-    var hero = reduced ? null : heroBox();
-    termWindow.style.transition = 'none';
-    termWindow.style.transform = hero ? onto(hero.r) : 'scale(0.97)';
-    termWindow.style.opacity = hero ? '1' : '0';
-    termBody.style.opacity = hero ? '0' : '1';
-    if (hero) hero.el.style.visibility = 'hidden';               // one terminal on screen, not two
-    void termWindow.offsetWidth;                                  // apply the start state before animating
-    overlay.classList.add('shown');
-    var ms = reduced ? 160 : OPEN_MS;
-    termWindow.style.transition = 'transform ' + ms + 'ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease-out';
-    termBody.style.transition = 'opacity 220ms ease-out ' + (hero ? ms * 0.45 : 0) + 'ms';
-    termWindow.style.transform = 'none';
-    termWindow.style.opacity = '1';
-    termBody.style.opacity = '1';
-    termInput.focus({ preventScroll: true });
-  }
-
-  function closeTerm() {
-    if (!overlay.classList.contains('open') || closing) return;
-    stopSnake();
-    closing = true;
-    var hero = reduced ? null : heroBox();
-    termWindow.style.transition = 'none';
-    termWindow.style.transform = 'none';
-    var to = hero ? onto(hero.r) : 'scale(0.97)';
-    void termWindow.offsetWidth;
-    var ms = reduced ? 140 : CLOSE_MS;
-    overlay.classList.remove('shown');
-    termBody.style.transition = 'opacity 120ms ease-out';
-    termBody.style.opacity = '0';
-    termWindow.style.transition = 'transform ' + ms + 'ms cubic-bezier(0.65, 0, 0.35, 1), opacity ' + (hero ? 0 : 160) + 'ms ease-out';
-    termWindow.style.transform = to;
-    if (!hero) termWindow.style.opacity = '0';
-    closeTimer = setTimeout(function () {
-      overlay.classList.remove('open');
-      resetStyles();
-      var h = document.querySelector('.hero-term');
-      if (h) h.style.visibility = '';
-      closing = false;
-    }, ms);
-  }
-
-  if (closeBtn) closeBtn.addEventListener('click', closeTerm);
-
-  // ── Output helpers ────────────────────────────────────────────
-  function line(text, cls) {
-    var d = document.createElement('div');
-    d.className = cls || 'tl';
-    d.textContent = text || ' ';
-    termOutput.appendChild(d);
-    termOutput.scrollTop = termOutput.scrollHeight;
-  }
-
-  // The first time it opens, carry over what the hero terminal already shows, so it reads as the same
-  // terminal getting bigger rather than a different one
-  function continueFromHero() {
-    var hero = document.getElementById('ht-output');
-    if (!hero || !hero.children.length) { printWelcome(); return; }
-    Array.prototype.forEach.call(hero.children, function (n) { termOutput.appendChild(n.cloneNode(true)); });
-    line('full terminal: type "help" for more commands', 'tl-dim');
-    termOutput.scrollTop = termOutput.scrollHeight;
-  }
-
-  function printWelcome() {
-    line('Linux Mint 22.1 Xia', 'tl-dim');
-    line('');
-    line("Welcome to Zaid's portfolio terminal.", 'tl');
-    line('Type "help" for available commands.', 'tl-dim');
-    line('');
-  }
-
-  // ── Commands ──────────────────────────────────────────────────
-  function run(raw) {
-    raw = raw.trim();
-    if (!raw) return;
-
-    cmdHistory.unshift(raw);
-    histIdx = -1;
-
-    line('zaid@portfolio:~$ ' + raw, 'tl-cmd');
-
-    var parts = raw.split(/\s+/);
-    var cmd   = parts[0].toLowerCase();
-    var args  = parts.slice(1);
-
-    switch (cmd) {
-      case 'help':
-        line('');
-        line('  ls                            list directory',          'tl');
-        line('  pwd                           print working directory', 'tl');
-        line('  whoami                        current user',            'tl');
-        line('  uname -a                      system info',             'tl');
-        line('  date                          current date/time',       'tl');
-        line('  cat <file>                    print file contents',     'tl');
-        line('  git log                       recent commits',          'tl');
-        line('  git status                    working tree status',     'tl');
-        line('  fastfetch                     system info (ascii art)', 'tl');
-        line('  echo <text>                   print text',              'tl');
-        line('  clear                         clear terminal',          'tl');
-        line('  exit                          close terminal',          'tl');
-        line('  htop                          what\'s running right now', 'tl');
-        line('  sudo apt install snake        unlock a mini-game',      'tl');
-        line('  sudo apt install pokemon      start a Pokémon battle',  'tl');
-        line('  sudo apt install nullion      trivia game', 'tl');
-        line('');
-        break;
-
-      case 'ls':
-        line('Desktop  Documents  Downloads  portfolio  .bashrc  .ssh  .zshrc', 'tl');
-        break;
-
-      case 'pwd':
-        line('/home/zaid/portfolio', 'tl');
-        break;
-
-      case 'whoami':
-        line('zaid', 'tl');
-        break;
-
-      case 'uname':
-        line('Linux portfolio 6.8.0-51-generic #52-Ubuntu SMP PREEMPT_DYNAMIC x86_64 GNU/Linux', 'tl');
-        break;
-
-      case 'date':
-        line(new Date().toString(), 'tl');
-        break;
-
-      case 'echo':
-        line(args.join(' '), 'tl');
-        break;
-
-      case 'clear':
-        termOutput.innerHTML = '';
-        break;
-
-      case 'exit':
-      case 'quit':
-        closeTerm();
-        break;
-
-      case 'cat':
-        var f = args[0];
-        if (f === '.bashrc' || f === '~/.bashrc') {
-          line('# ~/.bashrc',                                          'tl-dim');
-          line('export PS1="\\u@\\h:\\w\\$ "',                        'tl');
-          line('alias ll="ls -alF"',                                   'tl');
-          line('alias gs="git status"',                                'tl');
-          line('alias py="python3"',                                   'tl');
-        } else if (f === '.zshrc' || f === '~/.zshrc') {
-          line('# ~/.zshrc',                                           'tl-dim');
-          line('export ZSH="$HOME/.oh-my-zsh"',                       'tl');
-          line('ZSH_THEME="robbyrussell"',                             'tl');
-          line('plugins=(git z sudo)',                                  'tl');
-        } else if (!f) {
-          line('cat: missing operand',                                  'tl-err');
-        } else {
-          line('cat: ' + f + ': No such file or directory',            'tl-err');
-        }
-        break;
-
-      case 'git':
-        if (args[0] === 'log') {
-          line('commit a1b2c3d4 (HEAD -> main, origin/main)',          'tl-acc');
-          line('Author: Zaid Ahmad <zaidahmad8060@gmail.com>',         'tl');
-          line('Date:   ' + new Date().toDateString(),                 'tl-dim');
-          line('');
-          line('    built terminal easter egg — patience rewarded',    'tl');
-          line('');
-          line('commit f8e7d6c5',                                       'tl-acc');
-          line('Author: Zaid Ahmad <zaidahmad8060@gmail.com>',         'tl');
-          line('Date:   Tue Apr 15 2025',                              'tl-dim');
-          line('');
-          line('    added project subpages',                           'tl');
-        } else if (args[0] === 'status') {
-          line("On branch main",                                        'tl');
-          line("Your branch is up to date with 'origin/main'.",        'tl-dim');
-          line('');
-          line('nothing to commit, working tree clean',                'tl-dim');
-        } else {
-          line("git: '" + (args[0] || '') + "' is not a git command. See 'git --help'", 'tl-err');
-        }
-        break;
-
-      case 'ssh':
-        line('ssh: connect to host ' + (args[0] || 'localhost') + ' port 22: Connection refused', 'tl-err');
-        break;
-
-      case 'python3':
-      case 'python':
-        line('Python 3.11.6 (main, Oct  2 2023, 13:45:01) on linux',  'tl-dim');
-        line('Type "help", "copyright" or "quit()" for more info.',   'tl-dim');
-        line('>>> ',                                                    'tl');
-        break;
-
-      case 'node':
-        line('Welcome to Node.js v20.11.0.',                           'tl-dim');
-        line('Type ".help" for more information.',                     'tl-dim');
-        line('> ',                                                      'tl');
-        break;
-
-      case 'fastfetch':
-        printFastfetch();
-        break;
-
-      case 'htop':
-      case 'top':
-        startHtop();
-        break;
-
-      case 'snake':
-        line("Command 'snake' not found \u2014 installing it with: sudo apt install snake", 'tl-dim');
-        installSnake();
-        break;
-
-      case 'nullion':
-      case 'segfault':   // the game's first name
-        line("Command 'nullion' not found \u2014 installing it with: sudo apt install nullion", 'tl-dim');
-        installNullion();
-        break;
-
-      case 'apt':
-        line('E: Could not open lock file /var/lib/dpkg/lock-frontend (13: Permission denied)', 'tl-err');
-        line('E: Unable to lock the administration directory — are you root?', 'tl-err');
-        break;
-
-      case 'sudo':
-        if (args[0] === 'htop' || args[0] === 'top') {
-          startHtop();
-        } else if (args[0] === 'apt' && args[1] === 'install' && args[2] === 'snake') {
-          installSnake();
-        } else if (args[0] === 'apt' && args[1] === 'install' && args[2] === 'pokemon') {
-          installPokemon();
-        } else if (args[0] === 'apt' && args[1] === 'install' && (args[2] === 'nullion' || args[2] === 'segfault')) {
-          installNullion();
-        } else if (args[0] === 'apt' && args[1] === 'install') {
-          setTimeout(function () {
-            line('E: Unable to locate package ' + (args[2] || ''), 'tl-err');
-          }, 300);
-        } else if (args[0] === 'rm' && args[1] === '-rf') {
-          line('[sudo] password for zaid: ', 'tl');
-          setTimeout(function () {
-            line("rm: it is dangerous to operate recursively on '/'",         'tl-err');
-            line("rm: use --no-preserve-root to override this failsafe",      'tl-err');
-          }, 900);
-        } else {
-          line('[sudo] password for zaid: ', 'tl');
-          setTimeout(function () { line('Sorry, try again.', 'tl-err'); }, 900);
-        }
-        break;
-
-      default:
-        line('bash: ' + cmd + ': command not found', 'tl-err');
-        line('Try "help" to see available commands.', 'tl-dim');
+  line.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value; input.value = ''; run(t); });
+  input.addEventListener('keydown', onKey);
+  win.addEventListener('cancel', function (e) { e.preventDefault(); if (!playing()) close(); });
+  win.addEventListener('close', function () { root.classList.remove('locked'); });
+  win.addEventListener('pointerdown', function (e) { if (e.target === win && !playing() && e.clientY < win.getBoundingClientRect().top) close(); });
+  win.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-run]');
+    if (b && !busy) {                                                     // printed at one prompt, clicked at another
+      if (sub && !('sub' in b.dataset)) { sub = null; prompt(); }
+      run((!sub && 'sub' in b.dataset ? 'sql ' : '') + b.dataset.run);
     }
+    if (b) return;
+    if (playing() || e.target.closest('a, button, input') || !e.target.closest('.term-body') || String(getSelection())) return;
+    input.focus({ preventScroll: true });
+  });
+  document.addEventListener('keydown', function (e) {                     // anything skips the wait, Ctrl+C stops a query
+    if (!win.open) return;
+    if (skip) { e.preventDefault(); skip(); } else if (busy && !playing() && e.ctrlKey && e.key.toLowerCase() === 'c' && !String(getSelection())) { e.preventDefault(); busy.stop(); }
+  });
+  out.addEventListener('pointerdown', function () { if (skip) skip(); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+  print([['Everything here works on the real files and data behind this site.'], ''].concat([
+    ['ls projects', 'the eight projects'], ['sql', 'ask the 17,691 records a question'], ['git log', 'my latest commits'], ['htop', 'the projects as running processes'], ['help', 'everything else']
+  ].map(function (c) { return [{ t: c[0], run: c[0] }, { t: c[1], c: 'dim', col: 14 }]; })));
+}
+/* keep the prompt above an on-screen keyboard */
+function fit() {
+  if (!win.open) return;
+  var v = window.visualViewport, covered = v && v.scale === 1 && root.clientHeight - v.height > 120;
+  win.style.height = covered ? v.height + 'px' : ''; win.style.top = covered ? v.offsetTop + 'px' : ''; if (covered) body.scrollTop = body.scrollHeight;
+}
+function open() {
+  if (!win) build();
+  if (closing) { clearTimeout(closing); closing = 0; win.classList.remove('is-closing'); }
+  if (!win.open) { win.showModal(); root.classList.add('locked'); }
+  if (!matchMedia('(pointer: coarse)').matches) input.focus({ preventScroll: true });     // no keyboard over a phone until it's wanted
+}
+function close(then) {
+  if (!win || !win.open || closing) { if (typeof then === 'function') then(); return; }
+  if (playing()) busy.stop();
+  win.classList.add('is-closing');
+  closing = setTimeout(function () { closing = 0; win.classList.remove('is-closing'); win.close(); win.style.height = win.style.top = ''; if (typeof then === 'function') then(); }, Site.calm.matches ? 0 : 190);
+}
+
+/* ── Printing ── */
+function part(parent, p) {
+  if (typeof p === 'string') { parent.append(p); return; }
+  if (p.col && p.col > 16 && win.clientWidth < 640) { make(parent, 'span', 'dim under', p.t); return; }
+  if (p.col) { parent.append(' '.repeat(Math.max(2, p.col - parent.textContent.length))); parent.className = 'hangs'; parent.style.setProperty('--col', p.col + 'ch'); }
+  if (p.href) { var a = make(parent, 'a', p.c, p.t); a.href = p.href; if (!/^mailto:/.test(p.href) && p.href.indexOf(Site.root) !== 0) { a.target = '_blank'; a.rel = 'noopener'; } }
+  else if (p.run) { var b = make(parent, 'button', p.c, p.t); b.type = 'button'; b.dataset.run = p.run; if (sub) b.dataset.sub = ''; }
+  else make(parent, 'span', p.c, p.t);
+}
+function print(lines, cls, block) {
+  if (!lines || !lines.length) return null;
+  block = block || make(null, 'div', 'term-block' + (lines.table ? ' is-table' : '') + (cls ? ' ' + cls : ''));
+  lines.slice(0, MOST).forEach(function (l) {
+    var d = make(block, 'div'); if (typeof l === 'string') l = l.length > LONGEST ? [l.slice(0, LONGEST), { t: ' and ' + (l.length - LONGEST).toLocaleString('en') + ' more characters', c: 'dim' }] : [l];
+    l.forEach(function (p) { part(d, p); }); if (!d.textContent) d.textContent = ' ';
+  });
+  if (lines.length > MOST) make(block, 'div', 'dim', 'and ' + (lines.length - MOST).toLocaleString('en') + ' more lines');
+  out.appendChild(block); return block;
+}
+function prompt() {
+  who.textContent = ''; if (sub) who.textContent = sub.prompt; else { make(who, 'span', 'term-who', 'zaid@portfolio:'); make(who, 'b', '', TermCommands.at()); who.append('$'); }
+}
+function echo(text) { var b = make(out, 'div', 'term-block term-typed'), d = make(b, 'div'); Array.prototype.forEach.call(who.childNodes, function (n) { d.append(n.cloneNode(true)); }); d.append(' '); make(d, 'b', '', text); return b; }
+/* a long answer is read from its first line, a short one leaves the prompt in view */
+function settle(from) {
+  if (body.scrollHeight - from.offsetTop > body.clientHeight) body.scrollTop = from.offsetTop - 12; else body.scrollTop = body.scrollHeight;
+}
+
+/* ── Running what was typed ── */
+function words(s) { var l = [], m, find = /"([^"]*)"|'([^']*)'|(\S+)/g; while ((m = find.exec(s))) l.push(m[1] !== undefined ? m[1] : m[2] !== undefined ? m[2] : m[3]); return l; }
+function pipes(s) {                                                       // a | in quotes and SQL's || are not pipes
+  var l = [''], quote = '', k, c;
+  for (k = 0; k < s.length; k++) {
+    c = s[k]; if (quote) { if (c === quote) quote = ''; } else if (c === '"' || c === "'") quote = c;
+    if (c === '|' && !quote && s[k + 1] !== '|' && s[k - 1] !== '|') l.push(''); else l[l.length - 1] += c;
   }
-
-
-
-  function printFastfetch() {
-    var artLines = [
-      '           -MMMMMMMMMMMMMMMM-          ',
-      '       .-MMMM  . : : : : : .  MMMM-.  ',
-      '    -:MMMM .:MMMMMMMMMMMMMM:. MMMM:-  ',
-      '  -MMMMMM-M- -MMMMMMMMMMMMMMMM-MMM-   ',
-      ' `MMM:MM`   :MMMM. . . .:- -MMMM:MMM:`',
-      ' :MMM:MMM`   :MM:`           :MMM:MMM:',
-      ' :MMM:MMM`  :MM.  -MM.   MM-  `MMM:MMM.',
-      ' MMM:MMM`   :MM.  -MM-   MM:  `MMM-MMM ',
-      ' MMM:MMM`   :MM.  -MM-  .MM:   MMM-MMM ',
-      ' MMM:MMM`   :MM.   MM-  .MM:  `MMM-MMM ',
-      ' MMM:MMM`   :MM. --MM:--MM:   `MMM-MMM ',
-      ' `MMM:MMM`  :MM.  -MMMMMMMMM. `MMM-MMM-',
-      '  :MMM:MMM.                :MM:MMM:    ',
-      '   `MMM.MMMM.         .:MMMMMMMM:     ',
-      '     `-MMMM.-MMMMMMMMMMMMMMM-.MMMM-`  ',
-      '       `.-MMMM  : : : : :  MMMM-.`   ',
-      '          `-MMMMMMMMMMMMMM-`          ',
-      '                : : : : :             ',
-    ];
-    var infoLines = [
-      { text: '',                               cls: 'tl' },
-      { text: '',                               cls: 'tl' },
-      { text: '',                               cls: 'tl' },
-      { text: 'zaid@portfolio',                 cls: 'tl-acc' },
-      { text: '--------------',                 cls: 'tl-dim' },
-      { text: 'OS: Linux Mint 22.1 Xia x86_64', cls: 'tl' },
-      { text: 'Kernel: 6.8.0-51-generic',       cls: 'tl' },
-      { text: 'Uptime: always on',               cls: 'tl' },
-      { text: 'Shell: bash 5.2.15',              cls: 'tl' },
-      { text: 'DE: Cinnamon 6.4',                cls: 'tl' },
-      { text: 'Terminal: kitty',                 cls: 'tl' },
-      { text: 'Languages: C · Python · TS',     cls: 'tl' },
-      { text: 'Focus: Backend · Databases',     cls: 'tl' },
-      { text: '',                               cls: 'tl' },
-      { text: '',                               cls: 'tl' },
-      { text: '',                               cls: 'tl' },
-      { text: '',                               cls: 'tl' },
-      { text: '',                               cls: 'tl' },
-    ];
-    var colW = Math.max.apply(null, artLines.map(function(s){ return s.length; }));
-    var rows = artLines.map(function(art, i) {
-      var inf = infoLines[i] || { text: '', cls: 'tl' };
-      return { art: art.padEnd(colW), info: inf.text, cls: inf.cls };
+  return l;
+}
+function apart(a, b) {                                                    // how many letters are different, swapped ones count once
+  var row = [], i, j, was, up; if (a !== b && a.split('').sort().join() === b.split('').sort().join()) return 1; for (j = 0; j <= b.length; j++) row[j] = j;
+  for (i = 1; i <= a.length; i++) { was = row[0]; row[0] = i; for (j = 1; j <= b.length; j++) { up = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, was + (a[i - 1] === b[j - 1] ? 0 : 1)); was = up; } }
+  return row[b.length];
+}
+function unknown(text, name) {
+  var near = TermCommands.names().map(function (n) { return [apart(name, n), n]; }).sort(function (a, b) { return a[0] - b[0]; })[0], guess = near[0] <= (name.length > 4 ? 2 : 1) ? near[1] : null;
+  if (TermCommands.knows(text)) guess = 'open ' + text;
+  return [['There\u2019s no command called ' + name + '. '].concat(guess ? ['Did you mean ', { t: guess, run: guess }, '?'] : ['Try ', { t: 'help', run: 'help' }, '.'])];
+}
+var term = {
+  print: print, close: close, leave: close, run: run, history: function () { return past.slice(); }, clear: function () { out.textContent = ''; },
+  /* its own prompt until `answer` gives null */
+  ask: function (text, answer, more) { sub = { prompt: text, answer: answer, more: more }; },
+  /* one line at a time, unless a key says get on with it */
+  slowly: function (lines, wait) {
+    return new Promise(function (done) {
+      var k = 0, timer = 0, block;
+      function one() { block = print([lines[k++]], '', block); }
+      function next() { if (k < lines.length) { one(); body.scrollTop = body.scrollHeight; timer = setTimeout(next, wait); } else finish(); }
+      function finish() { clearTimeout(timer); skip = null; while (k < lines.length) one(); body.scrollTop = body.scrollHeight; done(); }
+      skip = finish; if (Site.calm.matches) finish(); else next();
     });
-    rows.forEach(function (r) {
-      var d  = document.createElement('div');
-      d.className = 'tl';
-      var s1 = document.createElement('span');
-      s1.className   = 'tl-mint';
-      s1.textContent = r.art;
-      var s2 = document.createElement('span');
-      s2.className   = r.cls;
-      s2.textContent = '  ' + r.info;
-      d.appendChild(s1);
-      d.appendChild(s2);
-      termOutput.appendChild(d);
+  },
+  /* give the screen to a program. start(body, done), then over(result, term). */
+  app: function (start, over) {
+    var app = { app: true, stop: function () { [window.TermSnake, window.TermHtop].forEach(function (a) { if (a && a.running()) a.stop(); }); end(); } };
+    function end(result) { if (busy !== app) return; busy = null; ready(); if (over && result) over(result, term); body.scrollTop = body.scrollHeight; }
+    busy = app; start(body, end);
+    var screen = body.querySelector('.ts-root'); if (screen) { screen.tabIndex = -1; screen.focus({ preventScroll: true }); }
+  }
+};
+function playing() { return !!(busy && busy.app); }
+function ready() { line.classList.remove('is-waiting'); prompt(); if (win.open && !closing && !matchMedia('(pointer: coarse)').matches) input.focus({ preventScroll: true }); }
+
+function run(text) {
+  text = text.trim();
+  if (busy) return;
+  var from = echo(text); if (!text) { settle(from); return; }
+  remember(text);
+  var job = { stop: function () { if (busy === job) { busy = null; print([[{ t: 'Stopped.', c: 'dim' }]]); ready(); } } }, first = words(text)[0].toLowerCase(), work;
+  busy = job; line.classList.add('is-waiting');
+  if (sub) work = Promise.resolve().then(function () { var a = sub.answer(text); if (a === null) sub = null; return a; });
+  else if (/^(select|with)$/.test(first)) work = Promise.resolve().then(function () { return COMMANDS.sql.run([], null, term, 'sql ' + text); });
+  else work = pipes(text).reduce(function (before, one) {                 // each command gets what the last one printed
+    return before.then(function (input) {
+      var w = words(one), name = (w[0] || '').toLowerCase(), c = COMMANDS.hasOwnProperty(name) && COMMANDS[name];
+      if (!name) return input;
+      if (!c) return unknown(text, name);
+      return Promise.resolve(c.run(w.slice(1), input, term, one)).then(function (lines) { if (lines && input && input.table) lines.table = true; return lines || []; });
     });
-    termOutput.scrollTop = termOutput.scrollHeight;
-  }
+  }, Promise.resolve());
+  work.then(function (lines) { if (busy === job) print(lines); }, function (e) { if (busy === job) print([e.message], 'is-wrong'); }).then(function () {
+    if (busy !== job) return;                                             // stopped, or a game has the screen now
+    busy = null; if (!out.contains(from)) from = out; ready(); settle(from);
+  });
+}
 
-  // ── Fake apt install ──────────────────────────────────────────
-  function fakeAptInstall(pkg, ver, kb, launchLine, onDone) {
-    termInputRow.style.display = 'none';
-    var size = kb.toLocaleString('en-US', { minimumFractionDigits: 1 });
-    var steps = [
-      [0,    'Reading package lists... Done',                                        'tl'],
-      [350,  'Building dependency tree... Done',                                     'tl'],
-      [600,  'Reading state information... Done',                                    'tl'],
-      [850,  'The following NEW packages will be installed:',                        'tl'],
-      [1000, '  ' + pkg,                                                             'tl-acc'],
-      [1250, '0 upgraded, 1 newly installed, 0 to remove and 212 not upgraded.',     'tl'],
-      [1480, 'Need to get ' + size + ' kB of archives.',                             'tl'],
-      [1620, 'After this operation, ' + Math.round(kb * 3).toLocaleString('en-US') + ' kB of additional disk space will be used.', 'tl'],
-      [1880, 'Get:1 http://packages.linuxmint.com xia/universe amd64 ' + pkg + ' ' + ver + ' [' + size + ' kB]', 'tl-dim'],
-      [2500, 'Fetched ' + size + ' kB in 0s (1,337 kB/s)',                           'tl-dim'],
-      [2700, 'Selecting previously unselected package ' + pkg + '.',                 'tl'],
-      [2900, '(Reading database ... 347,682 files currently installed.)',            'tl-dim'],
-      [3150, 'Preparing to unpack .../' + pkg + '_' + ver + '_amd64.deb ...',        'tl'],
-      [3500, 'Unpacking ' + pkg + ' (' + ver + ') ...',                              'tl'],
-      [3950, 'Setting up ' + pkg + ' (' + ver + ') ...',                             'tl'],
-      [4350, 'Processing triggers for man-db (2.10.2-1) ...',                        'tl-dim'],
-      [4700, ''],
-      [4800, launchLine,                                                             'tl-acc'],
-    ];
-    steps.forEach(function (s) {
-      setTimeout(function () { line(s[1], s[2]); }, s[0]);
-    });
-    setTimeout(onDone, 5300);
-  }
-
-  // Full-screen eggs close the terminal first and give the prompt back for next time
-  function launchOverlay(fnName) {
-    return function () {
-      termInputRow.style.display = '';
-      closeTerm();
-      if (typeof window[fnName] === 'function') window[fnName]();
-    };
-  }
-
-  function installSnake()    { fakeAptInstall('snake', '1.0.4', 42, 'Launching snake...', startSnake); }
-  function installPokemon()  { fakeAptInstall('pokemon', '1.0.0', 649, 'Launching Pok\u00e9mon battle...', launchOverlay('startPokemonBattle')); }
-  function installNullion() { fakeAptInstall('nullion', '1.0.0', 700, 'Reading memory ...', launchOverlay('startNullion')); }
-
-  // ── Snake (static/js/snake.js draws it inside this terminal) ──
-  function startSnake() {
-    if (!window.TermSnake) { termInputRow.style.display = ''; line('snake: failed to start', 'tl-err'); return; }
-    snakeRunning = true;
-    window.TermSnake.start({ body: termBody, onExit: function (r) {
-      snakeRunning = false;
-      termInputRow.style.display = '';
-      if (r.won) return snakeWin();
-      line('');
-      line('snake: score ' + r.score + ' \xb7 best ' + r.best + ' (level ' + r.level + ')', 'tl-dim');
-      line('type "sudo apt install snake" to play again', 'tl-dim');
-      if (overlay.classList.contains('open')) termInput.focus({ preventScroll: true });
-    } });
-  }
-
-  function stopSnake() {
-    if (window.TermSnake && window.TermSnake.running()) window.TermSnake.stop();
-    if (window.TermHtop && window.TermHtop.running()) window.TermHtop.stop();
-  }
-
-  // ── htop (static/js/htop.js) ──
-  function startHtop() {
-    if (!window.TermHtop) { line('bash: htop: command not found', 'tl-err'); return; }
-    snakeRunning = true;   // same flag: keeps Esc/backdrop from closing the terminal mid-app
-    termInputRow.style.display = 'none';
-    window.TermHtop.start({
-      body: termBody,
-      onExit: function () {
-        snakeRunning = false;
-        termInputRow.style.display = '';
-        if (overlay.classList.contains('open')) termInput.focus({ preventScroll: true });
-      },
-      navigate: function (href) {
-        closeTerm();
-        setTimeout(function () { window.location.href = href; }, 200);
-      },
-    });
-  }
-
-  // Spelling ZAIDAHMAD "installs" Zaid and opens the resume
-  function snakeWin() {
-    termInputRow.style.display = 'none';
-    window.open('static/docs/ZaidAhmadResume.pdf', '_blank');
-
-    var steps = [
-      [0,    ''],
-      [150,  'Reading package lists... Done',                         'tl'],
-      [450,  'Building dependency tree... Done',                      'tl'],
-      [700,  ''],
-      [800,  'Setting up zaid-ahmad (latest) ...',                    'tl'],
-      [1300, 'Processing triggers for career-db (2026.05) ...',        'tl'],
-      [1700, ''],
-      [1800, "✓ Package 'Zaid Ahmad' successfully installed.",    'tl-acc'],
-      [2050, '  Skills: Python \xb7 C \xb7 TypeScript \xb7 SQL \xb7 Linux', 'tl-dim'],
-      [2150, '  Previously: Business Analyst @ IRCC (summer 2026)',     'tl-dim'],
-      [2250, '  Status: actively seeking internships',                 'tl-dim'],
-      [2700, ''],
-      [2800, 'Resume opened in a new tab.',                            'tl'],
-      [2900, ''],
-    ];
-
-    steps.forEach(function(s){ setTimeout(function(){ line(s[1],s[2]); }, s[0]); });
-
-    setTimeout(function(){
-      var d=document.createElement('div'); d.className='tl-acc';
-      var a=document.createElement('a');
-      a.href='static/docs/ZaidAhmadResume.pdf'; a.target='_blank';
-      a.style.cssText='color:#58a6ff;text-decoration:underline;';
-      a.textContent='  → view resume';
-      d.appendChild(a); termOutput.appendChild(d);
-      termOutput.scrollTop=termOutput.scrollHeight;
-    }, 3000);
-
-    setTimeout(function(){
-      termInputRow.style.display=''; termInput.focus();
-    }, 3200);
-  }
-
-  window.openPortfolioTerm = openTerm;
-
-  // ── Global keyboard ───────────────────────────────────────────
-  document.addEventListener('keydown', function (e) {
-    if (e.ctrlKey && e.shiftKey && (e.key === 'l' || e.key === 'L')) {
-      e.preventDefault();
-      overlay.classList.contains('open') ? closeTerm() : openTerm();
-      return;
+/* ── Keys at the prompt ── */
+function finish(text, options) {                                          // Tab
+  var typed = /\S*$/.exec(text)[0], low = typed.toLowerCase(), list = options.filter(function (o) { return o.toLowerCase().indexOf(low) === 0; }), same;
+  if (!list.length) return text;
+  same = list.reduce(function (a, b) { var k = 0; while (k < a.length && k < b.length && a[k].toLowerCase() === b[k].toLowerCase()) k++; return a.slice(0, k); });
+  if (list.length > 1 && same.length <= typed.length) { echo(input.value); print([list.join('   ')], 'dim'); body.scrollTop = body.scrollHeight; }
+  return text.slice(0, text.length - typed.length) + (same.length >= typed.length ? same : typed) + (list.length === 1 && !/\/$/.test(same) ? ' ' : '');
+}
+function onKey(e) {
+  var at = input.selectionStart, before = input.value.slice(0, at), after = input.value.slice(at), k = e.key.toLowerCase(), w, c;
+  if (e.key === 'Tab' && !e.shiftKey && before.trim()) {
+    e.preventDefault();
+    if (sub) c = sub.more; else {
+      w = pipes(before).pop().replace(/^\s*(sudo\s+(?!apt))?/, '').split(/\s+/); c = w.length < 2 ? TermCommands.names().concat('sudo') : COMMANDS[w[0].toLowerCase()]; if (w.length > 1) c = c && c.more ? c.more(w.slice(1)) : [];
     }
-    if (e.key === 'Escape' && overlay.classList.contains('open') && !snakeRunning) {
-      closeTerm();
-    }
-  });
+    before = finish(before, c); input.value = before + after; input.setSelectionRange(before.length, before.length);
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    e.preventDefault(); if (!past.length) return;
+    if (step < 0) draft = input.value;
+    step = Math.max(-1, Math.min(past.length - 1, step + (e.key === 'ArrowUp' ? 1 : -1)));
+    input.value = step < 0 ? draft : past[past.length - 1 - step];
+  } else if (e.ctrlKey && !e.shiftKey && !e.altKey) {
+    if (k === 'l') { e.preventDefault(); term.clear(); }
+    else if (k === 'u') { e.preventDefault(); input.value = after; input.setSelectionRange(0, 0); }
+    else if (k === 'c' && at === input.selectionEnd && !String(getSelection())) { e.preventDefault(); echo(input.value + '^C'); input.value = ''; step = -1; body.scrollTop = body.scrollHeight; }
+    else if (k === 'd' && !input.value) { e.preventDefault(); if (sub) { sub = null; prompt(); } else close(); }
+  }
+}
+document.addEventListener('keydown', function (e) {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'l') { e.preventDefault(); if (win && win.open) close(); else open(); }
+});
 
-  // Click on backdrop closes (disabled during snake to avoid misclick)
-  overlay.addEventListener('click', function (e) {
-    if (e.target === overlay && !snakeRunning) closeTerm();
-  });
-
-  // Input events
-  termInput.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') {
-      var val = termInput.value;
-      termInput.value = '';
-      run(val);
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (histIdx < cmdHistory.length - 1) {
-        histIdx++;
-        termInput.value = cmdHistory[histIdx];
-      }
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (histIdx > 0) {
-        histIdx--;
-        termInput.value = cmdHistory[histIdx];
-      } else {
-        histIdx = -1;
-        termInput.value = '';
-      }
-    }
-  });
-
-  // Clicking anywhere in the terminal window refocuses input
-  termWindow.addEventListener('click', function (e) {
-    if (!snakeRunning && e.target !== termInput) termInput.focus();
-  });
-
+window.openPortfolioTerm = open;
+window.closePortfolioTerm = close;
 }());

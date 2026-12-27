@@ -29,9 +29,9 @@ function create(opts) {
       pre.appendChild(probe);
       var r = probe.getBoundingClientRect();
       pre.removeChild(probe);
-      var cw = r.width / 10 || 8, lh = parseFloat(getComputedStyle(pre).lineHeight) || r.height || 16;
+      var style = getComputedStyle(pre), cw = r.width / 10 || 8, lh = parseFloat(style.lineHeight) || r.height || 16;
       scr.cols = Math.max(24, Math.floor(pre.clientWidth / cw));
-      scr.rows = Math.max(12, Math.floor(pre.clientHeight / lh));
+      scr.rows = Math.max(12, Math.floor((pre.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)) / lh));
       return scr;
     },
 

@@ -5,23 +5,28 @@
 'use strict';
 
 var VERSION = '3.3.0';
-var HIDDEN = { 'linux-kernel-patch': 1 };   // projects that never show up here
 
-// Command lines for the projects that exist today; new ones get one built from their stack pills
+// What each project runs as. A project without a line here is just ./its-name.
 var COMMANDS = {
-  'ontario-drive-test-map': 'wrangler dev --site ontariodrivetestmap.fyi',
-  'rpi-packet-analyzer':    'pktan -i eth0 --live',
-  'carleton-course-map':    'node coursemap/build.js --watch',
-  'nintendo-ds':            'melonDS business-card.nds',
-  'c-simulation':           './ghost_hunt --hunters 4',
+  'ontario-drive-test-map':        'python3 rebuild_routes.py --centre walkley',
+  'loan-default-bayesian-network': 'python3 run_final.py',
+  'carleton-course-map':           'uvicorn coursemap.main:app --port 8000',
+  'rpi-packet-analyzer':           'pktan -i eth0 --live',
+  'home-media-server':             'jellyfin --service',
+  'esp32-tamagotchi':              'mpremote connect /dev/ttyUSB0 run main.py',
+  'nintendo-ds':                   'melonDS business-card.nds',
+  'c-simulation':                  './ghost_hunt --hunters 4',
 };
 var RETIRED = { 'rpi-packet-analyzer': 1 };  // shown as zombies
 
 var TERM_JOKES = {
-  'ontario-drive-test-map': 'wrangler: can\'t stop now, mid three-point turn',
-  'carleton-course-map':    'coursemap: prerequisite not met: SIGTERM requires COMP 2401',
-  'nintendo-ds':            'melonDS: the business card has no power button',
-  'c-simulation':           'ghost_hunt: you can\'t kill what\'s already dead',
+  'ontario-drive-test-map':        'rebuild_routes: can\'t stop now, mid three-point turn',
+  'loan-default-bayesian-network': 'run_final: 73% sure you didn\'t mean that',
+  'carleton-course-map':           'coursemap: prerequisite not met, SIGTERM requires COMP 2401',
+  'home-media-server':             'jellyfin: not in the middle of an episode',
+  'esp32-tamagotchi':              'main.py: the dragon is asleep, try again later',
+  'nintendo-ds':                   'melonDS: the business card has no power button',
+  'c-simulation':                  'ghost_hunt: you can\'t kill what\'s already dead',
 };
 
 var SIGNALS = [
@@ -66,25 +71,8 @@ function fmtUptime(sec) {
 }
 
 // ── The machine ──────────────────────────────────────────────────────────
-function readProjects() {
-  return Array.prototype.map.call(document.querySelectorAll('.proj-list .proj-row'), function (li) {
-    var a = li.querySelector('a'), href = a ? a.getAttribute('href') || '' : '';
-    var nameEl = li.querySelector('.proj-row-name');
-    var name = nameEl ? nameEl.textContent.trim() : '';
-    var dir = /^projects\//.test(href) ? href.replace(/^.*\//, '').replace(/\.html$/, '')
-                                       : name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    var pills = Array.prototype.map.call(li.querySelectorAll('.proj-row-pills span'), function (x) { return x.textContent.trim().toLowerCase(); });
-    return { dir: dir, name: name, href: href, pills: pills };
-  }).filter(function (p) { return p.dir && p.href && !HIDDEN[p.dir]; });
-}
-
-function commandFor(p) {
-  if (COMMANDS[p.dir]) return COMMANDS[p.dir];
-  var lang = p.pills[0] || '';
-  if (/python/.test(lang)) return 'python3 -m ' + p.dir.replace(/-/g, '_');
-  if (/node|javascript|typescript|react/.test(lang)) return 'node ' + p.dir + '/index.js';
-  return './' + p.dir;
-}
+function readProjects() { return Site.projects.map(function (p) { return { dir: p.id, name: p.name, href: Site.projectUrl(p) }; }); }
+function commandFor(p) { return COMMANDS[p.dir] || './' + p.dir; }
 
 function mk(pid, user, cmd, cpu, res, extra) {
   var r = rnd(hash(cmd + pid));

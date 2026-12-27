@@ -5,7 +5,7 @@
 
 var SC = function () { return PB.scene; };
 var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-var FX_DIR = 'static/images/pb/fx/';
+var FX_DIR = Site.root + 'static/images/pb/fx/';
 
 // ── Particles ────────────────────────────────────────────────────────────
 var parts = [], raf = null, ctx = null;

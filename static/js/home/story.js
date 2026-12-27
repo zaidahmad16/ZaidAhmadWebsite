@@ -64,6 +64,13 @@ Site.staged = Records.load().then(function (R) {
   stage.on('scene', function () { tour(Site.calm.matches ? 300 : 2300); });
   stage.on('resize', function () { if (!pointed) stage.point(-1); });
 
+  /* #comp-3105 goes to that course in the graph */
+  function address() {
+    var m = /^#([a-z]{4})-(\d{4})$/.exec(location.hash), k = m ? C.code.indexOf(m[1].toUpperCase() + ' ' + m[2]) : -1; if (k < 0) return;
+    document.querySelector('[data-step="trace"]').scrollIntoView({ block: 'center' }); stage.trace(k); check();
+  }
+  addEventListener('hashchange', address); address();
+
   Site.stage = stage;
   if (reading() === 'all') setTimeout(function () { if (!stage.scene()) check(); }, 350); else check();   // a moment to see them loose
   root.dataset.ready = '';

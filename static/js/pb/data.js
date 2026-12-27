@@ -111,7 +111,7 @@ root.PB.data = {
   PLAYER: 'You', RIVAL: 'N',
   N_LEVEL: 52, PLAYER_LEVEL: 50,
   N_IV: 30, // assumed: Gen 5 trainer IVs come from the trainer's AI level; N's is near max
-  TRAINER_SPRITE: 'static/images/pb/n.png',
+  TRAINER_SPRITE: Site.root + 'static/images/pb/n.png',
   BALL_SPRITE: SPRITES + 'items/poke-ball.png',
 };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,7 +1,7 @@
 /* nullion.js — opens Nullion, the daily CS trivia game, over the page. The game runs on its own Worker
    (source in ~/Documents/GitHub/Projects/Segfault) and is framed here full-screen. It was called Segfault first:
    the 'segfault:' message names are kept, and so is the address until nullion.zaidahmad.dev is live.
-   Started from the terminal (`sudo apt install nullion`); `?nullion` (or the old `?segfault`) opens it on load. */
+   Started from the terminal, from search, or by adding ?nullion to the address (site.js). */
 (function () {
 'use strict';
 
@@ -57,13 +57,4 @@ function startNullion() {
 
 window.startNullion = startNullion;
 window.Nullion = { open: startNullion, close: function () { if (open) open.close(); }, running: function () { return !!open; } };
-// ?nullion opens it once; drop the param so a refresh (or a later #anchor) doesn't reopen the game
-if (/[?&](nullion|segfault)\b/.test(location.search)) {
-  var params = new URLSearchParams(location.search);
-  params.delete('nullion');
-  params.delete('segfault');
-  var q = params.toString();
-  history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
-  window.addEventListener('load', startNullion);
-}
 })();

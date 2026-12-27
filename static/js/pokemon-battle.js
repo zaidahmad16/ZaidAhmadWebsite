@@ -271,10 +271,10 @@ function startBattle() {
   if (running || !window.PB || !PB.engine) return;
   var dark = document.documentElement.getAttribute('data-theme') === 'dark';
   var pKey = dark ? 'zekrom' : 'reshiram', oKey = dark ? 'reshiram' : 'zekrom';
-  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  var back = document.activeElement; if (back && back.blur) back.blur();
   var battle = PB.engine.createBattle(pKey, oKey);
   var refs = buildFrame();
-  running = Object.assign(refs, { battle: battle, token: {} });
+  running = Object.assign(refs, { battle: battle, token: {}, back: back });
   document.documentElement.classList.add('pb-battle-active');
   PB.scene.build(refs.top, battle);
   PB.menu.build(refs.bot, battle);
@@ -294,11 +294,9 @@ function closeBattle() {
   PB.scene.destroy();
   if (r.overlay) r.overlay.remove();
   document.documentElement.classList.remove('pb-battle-active');
+  if (r.back && r.back.focus) r.back.focus({ preventScroll: true });
 }
 
-function initPokemonBattle() {
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && running) closeBattle(); });
-}
-window.initPokemonBattle = initPokemonBattle;
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && running) closeBattle(); });
 window.startPokemonBattle = startBattle;
 })();

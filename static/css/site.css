@@ -43,6 +43,7 @@ a { color: inherit; }
 
 .skip { position: fixed; top: 12px; left: var(--gutter); z-index: 40; padding: 8px 14px; background: var(--color-ink); color: var(--color-paper); border-radius: 6px; }
 .skip:not(:focus) { transform: translateY(-80px); }
+.locked { overflow: hidden; scrollbar-gutter: stable; }                     /* while something covers the page */
 
 /* ── Buttons and quiet links ── */
 button { font: inherit; color: inherit; }
