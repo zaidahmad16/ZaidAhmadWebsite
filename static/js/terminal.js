@@ -6,13 +6,14 @@
 
 var COMMANDS = TermCommands.all, MOST = 240, LONGEST = 1500;    // lines from one command, and letters in one line
 var win, body, out, line, who, input, path;
-var past = recall(), step = -1, draft = '', busy = null, sub = null, skip = null, closing = 0;
+var past = recall(), asked = [], step = -1, draft = '', busy = null, sub = null, skip = null, closing = 0;
 
 function make(parent, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; }
 function recall() { try { return JSON.parse(sessionStorage.getItem('typed')) || []; } catch (e) { return []; } }
+function lines() { return sub ? asked : past; }                            // SQL has a history of its own
 function remember(text) {
-  if (past[past.length - 1] !== text) past.push(text);
-  past = past.slice(-100); step = -1;
+  var l = lines(); if (l[l.length - 1] !== text) l.push(text); if (l.length > 100) l.shift();
+  step = -1; if (sub) return;
   try { sessionStorage.setItem('typed', JSON.stringify(past)); } catch (e) { /* only for this page then */ }
 }
 
@@ -187,10 +188,10 @@ function onKey(e) {
     }
     before = finish(before, c); input.value = before + after; input.setSelectionRange(before.length, before.length);
   } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-    e.preventDefault(); if (!past.length) return;
+    var l = lines(); e.preventDefault(); if (!l.length) return;
     if (step < 0) draft = input.value;
-    step = Math.max(-1, Math.min(past.length - 1, step + (e.key === 'ArrowUp' ? 1 : -1)));
-    input.value = step < 0 ? draft : past[past.length - 1 - step];
+    step = Math.max(-1, Math.min(l.length - 1, step + (e.key === 'ArrowUp' ? 1 : -1)));
+    input.value = step < 0 ? draft : l[l.length - 1 - step];
   } else if (e.ctrlKey && !e.shiftKey && !e.altKey) {
     if (k === 'l') { e.preventDefault(); term.clear(); }
     else if (k === 'u') { e.preventDefault(); input.value = after; input.setSelectionRange(0, 0); }

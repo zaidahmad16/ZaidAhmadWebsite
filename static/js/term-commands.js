@@ -271,7 +271,9 @@ add('open', 'a project, a course, a skill or a part of the page', 'open <name>',
 }, function (args) {
   var p = args.length > 1 && project(args.slice(0, -1).join(' '));
   if (args.length > 1) return p ? [p.live && 'live', p.code && 'code'].filter(Boolean) : [];
-  return Site.projects.map(function (q) { return q.id; }).concat(Object.keys(PLACES).filter(function (n) { return n.indexOf(' ') < 0; }), 'resume', 'github', 'linkedin');
+  var names = Site.projects.map(function (q) { return q.id; }).concat(Object.keys(PLACES).filter(function (n) { return n.indexOf(' ') < 0; }), 'resume', 'github', 'linkedin');
+  if ((args[0] || '').length > 1) Site.skills.forEach(function (g) { g.list.forEach(function (s) { if (s[0].indexOf(' ') < 0) names.push(s[0].toLowerCase()); }); });
+  return names;
 });
 
 /* ── sql ── */
@@ -381,7 +383,7 @@ var GAMES = {
 };
 function snakeOver(r, term) {
   if (!r.won) return term.print([[dim('Score ' + r.score + ', best ' + r.best + ' on level ' + r.level + '.  '), { t: 'snake', run: 'snake' }, dim('  plays again')]]);
-  term.slowly(['Setting up zaid-ahmad (2027.05) ...', [{ t: 'zaid-ahmad is installed.', c: 'strong' }], 'Free from May 2027 for a data science internship.', [dim('Opening the resume.')]], 420).then(function () { term.leave(function () { Site.open('resume'); }); });
+  term.slowly(['Setting up zaid-ahmad (2027.05) ...', [{ t: 'zaid-ahmad is installed.', c: 'strong' }], 'Looking for a data science internship for summer 2027.', [dim('Opening the resume.')]], 420).then(function () { term.leave(function () { Site.open('resume'); }); });
 }
 /* apt, quicker than the real one. Any key skips the wait. */
 function install(name, term) {
