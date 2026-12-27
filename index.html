@@ -1,557 +1,251 @@
 <!DOCTYPE html>
-<html lang="en" class="is-paged">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zaid Ahmad · Data Engineer</title>
-  <meta name="description" content="Data &amp; database engineer with a focus on machine learning and security. OntarioDriveTestMap, Carleton Course Map, a Linux kernel patch and more.">
+  <title>Zaid Ahmad · Data Science</title>
+  <meta name="description" content="Computer science student at Carleton in the AI and machine learning stream. Road test routes read off dashcam video, a loan model written from scratch and a course graph that more than 4,500 students use, all drawn from the real data.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
-  <meta property="og:title" content="Zaid Ahmad · Data Engineer">
-  <meta property="og:description" content="Data &amp; database engineer with a focus on machine learning and security. OntarioDriveTestMap, Carleton Course Map, a Linux kernel patch and more.">
+  <meta property="og:title" content="Zaid Ahmad · Data Science">
+  <meta property="og:description" content="Computer science student at Carleton in the AI and machine learning stream. Road test routes read off dashcam video, a loan model written from scratch and a course graph that more than 4,500 students use, all drawn from the real data.">
   <meta property="og:url" content="https://zaidahmad.dev/">
   <meta property="og:image" content="https://zaidahmad.dev/static/images/og/index.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fcfcfc">
+  <link rel="canonical" href="https://zaidahmad.dev/">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="static/js/theme.js?v=1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens.css?v=4">
-  <link rel="stylesheet" href="static/css/styles.css?v=50">
-  <link rel="stylesheet" href="static/css/pokemon-battle.css?v=3">
-  <link rel="stylesheet" href="static/css/term-apps.css?v=1">
-  <link rel="stylesheet" href="static/css/cmd-palette.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css?v=5">
+  <link rel="stylesheet" href="static/css/site.css?v=1">
+  <link rel="stylesheet" href="static/css/home.css?v=1">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the page</a>
 
-  <!-- N5 Floating pill nav -->
-  <nav class="site-nav" aria-label="Site navigation">
-    <a href="#" class="sn-wordmark">ZA</a>
-    <div class="sn-sep" aria-hidden="true"></div>
-    <div class="sn-links">
-      <a href="#about"      class="sn-link" data-s="about">About</a>
-      <a href="#work"       class="sn-link" data-s="work">Projects</a>
-      <a href="#experience" class="sn-link" data-s="experience">Experience</a>
-      <a href="#contact"    class="sn-link" data-s="contact">Contact</a>
-    </div>
-    <div class="sn-sep" aria-hidden="true"></div>
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-      <svg class="att-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible">
-        <defs><mask id="att-mask"><rect x="0" y="0" width="24" height="24" fill="white"/><circle class="att-mc" cx="33" cy="0" r="9" fill="black"/></mask></defs>
-        <circle class="att-body" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#att-mask)"/>
-        <g class="att-rays">
-          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-          <line x1="5.64" y1="5.64" x2="4.22" y2="4.22"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          <line x1="5.64" y1="18.36" x2="4.22" y2="19.78"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-        </g>
-      </svg>
-    </button>
+<header class="bar">
+  <a class="me" href="#top">Zaid Ahmad</a>
+  <nav aria-label="Main">
+    <a class="bar-link" href="#road-tests" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="#experience">Experience</a>
+    <a class="bar-link" href="#contact">Contact</a>
+    <a class="bar-link" href="static/docs/ZaidAhmadResume.pdf">Resume</a>
   </nav>
-
-  <!-- ── Pages ─────────────────────────────────────────────── -->
-  <div class="pages-wrap">
-
-    <!-- About -->
-    <section id="about" class="page">
-      <div class="page-inner page-inner--hero">
-        <div class="id-text">
-          <h1 class="id-name cin-line">Zaid Ahmad</h1>
-          <p class="id-title cin-line">CS @ Carleton University &middot; 2029</p>
-          <p class="id-bio cin-line">Data &amp; database engineer with a focus on machine learning and security.</p>
-          <div class="id-ctas cin-group">
-            <a class="id-btn id-btn--primary" href="#contact" data-switch-page="contact">Get in touch →</a>
-            <a href="static/docs/ZaidAhmadResume.pdf" target="_blank" rel="noopener" class="id-btn id-btn--secondary">Resume ↗</a>
-          </div>
-          <div class="highlights cin-group" style="--ci:2" aria-label="Highlights" tabindex="0">
-            <div class="hl-bar"></div>
-            <div class="hl-track">
-              <p class="hl-slide hl-slide--active">4.5K+ students use CarletonCourseMap across every program at Carleton.</p>
-              <p class="hl-slide">Business Analyst at IRCC. Triaged IT change requests and wrote the docs that drove IT prioritization.</p>
-              <p class="hl-slide">Built a packet analyzer for a Raspberry Pi, with a C capture engine and an Isolation Forest that caught a slow port scan every fixed threshold missed.</p>
-              <p class="hl-slide">Rebuilt Ontario's road test routes from Reddit posts and OCR on dashcam video.</p>
-              <p class="hl-slide">Turned an old laptop into a home media server with only one port open to the internet.</p>
-              <p class="hl-slide">Government of Canada Reliability Status security clearance.</p>
-              <p class="hl-slide">Built a business card that boots on a Nintendo DS. Play a short game, get my contact info at the end.</p>
-              <p class="hl-slide">Leading logistics for cuHacking, Carleton's 500+ attendee hackathon.</p>
-              <p class="hl-slide">Made a virtual pet dragon that lives on a bare ESP32 and catches up on the time it spent unplugged.</p>
-            </div>
-            <span class="hl-counter"><span class="hl-n">01</span> / <span class="hl-total">09</span></span>
-          </div>
-
-          <p class="easter-hint cin-group" style="--ci:3" data-open-term title="Open terminal">$ ctrl+shift+l &nbsp;·&nbsp; ctrl+k</p>
-
-          <div class="id-social cin-group" style="--ci:4">
-            <a href="https://github.com/zaidahmad16" target="_blank" rel="noopener" class="id-social-link" aria-label="GitHub">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-              github.com/zaidahmad16
-            </a>
-            <a href="https://linkedin.com/in/zaid-ahmad-ba9b10224" target="_blank" rel="noopener" class="id-social-link" aria-label="LinkedIn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              LinkedIn
-            </a>
-            <a href="mailto:zaidahmad8060@gmail.com" class="id-social-link" aria-label="Email">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
-              zaidahmad8060@gmail.com
-            </a>
-          </div>
-        </div>
-
-        <!-- Hero terminal (right column) -->
-        <div class="hero-term" role="region" aria-label="Interactive terminal">
-          <div class="ht-titlebar" aria-hidden="true">
-            <span class="ht-title">~/portfolio</span>
-            <button class="ht-expand" data-open-term aria-label="Open full terminal">expand ↗</button>
-          </div>
-          <div class="ht-body">
-            <div id="ht-output" role="log" aria-live="polite"></div>
-            <div class="ht-input-row">
-              <span class="ht-prompt" aria-hidden="true">zaid@portfolio:~$&nbsp;</span>
-              <input id="ht-input" type="text" autocomplete="off" spellcheck="false"
-                     autocorrect="off" autocapitalize="none" aria-label="Terminal input">
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Work -->
-    <section id="work" class="page">
-      <div class="page-inner">
-        <p class="section-label">Selected work</p>
-
-        <div class="proj-filters" role="tablist" aria-label="Filter projects by discipline">
-          <button class="proj-filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-          <button class="proj-filter-btn" data-filter="ml-ai" aria-pressed="false">ML/AI</button>
-          <button class="proj-filter-btn" data-filter="data-science" aria-pressed="false">Data Science</button>
-          <button class="proj-filter-btn" data-filter="swe" aria-pressed="false">SWE</button>
-          <button class="proj-filter-btn" data-filter="systems" aria-pressed="false">Systems &amp; Embedded</button>
-          <button class="proj-filter-btn" data-filter="infra-security" aria-pressed="false">Infra &amp; Security</button>
-        </div>
-
-        <ul class="proj-list">
-
-          <li class="proj-row" data-cat="data-science">
-            <a href="projects/ontario-drive-test-map.html" class="proj-row-link">
-              <span class="proj-row-name">OntarioDriveTestMap</span>
-              <span class="proj-row-live" title="Live at ontariodrivetestmap.fyi">live</span>
-              <span class="proj-row-year">2026</span>
-            </a>
-            <div class="proj-stage">
-              <div class="model" data-model="route"><noscript><img class="proj-row-thumb-img" src="static/images/thumbs/ontario-drive-test-map.webp" alt="" loading="lazy" width="960" height="504"></noscript></div>
-              <p class="proj-row-hook">A map of Ontario's road test routes, rebuilt from Reddit posts and OCR on dashcam video, showing how confident it is about every segment.</p>
-              <div class="proj-row-pills">
-                <span>Python</span><span>PaddleOCR</span><span>OpenStreetMap</span><span>FastAPI</span><span>React</span>
-              </div>
-              <a href="projects/ontario-drive-test-map.html" class="proj-open" aria-label="Open OntarioDriveTestMap">Open project <span aria-hidden="true">&#8594;</span></a>
-            </div>
-          </li>
-
-          <li class="proj-row" data-cat="infra-security">
-            <a href="projects/home-media-server.html" class="proj-row-link">
-              <span class="proj-row-name">Home Media Server</span>
-              <span class="proj-row-year">2026</span>
-            </a>
-            <div class="proj-stage">
-              <div class="model" data-model="firewall"><noscript><img class="proj-row-thumb-img" src="static/images/thumbs/home-media-server.webp" alt="" loading="lazy" width="960" height="504"></noscript></div>
-              <p class="proj-row-hook">An old Dell laptop running 24/7 as a home media server. I built it with Docker, WireGuard and a layered firewall, so the internet can only see one encrypted door.</p>
-              <div class="proj-row-pills">
-                <span>Arch Linux</span><span>Docker</span><span>WireGuard</span><span>fail2ban</span><span>Jellyfin</span>
-              </div>
-              <a href="projects/home-media-server.html" class="proj-open" aria-label="Open Home Media Server">Open project <span aria-hidden="true">&#8594;</span></a>
-            </div>
-          </li>
-
-          <li class="proj-row" data-cat="ml-ai">
-            <a href="projects/loan-default-bayesian-network.html" class="proj-row-link">
-              <span class="proj-row-name">Explainable Bayesian Networks for Loan Default</span>
-              <span class="proj-row-year">2026</span>
-            </a>
-            <div class="proj-stage">
-              <div class="model" data-model="network"><noscript><img class="proj-row-thumb-img" src="static/images/thumbs/loan-default-bayesian-network.webp" alt="" loading="lazy" width="960" height="504"></noscript></div>
-              <p class="proj-row-hook">A COMP 3106 course project: a Bayesian network learned from scratch for loan default, testing whether a fixed variable ordering keeps accuracy while making the network's arrows easier to trust.</p>
-              <div class="proj-row-pills">
-                <span>Python</span><span>pandas</span><span>NumPy</span><span>scikit-learn</span><span>Bayesian Networks</span><span>Hill Climbing Search</span><span>Cross-Validation</span>
-              </div>
-              <a href="projects/loan-default-bayesian-network.html" class="proj-open" aria-label="Open Explainable Bayesian Networks for Loan Default">Open project <span aria-hidden="true">&#8594;</span></a>
-            </div>
-          </li>
-
-          <li class="proj-row" data-cat="ml-ai infra-security">
-            <a href="projects/rpi-packet-analyzer.html" class="proj-row-link">
-              <span class="proj-row-name">RPi Network Packet Analyzer</span>
-              <span class="proj-row-year">2026</span>
-            </a>
-            <div class="proj-stage">
-              <div class="model" data-model="packet"><noscript><img class="proj-row-thumb-img" src="static/images/thumbs/rpi-packet-analyzer.webp" alt="" loading="lazy" width="960" height="504"></noscript></div>
-              <p class="proj-row-hook">A packet analyzer for my Raspberry Pi 5: a C capture engine on raw sockets, and an Isolation Forest that caught a slow port scan every fixed threshold missed. Grafana keeps the history; AWS emails the alerts.</p>
-              <div class="proj-row-pills">
-                <span>C</span><span>Python</span><span>Raw Sockets</span><span>scikit-learn</span><span>Grafana</span><span>AWS</span>
-              </div>
-              <a href="projects/rpi-packet-analyzer.html" class="proj-open" aria-label="Open RPi Network Packet Analyzer">Open project <span aria-hidden="true">&#8594;</span></a>
-            </div>
-          </li>
-
-          <li class="proj-row" data-cat="systems">
-            <a href="projects/esp32-tamagotchi.html" class="proj-row-link">
-              <span class="proj-row-name">ESP32 Tamagotchi</span>
-              <span class="proj-row-year">2026</span>
-            </a>
-            <div class="proj-stage">
-              <div class="model" data-model="pet"><noscript><img class="proj-row-thumb-img" src="static/images/thumbs/esp32-tamagotchi.webp" alt="" loading="lazy" width="960" height="504"></noscript></div>
-              <p class="proj-row-hook">A virtual pet dragon that lives on a bare ESP32. It serves its own LCD-style web page over Wi-Fi, saves to flash, and catches up on the time it spent unplugged.</p>
-              <div class="proj-row-pills">
-                <span>MicroPython</span><span>ESP32</span><span>asyncio</span><span>NTP</span><span>Canvas</span>
-              </div>
-              <a href="projects/esp32-tamagotchi.html" class="proj-open" aria-label="Open ESP32 Tamagotchi">Open project <span aria-hidden="true">&#8594;</span></a>
-            </div>
-          </li>
-
-          <li class="proj-row" data-cat="swe">
-            <a href="projects/carleton-course-map.html" class="proj-row-link">
-              <span class="proj-row-name">Carleton Course Map</span>
-              <span class="proj-row-live" title="Live at carletoncoursemap.ca">live</span>
-              <span class="proj-row-year">2025</span>
-            </a>
-            <div class="proj-stage">
-              <div class="model" data-model="courses"><noscript><img class="proj-row-thumb-img" src="static/images/thumbs/carleton-course-map.webp" alt="" loading="lazy" width="960" height="504"></noscript></div>
-              <p class="proj-row-hook">A prerequisite map and drag-and-drop semester planner for every program at Carleton, with prerequisites as a DAG behind a REST API. 4.5K+ students use it.</p>
-              <div class="proj-row-pills">
-                <span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Next.js</span><span>React Flow</span>
-              </div>
-              <a href="projects/carleton-course-map.html" class="proj-open" aria-label="Open Carleton Course Map">Open project <span aria-hidden="true">&#8594;</span></a>
-            </div>
-          </li>
-
-          <li class="proj-row" data-cat="systems">
-            <a href="projects/linux-kernel-patch.html" class="proj-row-link">
-              <span class="proj-row-name">Linux Wireless Kernel Patch</span>
-              <span class="proj-row-year">2024</span>
-            </a>
-            <div class="proj-stage">
-              <div class="model" data-model="speed"><noscript><img class="proj-row-thumb-img" src="static/images/thumbs/linux-kernel-patch.webp" alt="" loading="lazy" width="960" height="504"></noscript></div>
-              <p class="proj-row-hook">A Linux kernel patch to the mac80211 Wi-Fi stack that took a connection stuck at 54 Mbps to 1 Gbps.</p>
-              <div class="proj-row-pills">
-                <span>C</span><span>Linux Kernel</span><span>mac80211</span><span>Wireless Networking</span>
-              </div>
-              <a href="projects/linux-kernel-patch.html" class="proj-open" aria-label="Open Linux Wireless Kernel Patch">Open project <span aria-hidden="true">&#8594;</span></a>
-            </div>
-          </li>
-
-          <li class="proj-row" data-cat="systems">
-            <a href="projects/nintendo-ds.html" class="proj-row-link">
-              <span class="proj-row-name">Nintendo DS Business Card</span>
-              <span class="proj-row-year">2025</span>
-            </a>
-            <div class="proj-stage">
-              <div class="model" data-model="ds"><noscript><img class="proj-row-thumb-img" src="static/images/thumbs/nintendo-ds.webp" alt="" loading="lazy" width="960" height="504"></noscript></div>
-              <p class="proj-row-hook">A business card that boots on a Nintendo DS. Play a short game, get my contact info at the end. Pure C, no game engine, runs on real hardware.</p>
-              <div class="proj-row-pills">
-                <span>C</span><span>NDS SDK</span><span>ARM</span><span>Homebrew</span>
-              </div>
-              <a href="projects/nintendo-ds.html" class="proj-open" aria-label="Open Nintendo DS Business Card">Open project <span aria-hidden="true">&#8594;</span></a>
-            </div>
-          </li>
-
-          <li class="proj-row" data-cat="systems">
-            <a href="projects/c-simulation.html" class="proj-row-link">
-              <span class="proj-row-name">Ghost Hunting Simulation</span>
-              <span class="proj-row-year">2024</span>
-            </a>
-            <div class="proj-stage">
-              <div class="model" data-model="ghost"><noscript><img class="proj-row-thumb-img" src="static/images/thumbs/c-simulation.webp" alt="" loading="lazy" width="960" height="504"></noscript></div>
-              <p class="proj-row-hook">Ghost hunting simulation in C. Every actor is its own POSIX thread on shared memory. Zero deadlocks across 1,000+ ticks.</p>
-              <div class="proj-row-pills">
-                <span>C</span><span>POSIX Threads</span><span>Semaphores</span><span>Linux</span>
-              </div>
-              <a href="projects/c-simulation.html" class="proj-open" aria-label="Open Ghost Hunting Simulation">Open project <span aria-hidden="true">&#8594;</span></a>
-            </div>
-          </li>
-
-        </ul>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="page">
-      <div class="page-inner">
-
-        <p class="section-label">Experience</p>
-        <div class="exp-list">
-
-          <div class="exp-entry">
-            <div class="exp-header">
-              <h3 class="exp-role">Business Analyst (FSWEP) <span class="exp-sep">&middot;</span> <span class="exp-co">Immigration, Refugees and Citizenship Canada</span></h3>
-              <span class="exp-date">Jun 2026 &ndash; Aug 2026</span>
-            </div>
-            <p class="exp-detail">Triaged intake across four request categories in Azure DevOps, turned vague impact claims into quantified business requirements, and wrote the shared intake standards the team drafts against now.</p>
-            <div class="pill-row">
-              <span>Azure DevOps</span><span>Business Analysis</span><span>Government IT</span>
-            </div>
-          </div>
-
-          <div class="exp-entry">
-            <div class="exp-header">
-              <h3 class="exp-role">Software Developer (Volunteer) <span class="exp-sep">&middot;</span> <span class="exp-co">Carleton Computer Science Society</span></h3>
-              <span class="exp-date">May 2026 &ndash; Aug 2026</span>
-            </div>
-            <p class="exp-detail">Built out the CCSS course-graph Explorer: type-ahead search, a core-courses filter, test coverage in CI, and a force-directed webring visualization with d3-force.</p>
-            <div class="pill-row">
-              <span>React</span><span>TypeScript</span><span>d3-force</span><span>Vitest</span>
-            </div>
-          </div>
-
-          <div class="exp-entry">
-            <div class="exp-header">
-              <h3 class="exp-role">Logistics Lead <span class="exp-sep">&middot;</span> <span class="exp-co">cuHacking</span></h3>
-              <span class="exp-date">Sep 2025 &ndash; Present</span>
-            </div>
-            <p class="exp-detail">Leading a 2-person logistics team for a 500+ attendee hackathon, covering venue setup, equipment and day-of operations.</p>
-          </div>
-
-        </div>
-
-        <p class="section-heading">Education</p>
-        <div class="exp-list">
-
-          <div class="exp-entry">
-            <div class="exp-header">
-              <h3 class="exp-role">B.Sc. Computer Science <span class="exp-sep">&middot;</span> <span class="exp-co">Carleton University</span></h3>
-              <span class="exp-date">2024 &ndash; 2029</span>
-            </div>
-            <p class="exp-detail">AI &amp; Machine Learning stream, with a minor in mathematics.</p>
-            <div class="pill-row">
-              <span>Data Structures</span><span>C/C++</span><span>Linear Algebra</span><span>Discrete Structures II</span><span>Web Applications</span><span>Artificial Intelligence</span><span>Database Management Systems</span><span>Programming Paradigms</span><span>Design &amp; Analysis of Algorithms</span>
-            </div>
-          </div>
-
-          <div class="exp-entry">
-            <div class="exp-header">
-              <h3 class="exp-role">Government of Canada Reliability Status Security Clearance</h3>
-              <span class="exp-date">Issued 2026</span>
-            </div>
-          </div>
-
-        </div>
-
-        <p class="section-heading">Technical Skills</p>
-        <div class="ts-groups cin-skills">
-          <div class="ts-group">
-            <p class="ts-label">Languages</p>
-            <ul class="tech-stack">
-              <li class="ts-item"><img src="static/images/icons/c.svg" alt="" width="22" height="22" loading="lazy"><span>C</span></li>
-              <li class="ts-item"><img src="static/images/icons/cplusplus.svg" alt="" width="22" height="22" loading="lazy"><span>C++</span></li>
-              <li class="ts-item"><img src="static/images/icons/python.svg" alt="" width="22" height="22" loading="lazy"><span>Python</span></li>
-              <li class="ts-item"><img src="static/images/icons/typescript.svg" alt="" width="22" height="22" loading="lazy"><span>TypeScript</span></li>
-              <li class="ts-item"><img src="static/images/icons/javascript.svg" alt="" width="22" height="22" loading="lazy"><span>JavaScript</span></li>
-              <li class="ts-item"><img src="static/images/icons/java.svg" alt="" width="22" height="22" loading="lazy"><span>Java</span></li>
-              <li class="ts-item"><img src="static/images/icons/go.svg" alt="" width="22" height="22" loading="lazy"><span>Go</span></li>
-            </ul>
-          </div>
-          <div class="ts-group">
-            <p class="ts-label">Data &amp; ML</p>
-            <ul class="tech-stack">
-              <li class="ts-item"><img src="static/images/icons/pandas.svg" alt="" width="22" height="22" loading="lazy" class="icon-flip-dark"><span>pandas</span></li>
-              <li class="ts-item"><img src="static/images/icons/numpy.svg" alt="" width="22" height="22" loading="lazy"><span>NumPy</span></li>
-              <li class="ts-item"><img src="static/images/icons/scikitlearn.svg" alt="" width="22" height="22" loading="lazy"><span>scikit-learn</span></li>
-            </ul>
-          </div>
-          <div class="ts-group">
-            <p class="ts-label">Databases</p>
-            <ul class="tech-stack">
-              <li class="ts-item"><img src="static/images/icons/sql.svg" alt="" width="22" height="22" loading="lazy" class="icon-dark"><span>SQL</span></li>
-              <li class="ts-item"><img src="static/images/icons/postgresql.svg" alt="" width="22" height="22" loading="lazy"><span>PostgreSQL</span></li>
-              <li class="ts-item"><img src="static/images/icons/sqlite.svg" alt="" width="22" height="22" loading="lazy"><span>SQLite</span></li>
-              <li class="ts-item"><img src="static/images/icons/mongodb.svg" alt="" width="22" height="22" loading="lazy"><span>MongoDB</span></li>
-              <li class="ts-item"><img src="static/images/icons/supabase.svg" alt="" width="22" height="22" loading="lazy"><span>Supabase</span></li>
-              <li class="ts-item"><img src="static/images/icons/firebase.svg" alt="" width="22" height="22" loading="lazy"><span>Firebase</span></li>
-            </ul>
-          </div>
-          <div class="ts-group">
-            <p class="ts-label">Backend</p>
-            <ul class="tech-stack">
-              <li class="ts-item"><img src="static/images/icons/nodejs.svg" alt="" width="22" height="22" loading="lazy"><span>Node.js</span></li>
-              <li class="ts-item"><img src="static/images/icons/express.svg" alt="" width="22" height="22" loading="lazy" class="icon-dark"><span>Express</span></li>
-              <li class="ts-item"><img src="static/images/icons/fastapi.svg" alt="" width="22" height="22" loading="lazy"><span>FastAPI</span></li>
-            </ul>
-          </div>
-          <div class="ts-group">
-            <p class="ts-label">Frontend</p>
-            <ul class="tech-stack">
-              <li class="ts-item"><img src="static/images/icons/react.svg" alt="" width="22" height="22" loading="lazy"><span>React</span></li>
-              <li class="ts-item"><img src="static/images/icons/react.svg" alt="" width="22" height="22" loading="lazy"><span>React Native</span></li>
-              <li class="ts-item"><img src="static/images/icons/nextjs.svg" alt="" width="22" height="22" loading="lazy" class="icon-dark"><span>Next.js</span></li>
-              <li class="ts-item"><img src="static/images/icons/vitejs.svg" alt="" width="22" height="22" loading="lazy"><span>Vite</span></li>
-              <li class="ts-item"><img src="static/images/icons/tailwindcss.svg" alt="" width="22" height="22" loading="lazy"><span>Tailwind</span></li>
-              <li class="ts-item"><img src="static/images/icons/electron.svg" alt="" width="22" height="22" loading="lazy"><span>Electron</span></li>
-              <li class="ts-item"><img src="static/images/icons/hugo.svg" alt="" width="22" height="22" loading="lazy"><span>Hugo</span></li>
-            </ul>
-          </div>
-          <div class="ts-group">
-            <p class="ts-label">Cloud &amp; infra</p>
-            <ul class="tech-stack">
-              <li class="ts-item"><img src="static/images/icons/docker.svg" alt="" width="22" height="22" loading="lazy"><span>Docker</span></li>
-              <li class="ts-item"><img src="static/images/icons/kubernetes.svg" alt="" width="22" height="22" loading="lazy"><span>Kubernetes</span></li>
-              <li class="ts-item"><img src="static/images/icons/amazonwebservices.svg" alt="" width="22" height="22" loading="lazy" class="icon-flip-dark"><span>AWS</span></li>
-              <li class="ts-item"><img src="static/images/icons/googlecloud.svg" alt="" width="22" height="22" loading="lazy"><span>Google Cloud</span></li>
-              <li class="ts-item"><img src="static/images/icons/cloudflare.svg" alt="" width="22" height="22" loading="lazy"><span>Cloudflare</span></li>
-              <li class="ts-item"><img src="static/images/icons/vercel.svg" alt="" width="22" height="22" loading="lazy" class="icon-dark"><span>Vercel</span></li>
-              <li class="ts-item"><img src="static/images/icons/railway.svg" alt="" width="22" height="22" loading="lazy" class="icon-light"><span>Railway</span></li>
-              <li class="ts-item"><img src="static/images/icons/github.svg" alt="" width="22" height="22" loading="lazy" class="icon-dark"><span>GitHub Actions</span></li>
-              <li class="ts-item"><img src="static/images/icons/azuredevops.svg" alt="" width="22" height="22" loading="lazy"><span>Azure DevOps</span></li>
-              <li class="ts-item"><img src="static/images/icons/prometheus.svg" alt="" width="22" height="22" loading="lazy"><span>Prometheus</span></li>
-              <li class="ts-item"><img src="static/images/icons/grafana.svg" alt="" width="22" height="22" loading="lazy"><span>Grafana</span></li>
-              <li class="ts-item"><img src="static/images/icons/wireguard.svg" alt="" width="22" height="22" loading="lazy" class="icon-lift-dark"><span>WireGuard</span></li>
-            </ul>
-          </div>
-          <div class="ts-group">
-            <p class="ts-label">Systems &amp; tools</p>
-            <ul class="tech-stack">
-              <li class="ts-item"><img src="static/images/icons/linux.webp" alt="" width="22" height="22" loading="lazy"><span>Linux</span></li>
-              <li class="ts-item"><img src="static/images/icons/archlinux.svg" alt="" width="22" height="22" loading="lazy"><span>Arch Linux</span></li>
-              <li class="ts-item"><img src="static/images/icons/raspberrypi.svg" alt="" width="22" height="22" loading="lazy"><span>Raspberry Pi</span></li>
-              <li class="ts-item"><img src="static/images/icons/bash.svg" alt="" width="22" height="22" loading="lazy" class="icon-dark"><span>Bash</span></li>
-              <li class="ts-item"><img src="static/images/icons/git.svg" alt="" width="22" height="22" loading="lazy"><span>Git</span></li>
-              <li class="ts-item"><img src="static/images/icons/vitest.svg" alt="" width="22" height="22" loading="lazy"><span>Vitest</span></li>
-              <li class="ts-item"><img src="static/images/icons/pytest.svg" alt="" width="22" height="22" loading="lazy"><span>pytest</span></li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="page">
-      <div class="page-inner page-inner--contact">
-        <p class="section-label">Contact</p>
-        <h2 class="contact-heading">Get in touch.</h2>
-        <div class="contact-grid">
-        <div class="contact-links">
-          <a href="mailto:zaidahmad8060@gmail.com" class="ct-link">
-            <span class="ct-type">Email</span>
-            <span class="ct-val">zaidahmad8060@gmail.com</span>
-            <span class="ct-arr">&#8599;</span>
-          </a>
-          <a href="https://github.com/zaidahmad16" target="_blank" rel="noopener" class="ct-link">
-            <span class="ct-type">GitHub</span>
-            <span class="ct-val">github.com/zaidahmad16</span>
-            <span class="ct-arr">&#8599;</span>
-          </a>
-          <a href="https://linkedin.com/in/zaid-ahmad-ba9b10224" target="_blank" rel="noopener" class="ct-link">
-            <span class="ct-type">LinkedIn</span>
-            <span class="ct-val">Zaid Ahmad</span>
-            <span class="ct-arr">&#8599;</span>
-          </a>
-        </div>
-        <form class="contact-form" id="contact-form" novalidate>
-          <input type="hidden" name="access_key" value="8561c428-050d-4d8b-8930-271525dbc678">
-          <div class="cf-row">
-            <div class="cf-field">
-              <label class="cf-label" for="cf-name">Name</label>
-              <input class="cf-input" id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" aria-describedby="cf-name-err" required>
-              <p class="cf-err" id="cf-name-err"></p>
-            </div>
-            <div class="cf-field">
-              <label class="cf-label" for="cf-email">Email</label>
-              <input class="cf-input" id="cf-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" spellcheck="false" aria-describedby="cf-email-err" required>
-              <p class="cf-err" id="cf-email-err"></p>
-            </div>
-          </div>
-          <div class="cf-field">
-            <label class="cf-label" for="cf-msg">Message</label>
-            <textarea class="cf-input cf-textarea" id="cf-msg" name="message" rows="4" placeholder="What's on your mind?" aria-describedby="cf-msg-err" required></textarea>
-            <p class="cf-err" id="cf-msg-err"></p>
-          </div>
-          <div class="cf-actions">
-            <button class="cf-submit" type="submit"><span class="cf-bar" aria-hidden="true"><span class="cf-fill"></span></span><span class="cf-text">Send message →</span><svg class="cf-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <span class="cf-status" id="cf-status" aria-live="polite"></span>
-          </div>
-        </form>
-        </div>
-
-        <footer class="site-footer-inline">
-          <div class="sf-inner">
-            <span>Built by Zaid Ahmad &middot; &copy; 2026</span>
-            <a href="static/docs/ZaidAhmadResume.pdf" target="_blank" rel="noopener">View Resume &rarr;</a>
-          </div>
-          <span class="term-hint">$ hint: try ctrl+shift+l</span>
-        </footer>
-      </div>
-    </section>
-
-  </div><!-- /.pages-wrap -->
-
-  <!-- Mobile bottom nav (visible < 600px) -->
-  <nav class="mobile-nav" aria-label="Page navigation">
-    <a href="#about"      class="mn-link" data-s="about">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-      <span>About</span>
-    </a>
-    <a href="#work"       class="mn-link" data-s="work">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-      <span>Projects</span>
-    </a>
-    <a href="#experience" class="mn-link" data-s="experience">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-      <span>Experience</span>
-    </a>
-    <a href="#contact"    class="mn-link" data-s="contact">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-      <span>Contact</span>
-    </a>
-  </nav>
-
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="grain-overlay" aria-hidden="true"></div>
-
-  <!-- Terminal Easter Egg -->
-  <div id="term-overlay">
-    <div id="term-window" role="dialog" aria-modal="true" aria-label="Terminal">
-      <div class="term-titlebar">
-        <span class="term-title">~/portfolio</span>
-        <button class="term-close" type="button" aria-label="Close terminal">close &times;</button>
-      </div>
-      <div id="term-body">
-        <div id="term-output"></div>
-        <canvas id="term-canvas"></canvas>
-        <div id="term-input-row">
-          <span id="term-prompt">zaid@portfolio:~$&nbsp;</span>
-          <input id="term-input" type="text" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off">
-        </div>
-      </div>
-    </div>
+  <button class="bar-link bar-menu" type="button" data-menu>Menu</button>
+  <div class="bar-tools js-only">
+    <button class="bar-tool" type="button" data-open="search" aria-label="Search" title="Search (Ctrl K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button class="bar-tool" type="button" data-open="terminal" aria-label="Terminal" title="Terminal (Ctrl Shift L)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 5.5 5.5-5.5 5.5M13 18h7"/></svg></button>
+    <button class="bar-tool theme-toggle" type="button" aria-label="Dark theme" title="Light or dark"><svg class="att-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><defs><mask id="att-mask"><rect width="24" height="24" fill="#fff"/><circle class="att-mc" cx="33" cy="0" r="9" fill="#000"/></mask></defs><circle class="att-body" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#att-mask)"/><path class="att-rays" d="M12 1v2M12 21v2M1 12h2M21 12h2M5.64 5.64 4.22 4.22M18.36 5.64l1.42-1.42M5.64 18.36l-1.42 1.42M18.36 18.36l1.42 1.42"/></svg></button>
   </div>
+</header>
 
+<main id="main" data-home>
 
-  <script src="static/js/cinematic.js?v=4"></script>
-  <script src="static/js/models-data.js?v=1"></script>
-  <script src="static/js/models.js?v=1"></script>
-  <script src="static/js/proj-filter.js?v=3" defer></script>
-  <script src="static/js/transitions.js?v=2" defer></script>
-  <script src="static/js/script.js?v=12"></script>
-  <script src="static/js/term-screen.js?v=1"></script>
-  <script src="static/js/snake.js?v=5"></script>
-  <script src="static/js/htop.js?v=3"></script>
-  <script src="static/js/terminal.js?v=14"></script>
-  <script src="static/js/pb/data.js?v=1"></script>
-  <script src="static/js/pb/engine.js?v=1"></script>
-  <script src="static/js/pb/audio.js?v=1"></script>
-  <script src="static/js/pb/scene.js?v=1"></script>
-  <script src="static/js/pb/fx.js?v=1"></script>
-  <script src="static/js/pb/menu.js?v=1"></script>
-  <script src="static/js/pokemon-battle.js?v=2"></script>
-  <script src="static/js/nullion.js?v=1"></script>
-  <script src="static/js/hollow-purple-fx.js?v=5"></script>
-  <script src="static/js/pdf-core.js?v=2"></script>
-  <script src="static/js/resume-intro.js?v=27"></script>
-  <script src="static/js/cmd-palette.js?v=2"></script>
-  <script src="static/js/hero-term.js?v=10" defer></script>
-  <script src="static/js/boot.js"></script>
+<!-- ═══ The story. One set of squares behind the text, rearranged by each step (home/story.js). ═══ -->
+<div class="story" id="top">
+  <div class="stage" data-scene="all"></div>
+  <div class="steps">
+
+    <section class="step step--open" id="about" data-step="all"><div class="step-text">
+      <h1>Zaid Ahmad</h1>
+      <p class="lead">I turn messy data into things people can use.</p>
+      <p class="meta">Computer science at Carleton University,<br>AI and machine learning stream.</p>
+      <p><b>Looking for a data science internship for summer 2027.</b></p>
+      <p class="acts"><a class="btn" href="static/docs/ZaidAhmadResume.pdf">View resume</a><a class="btn btn--plain" href="#contact">Get in touch</a></p>
+      <p class="small charts-only">Every square is one real record from a project of mine.</p>
+    </div></section>
+
+    <section class="step" id="road-tests" data-step="read"><span id="work"></span><div class="step-text">
+      <h2>Ontario doesn&rsquo;t publish its road test routes. I rebuilt 13 of them.</h2>
+      <p>Each lane is a practice drive someone posted online, playing from top to bottom. I ran text recognition on every second of 53 of them. A square is a second where it thought it saw a street name.</p>
+    </div></section>
+    <section class="step" data-step="sift"><div class="step-text">
+      <h3>Then I threw out 92% of it.</h3>
+      <ul class="counts"><li><b>5,024</b> were from the wrong Winchester, the one in England.</li><li><b>3,433</b> were maps drawn over the video.</li><li><b>2,180</b> were logos that never left the screen.</li><li><b>1,825</b> were streets that don&rsquo;t meet the ones around them.</li></ul>
+      <p>That left <b>1,011</b> real signs.</p>
+      <p class="charts-only"><button class="quiet" type="button" data-query="verdicts">See the query</button></p>
+    </div></section>
+    <section class="step" data-step="map"><div class="step-text">
+      <h3>Every real sign goes to the street it names.</h3>
+      <p>This is the south end of Ottawa around the Walkley test centre, where most of them were read. A thicker pile means cameras read that street more often.</p>
+      <p class="small">Only the street is known, so squares are spread evenly along it.</p>
+      <p class="charts-only"><button class="quiet" type="button" data-query="streets">See the query</button></p>
+    </div></section>
+    <section class="step" data-step="route"><div class="step-text">
+      <h3>A camera can&rsquo;t tell passing a street from turning onto it.</h3>
+      <p>The highlighted squares say Colliston. Its sign hangs over a junction the route drives straight through, so nine different videos read it and the route never turns there.</p>
+      <p>That&rsquo;s why I wrote out every route by hand from real test drives before it went on the map.</p>
+      <p class="acts"><a class="btn" href="projects/ontario-drive-test-map.html">Read how I built it</a><a class="btn btn--plain" href="https://ontariodrivetestmap.fyi" target="_blank" rel="noopener">Open the live map</a></p>
+      <p class="charts-only"><button class="quiet" type="button" data-query="colliston">See the query</button></p>
+    </div></section>
+
+    <section class="step" id="loans" data-step="loans"><div class="step-text">
+      <h2>Can a model spot a bad loan and say why?</h2>
+      <p>These are 1,000 real loans from a German bank. 300 of them went bad.</p>
+    </div></section>
+    <section class="step" data-step="answers"><div class="step-text">
+      <h3>I wrote a Bayesian network from scratch. These are all 20 answers it can give.</h3>
+      <p>It was given 20 facts about each borrower and learned that two were enough. How much is in their account, and how long the loan runs.</p>
+      <p>Each percentage is its answer for that box. On loans it had never seen, it did about as well as methods that used all 20.</p>
+    </div></section>
+    <section class="step" data-step="risk"><div class="step-text">
+      <h3>Now line them up by risk.</h3>
+      <p>Every loan here was scored by a version of the model that never saw it. The blue ones should be on the right. Plenty aren&rsquo;t.</p>
+      <p class="charts-only"><button class="quiet" type="button" data-query="risk">See the query</button></p>
+    </div></section>
+    <section class="step" data-step="cutoff"><div class="step-text" data-cutoff>
+      <h3>So where do you draw the line?</h3>
+      <label class="range charts-only"><span>Turn down any loan above <b data-cut>50%</b></span><input type="range" min="1" max="17" value="10"></label>
+      <dl class="tally"><div><dt>Bad loans stopped</dt><dd data-out="stopped">114</dd></div><div><dt>Bad loans that got through</dt><dd data-out="missed">186</dd></div><div><dt>Good customers turned away</dt><dd data-out="refused">111</dd></div></dl>
+      <p>The data comes with a rule. A bad loan costs five times what a lost customer does.<span class="charts-only"> Drag the line and find the cheapest spot.</span></p>
+      <p class="acts"><a class="btn" href="projects/loan-default-bayesian-network.html">Read how the model works</a></p>
+      <p class="charts-only"><button class="quiet" type="button" data-query="cutoff">See the query</button></p>
+    </div></section>
+
+    <section class="step" id="courses" data-step="graph"><div class="step-text">
+      <h2>More than 4,500 students use my course map.</h2>
+      <p>Carleton&rsquo;s undergraduate calendar lists 3,218 courses and buries their prerequisites in sentences. I turned them into a graph. Courses on the left need nothing first. The far right is the end of a chain 14 courses long.</p>
+    </div></section>
+    <section class="step" data-step="trace"><div class="step-text" data-course>
+      <h3>Pick any course.</h3>
+      <div class="finder charts-only"><label class="field"><span>Course</span><input class="input" type="text" autocomplete="off" spellcheck="false" placeholder="A code or a name"></label></div>
+      <p><span class="plain-only">Take Machine Learning, COMP 3105. </span><span data-back>Its prerequisites lead back to <b>39 courses</b>.</span> <span data-on>It leads on to <b>3 more</b>.</span></p>
+      <p class="acts"><a class="btn" href="projects/carleton-course-map.html">Read how I built it</a><a class="btn btn--plain" href="https://carletoncoursemap.ca" target="_blank" rel="noopener">Open the live site</a></p>
+      <p class="charts-only"><button class="quiet" type="button" data-query="chain">See the query</button></p>
+    </div></section>
+
+    <section class="step charts-only" id="sql" data-step="pick"><div class="step-text">
+      <h2>All of it is in a database you can query.</h2>
+      <p>It&rsquo;s SQLite, running in this page.</p>
+      <ul class="examples"></ul>
+      <div class="sql"><textarea class="input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query"></textarea><button class="btn" type="button">Run</button></div>
+      <p class="small sql-note" role="status">The tables are signs, loans, courses and prerequisites.</p>
+      <div class="rows" tabindex="0" role="region" aria-label="Query results" hidden></div>
+    </div></section>
+  </div>
+</div>
+
+<!-- ═══ Machine learning on a Raspberry Pi ═══ -->
+<section class="band split" id="packet-analyzer">
+  <div class="text">
+    <h2>A Raspberry Pi that learned what normal traffic looks like.</h2>
+    <p>It read every packet on its network card with an engine I wrote in C and summed up each device once a minute. An Isolation Forest then decided if that minute looked odd.</p>
+    <p>To test it, I attacked it from my laptop. The slow scan slipped under every fixed limit and the model caught it. The model also missed the big upload by a hair, so the Pi ran both.</p>
+    <p class="acts"><a class="btn" href="projects/rpi-packet-analyzer.html">Read how I built it</a></p>
+  </div>
+  <table class="duel">
+    <thead><tr><td></td><th scope="col">Fixed limits</th><th scope="col">My model</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ordinary traffic<span>91 minutes it had never seen</span></th><td><i class="minutes" aria-hidden="true"><i></i></i>1 false alarm</td><td><i class="minutes" aria-hidden="true"></i>No false alarms</td></tr>
+      <tr><th scope="row">Fast port scan<span>About 500 ports a minute</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
+      <tr><th scope="row">Slow port scan<span>9 ports a minute</span></th><td><i class="hit" aria-hidden="true"></i>Missed</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
+      <tr><th scope="row">Big upload<span>150 MB in two minutes</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit" aria-hidden="true"></i>Missed</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═══ Infrastructure ═══ -->
+<section class="band split" id="media-server">
+  <div class="text">
+    <h2>An old laptop that runs a private Netflix for my house.</h2>
+    <p>Someone picks a film on their phone and a little later it&rsquo;s ready on the TV. It&rsquo;s a two core Dell running Arch Linux, with most of it in Docker.</p>
+    <p>From the internet, the only thing you can find is one encrypted door.</p>
+    <p class="acts"><a class="btn" href="projects/home-media-server.html">Read how I built it</a></p>
+  </div>
+  <figure class="gate charts-only">
+    <div class="tabs" role="group" aria-label="Who is asking"></div>
+    <canvas role="img" aria-label="Requests moving towards six services, and a wall that stops the ones that aren&rsquo;t allowed"></canvas>
+    <figcaption role="status"></figcaption>
+  </figure>
+</section>
+
+<!-- ═══ Smaller builds, all running (models.js) ═══ -->
+<section class="band" id="smaller">
+  <h2>Smaller builds</h2>
+  <div class="trio">
+    <article id="esp32-tamagotchi"><div class="model charts-only" data-model="pet"></div><h3><a href="projects/esp32-tamagotchi.html">ESP32 Tamagotchi</a></h3><p>A pet dragon living on a bare circuit board. It gets older even while it&rsquo;s unplugged. MicroPython.</p></article>
+    <article id="nintendo-ds"><div class="model charts-only" data-model="ds"></div><h3><a href="projects/nintendo-ds.html">Nintendo DS business card</a></h3><p>My contact details are at the end of a small game on a real DS cartridge. C, with no engine.</p></article>
+    <article id="c-simulation"><div class="model charts-only" data-model="ghost"></div><h3><a href="projects/c-simulation.html">Ghost hunting simulation</a></h3><p>The ghost and every hunter are threads sharing the same memory, and a fixed locking order rules out deadlocks. C.</p></article>
+  </div>
+</section>
+
+<!-- ═══ Experience ═══ -->
+<section class="band" id="experience">
+  <h2>Experience</h2>
+  <figure class="year charts-only"></figure>
+  <div class="jobs">
+    <article id="ircc"><h3>Business Analyst</h3><p class="at">Immigration, Refugees and Citizenship Canada<br>June to August 2026</p><p>I triaged and documented more than 25 IT requests in Azure DevOps, across four categories. When a team sent a vague impact claim, I went back and got numbers people could check. I also turned the drafting rules that lived in people&rsquo;s heads into one written standard for the team.</p></article>
+    <article id="ccss"><h3>Software Developer</h3><p class="at">Carleton Computer Science Society, volunteer<br>May to August 2026</p><p>I built the search and the core courses filter for the society&rsquo;s course graph explorer, got its tests running in CI, and drew the club&rsquo;s webring as a live force layout.</p></article>
+    <article id="cuhacking"><h3>Logistics Lead</h3><p class="at">cuHacking<br>September 2025 to now</p><p>Two of us run the venue, the equipment and the day itself for a hackathon of more than 500 people.</p></article>
+    <article id="carleton"><h3>B.Sc. Computer Science</h3><p class="at">Carleton University<br>2024 to 2029</p><p>AI and machine learning stream, with a minor in mathematics. I also hold Government of Canada reliability status, issued in 2026.</p><p class="taken">Data Structures, C and C++, Linear Algebra, Discrete Structures II, Web Applications, Artificial Intelligence, Database Management Systems, Programming Paradigms, Design and Analysis of Algorithms.</p></article>
+  </div>
+</section>
+
+<!-- ═══ Skills by where they were used. home/grid.js turns this list into the grid. ═══ -->
+<section class="band" id="skills">
+  <h2>Where I&rsquo;ve used what</h2>
+  <div class="grid">
+    <dl>
+      <dt>Data and machine learning</dt><dd>Python, SQL, PostgreSQL, SQLite, pandas, NumPy, scikit-learn, Bayesian networks, HDBSCAN clustering, cross-validation, OCR on video, web scraping, Excel</dd>
+      <dt>Infrastructure</dt><dd>Linux, Docker, Kubernetes, AWS, Prometheus, Grafana, WireGuard, firewalls, systemd, Cloudflare, Railway, GitHub Actions, Azure DevOps</dd>
+      <dt>Building</dt><dd>FastAPI, React, Next.js, TypeScript, JavaScript, C, Leaflet, React Flow, d3-force, Vitest, requirements writing</dd>
+    </dl>
+  </div>
+  <p class="also">I&rsquo;ve also used Java, Go, C++, MongoDB, Supabase, Firebase, Node.js, Express, React Native, Vite, Tailwind, Electron, Hugo, Google Cloud, Vercel, Git, Bash and pytest.</p>
+</section>
+
+<!-- ═══ Contact ═══ -->
+<section class="band" id="contact">
+  <h2>Looking for a data science internship for summer 2027.</h2>
+  <div class="mail">
+    <div class="stage wall charts-only" aria-hidden="true"></div>
+    <p><a href="mailto:zaidahmad8060@gmail.com">zaidahmad8060@gmail.com</a><button class="btn btn--plain js-only" type="button" data-copy="zaidahmad8060@gmail.com">Copy</button></p>
+  </div>
+  <div class="reach">
+    <form class="js-only" id="contact-form" novalidate>
+      <input type="hidden" name="access_key" value="8561c428-050d-4d8b-8930-271525dbc678">
+      <div class="two">
+        <div><label class="field" for="cf-name"><span>Name</span></label><input class="input" id="cf-name" name="name" type="text" autocomplete="name" aria-describedby="cf-name-err" required><p class="err" id="cf-name-err"></p></div>
+        <div><label class="field" for="cf-email"><span>Email</span></label><input class="input" id="cf-email" name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="cf-email-err" required><p class="err" id="cf-email-err"></p></div>
+      </div>
+      <div><label class="field" for="cf-msg"><span>Message</span></label><textarea class="input" id="cf-msg" name="message" rows="5" aria-describedby="cf-msg-err" required></textarea><p class="err" id="cf-msg-err"></p></div>
+      <div class="send"><button class="btn" type="submit"><span class="send-bar" aria-hidden="true"><span></span></span><span class="send-text">Send message</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><p id="cf-status" role="status"></p></div>
+    </form>
+    <ul class="links">
+      <li><a href="https://github.com/zaidahmad16" target="_blank" rel="noopener">GitHub<span>zaidahmad16</span></a></li>
+      <li><a href="https://linkedin.com/in/zaid-ahmad-ba9b10224" target="_blank" rel="noopener">LinkedIn<span>Zaid Ahmad</span></a></li>
+      <li><a href="static/docs/ZaidAhmadResume.pdf">Resume<span>PDF</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Built by Zaid Ahmad, 2026. <button class="quiet js-only" type="button" data-open="terminal">Open the terminal</button></p>
+  <p>Streets from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Loans from the <a href="https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data" target="_blank" rel="noopener">German Credit data</a> by Hans Hofmann, UCI, CC BY 4.0. Courses from Carleton&rsquo;s undergraduate calendar.</p>
+</footer>
+
+<script src="static/js/projects.js?v=1"></script>
+<script src="static/js/site.js?v=1"></script>
+<script src="static/js/viz/field.js?v=1"></script>
+<script src="static/js/viz/records.js?v=1"></script>
+<script src="static/js/viz/scenes.js?v=1"></script>
+<script src="static/js/viz/controls.js?v=1"></script>
+<script src="static/js/db.js?v=1"></script>
+<script src="static/js/models-data.js?v=1"></script>
+<script src="static/js/models.js?v=1"></script>
+<script src="static/js/home/story.js?v=1"></script>
+<script src="static/js/home/sql.js?v=1"></script>
+<script src="static/js/home/server.js?v=1"></script>
+<script src="static/js/home/experience.js?v=1"></script>
+<script src="static/js/home/grid.js?v=1"></script>
+<script src="static/js/home/contact.js?v=1"></script>
 </body>
 </html>

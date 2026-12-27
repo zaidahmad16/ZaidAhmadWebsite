@@ -476,7 +476,7 @@ MODELS.ds = { label: 'Two DS screens. The left one sorts coloured bars, the righ
       for (var i = 0; i < 256; i += 8) o.fillRect(i, 0, 1, 192); for (i = 0; i < 192; i += 8) o.fillRect(0, i, 256, 1);
       bars.forEach(function (b, k) { o.fillStyle = b[1]; o.fillRect(k * 4, 192 - b[0], 4, b[0]); });
       var rim = m.small ? 7 : 16, s = Math.min((W - rim * 6) / 512, (H - rim * 4) / 192), w = 256 * s, h = 192 * s, y = (H - h) / 2, xl = W / 2 - w - rim * 1.25, xr = W / 2 + rim * 1.25;
-      top = [xl, y, w, h]; c.imageSmoothingEnabled = false;
+      top = [xl, y, w, h]; c.imageSmoothingEnabled = c.getTransform().a * s < 2; c.imageSmoothingQuality = 'high';
       [xl, xr].forEach(function (x, k) {
         box(c, x - rim, y - rim, w + rim * 2, h + rim * 2, rim * 0.7); c.fillStyle = m.col.paper3; c.fill(); c.strokeStyle = m.col.line; c.lineWidth = 1; c.stroke();
         c.fillStyle = '#000'; c.fillRect(x, y, w, h); if (!k) c.drawImage(off, x, y, w, h); else if (card.complete && card.naturalWidth) c.drawImage(card, x, y, w, h);

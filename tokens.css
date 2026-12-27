@@ -16,10 +16,12 @@
 
   /* ── Rule ──────────────────────────────── */
   --color-rule: oklch(88% 0 0);
+  --color-line: oklch(82% 0 0);   /* borders and drawn lines, a step stronger than rule */
 
   /* ── Accent — electric blue 264° ───────── */
   --color-accent:     oklch(54% 0.18 264);
   --color-accent-dim: oklch(54% 0.18 264 / 8%);
+  --color-accent-ink: oklch(100% 0 0);   /* text on the accent */
   --color-focus:      oklch(54% 0.18 264);
 
   --color-danger: oklch(52% 0.19 25);
@@ -83,9 +85,11 @@
   --color-ink-3: oklch(60% 0 0);
 
   --color-rule: oklch(22% 0 0);
+  --color-line: oklch(33% 0 0);
 
   --color-accent:     oklch(73% 0.14 264);
   --color-accent-dim: oklch(73% 0.14 264 / 8%);
+  --color-accent-ink: oklch(8% 0 0);
   --color-focus:      oklch(73% 0.14 264);
 
   --color-success:      oklch(65% 0.17 150);
