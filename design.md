@@ -1,131 +1,113 @@
-# Design — Zaid Ahmad Portfolio
+# Design
 
-Locked design system. Every page reads this before emitting code.
-Do not regenerate per page — extend or amend this file when the system needs to grow.
+How the site looks and behaves, and why. Read this before changing a page. PRODUCT.md says who it's for, AGENTS.md says how to add or change a project page.
 
-## Genre
-modern-minimal
+## In one line
 
-## Macrostructure family
-- Portfolio page (index.html): thin identity block → project list with a working model → experience → contact
-- Project pages: title and lead → the working model → long document with a side rail (facts, links, contents) → next project
+Near black on near white, one electric blue, Inter, and charts made of small squares where every square is a real record.
+
+## Colours
+
+All of them are in `tokens.css`. No other file picks a colour of its own, apart from the dragon's screen, the DS screens, the ghost house, the terminal, the games and the resume scene.
+
+| Token | For |
+|---|---|
+| `--color-paper`, `-2`, `-3` | The page, a field or a code sample, a pressed row |
+| `--color-ink`, `-2`, `-3` | Headings, reading text, small print. The third is the faintest text allowed |
+| `--color-rule`, `--color-line` | Hairlines, then borders and drawn lines |
+| `--color-accent` | The one blue. What a chart is about, the chosen step, a button filling up |
+| `--color-danger` | Form errors and nothing else |
+
+- Light is the default. Dark is `data-theme="dark"` on `<html>` and is only turned on by the visitor.
+- Blue is never decoration. If two things on a screen are blue, they mean the same thing.
+- Never make text fainter with opacity.
+- A canvas reads its colours from the tokens each time the theme changes.
+
+## Type
+
+Inter for everything. JetBrains Mono for code, commands and output only. No serif, ever.
+
+| | Size |
+|---|---|
+| Name on the home page | `clamp(50px, 6.4vw, 92px)` |
+| Project title | `clamp(38px, 3.7vw, 62px)` |
+| Section | `clamp(30px, 2.9vw, 46px)` |
+| What the project is, under its title | `clamp(19px, 1.5vw, 23px)` |
+| Reading text | 17px on a line height of 1.6, at most 68 characters wide |
+| Captions and small print | 14 to 15.5px |
+
+Headings are heavy (650 to 700) and tight. Sentence case everywhere. No small capitals above a heading, no numbers in front of one.
+
+## Layout
+
+- The page margin is `--gutter`. Rows are 5 parts words and 7 parts picture, with the words on the left every time.
+- Things are separated by space and hairlines. Boxes with shadows are not used.
+- Corners are 6px on boxes and buttons, 5px on small ones, 3px on a focus ring. Squares in charts have none.
+- One column below 900px. Facts stack under their label below 620px.
+- Layers are `--z-chart` 1, `--z-text` 2, `--z-menu` 20 and `--z-bar` 21. The terminal, search, reports and large pictures are native `<dialog>`s, so they need no number.
+
+### Home, from the top
+
+1. Name, what I study, what I'm looking for, projects and resume. The records of the three biggest projects stand under it in three labelled charts.
+2. Projects. Four rows with the problem, what I did, the result, what it's made with, and the buttons. Then the four smaller ones side by side, all running.
+3. Experience, with a year of commits as a chart.
+4. Skills, each beside the places it was used.
+5. Ask my data a question, a small database that runs in the browser.
+6. Contact.
+
+### A project page, from the top
+
+1. **In short.** Name, one sentence, buttons, and the facts. Something to try or look at is beside it. Anybody can follow this part in 30 seconds.
+2. **Step by step**, only when there's data worth showing. One chart, a numbered list, and the same squares move for each step.
+3. **The full story.** A line that says what's in it and how long it takes, then the write-up with its contents beside it.
+4. The next project.
+
+## Charts
+
+- One square is one record, and the page says so.
+- One blue, the rest grey. Blue is the thing the sentence beside it talks about.
+- Every chart has a title or a sentence, its ends or axes named, and a caption. A chart that needs explaining out loud isn't finished.
+- Made up points say so on the figure. A prediction never looks like something confirmed.
+- Two charts instead of two scales on one.
+- Pointing at a mark says what it is. Whatever the mouse can do, a real button, slider or box can do too.
+- The words around a chart still make sense without it. `.charts-only` and `.plain-only` swap a sentence when it can't be drawn.
 
 ## Working models
-Every project is shown by a small working model of what it does (static/js/models.js), not a screenshot. The list and the project page use the same one.
-- Real data or real rules from the project, and the note under it says what is simplified
-- Canvas drawn with tokens only (lines use --color-line), one accent. The dragon's LCD and the DS screens keep their own colours
-- Anything you can do with the mouse also has a real button, select or slider under the picture
-- Only the model on screen runs. With reduced motion nothing moves by itself
-- Uncertain or predicted data never looks like confirmed data
 
-## Theme
+Small versions of what a project does, in `static/js/models/`. They follow the project's own rules and numbers, and the caption says what's different from the real thing. Only the ones on screen run.
 
-Zero-chroma neutrals. Single chromatic accent: electric blue oklch 264°.
-Full dark/light dual-mode. Dark is the default.
+## Buttons
 
-```
---color-paper    light: oklch(99% 0 0)    dark: oklch(5.5% 0 0)
---color-paper-2  light: oklch(96% 0 0)    dark: oklch(8.5% 0 0)
---color-paper-3  light: oklch(92% 0 0)    dark: oklch(12% 0 0)
---color-ink      light: oklch(10% 0 0)    dark: oklch(95% 0 0)
---color-ink-2    light: oklch(38% 0 0)    dark: oklch(74% 0 0)
---color-ink-3    light: oklch(50% 0 0)    dark: oklch(60% 0 0)
---color-rule     light: oklch(88% 0 0)    dark: oklch(22% 0 0)
---color-line     light: oklch(82% 0 0)    dark: oklch(33% 0 0)
---color-accent   light: oklch(54% 0.18 264)  dark: oklch(73% 0.14 264)
---color-danger   light: oklch(52% 0.19 25)   dark: oklch(70% 0.17 25)
---color-focus    (same as accent)
---color-success  light: oklch(49% 0.15 150)  dark: oklch(65% 0.17 150)
-```
-
-ink-3 is the faintest text colour allowed: it keeps 4.5:1 on every paper. Never fade text further with opacity.
-
-## Typography
-
-- Display: Inter, weight 700, tracking -0.035em
-- Body:    Inter, weight 400, tracking 0, line-height 1.75–1.85
-- Mono:    JetBrains Mono, weight 400–500 — dates, labels, tech pills, code only
-- Display anchor: clamp(3rem, 7vw, 5.25rem)
-
-Two-font system. Inter for prose. JetBrains Mono for precision details.
-No italic serif. No decorative display faces.
-
-## Spacing
-
-4-point named scale. Pages use named tokens only — no raw rem values.
-
-```
---space-3xs: 0.25rem   --space-2xs: 0.5rem    --space-xs: 0.75rem
---space-sm:  1rem      --space-md:  1.5rem    --space-lg: 2rem
---space-xl:  3rem      --space-2xl: 4.5rem    --space-3xl: 7rem
-```
+- `.btn` is black, for the one thing a visitor most likely wants. `.btn--plain` is outlined, for the rest. `.quiet` is an underlined link.
+- They fill with blue squares from where the pointer is, and give a little when pressed. Nothing lifts, glows or grows.
+- A label says where it goes. Live site, GitHub, Report, Project page.
 
 ## Motion
 
-Easings:
-- --ease-out:    cubic-bezier(0.16, 1, 0.3, 1)
-- --ease-in:     cubic-bezier(0.7, 0, 0.84, 0)
-- --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1)
+| What | Why |
+|---|---|
+| Squares moving from one chart to the next | So you can see it's the same records |
+| Buttons filling with squares | An answer to the pointer |
+| Contour lines with squares rolling downhill, behind the opening and the contact form | It's how a model learns, and it keeps an empty corner alive |
+| Commits landing on their weeks, squares gathering into an email address | Once, when they come into view |
+| The resume scene | Once a visit, and there's a plain PDF link beside it |
 
-Durations: --dur-short: 180ms · --dur-mid: 320ms · --dur-long: 500ms
+Small answers take 120 to 160ms, `ease-out`. Nothing bounces, apart from the sun and moon button. Reading text never waits for an animation. With less motion asked for, everything is still and still works.
 
-Reveal pattern: opacity + translateY(14px) on initial load only.
-No scroll-triggered reveals on project content pages.
-Spatial motion collapses to opacity-only at ≤150ms under prefers-reduced-motion.
-Animate transform, opacity and clip-path only — never layout properties.
+## Words
 
-Transitions (each belongs to one control, don't spread them around):
-- Pill glide: main nav and project filters. One tinted layer clipped to the active tab (transitions.js)
-- Toggle squash: theme toggle, every page (script.js)
-- Button to progress: contact form send button. Fill collapses to a bar, reopens with a check (script.js)
-- Skeleton handoff: PDF pages, only while something is really loading (pdf-core.js)
-- Model grows: the chosen model in the project list becomes the one on top of its page (view transition, styles.css)
-- Magnetic button: "Get in touch" only, 6px at most, mouse only (transitions.js)
-- Origin aware: the full terminal grows out of the hero terminal and shrinks back into it (terminal.js)
+- Plain and exact. A stranger should understand the first screen of every page.
+- Say what a thing is. No slogans, no big words, no "passionate about".
+- First person, past tense for what's finished.
+- Commas and periods. No long dashes.
+- A technical word in the full story gets a dotted underline and one sentence that explains it.
+- Every number has to match the data. `scripts/check.py` looks.
 
-## Microinteractions stance
+## The terminal
 
-- Silent success — no celebratory toasts
-- Hover: subtle background fill (paper-2), no scale transforms on text elements
-- Sprite float: translateY only, 3.5s period
-- Interactive links: translateX/Y on arrow indicators only
-- Focus rings: 2px solid accent, instant (never animated)
+The one place that's dark in both themes. It opens on `fastfetch`, answers real commands about the site and can train a small neural network on the loans. Snake, `htop`, the Pokémon battle and Nullion live in there. They're extras, so nothing a recruiter needs is behind them.
 
-## CTA voice
+## Speed
 
-- Primary: filled ink background, paper text, mono font, small border-radius
-- Secondary: outlined rule border, ink-2 text, same mono font
-- Link CTAs: typographic arrow ↗ or → suffix
-
-## Nav & Footer
-
-- Nav: N5 Floating pill — fixed top-center, blur backdrop, pill border-radius
-- Footer: Ft2 Inline rule single line — mono font, hairline rule above, minimal
-
-## Easter eggs (preserve across all pages)
-
-- terminal.js — Ctrl+Shift+L, snake game, fastfetch
-- pokemon-battle.js + pb/*.js — Gen 5 battle vs N at N's Castle, started from the terminal (`sudo apt install pokemon`)
-- nullion.js — Nullion (first called Segfault), the daily CS trivia game (`sudo apt install nullion`, or `?nullion`; the old `segfault` command and `?segfault` still work): opens the game full-screen in an iframe. The game is its own Cloudflare Worker + D1 (repo ~/Documents/GitHub/Projects/Segfault, built on OpenKrillion, MIT): CS and CS culture prompts, zooming from a desk to one bit
-- Theme toggle — SVG sun/moon morph, audio tick
-
-The sprite toggle (Zekrom dark ↔ Reshiram light) is part of the brand identity.
-Keep .hero-zekrom, .hz-dark, .hz-light class names on all index.html rebuilds.
-
-## What pages MUST share
-
-- The --color-* token system
-- Inter + JetBrains Mono font stack
-- The accent colour (electric blue) and its placement
-- The CTA voice (id-btn pattern)
-- Section heading rhythm (mono uppercase label above content)
-- The floating pill nav on index; back-link topbar on project pages
-
-## What pages MAY differ on
-
-- Macrostructure within the page-type family
-- Which working model stands on top of a project page
-
-## Exports
-
-See tokens.css at project root for the full token set.
+- No framework, no build. A page loads what it shows, and the rest (search, terminal, games, resume, reports, SQLite) waits until somebody asks for it.
+- 60 frames a second on an ordinary laptop. A canvas that can't be seen doesn't draw.

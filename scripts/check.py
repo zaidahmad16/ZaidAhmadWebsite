@@ -136,6 +136,7 @@ CLAIMS = [
     (COURSE, 'leads on to ' + NUMBER + ' more', reach(ml, after)),
     (COURSE, 'Precalculus is first with ' + NUMBER, max(leads)),
     (COURSE, 'Another ' + NUMBER + ' lead nowhere else', sum(not n for n in leads)),
+    ('README.md', NUMBER + ' of them, with one small square', len(signs['s']) + len(risk) + len(code)),
     ('static/js/term-commands.js', NUMBER + ' records a question', len(signs['s']) + len(risk) + len(code)),
     ('static/js/term-commands.js', NUMBER + ' street names', len(signs['s'])),
     ('static/js/term-commands.js', 'street names, ' + NUMBER + ' courses', len(code)),
