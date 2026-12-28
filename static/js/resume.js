@@ -1,78 +1,106 @@
-/* resume.js — Resume plays the Hollow Purple scene first (Jujutsu Kaisen, season 2 episode 4, the English dub). The squares on
-   the page spiral into Blue and Red (hollow-purple-fx.js), the two open onto the clip, the clip ends in white, the white
-   shrinks to a sheet of paper, and squares land on it as the words. A click, Esc or Skip goes straight to the white.
-   With reduced motion or data saving on, the resume just opens. */
+/* resume.js — Resume plays the Hollow Purple scene first (Jujutsu Kaisen, season 2 episode 4, the English dub). Squares of
+   the clip's own sky spread from the button until they cover the page, two glass marbles fly into it, and the clip takes
+   over on the same picture (hollow-purple-fx.js). It ends in white, the white shrinks to a sheet of paper, and squares
+   land on it as the words. Skip and Esc go straight to the resume. It plays once a visit, and after that the resume just
+   opens, with a button to see the scene again. With reduced motion or data saving on it never plays by itself. */
 (function () {
 'use strict';
 
-var PDF = Site.root + 'static/docs/ZaidAhmadResume.pdf', CLIP = Site.root + 'static/video/hollow-purple.mp4', STILL = Site.root + 'static/images/hp-sky.jpg';
-var SHOT = 3.2, PULL = 3.9, MOST = 17691;                                 // when the clip shows the sky, when the build-up has covered the screen, and how many squares may land
-var viewer = null, at = 'off', from = null, fx = null, clip = null, still = null, lost = false, win, video, skip, white;
+var PDF = Site.root + 'static/docs/ZaidAhmadResume.pdf', CLIP = Site.root + 'static/video/hollow-purple.mp4', PICTURES = ['hp-sky', 'hp-marbles'].map(function (n) { return Site.root + 'static/images/' + n + '.webp'; });
+var MEET = 3.2, LEAD = 1.8, CUT = 7.4, OVER = 12.05, MOST = 17691;        // seconds into the clip: its sky, how long before that it starts, the cut to purple, and the white. And how many squares may land.
+var viewer = null, at = 'off', fx = null, clip = null, pictures = null, lost = false, win, video, tools, white, time, last, held, still, begun;
 
 function quiet() { var c = navigator.connection; return Site.calm.matches || !!(c && c.saveData); }
+function kept(store, name, value) { try { if (value === undefined) return store().getItem(name); store().setItem(name, value); } catch (e) { return null; } }
+function visit() { return sessionStorage; }
+function always() { return localStorage; }
 function make(parent, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent.appendChild(e); return e; }
 function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
-function go(scene) { at = scene; win.dataset.scene = scene; }
+function part(v, a, b) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
+function go(scene) { win.dataset.scene = scene; }
 
 /* The host doesn't send files in parts, and Safari needs that to stream a video. So the clip is fetched whole, starting when
    somebody points at Resume, and played from memory if it's here in time. */
 function fetchClip() {
   return clip || (clip = fetch(CLIP).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return clip.url = URL.createObjectURL(b); }).catch(function () { clip = null; }));
 }
-function fetchStill() {
-  return still || (still = new Promise(function (done, fail) { var i = new Image(); i.onload = function () { done(i); }; i.onerror = function () { still = null; fail(new Error(STILL)); }; i.src = STILL; }));
+function fetchPictures() {
+  return pictures || (pictures = Promise.all(PICTURES.map(function (src) {
+    return new Promise(function (done, fail) { var i = new Image(); i.onload = function () { done(i); }; i.onerror = function () { pictures = null; fail(new Error(src)); }; i.src = src; });
+  })));
 }
 
-/* The squares on show right now, if a good part of the screen is made of them */
-function source() {
-  var best = null, most = innerWidth * innerHeight * 0.06;
-  document.querySelectorAll('.stage').forEach(function (host) {
-    var r = host.getBoundingClientRect(), seen = (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) * r.width, f = host.stage && host.stage.scene() && host.stage.field;
-    if (f && f.buffer && seen > most) { most = seen; best = { stage: host.stage, host: host, canvas: f.canvas, squares: { n: f.n, buffer: f.buffer, left: r.left, top: r.top } }; }
+/* ── Where the clip is. It fills the screen, and on a tall one it's a block across the middle. ── */
+function box() { var W = innerWidth, H = innerHeight, h = W < H ? Math.min(H, W * 1.125) : H; return [0, (H - h) / 2, W, h]; }
+function view(left) { var b = box(), k = part(left, 0.1, LEAD * 0.8); return [0, b[1] * (1 - k), b[2], b[3] + (innerHeight - b[3]) * k]; }     // black closes in from above and below while the marbles arrive
+function place() {                                                        // where it doesn't all fit, it moves over to the face just before the clip cuts to it
+  var b = box(), f = Math.min(1, b[2] / b[3] / (16 / 9)), x = Math.max(f / 2, Math.min(1 - f / 2, 0.5 + 0.13 * part(video.currentTime, CUT - 0.7, CUT)));
+  video.style.top = b[1] + 'px'; video.style.height = b[3] + 'px'; video.style.objectPosition = (f < 1 ? (x - f / 2) / (1 - f) * 100 : 50) + '% 50%';
+}
+
+/* ── 1. The page turns into the sky ── */
+function start(by) {
+  at = 'sky'; go('page'); lost = false; time = MEET - LEAD; last = held = still = begun = 0;
+  video = make(win, 'video', 'viewer-clip'); video.playsInline = true; video.preload = 'auto'; video.setAttribute('aria-hidden', 'true'); video.muted = kept(always, 'mute') === '1'; video.volume = 0; video.src = clip && clip.url || CLIP;
+  video.addEventListener('loadedmetadata', function () { if (video && video.currentTime < time) video.currentTime = time; });
+  video.addEventListener('error', function () {                           // it can't stream, so it waits for the whole file. If that doesn't play either, there's no clip.
+    if (!video || !video.getAttribute('src')) return;
+    if (video.src === (clip && clip.url)) { lost = true; return; }
+    fetchClip().then(function (url) { if (!url) lost = true; else if (video) { video.src = url; sound(); } });
   });
-  return best;
+  tools = make(win, 'div', 'viewer-tools'); var mute = make(tools, 'button', '', video.muted ? 'Unmute' : 'Mute'), skip = make(tools, 'button', '', 'Skip to the resume'); mute.type = skip.type = 'button';
+  mute.addEventListener('click', function () { video.muted = !video.muted; mute.textContent = video.muted ? 'Unmute' : 'Mute'; kept(always, 'mute', video.muted ? '1' : '0'); });
+  skip.addEventListener('click', leave);
+  var r = by && by.getBoundingClientRect(), from = r && r.width ? [r.left + r.width / 2, r.top + r.height / 2] : [innerWidth / 2, innerHeight / 2];
+  if (!win.open) viewer.open();
+  skip.focus({ preventScroll: true }); sound(); place(); requestAnimationFrame(look);
+  Promise.race([fetchPictures(), wait(1500).then(function () { throw new Error('The sky took too long.'); })]).then(function (p) {
+    if (at !== 'sky') return;
+    fx = HollowPurpleFX.play({ into: win, sky: p[0], marbles: p[1], from: from, lead: LEAD, clock: clock, view: view, full: function () { go('clip'); }, done: function () { fx = null; if (at === 'sky') at = 'clip'; } });
+  }).catch(function (e) {                                                 // without WebGL or the pictures the clip fades in over the page, from its own sky on
+    if (at !== 'sky') return;
+    console.warn(e); at = 'clip'; if (video.currentTime < MEET) video.currentTime = time = MEET; go('clip'); video.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' });
+  });
+}
+function sound() {                                                        // asked for inside the click, or the browser won't allow it. Then it plays without.
+  var p = video.play(); if (p) p.catch(function (e) { if (video && e.name === 'NotAllowedError') { video.muted = true; video.play().catch(function () { lost = true; }); } });
+}
+/* How long until the clip gets to its sky. Some browsers only move a video's time on with each of its frames, so this carries on in between. */
+function clock() {
+  var now = performance.now(), d = last ? Math.min(0.1, (now - last) / 1000) : 0, t = video ? video.currentTime : 0; last = now;
+  if (!video || video.paused || video.seeking || video.readyState < 3 || t < MEET - LEAD) return MEET - time;
+  still = t === held ? still + d : 0; held = t; if (still < 0.12) time += d;
+  time = Math.abs(t - time) > 0.2 ? t : time + (t - time) * Math.min(1, d * 6); return MEET - time;
 }
 
-/* ── 1. The squares go into Blue and Red ── */
-function play() {                                                         // with sound, or without where the browser says no
-  var p = video && video.play();
-  if (p) p.catch(function (e) { if (video && e.name === 'NotAllowedError') { video.muted = true; video.play().catch(end); } });
+/* ── 2. The clip ── */
+function look(now) {
+  if (at !== 'sky' && at !== 'clip') return;
+  if (!begun) begun = now;
+  var t = video.currentTime, on = t > MEET - LEAD + 0.02 && !video.paused; if (on && video.volume < 1) video.volume = Math.min(1, Math.max(0, (t - MEET + LEAD) / 0.9));
+  if (t !== look.t) { look.t = t; look.since = now; }
+  if (lost || video.ended || t >= OVER || now - Math.max(look.since || 0, begun) > 6000) { end(); return; }        // it's over, or it never came, or it got stuck
+  place(); requestAnimationFrame(look);
 }
-function pull() {
-  var begun = false, last = -1, since = 0, first = video.play();
-  if (first) first.then(function () { if (at === 'pull' && !begun) { video.pause(); video.currentTime = 0; } }, function () {});   // sound is only allowed inside the click, so it starts there and then holds
-  Promise.race([fetchStill(), wait(2500).then(function () { throw new Error('The sky took too long.'); })]).then(function (sky) {
-    if (at !== 'pull') return;
-    begun = true; video.currentTime = 0; play();
-    fx = HollowPurpleFX.play({
-      into: win, squares: from && from.squares, sky: sky, video: video, wide: getComputedStyle(video).objectFit === 'cover', shot: SHOT, duration: PULL, done: watch,
-      first: function () { if (from) { from.canvas.style.visibility = 'hidden'; from.host.classList.add('is-gone'); } },     // its labels fade, now that nothing stands above them
-      /* the clip's own time, so both get to the sky together. The build-up carries on by itself if the clip stalls. */
-      clock: function () { var now = performance.now(), t = video ? video.currentTime : 0; if (t !== last) { last = t; since = now; } return last + Math.max(0, now - since - 1000) / 1000; }
-    });
-  }).catch(function (e) { if (at !== 'pull') return; console.warn(e); begun = true; video.currentTime = SHOT; play(); watch(); });
+function stop() { if (fx) { fx.stop(); fx = null; } if (tools) { tools.remove(); tools = null; } if (video) { video.pause(); video.removeAttribute('src'); video.load(); video.remove(); video = null; } }
+function leave() {                                                        // skipped: whatever is on the screen fades off the resume
+  if (at !== 'sky' && at !== 'clip') return;
+  opened(); video.pause(); tools.remove(); tools = null; var gone = [video, win.querySelector('.viewer-fx')].filter(Boolean); delete win.dataset.scene;
+  gone.forEach(function (e) { e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' }); }); setTimeout(stop, 220);
 }
-
-/* ── 2. The clip, shown once it's at its own sky ── */
-function watch() {
-  if (at !== 'pull') return;
-  at = 'clip'; var shown = false, last = -1, stuck = 0;
-  (function look() {
-    if (at !== 'clip') return;
-    var t = video.currentTime; stuck = t === last ? stuck + 1 : 0; last = t;
-    if (!shown && t >= SHOT && !video.seeking && video.readyState > 2) { shown = true; go('clip'); setTimeout(stopPull, 400); }
-    if (lost || video.ended || video.duration - t <= 0.2 || stuck > 35) { end(); return; }           // it's over, or it never came, or it got stuck
-    setTimeout(look, 80);
-  }());
+function opened() {
+  at = 'open'; kept(visit, 'scene', '1'); viewer.desk.focus({ preventScroll: true });
+  if (!win.querySelector('.viewer-again')) again();
 }
-function stopPull() { if (fx) { fx.stop(); fx = null; } }
-function stopClip() { if (video) { video.pause(); video.removeAttribute('src'); video.load(); video.remove(); video = null; } }
+function again() {
+  var b = make(win.querySelector('.viewer-bar'), 'button', 'btn btn--plain viewer-again', 'Play the scene'); b.type = 'button'; win.querySelector('.viewer-tab').before(b);
+  b.addEventListener('click', function () { if (at === 'open') start(b); });
+}
 
 /* ── 3. White, and the resume out of it ── */
 function end() {
-  if (at !== 'pull' && at !== 'clip') return;
-  at = 'white'; skip.remove(); white = make(win, 'div', 'viewer-white'); white.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
-  wait(200).then(function () { stopPull(); stopClip(); return Promise.race([viewer && viewer.first, wait(1600)]); }).then(function (page) { if (at === 'white') land(page); });
+  at = 'white'; tools.remove(); tools = null; white = make(win, 'div', 'viewer-white'); white.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-in-out' });
+  wait(320).then(function () { stop(); return Promise.race([viewer && viewer.first, wait(1600)]); }).then(function (page) { if (at === 'white') land(page); });
 }
 /* The dark spots of the page, on the finest grid that has no more of them than there are squares */
 function spots(page, box) {
@@ -86,7 +114,7 @@ function spots(page, box) {
   l.size = p; return l;
 }
 function land(page) {
-  go('land');
+  at = 'land'; go('land');
   var box = win.querySelector('.sheet, iframe').getBoundingClientRect(), W = win.clientWidth, H = win.clientHeight, canvas = null, l = page ? spots(page, box) : [];
   white.animate([{ clipPath: 'inset(0px)' }, { clipPath: 'inset(' + [box.top, W - box.right, H - box.bottom, box.left].map(function (v) { return Math.max(0, v) + 'px'; }).join(' ') + ')' }], { duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
   if (l.length) {
@@ -100,28 +128,21 @@ function land(page) {
   }
   wait(canvas ? 1330 : 600).then(function () { if (at === 'land') win.dataset.scene = 'landed'; return wait(260); }).then(function () {      // squares first, then the sharp page over them
     if (at !== 'land') return;
-    at = 'open'; delete win.dataset.scene; white.remove(); if (canvas) canvas.remove(); viewer.desk.focus({ preventScroll: true });
+    delete win.dataset.scene; white.remove(); if (canvas) canvas.remove(); opened();
   });
 }
 
-function closed() {
-  at = 'off'; viewer = null; stopPull(); stopClip();
-  if (from) { from.canvas.style.visibility = ''; from.host.classList.remove('is-gone'); from.stage.again(); from = null; }
-}
-window.openResume = function () {
+function closed() { at = 'off'; viewer = null; stop(); }
+window.openResume = function (by) {
   if (viewer) return;
   viewer = new Viewer({ url: PDF, title: 'Resume', closed: closed }); win = viewer.win;
-  if (quiet()) { at = 'open'; viewer.open(); return; }
-  go('pull'); lost = false; from = source(); if (from) from.stage.point(-1);
-  video = make(win, 'video', 'viewer-clip'); video.playsInline = true; video.preload = 'auto'; video.src = clip && clip.url || CLIP;
-  video.addEventListener('error', function () {                           // it can't stream, so it waits for the whole file
-    if (!video || !video.getAttribute('src') || video.src === (clip && clip.url)) return;
-    var t = video.currentTime; fetchClip().then(function (url) { if (!url) lost = true; else if (video) { video.src = url; video.currentTime = t; play(); } });
-  });
-  skip = make(win, 'button', 'viewer-skip', 'Skip'); skip.type = 'button';
-  win.addEventListener('click', end);
-  win.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (at === 'pull' || at === 'clip')) { e.preventDefault(); e.stopImmediatePropagation(); end(); } }, true);
-  viewer.open(); skip.focus({ preventScroll: true }); pull();
+  win.addEventListener('keydown', function (e) {
+    if (at !== 'sky' && at !== 'clip') return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); leave(); }
+    if (e.key === 'm' && !e.ctrlKey && !e.metaKey) tools.firstChild.click();
+  }, true);
+  if (!quiet() && !kept(visit, 'scene')) { start(by); return; }
+  at = 'open'; viewer.open(); if (!quiet()) again();
 };
-if (!quiet()) { fetchClip(); fetchStill().catch(function () {}); }
+if (!quiet()) { fetchClip(); fetchPictures().catch(function () {}); }
 }());

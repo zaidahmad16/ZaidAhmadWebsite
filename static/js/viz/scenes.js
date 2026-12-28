@@ -611,7 +611,6 @@ var stage = {
     setTimeout(function () { if (now === was) { now = null; show(was); } }, 2400);
   },
   /* loose, and back into place */
-  again: function () { var was = now; if (!was) return; now = null; col = readColours(); scatter(); show(was); },
   showing: function () { var r = host.getBoundingClientRect(); return !!now && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7; },
   light: function (ids, say) { lit = ids && ids.filter(function (i) { return i >= 0 && i < N; }); litSay = say || 'selected'; if (now === 'pick') show('pick'); },
   on: function (name, f) { (heard[name] = heard[name] || []).push(f); return stage; }

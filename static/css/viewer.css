@@ -52,18 +52,20 @@
 
 /* ── The scene ── */
 .viewer[data-scene] { animation: none; }
-.viewer[data-scene="pull"] { background: none; cursor: pointer; }
-.viewer[data-scene="clip"] { background: #000; cursor: pointer; }
+.viewer[data-scene="page"] { background: none; }                           /* the page shows until the sky covers it */
+.viewer[data-scene="clip"] { background: #000; }
 .viewer-bar, .sheet canvas { transition: opacity 240ms ease-out; }
-.viewer:is([data-scene="pull"], [data-scene="clip"]) :is(.viewer-bar, .viewer-desk) { opacity: 0; pointer-events: none; }
+.viewer:is([data-scene="page"], [data-scene="clip"]) :is(.viewer-bar, .viewer-desk) { opacity: 0; pointer-events: none; }
 .viewer[data-scene="land"] .sheet canvas { opacity: 0; }
-.viewer-fx, .viewer-clip, .viewer-white, .viewer-squares { position: absolute; inset: 0; width: 100%; height: 100%; }
-.viewer-clip { z-index: 2; object-fit: contain; background: #000; opacity: 0; transition: opacity 250ms ease-out; }
-.viewer[data-scene="clip"] .viewer-clip { opacity: 1; }
-@media (min-aspect-ratio: 3/2) { .viewer-clip { object-fit: cover; } }
-.stage.is-gone { opacity: 0; transition: opacity 500ms ease-out; }
-.viewer-white { z-index: 3; background: #fff; }
-.viewer-squares { z-index: 4; pointer-events: none; }
-.viewer-skip { position: absolute; right: 20px; bottom: 20px; z-index: 5; min-height: 39px; padding: 0 16px; font: 550 15px/1.3 var(--font-body); color: #ededed; background: rgb(0 0 0 / 0.72); border: 1px solid rgb(255 255 255 / 0.32); border-radius: 6px; cursor: pointer; transition: transform var(--press), background-color var(--press); }
-.viewer-skip:active { transform: scale(0.97); }
-@media (hover: hover) { .viewer-skip:hover { background: #000; } }
+.viewer-clip, .viewer-fx, .viewer-white, .viewer-squares { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.viewer-clip { z-index: 2; object-fit: cover; }
+.viewer[data-scene="page"] .viewer-clip { opacity: 0; }
+.viewer-fx { z-index: 3; }
+.viewer-white { z-index: 4; background: #fff; }
+.viewer-squares { z-index: 5; pointer-events: none; }
+.viewer-tools { position: absolute; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 6; display: flex; gap: 8px; }
+.viewer-tools button { min-height: 42px; padding: 0 16px; font: 550 15px/1.3 var(--font-body); color: #ededed; background: rgb(0 0 0 / 0.78); border: 1px solid rgb(255 255 255 / 0.32); border-radius: 6px; cursor: pointer; transition: transform var(--press), background-color var(--press); }
+.viewer-tools button:active { transform: scale(0.97); }
+.viewer-tools button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (hover: hover) { .viewer-tools button:hover { background: #000; } }
+@media (max-width: 480px) { .viewer:has(.viewer-again) .viewer-bar b { display: none; } .viewer-again { margin-right: auto; } }
