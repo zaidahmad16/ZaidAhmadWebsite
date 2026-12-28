@@ -168,6 +168,7 @@ html:not(.charts) .pp-views > li > button { color: var(--color-ink); cursor: def
 .pp-main .model-view { height: 390px; }
 .pp-main [data-model="network"] .model-view { height: 470px; }
 .pp-main [data-locks] .model-view { height: 460px; border-radius: 6px; overflow: hidden; }
+.pp-main [data-locks] .model-say { flex-basis: 24rem; }                /* two sentences, so they get a row of their own when the buttons leave no room */
 
 /* ── Charts drawn from a table (viz/plot.js) ── */
 .plot-view { position: relative; }

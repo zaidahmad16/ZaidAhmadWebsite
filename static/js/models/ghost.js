@@ -339,7 +339,7 @@ Models.add('ghost', { label: 'A house at night, seen from above. Four hunters wi
     (locks ? all : hunters).forEach(function (h, i) {
       var t = y + 36 + i * (locks ? 72 : 92), off = h.out || h.gone; c.globalAlpha = off ? 0.5 : 1;
       if (h.ghost) small(c, rows(GHOST.calm), x, t - 10, 2, { W: [226, 236, 255], w: [150, 182, 250], k: [20, 26, 58] }); else small(c, rows(BODY.down[0]).slice(0, 7), x, t - 9, 3, coats[h.id]);
-      m.text(h.ghost ? 'You' : h.name, x + 34, t - 2, { size: 14, weight: 600, color: LIGHT }); m.text(h.ghost && !locks ? '' : doing(h), x + 34, t + 16, { size: 13, color: h.wants >= 0 ? LIGHT : DIM });
+      m.text(h.ghost ? 'You' : h.name, x + 34, t - 2, { size: 14, weight: 600, color: LIGHT }); if (!h.ghost || locks) wrap(doing(h), room - x - 42, 13).forEach(function (l, k) { m.text(l, x + 34, t + 16 + k * 17, { size: 13, color: h.wants >= 0 ? LIGHT : DIM }); });
       if (!locks) { m.text('Fear', x, t + 38, { size: 12, color: DIM }); pips(c, x + 42, t + 35, h.fear, ACCENT); m.text('Bored', x, t + 53, { size: 12, color: DIM }); pips(c, x + 42, t + 50, h.bored, '#8d94a8'); }
       c.globalAlpha = 1;
     });
