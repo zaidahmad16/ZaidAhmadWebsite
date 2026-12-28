@@ -2,7 +2,7 @@
    with a line of text and real buttons under it, so everything works from the keyboard too.
 
    The other files in this folder each add one model with Models.add(name, { label, make }).
-     make(m, ui)   returns { tick, draw, click, move, leave }
+     make(m, ui)   returns { tick, draw, click, move, leave, key }
      m             the canvas context, its size, the page's colours, m.say() for the line of text and m.text() to draw words
      ui            adds buttons, lists and sliders
    A model is made when it comes near the screen, runs only while it is on it, and with reduced motion nothing moves by
@@ -20,7 +20,7 @@ function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.cl
 function Stage(root) {
   var def = DEFS[root.dataset.model], m = this, view = el('div', 'model-view'), cv = el('canvas'), bar = el('div', 'model-bar');
   var say = el('p', 'model-say'), live = el('p', 'model-live'), ctl = el('div', 'model-ctl');
-  root.model = m; m.on = false; m.seen = false; m.t = 0; m.touched = false; m.model = null;
+  root.model = m; m.root = root; m.on = false; m.seen = false; m.t = 0; m.touched = false; m.model = null;
   cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', def.label); live.setAttribute('role', 'status');
   view.appendChild(cv); bar.append(say, ctl); root.replaceChildren(view, bar, live);
   m.c = cv.getContext('2d'); m.col = {};
@@ -60,7 +60,7 @@ function Stage(root) {
   }
   m.paint = function () {
     if (!size()) return;
-    if (!m.model) m.model = def.make(m, ui);
+    if (!m.model) { m.model = def.make(m, ui); if (m.model.key) cv.tabIndex = 0; }
     m.c.setTransform(m.d, 0, 0, m.d, 0, 0); m.c.clearRect(0, 0, m.W, m.H); m.c.lineCap = 'butt'; m.c.setLineDash([]);
     m.model.draw(m.c, m.W, m.H);
   };
@@ -73,6 +73,7 @@ function Stage(root) {
   function at(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
   cv.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' || !m.model || !m.model.move) return; var p = at(e); cv.style.cursor = m.model.move(p[0], p[1]) ? 'pointer' : ''; m.paint(); });
   cv.addEventListener('pointerleave', function () { if (m.model && m.model.leave) { m.model.leave(); m.paint(); } });
+  cv.addEventListener('keydown', function (e) { if (!m.model || !m.model.key || e.ctrlKey || e.metaKey || e.altKey || !m.model.key(e.key)) return; e.preventDefault(); m.touched = true; m.paint(); live.textContent = say.textContent; });
   cv.addEventListener('click', function (e) { if (!m.model || !m.model.click) return; var p = at(e); m.touched = true; m.model.click(p[0], p[1]); m.paint(); });
 
   var raf = 0, last = 0;
@@ -95,6 +96,7 @@ var near = new IntersectionObserver(function (list) { list.forEach(function (e) 
 window.Models = {
   calm: calm, rnd: rnd, pick: function (a) { return a[rnd(a.length)]; }, clamp: function (v, a, b) { return v < a ? a : v > b ? b : v; },
   box: function (c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); },
+  defs: DEFS,
   add: function (name, def) { DEFS[name] = def; document.querySelectorAll('.model[data-model="' + name + '"]').forEach(function (e) { near.observe(e); }); }
 };
 
