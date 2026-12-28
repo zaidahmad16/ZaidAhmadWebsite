@@ -10,7 +10,7 @@ brand
 
 **Somebody on the team who does the work.** A data scientist, an analyst or an engineer. They open one project and want to know what was hard, how it was tested, where it fails and where the code is.
 
-Both of them are here for the first time. Nothing on the site may need Zaid standing next to it to explain it.
+Both of them are here for the first time, and either one may read in English or in French, since this is Ottawa. Nothing on the site may need Zaid standing next to it to explain it.
 
 ## Product Purpose
 
@@ -47,3 +47,4 @@ The site shows data science by using it. The charts are drawn from the projects'
 - With less motion asked for, nothing moves by itself and every button still works.
 - Without JavaScript, without WebGL or with the data missing, the words are still complete.
 - Colour never carries a meaning alone.
+- Every page is there in both official languages, and the French one isn't missing anything. The resume, the reports and course names stay in English, and the page says so where it links to them.

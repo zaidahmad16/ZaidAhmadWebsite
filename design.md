@@ -73,6 +73,7 @@ Headings are heavy (650 to 700) and tight. Sentence case everywhere. No small ca
 - Two charts instead of two scales on one.
 - Pointing at a mark says what it is. Whatever the mouse can do, a real button, slider or box can do too.
 - The words around a chart still make sense without it. `.charts-only` and `.plain-only` swap a sentence when it can't be drawn.
+- A name in a chart gets the room its own words need, because French words are longer and phones are narrow. The line charts and the loan network measure their names and place them. A long name goes on two lines, and never on top of a line or another name.
 
 ## Working models
 
@@ -111,8 +112,21 @@ What's done from the keyboard happens at once, since somebody who uses it does t
 - Say what a thing is. No slogans, no big words, no "passionate about".
 - First person, past tense for what's finished.
 - Commas and periods. No long dashes.
-- A technical word gets a dotted underline and a note that explains it, the first time it comes up on a page and again in a later section that leans on it. That goes for the short part, the project rows on the home page and every tool under Made with. A note is one or two short sentences for somebody who has never written code, and a word has the same note everywhere.
+- A technical word gets a dotted underline and a note that explains it, the first time it comes up on a page and again in a later section that leans on it. Technical means from programming, math, statistics or networks. Everyday words, common computer words and local ones get no note, and too many notes hide the ones that help. That goes for the short part, the project rows on the home page and every tool under Made with. The list of skills has none, because people only scan it. A note is one or two short sentences for somebody who has never written code, and a word has the same note everywhere.
+- When a word only confuses people because it also means something else, it's the word that changes. The page says routing program and not router.
 - Every number has to match the data. `scripts/check.py` looks.
+
+## Two languages
+
+- English is written first. `scripts/french.py` makes the French pages out of it and out of the pairs in `scripts/french/`.
+- The French says the same thing in the way somebody from Ottawa or Montréal would, and isn't a word for word copy. It uses short sentences, « vous » for the reader, Canadian words like courriel, and nothing that gives Zaid a gender.
+- Numbers, times and money are written the French way, as in 13 473, 0,83, 14 h 43 and 14 $.
+- Course names, street names, code, commit messages and what's inside a screenshot stay as they are.
+- The link in the bar goes to the same page in the other language, never back to the home page.
+
+## Search
+
+Projects and skills come before courses, because there are 3,218 courses and eight projects. A course code still goes to the top. Each project has topics in `projects.js`, so that somebody who types data science finds the ones that are.
 
 ## The terminal
 
