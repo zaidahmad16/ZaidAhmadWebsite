@@ -1,5 +1,5 @@
-/* terminal.js — the terminal's window, prompt and printing. What the commands do is in term-commands.js. It slides up
-   from the bottom of any page, keeps what it printed until the page is closed, and lends its screen to Snake and htop.
+/* terminal.js — the terminal's window, prompt and printing. What the commands do is in term-commands.js. It opens in the
+   middle of any page on fastfetch, keeps what it printed until the page is closed, and lends its screen to Snake and htop.
    Opened with openPortfolioTerm(), from the bar, search or Ctrl+Shift+L. */
 (function () {
 'use strict';
@@ -20,9 +20,11 @@ function remember(text) {
 /* ── The window ── */
 function build() {
   win = make(document.body, 'dialog', 'term'); win.setAttribute('aria-label', 'Terminal');
-  var top = make(win, 'div', 'term-top'), shut; path = make(top, 'p', '', 'Terminal');
-  shut = make(top, 'button', 'quiet', 'Close'); shut.type = 'button'; shut.addEventListener('click', close);
-  body = make(win, 'div', 'term-body'); body.id = 'term-body';
+  var top = make(win, 'div', 'term-top'); path = make(top, 'p');
+  function tool(cls, name, d, act) { var b = make(top, 'button', cls); b.type = 'button'; b.title = name; b.setAttribute('aria-label', name); b.innerHTML = '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; b.addEventListener('click', act); return b; }
+  tool('term-full', 'Full screen', 'M2.5 5.5v-3h3M12.5 9.5v3h-3M9.5 2.5h3v3M5.5 12.5h-3v-3', function () { this.setAttribute('aria-pressed', String(win.classList.toggle('is-full'))); if (!playing()) input.focus({ preventScroll: true }); });
+  tool('', 'Close', 'M3.5 3.5l8 8M11.5 3.5l-8 8', close);
+  body = make(win, 'div', 'term-body'); body.id = 'term-body'; body.tabIndex = -1; body.autofocus = true;     // or a phone puts a ring around Close
   out = make(body, 'div', 'term-out'); out.setAttribute('role', 'log'); out.setAttribute('aria-label', 'What the terminal printed');
   line = make(body, 'form', 'term-line'); who = make(line, 'label'); who.htmlFor = 'term-input';
   input = make(line, 'input'); input.id = 'term-input'; input.type = 'text'; input.autocomplete = 'off'; input.spellcheck = false; input.enterKeyHint = 'go';
@@ -33,7 +35,7 @@ function build() {
   input.addEventListener('keydown', onKey);
   win.addEventListener('cancel', function (e) { e.preventDefault(); if (!playing()) close(); });
   win.addEventListener('close', function () { Site.lock('terminal', false); });
-  win.addEventListener('pointerdown', function (e) { if (e.target === win && !playing() && e.clientY < win.getBoundingClientRect().top) close(); });
+  win.addEventListener('pointerdown', function (e) { var r = win.getBoundingClientRect(); if (e.target === win && !playing() && (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right)) close(); });
   win.addEventListener('click', function (e) {
     var b = e.target.closest('[data-run]');
     if (b && !busy) {                                                     // printed at one prompt, clicked at another
@@ -50,8 +52,13 @@ function build() {
   });
   out.addEventListener('pointerdown', function () { if (skip) skip(); });
   if (window.visualViewport) visualViewport.addEventListener('resize', fit);
-  print([['Everything here works on the real files and data behind this site.'], ''].concat([
-    ['ls projects', 'the eight projects'], ['sql', 'ask the 17,691 records a question'], ['git log', 'my latest commits'], ['htop', 'the projects as running processes'], ['help', 'everything else']
+}
+/* what it opens on: fastfetch, and what else there is to try */
+function hello() {
+  var here = make(out, 'div'); echo('fastfetch'); here.replaceWith(out.lastChild);
+  print(COMMANDS.fastfetch.run([], null, term));
+  print([['Try one of these.']].concat([
+    ['train', 'teach a small neural network the loans and watch it learn'], ['sql', 'ask the 17,691 records a question'], ['ls projects', 'the eight projects as files'], ['htop', 'the projects as running processes'], ['snake', 'eat the letters of my name'], ['help', 'everything else']
   ].map(function (c) { return [{ t: c[0], run: c[0] }, { t: c[1], c: 'dim', col: 14 }]; })));
 }
 /* keep the prompt above an on-screen keyboard */
@@ -62,9 +69,10 @@ function fit() {
 }
 /* `command` is run right away, for search */
 function open(command) {
-  if (!win) build();
+  var fresh = !win; if (fresh) build();
   if (closing) { clearTimeout(closing); closing = 0; win.classList.remove('is-closing'); }
   if (!win.open) { win.showModal(); Site.lock('terminal', true); }
+  if (fresh && typeof command !== 'string') hello();
   if (!matchMedia('(pointer: coarse)').matches) input.focus({ preventScroll: true });     // no keyboard over a phone until it's wanted
   if (typeof command === 'string') { if (sub) { sub = null; prompt(); } run(command); }
 }
@@ -72,13 +80,14 @@ function close(then) {
   if (!win || !win.open || closing) { if (typeof then === 'function') then(); return; }
   if (playing()) busy.stop();
   win.classList.add('is-closing');
-  closing = setTimeout(function () { closing = 0; win.classList.remove('is-closing'); win.close(); win.style.height = win.style.top = ''; if (typeof then === 'function') then(); }, Site.calm.matches ? 0 : 190);
+  closing = setTimeout(function () { closing = 0; win.classList.remove('is-closing'); win.close(); win.style.height = win.style.top = ''; if (typeof then === 'function') then(); }, Site.calm.matches ? 0 : 130);
 }
 
 /* ── Printing ── */
 function part(parent, p) {
   if (typeof p === 'string') { parent.append(p); return; }
-  if (p.col && p.col > 16 && win.clientWidth < 640) { make(parent, 'span', 'dim under', p.t); return; }
+  if (p.node) { parent.append(p.node); return; }
+  if (p.col && p.col > 16 && win.clientWidth < 640) { make(parent, 'span', (p.c || '') + ' under', p.t); return; }
   if (p.col) { parent.append(' '.repeat(Math.max(2, p.col - parent.textContent.length))); parent.className = 'hangs'; parent.style.setProperty('--col', p.col + 'ch'); }
   if (p.href) { var a = make(parent, 'a', p.c, p.t); a.href = p.href; if (!/^mailto:/.test(p.href) && p.href.indexOf(Site.root) !== 0) { a.target = '_blank'; a.rel = 'noopener'; } }
   else if (p.run) { var b = make(parent, 'button', p.c, p.t); b.type = 'button'; b.dataset.run = p.run; if (sub) b.dataset.sub = ''; }
@@ -89,12 +98,13 @@ function print(lines, cls, block) {
   block = block || make(null, 'div', 'term-block' + (lines.table ? ' is-table' : '') + (cls ? ' ' + cls : ''));
   lines.slice(0, MOST).forEach(function (l) {
     var d = make(block, 'div'); if (typeof l === 'string') l = l.length > LONGEST ? [l.slice(0, LONGEST), { t: ' and ' + (l.length - LONGEST).toLocaleString('en') + ' more characters', c: 'dim' }] : [l];
-    l.forEach(function (p) { part(d, p); }); if (!d.textContent) d.textContent = ' ';
+    l.forEach(function (p) { part(d, p); }); if (!d.hasChildNodes() || !(d.textContent || d.firstElementChild)) d.textContent = ' ';
   });
   if (lines.length > MOST) make(block, 'div', 'dim', 'and ' + (lines.length - MOST).toLocaleString('en') + ' more lines');
   out.appendChild(block); return block;
 }
 function prompt() {
+  path.textContent = 'zaid@portfolio: ' + TermCommands.at();
   who.textContent = ''; if (sub) who.textContent = sub.prompt; else { make(who, 'span', 'term-who', 'zaid@portfolio:'); make(who, 'b', '', TermCommands.at()); who.append('$'); }
 }
 function echo(text) { var b = make(out, 'div', 'term-block term-typed'), d = make(b, 'div'); Array.prototype.forEach.call(who.childNodes, function (n) { d.append(n.cloneNode(true)); }); d.append(' '); make(d, 'b', '', text); return b; }
@@ -124,7 +134,7 @@ function unknown(text, name) {
   return [['There\u2019s no command called ' + name + '. '].concat(guess ? ['Did you mean ', { t: guess, run: guess }, '?'] : ['Try ', { t: 'help', run: 'help' }, '.'])];
 }
 var term = {
-  print: print, close: close, leave: close, run: run, history: function () { return past.slice(); }, clear: function () { out.textContent = ''; },
+  print: print, part: part, going: function () { return false; }, close: close, leave: close, run: run, history: function () { return past.slice(); }, clear: function () { out.textContent = ''; },
   /* its own prompt until `answer` gives null */
   ask: function (text, answer, more) { sub = { prompt: text, answer: answer, more: more }; },
   /* one line at a time, unless a key says get on with it */
@@ -154,7 +164,7 @@ function run(text) {
   var from = echo(text); if (!text) { settle(from); return; }
   remember(text);
   var job = { stop: function () { if (busy === job) { busy = null; print([[{ t: 'Stopped.', c: 'dim' }]]); ready(); } } }, first = words(text)[0].toLowerCase(), work;
-  busy = job; line.classList.add('is-waiting');
+  busy = job; line.classList.add('is-waiting'); term.going = function () { return busy === job; }; term.follow = function () { body.scrollTop = body.scrollHeight; };
   if (sub) work = Promise.resolve().then(function () { var a = sub.answer(text); if (a === null) sub = null; return a; });
   else if (/^(select|with)$/.test(first)) work = Promise.resolve().then(function () { return COMMANDS.sql.run([], null, term, 'sql ' + text); });
   else work = pipes(text).reduce(function (before, one) {                 // each command gets what the last one printed

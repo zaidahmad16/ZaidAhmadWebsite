@@ -125,6 +125,7 @@ function lines(names, input) {
   return Promise.all(names.map(function (n) {
     var w = where(n), f = look(w), p = typeof f === 'function' ? null : project(last(w) || '');
     if (p && (!f || w[0] === 'projects')) f = HOME.projects[p.id]['README.md'];
+    if (!f && w.length === 1) f = HOME.data[w[0] + '.json'];               // loans is as good as data/loans.json
     if (!f) throw fail(n + ' isn\u2019t here. Try ls.');
     if (typeof f === 'object') throw fail(n + ' is a folder. Try ls ' + n + '.');
     return f();
@@ -145,11 +146,11 @@ var C = {};
 function add(names, does, how, run, more) { names.split(' ').forEach(function (n, k) { C[n] = { name: n, does: does, how: how, run: run, more: more, extra: !does || k > 0 }; }); }
 function names() { return Object.keys(C).filter(function (n) { return !C[n].extra; }); }
 
-var GROUPS = [['Files', 'ls cd cat head tail grep wc'], ['Look around', 'open sql git theme fastfetch'], ['Play', 'htop snake pokemon nullion'], ['The rest', 'pwd history clear date echo whoami exit']];
+var GROUPS = [['Data', 'train sql git fastfetch'], ['Files', 'ls cd cat head tail grep wc'], ['Look around', 'open theme'], ['Play', 'htop snake pokemon nullion'], ['The rest', 'pwd history clear date echo whoami exit']];
 add('help', 'what you can type', 'help [command]', function (args) {
   if (args[0]) {
     var c = C[args[0]]; if (!c) throw fail('There\u2019s no command called ' + args[0] + '.');
-    return [[{ t: c.how, c: 'strong' }, dim(c.does ? '   ' + c.does : '')]];
+    return [[{ t: c.long || c.how, c: 'strong' }, dim(c.does ? '   ' + c.does : '')]];
   }
   var out = [];
   GROUPS.forEach(function (g) {
@@ -321,12 +322,11 @@ add('git', 'my latest commits', 'git log [project]', function (args) {
     if (!list.length) throw fail('There\u2019s no history here for ' + (p ? p.name : words) + '.');
     list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }); list = list.slice(0, o.n);
     wide = some.length > 1 ? list.reduce(function (m, c) { return Math.max(m, c.repo.length); }, 0) + 2 : 0;
-    return list.map(function (c) { return [{ t: c.id, href: c.url }, dim('  ' + c.date + '  ' + (wide ? pad(c.repo, wide) : '')), c.says]; });
+    return list.map(function (c) { return [{ t: c.id, href: c.url }, dim('  ' + c.date + '  ' + (wide ? pad(c.repo, wide) : '')), { t: c.says, col: 21 + wide }]; });
   });
 }, function (args) { return args.length < 2 ? ['log'] : Site.projects.map(function (p) { return p.id; }).concat('website', 'ccss'); });
 
 /* ── The rest ── */
-function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
 add('theme', 'light or dark', 'theme [light|dark]', function (args) {
   if (args[0] && !/^(light|dark)$/.test(args[0])) throw fail('It\u2019s light or dark.');
   if (args[0]) Site.theme(args[0]); else Site.toggleTheme();
@@ -343,13 +343,6 @@ add('history', 'what you have typed', 'history', function (args, input, term) { 
 add('clear', 'an empty screen', 'clear', function (args, input, term) { term.clear(); return []; });
 add('exit quit', 'close the terminal', 'exit', function (args, input, term) { term.close(); return []; });
 
-/* the site's icon in half blocks, taken from the outline of the real one */
-function icon() {
-  var ctx = document.createElement('canvas').getContext('2d'), shape = new Path2D('M4 6H19.5L28 26H4V21.5L12.5 10H4ZM16.8 11.5L9.5 22H21.3Z'), out = [], x, y, row, a, b;
-  function on(cx, cy) { return ctx.isPointInPath(shape, cx + 0.5, cy + 0.5, 'evenodd'); }
-  for (y = 6; y < 26; y += 2) { row = ''; for (x = 4; x < 28; x++) { a = on(x, y); b = on(x, y + 1); row += a && b ? '\u2588' : a ? '\u2580' : b ? '\u2584' : ' '; } out.push(row); }
-  return out;
-}
 function browser() {
   var u = navigator.userAgent, find = /(Firefox|Edg|OPR|Chrome|Version)\/(\d+)/g, got = {}, m;
   while ((m = find.exec(u))) got[m[1]] = m[2];
@@ -362,18 +355,66 @@ function span(ms) {
   function n(k, w) { return k + ' ' + w + (k === 1 ? '' : 's'); }
   return h ? n(h, 'hour') + ' ' + n(m % 60, 'minute') : m ? n(m, 'minute') + ' ' + n(s % 60, 'second') : n(s, 'second');
 }
-add('fastfetch neofetch', 'facts about this page', 'fastfetch', function () {
-  return get('static/data/commits.json?v=1', 'json').then(function (repos) {
-    var commits = repos.reduce(function (n, r) { return n + r[1].length; }, 0), art = icon(), out = [];
-    var info = [[{ t: 'zaid@portfolio', c: 'strong' }], ''].concat([
-      ['Site', 'plain HTML, CSS and JavaScript on Cloudflare'], ['Browser', browser()], ['Window', innerWidth + ' by ' + innerHeight], ['Theme', isDark() ? 'dark' : 'light'],
-      ['Uptime', span(performance.now())], ['Records', '17,691 in the charts'], ['Projects', String(Site.projects.length)], ['Commits', num(commits) + ' in 2026']
-    ].map(function (f) { return [dim(pad(f[0], 11)), f[1]]; }));
-    if (innerWidth < 640) return art.map(function (a) { return [{ t: a, c: 'art' }]; }).concat('', info);
-    for (var k = 0; k < Math.max(art.length, info.length); k++) out.push([{ t: art[k] || ' '.repeat(24), c: 'art' }, '     '].concat(info[k] || ''));
-    return out;
+/* A line can hold a small picture: { t: what it says, node: the element }. */
+function weeks(repos) {                                                   // commits in each week of 2026
+  var n = [], k; for (k = 0; k < 53; k++) n.push(0);
+  repos.forEach(function (r) { r[1].forEach(function (d) { n[Math.floor((new Date(d + 'T12:00') - new Date('2026-01-01T00:00')) / 6048e5)]++; }); }); return n;
+}
+function facts() {
+  var used = Site.skills[0].list.slice(0, 6).map(function (s) { return s[0]; });
+  return [
+    ['Degree', ['Computer science at Carleton, AI and ML stream']], ['Minor', ['Statistics']], ['Graduating', ['May 2029']], ['Looking for', [{ t: 'A data science internship for summer 2027', c: 'strong' }]],
+    ['Uses', [used.join(', ')]], ['Projects', [{ t: 'eight of them', run: 'ls projects' }]], ['Data', ['13,473 street signs, 3,218 courses, 1,000 loans']],
+    ['Commits', ['counting']],
+    ['Laptop', ['Linux Mint 22.3, Cinnamon, Ryzen 5 5500U']], ['Server', ['Arch Linux on an old laptop, core i5, 8 GB']],
+    ['You', [browser() + ', here for ' + span(performance.now())]]
+  ];
+}
+add('fastfetch neofetch', 'who I am, on one screen', 'fastfetch', function (args, input, term) {
+  var box = document.createElement('div'), art = document.createElement('figure'), info = document.createElement('div'), list = document.createElement('dl'), h = document.createElement('h2'), say = document.createElement('figcaption');
+  box.className = 'term-fetch'; info.className = 'term-facts'; h.textContent = 'zaid@portfolio'; info.append(h, list); box.append(art, info);
+  TermArt.surface(art); say.textContent = 'How wrong a small neural network is about the loans, for 2,304 ways to set it. The white square is learning.'; art.append(say);
+  facts().forEach(function (f, k) {
+    var a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = f[0]; a.style.setProperty('--n', k); b.style.setProperty('--n', k); f[1].forEach(function (q) { term.part(b, q); }); list.append(a, b);
+    if (f[0] === 'Commits') get('static/data/commits.json?v=1', 'json').then(function (repos) { b.textContent = num(repos.reduce(function (n, r) { return n + r[1].length; }, 0)) + ' in 2026'; b.append(TermArt.spark(weeks(repos))); }).catch(function () { a.remove(); b.remove(); });
   });
+  info.append(TermArt.swatches());
+  return [[{ t: '', node: box }]];
 });
+
+/* ── train ── */
+var LIMITS = { hidden: [1, 64], passes: [10, 1000], decay: [0, 0.1], rate: [0.0001, 0.1] };
+add('train', 'teach a small neural network the loans', 'train [--hidden 8]', function (args, input, term) {
+  var o = { hidden: 8, passes: 160, decay: 0.002, rate: 0.003 };
+  args.join(' ').replace(/=/g, ' ').split(/\s*--/).filter(Boolean).forEach(function (f) {
+    var w = f.trim().split(/\s+/), l = LIMITS[w[0]], v = +w[1]; if (!l) throw fail('It takes --hidden, --passes, --rate and --decay.');
+    if (w[1] === undefined || !(v >= l[0] && v <= l[1])) throw fail('--' + w[0] + ' goes from ' + l[0] + ' to ' + l[1] + '.'); o[w[0]] = l[0] >= 1 ? Math.round(v) : v;
+  });
+  return get('static/data/loans.json?v=1', 'json').then(function (d) {
+    var data = TermNet.loans(d), net = TermNet.make(data.wide, o.hidden, Date.now() % 1e9), box = document.createElement('div'), said, chart, done = 0, begun = 0, low = [9, 0], now, known, ms = Site.calm.matches ? 1 : 4200;
+    var mine = TermNet.rank(data.test.map(function (i) { return [d.risk[i], data.y[i]]; }));
+    term.print([['A neural network with ' + o.hidden + ' hidden unit' + (o.hidden > 1 ? 's' : '') + ' learns from 800 loans. The other 200 stay hidden from it.'], [dim('The lines show how wrong it is after each pass. Lower is better.')]]);
+    box.className = 'term-train'; term.print([[{ t: '', node: box }]]); chart = TermArt.chart(box, o.passes); said = document.createElement('p'); said.setAttribute('aria-hidden', 'true'); box.append(said); ['', 'mine', 'new'].forEach(function (c) { var e = document.createElement('span'); e.className = c; said.append(e); });
+    return new Promise(function (end) {
+      function frame(t) {
+        if (!term.going()) { end(); return; }
+        begun = begun || t; var until = Math.min(o.passes, Math.ceil((t - begun) / ms * o.passes) || 1), from = performance.now();
+        while (done < until && performance.now() - from < 14) { net.epoch(data, o.rate, o.decay); now = net.loss(data, data.test); known = net.loss(data, data.train); chart.add(known, now); done++; if (now < low[0]) low = [now, done]; }
+        if (ms > 1 || done === o.passes) chart.draw();                    // with less motion, only the finished lines
+        ['pass ' + done + ' of ' + o.passes, known.toFixed(3) + ' learned from', now.toFixed(3) + ' never seen'].forEach(function (t, k) { said.children[k].textContent = t; }); term.follow();
+        if (done < o.passes) requestAnimationFrame(frame); else end();
+      }
+      requestAnimationFrame(frame);
+    }).then(function () {
+      var got = net.auc(data, data.test), heart = now > low[0] + 0.02;
+      function row(name, v, tint) { return [pad(name, 22), { t: pad((v * 100).toFixed(1) + '%', 8), c: 'strong' }, { t: '', node: TermArt.bar(v, tint) }]; }
+      return [['On the 200 it never saw, how often does each rate a bad loan riskier than a good one?'], row('Tossing a coin', 0.5, '#4d626f'), row('My Bayesian network', mine, TermArt.tints[2]), row('This one', got, '#ffffff'), ''].concat(heart
+        ? [['It was at its best after pass ' + low[1] + '. After that it learned the 800 loans by heart and got worse at new ones.'], [{ t: 'train', run: 'train' }, dim('  stops it from doing that')]]
+        : [[(Math.abs(got - mine) < 0.05 ? 'With only 200 loans, the last two are too close to call. ' : '') + 'My network uses two facts and can show why it said no. This one uses four and can\u2019t.'], [{ t: 'train --hidden 32 --decay 0', run: 'train --hidden 32 --decay 0' }, dim('  lets it learn the loans by heart')]]);
+    });
+  });
+}, function () { return ['--hidden', '--passes', '--rate', '--decay']; });
+C.train.long = 'train [--hidden 8] [--passes 160] [--rate 0.003] [--decay 0.002]';
 
 /* ── Games ── */
 var GAMES = {

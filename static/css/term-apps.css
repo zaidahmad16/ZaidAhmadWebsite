@@ -1,5 +1,5 @@
 /* term-apps.css — text-mode apps that take over the portfolio terminal: Snake (snake.js) and htop (htop.js),
-   both drawn by term-screen.js. Uses the terminal's own --term-* tokens so they follow light and dark themes. */
+   both drawn by term-screen.js. Uses the terminal's own --term-* tokens. */
 
 /* While the game runs it takes over the terminal body */
 #term-body.ts-on > :not(.ts-root) { display: none !important; }
@@ -96,19 +96,13 @@
 
 /* ── htop ───────────────────────────────────── */
 .hp-root {
-  --hp-cyan: oklch(50% 0.09 215);
-  --hp-blue: oklch(50% 0.17 260);
-  --hp-yellow: oklch(53% 0.12 75);
-  --hp-magenta: oklch(50% 0.2 330);
-  --hp-bar: oklch(76% 0.1 210);     /* behind dark text */
-  --hp-head: oklch(76% 0.13 150);
-  --hp-on-bar: #0b0b0e;
-}
-[data-theme="dark"] .hp-root {
   --hp-cyan: oklch(76% 0.1 210);
   --hp-blue: oklch(70% 0.14 255);
   --hp-yellow: oklch(78% 0.14 80);
   --hp-magenta: oklch(70% 0.18 330);
+  --hp-bar: oklch(76% 0.1 210);     /* behind dark text */
+  --hp-head: oklch(76% 0.13 150);
+  --hp-on-bar: #0b0b0e;
 }
 .hp-root .ts-screen { line-height: 1.2; }
 

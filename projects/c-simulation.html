@@ -86,8 +86,8 @@
 
 <section>
   <h2 id="how-it-works">How it works</h2>
-  <p>A team of hunters explores Willow House, a 13-room building, while a ghost moves around dropping evidence. Hunters collect it and the program uses <abbr class="term" title="Comparing two numbers one bit at a time, which is very quick.">bitwise ops</abbr> to match evidence against ghost types.</p>
-  <p>Each hunter and the ghost run on their own <abbr class="term" title="A part of a program that runs at the same time as the others.">POSIX thread</abbr>, so a game with four hunters has five. Every room has a <abbr class="term" title="A lock that a thread takes before it goes on, and gives back when it&rsquo;s done.">semaphore</abbr> that a thread must acquire before entering. The shared evidence file and stdin have their own semaphores too.</p>
+  <p>A team of hunters explores Willow House, a 13-room building, while a ghost moves around dropping evidence. Hunters collect it and the program uses <abbr class="means" title="Comparing two numbers one bit at a time, which is very quick.">bitwise ops</abbr> to match evidence against ghost types.</p>
+  <p>Each hunter and the ghost run on their own <abbr class="means" title="A part of a program that runs at the same time as the others.">POSIX thread</abbr>, so a game with four hunters has five. Every room has a <abbr class="means" title="A lock that a thread takes before it goes on, and gives back when it&rsquo;s done.">semaphore</abbr> that a thread must acquire before entering. The shared evidence file and stdin have their own semaphores too.</p>
   <p>Hunters navigate with a breadcrumb stack, pushing rooms as they go and popping back when they need to return to the van. The ghost stays put while a hunter is in the room with it, and either leaves evidence or does nothing. It only wanders off when it’s alone. Hunters leave once they’re too scared or too bored, and the ghost leaves when it gets bored too.</p>
 </section>
 

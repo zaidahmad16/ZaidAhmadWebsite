@@ -103,7 +103,7 @@
 
 <section>
   <h2 id="one-loop-six-jobs">One loop, six jobs</h2>
-  <p>The board runs MicroPython, which starts <code>main.py</code> on every power-up. There are no threads to lean on, so everything shares one <abbr class="term" title="A way to run several jobs on one processor by switching between them whenever one is waiting.">asyncio loop</abbr>: the web server, a Wi-Fi reconnect loop, the internet clock, a once-a-second simulation tick, the LED blink pattern and the BOOT button. Each task yields often enough that a page request never waits on the others.</p>
+  <p>The board runs MicroPython, which starts <code>main.py</code> on every power-up. There are no threads to lean on, so everything shares one <abbr class="means" title="A way to run several jobs on one processor by switching between them whenever one is waiting.">asyncio loop</abbr>: the web server, a Wi-Fi reconnect loop, the internet clock, a once-a-second simulation tick, the LED blink pattern and the BOOT button. Each task yields often enough that a page request never waits on the others.</p>
   <p>The page is a single HTML file with its CSS and JavaScript inline. The dragon is drawn on a canvas from bitmaps written as strings, one per growth stage, mirrored when it turns around. Gzipped, the whole page is 5.9 KB, and the board streams it in 1 KB chunks so it never holds the file in RAM.</p>
   <p>The pet’s rules live in a separate file with no hardware imports. The same <code>pet.py</code> runs on the board, in 11 desktop tests, and behind a mock server I used to work on the page without flashing anything.</p>
   <figure>
@@ -114,7 +114,7 @@
 
 <section>
   <h2 id="time-while-its-unplugged">Time while it’s unplugged</h2>
-  <p>The ESP32 has no clock battery. Pull the plug and it forgets what time it is, so on its own it can’t know whether it was off for a minute or a week. Every save records the time, and on boot the board gets the real time from the internet over <abbr class="term" title="How computers get the exact time over the internet.">NTP</abbr>. It works out when it booted (now minus its uptime), takes the gap since the last save, and replays that gap through the simulation in one-minute steps, capped at seven days.</p>
+  <p>The ESP32 has no clock battery. Pull the plug and it forgets what time it is, so on its own it can’t know whether it was off for a minute or a week. Every save records the time, and on boot the board gets the real time from the internet over <abbr class="means" title="How computers get the exact time over the internet.">NTP</abbr>. It works out when it booted (now minus its uptime), takes the gap since the last save, and replays that gap through the simulation in one-minute steps, capped at seven days.</p>
   <p>My first version got this wrong in a way that only showed up on real hardware. Before the clock syncs, the pet still runs on the chip’s internal timer, and those seconds were meant to be subtracted from the gap so they wouldn’t count twice. But it subtracted the seconds from the current boot, which aren’t part of the gap at all. After a hard reset the board reported being unplugged for &minus;27 seconds. The fix was to subtract only what the previous run had simulated without a clock.</p>
   <p>To test it without waiting hours, I rewound the saved timestamp by three hours and hard-reset the board:</p>
   <pre>BoardPet starting: Patrick egg
@@ -137,7 +137,7 @@ after: age 3.05h  stage hatchling  hunger 43</pre>
 
 <section>
   <h2 id="saving-without-wearing-out-the-flash">Saving without wearing out the flash</h2>
-  <p><abbr class="term" title="The kind that keeps its contents without power, like the storage in a phone.">Flash memory</abbr> wears out with writes, so the board doesn’t save every second. It saves after every action and every five minutes. Losing up to five minutes of idle time on a power cut costs nothing, because the next boot replays from the last saved timestamp anyway. Each save writes to a temporary file and renames it over the old one, so pulling the plug halfway through a write leaves the previous save intact instead of a corrupt one.</p>
+  <p><abbr class="means" title="The kind that keeps its contents without power, like the storage in a phone.">Flash memory</abbr> wears out with writes, so the board doesn’t save every second. It saves after every action and every five minutes. Losing up to five minutes of idle time on a power cut costs nothing, because the next boot replays from the last saved timestamp anyway. Each save writes to a temporary file and renames it over the old one, so pulling the plug halfway through a write leaves the previous save intact instead of a corrupt one.</p>
 </section>
 
   </article>

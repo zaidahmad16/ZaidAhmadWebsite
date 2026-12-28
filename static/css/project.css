@@ -60,10 +60,10 @@ html:not(.charts) .pp-views > li > button { color: var(--color-ink); cursor: def
 @media (hover: hover) { .pp-views > li > button:hover { color: var(--color-ink); } .pp-views > li > button:not([aria-pressed="true"]):hover::before { background: var(--color-line); } }
 
 /* ── A word that explains itself (project.js) ── */
-.term { padding: 0; font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; text-decoration: underline dotted var(--color-ink-3) 1.5px; text-underline-offset: 4px; cursor: help; }
-.term[aria-expanded="true"] { color: var(--color-ink); text-decoration-color: var(--color-accent); }
-.term-card { position: absolute; z-index: var(--z-menu); width: max-content; max-width: min(330px, calc(100vw - 32px)); padding: 11px 14px 12px; font: 400 15px/1.5 var(--font-body); letter-spacing: normal; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-ink-3); border-radius: 6px; }
-@media (hover: hover) { .term:hover { color: var(--color-ink); text-decoration-color: var(--color-ink); } }
+.means { padding: 0; font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; text-decoration: underline dotted var(--color-ink-3) 1.5px; text-underline-offset: 4px; cursor: help; }
+.means[aria-expanded="true"] { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+.means-card { position: absolute; z-index: var(--z-menu); width: max-content; max-width: min(330px, calc(100vw - 32px)); padding: 11px 14px 12px; font: 400 15px/1.5 var(--font-body); letter-spacing: normal; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-ink-3); border-radius: 6px; }
+@media (hover: hover) { .means:hover { color: var(--color-ink); text-decoration-color: var(--color-ink); } }
 
 /* ── Ask the loan model (viz/lender.js) ── */
 .lender fieldset { padding: 0; border: 0; }

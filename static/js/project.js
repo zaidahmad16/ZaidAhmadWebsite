@@ -40,19 +40,19 @@ if (steps) {
 }
 root.dataset.ready = '';
 
-/* ── Words that explain themselves. <abbr class="term" title="what it means"> becomes a button that opens a small note. ── */
+/* ── Words that explain themselves. <abbr class="means" title="what it means"> becomes a button that opens a small note. ── */
 var note = null, asked = null;
 function shut() { if (!asked) return; asked.setAttribute('aria-expanded', 'false'); note.remove(); asked = null; }
 function explain(b) {
   if (asked === b) return; shut(); asked = b;
-  if (!note) { note = document.createElement('span'); note.className = 'term-card'; note.id = 'term-card'; note.setAttribute('role', 'note'); }
+  if (!note) { note = document.createElement('span'); note.className = 'means-card'; note.id = 'means-card'; note.setAttribute('role', 'note'); }
   note.textContent = b.dataset.means; b.setAttribute('aria-expanded', 'true'); b.after(note);
   note.style.left = note.style.top = '0'; var at = b.getClientRects()[0], base = note.offsetParent.getBoundingClientRect(), w = note.offsetWidth, h = note.offsetHeight;
   var x = Math.max(16, Math.min(document.documentElement.clientWidth - w - 16, at.left)), below = at.bottom + 8 + h < innerHeight;
   note.style.left = x - base.left - note.offsetParent.clientLeft + 'px'; note.style.top = (below ? at.bottom + 8 : at.top - h - 8) - base.top + 'px';
 }
-all('abbr.term').forEach(function (a) {
-  var b = document.createElement('button'), over = 0; b.type = 'button'; b.className = 'term'; b.dataset.means = a.title; b.textContent = a.textContent; b.setAttribute('aria-expanded', 'false'); a.replaceWith(b);
+all('abbr.means').forEach(function (a) {
+  var b = document.createElement('button'), over = 0; b.type = 'button'; b.className = 'means'; b.dataset.means = a.title; b.textContent = a.textContent; b.setAttribute('aria-expanded', 'false'); a.replaceWith(b);
   b.addEventListener('click', function () { if (asked === b && !b.matches(':hover')) shut(); else explain(b); });
   b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') over = setTimeout(explain, 90, b); });
   b.addEventListener('pointerleave', function (e) { clearTimeout(over); if (e.pointerType === 'mouse') shut(); });

@@ -85,9 +85,9 @@
 <section>
   <h2 id="how-it-works">How it works</h2>
   <p>There’s no game engine and no operating system under it. It’s C, built with devkitARM and libnds, running on the DS’s main processor and writing pixels straight into video memory.</p>
-  <p>The top screen starts with 64 bars of random heights and colours. A <abbr class="term" title="A way of sorting that counts how many of each value there are, instead of comparing them one by one.">counting sort</abbr> puts them in order, and it stops after every bar to redraw the screen, so you can watch it happen. Then it shuffles them and starts over.</p>
+  <p>The top screen starts with 64 bars of random heights and colours. A <abbr class="means" title="A way of sorting that counts how many of each value there are, instead of comparing them one by one.">counting sort</abbr> puts them in order, and it stops after every bar to redraw the screen, so you can watch it happen. Then it shuffles them and starts over.</p>
   <p>The bottom screen is the card itself. When the program is built, a tool called grit turns the picture into the format the screen uses, and it’s copied into the lower screen’s memory once at the start.</p>
-  <p>It all ends up in one <code>.nds</code> file. I tested it in the melonDS <abbr class="term" title="A program that pretends to be another machine, here a Nintendo DS.">emulator</abbr> and on a real Nintendo 3DS XL.</p>
+  <p>It all ends up in one <code>.nds</code> file. I tested it in the melonDS <abbr class="means" title="A program that pretends to be another machine, here a Nintendo DS.">emulator</abbr> and on a real Nintendo 3DS XL.</p>
 </section>
 
   </article>

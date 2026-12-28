@@ -1,38 +1,67 @@
-/* terminal.css — the terminal that slides up from the bottom of the page. Snake and htop draw inside it and take their
-   colours from the --term-* names (term-apps.css). */
+/* terminal.css — the terminal, a dark window in the middle of the page. It's dark in both themes, in the colours of my own
+   fastfetch. The page's colour names are given new values inside it, so everything printed in it follows, and Snake and
+   htop take theirs from the --term-* names (term-apps.css). */
 .term {
-  --term-bg: var(--color-paper);
-  --term-ink: var(--color-ink);
-  --term-ink-dim: var(--color-ink-3);
-  --term-border: var(--color-line);
-  --term-green: oklch(50% 0.13 150);
-  --term-red: oklch(54% 0.2 27);
-  position: fixed; inset: auto 0 0; width: 100%; max-width: none; height: min(76dvh, 860px); max-height: none; margin: 0; padding: 0; overflow: hidden;
-  color: var(--term-ink); background: var(--term-bg); border: 0; border-top: 1px solid var(--color-line);
+  --color-ink: #eef5f9; --color-ink-2: #c6d4dd; --color-ink-3: #8a9eac; --color-paper: #0c1318; --color-paper-2: #111b22; --color-paper-3: #1a2831; --color-rule: #1c2932; --color-line: #3a4f5d;
+  --color-accent: #57aec1; --color-accent-ink: #04191f; --sel: #1a2831;
+  --term-bg: var(--color-paper); --term-ink: #dbe7ee; --term-ink-dim: var(--color-ink-3); --term-border: var(--color-line); --term-green: #86d3a4; --term-red: #ff9489;
+  position: fixed; inset: 0; width: min(1080px, 100% - 56px); height: min(740px, 100dvh - 72px); max-width: none; max-height: none; margin: auto; padding: 0; overflow: hidden;
+  color: var(--term-ink); background: var(--term-bg); border: 1px solid #2a3943; border-radius: 10px; box-shadow: 0 22px 70px rgb(0 0 0 / 0.34); color-scheme: dark;
 }
-[data-theme="dark"] .term { --term-green: oklch(76% 0.15 150); --term-red: oklch(70% 0.17 25); }
-.term[open] { display: flex; flex-direction: column; animation: term-in 340ms cubic-bezier(0.16, 1, 0.3, 1); }
-.term::backdrop { background: rgb(0 0 0 / 0.32); animation: term-dim 240ms ease-out; }
-[data-theme="dark"] .term::backdrop { background: rgb(0 0 0 / 0.62); }
-.term.is-closing { animation: term-in 190ms cubic-bezier(0.7, 0, 0.84, 0) reverse forwards; }
-.term.is-closing::backdrop { animation: term-dim 190ms ease-in reverse forwards; }
-@keyframes term-in { from { transform: translateY(100%); } }
+.term.is-full { width: 100%; height: 100%; border: 0; border-radius: 0; }
+.term[open] { display: flex; flex-direction: column; animation: term-in 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.term::backdrop { background: rgb(0 0 0 / 0.36); animation: term-dim 200ms ease-out; }
+[data-theme="dark"] .term::backdrop { background: rgb(0 0 0 / 0.66); }
+.term.is-closing { animation: term-in 130ms ease-in reverse forwards; }
+.term.is-closing::backdrop { animation: term-dim 130ms ease-in reverse forwards; }
+@keyframes term-in { from { opacity: 0; transform: translateY(8px) scale(0.985); } }
 @keyframes term-dim { from { opacity: 0; } }
 .term:focus { outline: none; }
 
-.term-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 var(--gutter); border-bottom: 1px solid var(--color-rule); }
-.term-top p { font-size: 14px; font-weight: 550; color: var(--color-ink); }
-.term-top .quiet { height: 40px; }
+.term-top { flex: none; position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 2px; height: 42px; padding: 0 6px 0 16px; background: #111b22; border-bottom: 1px solid var(--color-rule); }
+.term-top p { position: absolute; inset: 0; display: grid; place-items: center; font: 500 13px/1 var(--font-mono); color: var(--color-ink-3); pointer-events: none; }
+.term-top button { position: relative; display: grid; place-items: center; width: 38px; height: 32px; padding: 0; color: var(--color-ink-2); background: none; border: 0; border-radius: 6px; cursor: pointer; transition: background-color var(--press), color var(--press); }
+.term-top button:active { background: var(--color-paper-3); }
+@media (hover: hover) { .term-top button:hover { color: var(--color-ink); background: var(--color-paper-3); } }
 
 .term-body {
-  flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; padding: 18px var(--gutter) 24px; overflow-y: auto; overscroll-behavior: contain;
+  flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; padding: 20px 24px 24px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #33444f transparent;
   font: 400 14px/1.6 var(--font-mono); color: var(--color-ink-2); cursor: text;
 }
+.term-body:focus { outline: none; }
 .term-body.ts-on { overflow: hidden; padding-block: 14px; cursor: default; }
 .term-body .ts-root:focus { outline: none; }
 
+/* ── fastfetch ── */
+.term-fetch { display: flex; align-items: center; gap: 34px; white-space: normal; }
+.term-art { display: block; max-width: 100%; }
+.term-fetch figure { flex: none; margin: 0; }
+.term-fetch figcaption { width: 346px; margin-top: 6px; font-size: 12px; line-height: 1.45; color: var(--color-ink-3); }
+.term-facts { flex: 1; min-width: 0; }
+.term-facts h2 { margin: 0; padding-bottom: 7px; font: 600 14px/1.5 var(--font-mono); letter-spacing: 0; color: #a8ebf2; border-bottom: 1px solid #26668b; }
+.term-facts dl { display: grid; grid-template-columns: 12ch minmax(0, 1fr); gap: 1px 14px; margin: 9px 0 0; }
+.term-facts dt { color: #57aec1; font-weight: 500; }
+.term-facts dd { margin: 0; overflow-wrap: break-word; }
+.term-facts dl > * { animation: term-row 220ms ease-out both; animation-delay: calc(var(--n) * 16ms); }
+@keyframes term-row { from { opacity: 0; transform: translateX(-4px); } }
+
+/* small bars inside a line of text */
+.term-spark { display: inline-flex; align-items: flex-end; gap: 1px; height: 1.05em; margin-left: 1ch; vertical-align: -0.12em; }
+.term-spark i { width: 3px; background: #57aec1; }
+.term-bar { display: inline-block; width: min(260px, 40%); height: 0.72em; background: #1a2831; }
+.term-bar i { display: block; height: 100%; background: #57aec1; }
+.term-swatches { display: inline-flex; margin-top: 8px; }
+.term-swatches i { width: 26px; height: 14px; }
+
+/* ── train ── */
+.term-train { white-space: normal; }
+.term-train p { display: flex; flex-wrap: wrap; gap: 0 3ch; margin: 6px 0 0; color: var(--color-ink-2); }
+.term-train .mine { color: #57aec1; }
+.term-train .new { color: #fff; }
+
 .term-block { flex: none; max-width: 104ch; margin-bottom: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .term-block.is-table { max-width: none; white-space: pre; overflow-x: auto; }
+.term-block:has(.term-fetch) { max-width: none; }
 .term-block .hangs { padding-left: var(--col); text-indent: calc(var(--col) * -1); }
 .term-block .hangs > * { text-indent: 0; }
 .term-block .under { display: block; padding-left: 2ch; }
@@ -42,7 +71,6 @@
 .term-out .strong { font-weight: 500; color: var(--color-ink); }
 .term-out .dim { color: var(--color-ink-3); }
 .term-out .found { color: var(--color-accent-ink); background: var(--color-accent); }
-.term-out .art { font-family: ui-monospace, 'SF Mono', Menlo, 'DejaVu Sans Mono', Consolas, monospace; line-height: 1; color: var(--color-accent); }
 .is-wrong { color: var(--term-red); }
 .term-out button, .term-out a {
   display: inline; padding: 0; font: inherit; text-align: left; color: var(--color-ink); background: none; border: 0; cursor: pointer;
@@ -58,10 +86,16 @@
 .term-line input { flex: 1; min-width: 0; padding: 0; font: inherit; color: var(--color-ink); caret-color: var(--color-accent); background: none; border: 0; outline: none; }
 
 @media (max-width: 760px) {
-  .term { height: 100dvh; border-top: 0; }
-  .term-top { height: var(--bar); }
-  .term-body { font-size: 13px; padding-top: 14px; }
+  .term { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+  .term-top { height: var(--bar); padding-left: var(--gutter); }
+  .term-top p { place-items: center start; padding-left: var(--gutter); }
+  .term-top button { width: 44px; height: 44px; }
+  .term-full { display: none !important; }
+  .term-body { font-size: 13px; padding: 16px var(--gutter) 24px; }
   .term-line input { font-size: 16px; }                                   /* or iOS zooms in on it */
   .term-who { display: none; }
   .term-out button, .term-out a { padding-block: 5px; margin-block: -5px; }
+  .term-fetch { flex-direction: column; align-items: stretch; gap: 20px; }
+  .term-fetch figcaption { width: auto; }
 }
+@media (min-width: 761px) and (max-width: 940px) { .term-fetch { align-items: flex-start; } .term-fetch figure { width: 260px; } .term-fetch figure canvas { width: 100% !important; height: auto !important; } .term-fetch figcaption { width: auto; } }

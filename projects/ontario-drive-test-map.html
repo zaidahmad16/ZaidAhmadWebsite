@@ -132,15 +132,15 @@
 
 <section>
   <h2 id="the-stack-and-how-far-it-drifted-from-the-plan">The stack, and how far it drifted from the plan</h2>
-  <p>The plan on day one was Nominatim for <abbr class="term" title="Turning an address or a place name into a point on a map.">geocoding</abbr>, self-hosted OSRM in Docker, Postgres with PostGIS, Next.js with MapLibre, and Google Street View. Almost none of that survived.</p>
+  <p>The plan on day one was Nominatim for <abbr class="means" title="Turning an address or a place name into a point on a map.">geocoding</abbr>, self-hosted OSRM in Docker, Postgres with PostGIS, Next.js with MapLibre, and Google Street View. Almost none of that survived.</p>
   <p>What actually runs:</p>
   <ul>
     <li>Python for the whole data pipeline</li>
     <li>YouTube’s Data API to find videos, and Reddit threads saved by hand</li>
-    <li>PaddleOCR on a free Google Colab GPU to read street signs off <abbr class="term" title="Single pictures taken out of a video.">dashcam frames</abbr></li>
-    <li>A local intersection index built from <abbr class="term" title="A free map of the world that anyone can edit, a bit like Wikipedia.">OpenStreetMap</abbr> with pyosmium and stored in SQLite, instead of any geocoder</li>
-    <li>The public <abbr class="term" title="A free program that finds the way between points along real roads.">OSRM</abbr> server to draw routes along real roads</li>
-    <li><abbr class="term" title="A method that groups things that are close together and leaves the strays out.">HDBSCAN</abbr> to group accounts into routes</li>
+    <li>PaddleOCR on a free Google Colab GPU to read street signs off <abbr class="means" title="Single pictures taken out of a video.">dashcam frames</abbr></li>
+    <li>A local intersection index built from <abbr class="means" title="A free map of the world that anyone can edit, a bit like Wikipedia.">OpenStreetMap</abbr> with pyosmium and stored in SQLite, instead of any geocoder</li>
+    <li>The public <abbr class="means" title="A free program that finds the way between points along real roads.">OSRM</abbr> server to draw routes along real roads</li>
+    <li><abbr class="means" title="A method that groups things that are close together and leaves the strays out.">HDBSCAN</abbr> to group accounts into routes</li>
     <li>FastAPI and Postgres on Railway, without PostGIS</li>
     <li>React, Vite and Leaflet on the frontend</li>
     <li>Google sign-in, with Cloudflare for DNS</li>
@@ -151,9 +151,9 @@
 
 <section>
   <h2 id="getting-the-data-at-all">Getting the data at all</h2>
-  <p>Reddit came first, and it failed three times in two days. The public JSON search endpoints <abbr class="term" title="The code a website sends back when it refuses a request.">returned 403</abbr>. Then creating an API app failed silently: the form returned HTTP 200 with <code>"success": true</code>, and nothing appeared. I spent three guesses on form validation and ad blockers before reading the actual response body, which said app creation now needs approval. The approval request was rejected overnight. So I saved the threads by hand and parsed them offline. That turned out better anyway, because the saved pages had the full comment text that an earlier export had cut short.</p>
+  <p>Reddit came first, and it failed three times in two days. The public JSON search endpoints <abbr class="means" title="The code a website sends back when it refuses a request.">returned 403</abbr>. Then creating an API app failed silently: the form returned HTTP 200 with <code>"success": true</code>, and nothing appeared. I spent three guesses on form validation and ad blockers before reading the actual response body, which said app creation now needs approval. The approval request was rejected overnight. So I saved the threads by hand and parsed them offline. That turned out better anyway, because the saved pages had the full comment text that an earlier export had cut short.</p>
   <p>YouTube had its own problems. All 112 Walkley videos came back with “no transcript”, which looked like a finding. It was a library update that had changed its interface, plus an error handler that swallowed the error and returned “none”. Even once transcripts worked, they were useless for routes. Drivers say “turn left here”, not “turn left onto Heron Road”.</p>
-  <p>That left reading street signs straight off the video. Colab could only download 144p, because YouTube serves datacenter IP addresses degraded video. So I split the job: download and extract frames at home, where a normal internet connection gets full 1080p, upload the frames, and run only the <abbr class="term" title="Optical character recognition. Software that reads the text in a picture.">OCR</abbr> on Colab’s GPU.</p>
+  <p>That left reading street signs straight off the video. Colab could only download 144p, because YouTube serves datacenter IP addresses degraded video. So I split the job: download and extract frames at home, where a normal internet connection gets full 1080p, upload the frames, and run only the <abbr class="means" title="Optical character recognition. Software that reads the text in a picture.">OCR</abbr> on Colab’s GPU.</p>
 </section>
 
 <section>
@@ -244,7 +244,7 @@
     </table></div>
     <figcaption data-mark="1.5" data-label="My guess">Score at each centre as the bar goes up, where 1 is perfect. The dashed line is where I set it before measuring anything.</figcaption>
   </figure>
-  <p><strong>My clever weighting didn’t beat simple counting.</strong> I’d built a scoring system that counts each person once, trusts video more than text, and discounts old posts. At Walkley it scored exactly the same as just counting how often a street is mentioned: 0.79 each. At Canotek it was worse, 0.56 against 0.77, because most Canotek posts are from 2021 and 2022 and my age penalty was crushing them. Relaxing the penalty (a 5-year <abbr class="term" title="How long it takes for a post to count half as much as a new one.">half-life</abbr> instead of 3) and adding more real posts brought it to 0.78 against 0.79. The two methods now differ by exactly five street segments, all from one older post that my system chose not to fully trust. So the weighting does something, but not much.</p>
+  <p><strong>My clever weighting didn’t beat simple counting.</strong> I’d built a scoring system that counts each person once, trusts video more than text, and discounts old posts. At Walkley it scored exactly the same as just counting how often a street is mentioned: 0.79 each. At Canotek it was worse, 0.56 against 0.77, because most Canotek posts are from 2021 and 2022 and my age penalty was crushing them. Relaxing the penalty (a 5-year <abbr class="means" title="How long it takes for a post to count half as much as a new one.">half-life</abbr> instead of 3) and adding more real posts brought it to 0.78 against 0.79. The two methods now differ by exactly five street segments, all from one older post that my system chose not to fully trust. So the weighting does something, but not much.</p>
   <p><strong>About one prediction in five is wrong in a way no setting fixes.</strong> At Walkley, precision (how many predicted streets are right) sat between 0.75 and 0.84 whatever I did. The biggest reason is streets like Colliston: real, correctly read, and never turned onto.</p>
   <p><strong>Splitting by route helped, until it didn’t.</strong> A test centre runs several routes, and mashing them into one average predicts the minority routes badly. Grouping accounts into routes first raised Walkley’s score from 0.79 to 0.88. But when I re-measured after collecting more data, the advantage had gone: both methods scored 0.74. With this few accounts, which route a post belongs to isn’t stable enough to lean on.</p>
   <p><strong>The honest error bars are wide.</strong> Walkley’s evaluation covers 171 street segments, but those come from only 13 people, and one person’s posts tend to agree with each other. If every segment were independent, Walkley’s 0.79 would be accurate to about plus or minus 0.05. If each person counts only once, the plausible range is anywhere from 0.54 to 0.91. The truth is somewhere in between. The real limit on this project isn’t how many posts I can scrape. It’s how many different people bothered to write their route down.</p>
@@ -317,7 +317,7 @@
   <h2 id="shipping-it">Shipping it</h2>
   <p>The first backend deploy crashed three times in a row. There was no Python 3.13 build of the Postgres driver, the auth library needed a package that had only ever been installed by accident on my laptop, and the service had no environment variables at all.</p>
   <p>Then the backend imported files from outside its own folder, including an 18.6 MB database that had never been committed, and Railway builds only that folder. The frontend served every page as the home page because of one flag on the static server. And the moment the site moved to its real domain, every user looked logged out after every click. The session cookie was blocked on cross-site requests, and it had only worked locally because two localhost ports count as the same site. The fix was putting the API on <code>api.ontariodrivetestmap.fyi</code>, the same site as the frontend, rather than loosening the cookie.</p>
-  <p>A security audit found one real problem. A public analytics endpoint accepted a page path that ended up unescaped in an admin email, which meant anyone could <abbr class="term" title="Slip their own page code into a message, so it shows whatever they want.">inject HTML</abbr> into my inbox. That’s fixed, along with rate limiting across the API and length limits on every text field.</p>
+  <p>A security audit found one real problem. A public analytics endpoint accepted a page path that ended up unescaped in an admin email, which meant anyone could <abbr class="means" title="Slip their own page code into a message, so it shows whatever they want.">inject HTML</abbr> into my inbox. That’s fixed, along with rate limiting across the API and length limits on every text field.</p>
 </section>
 
 <section>
