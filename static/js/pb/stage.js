@@ -20,7 +20,7 @@ var WHITE = [[6, 6, 6.6], [3, 3.4, 4.4], [1.6, 1.9, 2.8]], GREEN = [[2.6, 6, 3.2
    o.flat (draw it without a graphics chip) */
 function create(canvas, o) {
   var h = (o.flat ? PB.flat : PB.gl).create(canvas, o); if (!h) return null;
-  var look = S.LOOK[o.night ? 'night' : 'day'], still = o.calm || o.flat, t = 0, acts = [], waits = [], cuts = [], W = 1, H = 1, open = { was: null, is: null, since: -9 }, begin = -9;
+  var look = S.LOOK[o.night ? 'night' : 'day'], still = o.calm || o.flat || o.still, t = 0, acts = [], waits = [], cuts = [], W = 1, H = 1, open = { was: null, is: null, since: -9 }, begin = -9;
   var who = { player: { key: o.me, art: o.me + '-back', from: 1e9, gone: 1e9 }, opp: { key: o.opp, art: o.opp + '-front', from: 1e9, gone: 1e9 }, n: { art: 'n', from: 0, gone: 1e9 } };
   function there(s) { return t >= who[s].from && t < who[s].gone; }
   function other(s) { return s === 'player' ? 'opp' : 'player'; }
@@ -95,7 +95,7 @@ function create(canvas, o) {
       f.draw(v, g, a, b, s);
       if (g.home) { mod[from].x = g.home[0] - a[0]; mod[from].y = g.home[1] - a[1]; mod[from].z = g.home[2] - a[2]; }
       if (g.self) mod[from].tint = g.self; if (g.tint) m.tint = name === 'dragon-breath' ? soft(to, g.tint, g.tint[3]) : g.tint; if (g.bend) { m.wide = g.bend[0]; m.tall = g.bend[1]; }
-      if (w > 0 && !f.wall) { var d = S.one([b[0] - a[0], 0, b[2] - a[2]]), k = g.knock + 0.2 * Math.exp(-w * 6); m.x = d[0] * k + (w < 0.6 ? Math.sin(w * 24) * 0.08 * (1 - w / 0.6) : 0); m.z = d[2] * k; }
+      if (w > 0 && !f.wall) { var d = S.one([b[0] - a[0], 0, b[2] - a[2]]), k = g.knock + 0.2 * Math.exp(-w * 6); m.x = d[0] * k + (w < 0.6 ? Math.sin(w * 24) * 0.05 * (1 - w / 0.6) : 0); m.z = d[2] * k; }
       if (how.wall && !f.wall) PB.moves.block(w, g, a, b, how.wall);
     }, { zoom: f.wall ? null : function (v) { return v > f.hit ? 1 - 0.055 * Math.exp(-(v - f.hit) * 5) : 1; } });
     (f.cue || []).forEach(function (q) { wait(q[0]).then(function () { o.sound(q[1], s > 1); }); });

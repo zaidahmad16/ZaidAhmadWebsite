@@ -173,7 +173,7 @@ async function turn(action) {
     else if (e.t === 'stat') { A.play('rise'); await st.rise(e.side, e.stat); }
     else if (e.t === 'ball') { tell(say('You threw a Poké Ball!')); await st.wait(0.3); A.play('throw'); tail = st.steal(); await st.wait(0.5); A.play('block'); await st.wait(0.7); tail = null; }
     else if (e.t === 'faint') { if (e.side === 'opp') A.fade(1.6); A.cry(b[e.side].mon.key, true); A.play('faint'); ui[e.side].box.classList.add('is-out'); await st.faint(e.side); }
-    else if (e.t === 'exp') await gain(e);
+    else if (e.t === 'exp') { run.st.cut('all', 0.6); await gain(e); }
   }
   if (tail) await tail; condition(); if (b.over) finish(); else menu();
 }

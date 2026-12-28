@@ -18,7 +18,7 @@ var FX = {
     if (t < T) {
       var grow = out(t / 0.9), fly = inn((t - 1.0) / 0.4), at = mix(top, aim, fly), R = (0.25 + 1.25 * grow) * s; at[1] += Math.sin(fly * Math.PI) * 0.7;
       g.orb(0, at, R * 1.25, R * 1.25, cl(t / 0.12), 3);
-      for (i = 0; i < 110 && t < 1; i++) { u = (t - rnd(i, 1) * 0.75) / 0.42; if (u < 0 || u > 1) continue; a = rnd(i, 2) * 6.283 + u * 2.2; var d = (1 - u * u) * (2.4 + rnd(i, 3) * 2.2); g.bit([top[0] + Math.cos(a) * d, top[1] + (rnd(i, 4) - 0.5) * 2.4 * (1 - u) - (1 - u) * 0.8, top[2] + Math.sin(a) * d * 0.7], 0.05 + 0.06 * rnd(i, 5), FIRE[i % 4], cl(u * 4)); }
+      for (i = 0; i < 70 && t < 1; i++) { u = (t - rnd(i, 1) * 0.75) / 0.42; if (u < 0 || u > 1) continue; a = rnd(i, 2) * 6.283 + u * 2.2; var d = (1 - u * u) * (2.4 + rnd(i, 3) * 2.2); g.bit([top[0] + Math.cos(a) * d, top[1] + (rnd(i, 4) - 0.5) * 2.4 * (1 - u) - (1 - u) * 0.8, top[2] + Math.sin(a) * d * 0.7], 0.05 + 0.06 * rnd(i, 5), FIRE[i % 4], cl(u * 4)); }
       for (i = 0; i < 90 && fly > 0; i++) { u = cl(fly - rnd(i, 6) * 0.28); p = mix(top, aim, u); p[1] += Math.sin(u * Math.PI) * 0.7; var o = (fly - u) * 4.2; g.bit([p[0] + (rnd(i, 7) - 0.5) * (0.5 + o), p[1] + (rnd(i, 8) - 0.5) * (0.6 + o), p[2] + (rnd(i, 9) - 0.5) * 0.8], 0.14 * (1 - o * 0.6), FIRE[i % 4], 1 - o * 0.8); }
       g.light(at, 12.5, [6.2 * grow * s, 2.2 * grow * s, 0.45 * grow * s]); g.dim = 0.66 * grow; g.shake = 0.018 * grow;
     } else {
@@ -35,11 +35,11 @@ var FX = {
 
   // lightning runs over the dragon, and then one bolt comes in from the sky
   'fusion-bolt': { dur: 2.5, hit: 1.25, cue: [[0, 'spark'], [0.5, 'spark'], [1.25, 'electric']], draw: function (t, g, me, foe, s) {
-    var mid = [me[0], me[1] + 1.55, me[2] + 0.15], aim = [foe[0], foe[1] + 1.3, foe[2] + 0.2], T = 1.25, i, u, a, sd = Math.floor(t * 5);
+    var mid = [me[0], me[1] + 1.55, me[2] + 0.15], aim = [foe[0], foe[1] + 1.3, foe[2] + 0.2], T = 1.25, i, u, a, sd = Math.floor(t * 4);
     if (t < T) {
       var grow = out(t / 0.85), r;
       g.orb(2, [mid[0], mid[1], mid[2] - 0.75], 2.15 * (0.55 + 0.45 * grow), 2.0 * (0.55 + 0.45 * grow), 0.55 * grow, 2);
-      for (i = 0; i < 6; i++) { a = rnd(i, sd) * 6.283; r = 1.7 + rnd(i, sd + 9) * 1.4; g.bolt([mid[0] + Math.cos(a) * 0.8, mid[1] + (rnd(i, sd + 3) - 0.2) * 1.4, mid[2] + 0.3], [me[0] + Math.cos(a) * r, 0.04, me[2] + Math.sin(a) * r * 0.7], 6, 0.34, 0.045, VOLT[1], grow, sd * 11 + i); }
+      for (i = 0; i < 4; i++) { a = rnd(i, sd) * 6.283; r = 1.7 + rnd(i, sd + 9) * 1.4; g.bolt([mid[0] + Math.cos(a) * 0.8, mid[1] + (rnd(i, sd + 3) - 0.2) * 1.4, mid[2] + 0.3], [me[0] + Math.cos(a) * r, 0.04, me[2] + Math.sin(a) * r * 0.7], 6, 0.34, 0.045, VOLT[1], grow, sd * 11 + i); }
       for (i = 0; i < 90; i++) { u = (t - rnd(i, 21) * 0.95) / 0.35; if (u < 0 || u > 1) continue; a = rnd(i, 22) * 6.283; var d = 0.6 + out(u) * 2.3; g.bit([mid[0] + Math.cos(a) * d, mid[1] + (rnd(i, 23) - 0.4) * 2.8 + u * 0.6, mid[2] + Math.sin(a) * d * 0.5], 0.05 + 0.05 * rnd(i, 24), VOLT[i % 3], 1 - u); }
       g.light([mid[0] + 0.4, mid[1] + 0.8, mid[2] - 0.6], 12, [0.3 * grow * s, 0.95 * grow * s, 2.9 * grow * s]); g.dim = 0.8 * grow; g.shake = 0.014 * grow; go(g, me, foe, inn((t - 0.95) / 0.3) * 0.16, inn((t - 0.95) / 0.3) * 0.27);
     } else {
@@ -86,9 +86,9 @@ var FX = {
   'extrasensory': { dur: 2.4, hit: 1.3, cue: [[0.05, 'psychic'], [0.75, 'psychic']], draw: function (t, g, me, foe, s) {
     var e = g.eyes, aim = body(foe, 1.35, 0.35), k = out(t / 0.45) * (1 - cl((t - 1.85) / 0.5)), hold = cl((t - 0.75) / 0.35) * (1 - cl((t - 1.3) / 0.3)), v = t - 1.3, i, u, a, p, r, lit = cl(t / 0.15) * (1 - cl((t - 1.25) / 0.25));
     g.bit([e[0], e[1], e[2] + 0.1], 0.13, MIND[0], lit); [[1, 0], [0, 1]].forEach(function (d) { var L = 0.42 * lit * (0.8 + 0.2 * Math.sin(t * 31)); g.line([e[0] - d[0] * L, e[1] - d[1] * L * 0.6, e[2] + 0.1], e, 0, 0.03, MIND[1], lit); g.line(e, [e[0] + d[0] * L, e[1] + d[1] * L * 0.6, e[2] + 0.1], 0.03, 0, MIND[1], lit); });
-    for (i = 0; i < 3; i++) { u = (t - 0.12 - i * 0.32) / 0.6; if (u > 0 && u < 1) { p = mix(e, aim, io(u)); r = 0.28 + 0.95 * u; g.orb(6, p, r, r, 0.6 * Math.sin(Math.PI * Math.min(1, u * 1.25 + 0.1)), i, { hue: [3.2, 1.1, 3.4] }); } }
-    for (i = 0; i < 2; i++) { u = (t - 0.8 - i * 0.3) / 0.5; if (u > 0 && u < 1) { r = 2.3 - 1.75 * out(u); g.orb(6, aim, r, r, 0.6 * u, i, { hue: [2.4, 0.8, 3.4] }); } }
-    if (v > 0) { for (i = 0; i < 2; i++) { u = (v - i * 0.3) / 0.6; if (u > 0 && u < 1) { r = (0.5 + 2.4 * out(u)) * s; g.orb(6, aim, r, r, 1 - u, i, { hue: [3.8, 1.5, 3.6] }); } } g.star(aim, 1.5 * s, v / 0.5, [3.2, 0.9, 3.2], 1.4); g.burst(aim, v, 90, { life: 0.9, speed: 4, up: 3, fall: 2, seed: 120, c: MIND, size: 0.05 }); g.shake = 0.09 * s * Math.exp(-v * 4.5); }
+    for (i = 0; i < 2; i++) { u = (t - 0.12 - i * 0.45) / 0.6; if (u > 0 && u < 1) { p = mix(e, aim, io(u)); r = 0.28 + 0.95 * u; g.orb(6, p, r, r, 0.36 * cl(u * 5) * (1 - cl((u - 0.6) / 0.3)), i, { hue: [3.2, 1.1, 3.4] }); } }
+    u = (t - 0.8) / 0.5; if (u > 0 && u < 1) { r = 2.3 - 1.75 * out(u); g.orb(6, aim, r, r, 0.5 * u, 0, { hue: [2.4, 0.8, 3.4] }); }
+    if (v > 0) { u = v / 0.6; if (u < 1) { r = (0.5 + 2.4 * out(u)) * s; g.orb(6, aim, r, r, 1 - u, 0, { hue: [3.8, 1.5, 3.6] }); } g.star(aim, 1.5 * s, v / 0.5, [3.2, 0.9, 3.2], 1.4); g.burst(aim, v, 90, { life: 0.9, speed: 4, up: 3, fall: 2, seed: 120, c: MIND, size: 0.05 }); g.shake = 0.09 * s * Math.exp(-v * 4.5); }
     for (i = 0; i < 42; i++) {
       a = i * 2.4; r = 0.9 + 1.7 * rnd(i, 131); var rise = io((t - 0.35 - 0.3 * rnd(i, 132)) / 0.7) * (0.5 + 2.1 * rnd(i, 133)), y = 0.05 + rise + 0.06 * Math.sin(t * 5 + i) * rise; if (t < 0.35) continue;
       if (v > 0) { r += out(v / 0.7) * (1 + 2.4 * rnd(i, 134)); y = Math.max(0.05, y + 1.2 * v - 7 * v * v); } g.bit(round(foe, a + t * 0.25, r, y), 0.09 + 0.08 * rnd(i, 135), g.stone(i), 1 - cl((v - 0.75) / 0.3), 1);
@@ -103,11 +103,11 @@ var FX = {
     var u = cl((t - 0.68) / 0.3), v = t - 0.98, back = io((v - 0.3) / 0.45), p = go(g, me, foe, v < 0 ? inn(u) * 1.0 - 0.06 * Math.sin(Math.PI * cl((t - 0.4) / 0.4)) : 1 - back, v < 0 ? Math.sin(u * Math.PI * 0.5) * 0.5 : 0.5 * (1 - out(v / 0.3)) + Math.sin(back * Math.PI) * 0.35);
     var head = [p[0] + g.eyes[0] - me[0], p[1] + g.eyes[1] - me[1] + 0.12, p[2] + g.eyes[2] - me[2] + 0.12], aim = body(foe, 1.55, 0.4), i, r, w, lit = cl(t / 0.2) * (1 - cl(v / 0.12));
     g.gather(head, t, 0.7, 60, 1.7, MIND, 140);
-    for (i = 0; i < 2; i++) { w = (t - 0.05 - i * 0.3) / 0.42; if (w > 0 && w < 1) { r = 1.25 - 1.02 * out(w); g.orb(6, head, r, r, 0.85 * w, i, { hue: [3.2, 1.3, 3.8] }); } }
+    w = (t - 0.15) / 0.42; if (w > 0 && w < 1) { r = 1.25 - 1.02 * out(w); g.orb(6, head, r, r, 0.6 * w, 0, { hue: [3.2, 1.3, 3.8] }); }
     g.orb(5, head, 0.44, 0.44, 0.9 * lit * cl((t - 0.35) / 0.25), 4); g.orb(6, head, 0.36, 0.36, lit * cl((t - 0.45) / 0.2), 4, { hue: [2.8, 1.1, 3.1] });
     for (i = 0; i < 40 && u > 0 && v < 0.2; i++) { w = u - rnd(i, 143) * 0.5; if (w < 0) continue; r = mix(me, foe, inn(w)); g.bit([r[0] + g.eyes[0] - me[0] + (rnd(i, 144) - 0.5) * 0.7, r[1] + 2.2 + (rnd(i, 145) - 0.5) * 0.7, r[2] + 0.2], 0.09 * (1 - (u - w)), MIND[i % 3], 1 - (u - w) * 1.6); }
     if (v > 0) {
-      g.star(aim, 2.7 * s, v / 0.42, [2.9, 0.8, 3.1], 0.3); for (i = 0; i < 2; i++) { w = (v - i * 0.09) / 0.45; if (w > 0 && w < 1) g.orb(6, aim, (0.5 + 2.5 * out(w)) * s, (0.5 + 2.5 * out(w)) * s, 1 - w, i, { hue: [3.4, 1.4, 3.8] }); }
+      g.star(aim, 2.7 * s, v / 0.42, [2.9, 0.8, 3.1], 0.3); w = v / 0.45; if (w < 1) g.orb(6, aim, (0.5 + 2.5 * out(w)) * s, (0.5 + 2.5 * out(w)) * s, 1 - w, 0, { hue: [3.4, 1.4, 3.8] });
       g.burst(aim, v, 120, { life: 0.8, speed: 5, up: 3.4, fall: 3, seed: 150, c: MIND, size: 0.055, chips: 6 }); g.puff([foe[0] - 0.6, 0.35, foe[2] + 0.8], 0.9, v / 0.8, 3, 0.2); g.puff([foe[0] + 0.9, 0.3, foe[2] + 0.5], 0.75, v / 0.7, 8, 0.2);
       g.flash = S.times([0.05, 0.02, 0.055], Math.exp(-v * 9)); g.shake = 0.16 * s * Math.exp(-v * 5); g.wave = { at: aim, r: 0.5 * out(v / 0.5), k: 0.024 * (1 - cl(v / 0.45)) }; g.tint = [0.6, 0.12, 0.6, 0.6 * Math.exp(-Math.pow(v / 0.25, 2))];
     }
@@ -133,13 +133,13 @@ var FX = {
   'giga-impact': { dur: 3.0, hit: 1.5, cue: [[0, 'gather'], [0.5, 'charge'], [1.1, 'fall'], [1.5, 'boom']], draw: function (t, g, me, foe, s) {
     var u = cl((t - 1.12) / 0.38), v = t - 1.5, back = io((v - 0.6) / 0.5), k = cl(t / 0.9), p = go(g, me, foe, v < 0 ? inn(u) - 0.09 * io((t - 0.6) / 0.4) * (1 - u) : 1 - back, v < 0 ? 0.55 * u : 0.55 * (1 - out(v / 0.35)) + Math.sin(back * Math.PI) * 0.4), mid = body(p, 1.35, 0.2), aim = body(foe, 1.35, 0.45), run = v < 0 ? u : 0, i, a, r, w, q;
     var lit = k * (1 - cl(v / 0.2));
-    for (i = 0; i < 130 && lit; i++) { w = (t * 1.5 + rnd(i, 180)) % 1; a = w * 9 + i % 3 * 2.094; r = 1.75 - 0.9 * w; g.bit([p[0] + Math.cos(a) * r, p[1] + 0.1 + w * 2.9, p[2] + Math.sin(a) * r * 0.75], 0.05 + 0.07 * rnd(i, 181), (i % 3 ? GOLD : MIND)[i % 2 + 1], lit * Math.sin(w * Math.PI)); }
-    g.orb(5, [mid[0], mid[1] + 0.1, mid[2] - 0.7], 1.9 * (0.6 + 0.4 * k), 1.8 * (0.6 + 0.4 * k), 0.5 * lit, 2); for (i = 0; i < 3; i++) { w = (t * 1.3 + i / 3) % 1; if (t < 1.1) g.ring([me[0], 0.05, me[2]], 3.4 * (1 - w) + 0.6, 0.05 * w, GOLD[1], 0.55 * k * w); }
-    if (run) { a = S.one([foe[0] - me[0], 0, foe[2] - me[2]]); g.orb(0, add(mid, S.times(a, 0.75)), 1.15 * run, 1.35 * run, 0.75 * run, 4); for (i = 0; i < 22; i++) { q = [p[0] + (rnd(i, 183) - 0.5) * 2.1, 0.3 + p[1] + rnd(i, 184) * 2.6, p[2] + (rnd(i, 185) - 0.3)]; g.line(add(q, S.times(a, -(1 + 2.6 * rnd(i, 186)) * run)), q, 0, 0.035, GOLD[i % 2], 0.8 * run); } }
+    for (i = 0; i < 60 && lit; i++) { w = (t * 0.9 + rnd(i, 180)) % 1; a = w * 9 + i % 3 * 2.094; r = 1.75 - 0.9 * w; g.bit([p[0] + Math.cos(a) * r, p[1] + 0.1 + w * 2.9, p[2] + Math.sin(a) * r * 0.75], 0.05 + 0.07 * rnd(i, 181), (i % 3 ? GOLD : MIND)[i % 2 + 1], lit * Math.sin(w * Math.PI)); }
+    g.orb(5, [mid[0], mid[1] + 0.1, mid[2] - 0.7], 1.9 * (0.6 + 0.4 * k), 1.8 * (0.6 + 0.4 * k), 0.5 * lit, 2); for (i = 0; i < 3; i++) { w = (t * 0.8 + i / 3) % 1; if (t < 1.1) g.ring([me[0], 0.05, me[2]], 3.4 * (1 - w) + 0.6, 0.05 * w, GOLD[1], 0.55 * k * w); }
+    if (run) { a = S.one([foe[0] - me[0], 0, foe[2] - me[2]]); g.orb(0, add(mid, S.times(a, 0.75)), 1.15 * run, 1.35 * run, 0.75 * run, 4); for (i = 0; i < 12; i++) { q = [p[0] + (rnd(i, 183) - 0.5) * 2.1, 0.3 + p[1] + rnd(i, 184) * 2.6, p[2] + (rnd(i, 185) - 0.3)]; g.line(add(q, S.times(a, -(1 + 2.6 * rnd(i, 186)) * run)), q, 0, 0.035, GOLD[i % 2], 0.8 * run); } }
     if (v > 0) {
-      g.star(aim, 3.5 * s, v / 0.46, [3.8, 1.9, 0.3], 0.8); g.star([aim[0], aim[1], aim[2] - 0.5], 4.4 * s, (v - 0.04) / 0.42, [3.4, 1.2, 0.2], 2.1); r = out(v / 0.3) * 3.4;
+      g.star(aim, 3.5 * s, v / 0.46, [3.8, 1.9, 0.3], 0.8); r = out(v / 0.3) * 3.4;
       for (i = 0; i < 9; i++) { a = i / 9 * 6.283 + 0.2; g.bolt([foe[0] + Math.cos(a) * 0.3, 0.06, foe[2] + Math.sin(a) * 0.3], [foe[0] + Math.cos(a) * r * (0.7 + 0.5 * rnd(i, 190)), 0.05, foe[2] + Math.sin(a) * r * 0.9], 6, 0.2, 0.05 * (1 - cl(v / 1.1)), GOLD[1], 1 - cl((v - 0.5) / 0.6), 700 + i); }
-      g.ring([foe[0], 0.05, foe[2]], 6.6 * out(v / 0.55), 0.1 * (1 - cl(v / 0.55)), GOLD[1], 0.7 * (1 - cl(v / 0.55))); g.burst(body(foe, 0.6, 0.3), v, 230, { life: 1.2, speed: 6.2, up: 5.4, fall: 5, seed: 191, c: GOLD, size: 0.055, chips: 2 });
+      g.ring([foe[0], 0.05, foe[2]], 6.6 * out(v / 0.55), 0.1 * (1 - cl(v / 0.55)), GOLD[1], 0.7 * (1 - cl(v / 0.55))); g.burst(body(foe, 0.6, 0.3), v, 120, { life: 1.2, speed: 6.2, up: 5.4, fall: 5, seed: 191, c: GOLD, size: 0.055, chips: 2 });
       for (i = 0; i < 9; i++) { a = i / 9 * 6.283; r = 0.7 + 2.1 * out(v / 0.9); g.puff([foe[0] + Math.cos(a) * r, 0.45 + 0.25 * (i % 3) + 0.4 * v, foe[2] + Math.sin(a) * r * 0.75], 0.9 + 0.3 * (i % 2), (v - 0.04) / 1.35, i * 1.7 + 2, 0.15); }
       g.flash = S.times([0.07, 0.05, 0.02], Math.exp(-v * 6.5)); g.shake = 0.24 * s * Math.exp(-v * 3.4); g.wave = { at: aim, r: 0.7 * out(v / 0.7), k: 0.034 * (1 - cl(v / 0.6)) }; g.tint = [0.9, 0.55, 0.2, 0.7 * Math.exp(-Math.pow(v / 0.3, 2))]; g.knock = 0.3 * Math.exp(-v * 4);
     }
@@ -153,7 +153,7 @@ var FX = {
   // when no other move is left
   'struggle': { dur: 1.4, hit: 0.55, cue: [[0.2, 'fall'], [0.55, 'thud']], draw: function (t, g, me, foe, s) {
     var v = t - 0.55, aim = body(foe, 1.3, 0.5); go(g, me, foe, v < 0 ? inn(t / 0.55) * 0.9 : 0.9 * (1 - io((v - 0.2) / 0.45)), Math.sin(cl(t / 0.55) * Math.PI) * 0.4);
-    if (v > 0) { g.star(aim, 1.7 * s, v / 0.45, [2.4, 2.4, 2.6], 1); g.burst(aim, v, 60, { life: 0.7, speed: 4, up: 2.6, fall: 3, seed: 200, c: STEEL, chips: 4 }); g.puff([foe[0], 0.35, foe[2] + 0.8], 0.95, v / 0.75, 5, 0); g.shake = 0.11 * Math.exp(-v * 6); g.light([aim[0], aim[1], aim[2] + 0.8], 7, S.times([2, 2, 2.2], Math.exp(-v * 7))); }
+    if (v > 0) { g.star(aim, 1.3 * s, v / 0.45, [2.4, 2.4, 2.6], 1); g.burst(aim, v, 30, { life: 0.7, speed: 4, up: 2.6, fall: 3, seed: 200, c: STEEL, chips: 4 }); g.puff([foe[0], 0.35, foe[2] + 0.8], 0.95, v / 0.75, 5, 0); g.shake = 0.11 * Math.exp(-v * 6); g.light([aim[0], aim[1], aim[2] + 0.8], 7, S.times([1.1, 1.1, 1.2], Math.exp(-v * 7))); }
   } }
 };
 

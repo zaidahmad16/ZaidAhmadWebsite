@@ -427,7 +427,7 @@ C.train.long = 'train [--hidden 8] [--passes 160] [--rate 0.003] [--decay 0.002]
 /* ── Games ── */
 var GAMES = {
   snake: { about: 'catch the mice and spell my name', size: 84, play: function (term) { term.app(function (body, done) { TermSnake.start({ body: body, onExit: done }); }, snakeOver); } },
-  pokemon: { about: 'the last battle of Pok\u00e9mon Black', size: 649, play: function (term) { term.leave(function () { Site.open('pokemon'); }); } },
+  pokemon: { about: 'the last battle of Pok\u00e9mon Black', size: 650, play: function (term) { term.leave(function () { Site.open('pokemon'); }); } },
   nullion: { about: 'my computer science trivia game', size: 700, play: function (term) { term.leave(function () { Site.open('nullion'); }); } }
 };
 function snakeOver(r, term) {
