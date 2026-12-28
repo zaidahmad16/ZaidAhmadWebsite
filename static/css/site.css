@@ -131,6 +131,13 @@ button { font: inherit; color: inherit; }
 .tabs button[aria-pressed="true"] { color: var(--color-ink); }
 @media (hover: hover) { .tabs button:hover { color: var(--color-ink); } }
 
+/* ── A word that explains itself (means.js) ── */
+.means { padding: 0; font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; text-decoration: underline dotted var(--color-ink-3) 1.5px; text-underline-offset: 4px; cursor: help; }
+.tie { white-space: nowrap; }
+.means[aria-expanded="true"] { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+.means-card { position: absolute; z-index: var(--z-menu); width: max-content; white-space: normal; max-width: min(330px, calc(100vw - 32px)); padding: 11px 14px 12px; font: 400 15px/1.5 var(--font-body); letter-spacing: normal; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-ink-3); border-radius: 6px; }
+@media (hover: hover) { .means:hover { color: var(--color-ink); text-decoration-color: var(--color-ink); } }
+
 /* ── Text with something beside it ── */
 .split { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 48px max(68px, calc(37vw - var(--gutter) - var(--col))); align-items: center; }
 .text > * + * { margin-top: 18px; }

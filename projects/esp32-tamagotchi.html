@@ -59,18 +59,18 @@
       <div><dt>What it does</dt><dd>The dragon hatches, grows up and gets hungry on the board. The board has no screen of its own, so you see the dragon on any phone or laptop on my Wi-Fi.</dd></div>
       <div><dt>Problem</dt><dd>The board forgets what time it is whenever it loses power, so it can&rsquo;t know how long the pet was left alone.</dd></div>
       <div><dt>What I did</dt><dd>It asks the internet for the time when it starts, then lives through everything it missed, one minute at a time.</dd></div>
-      <div><dt>Result</dt><dd>It catches up on as much as a week unplugged, in 520 KB of memory.</dd></div>
+      <div><dt>Result</dt><dd>It catches up on as much as a week unplugged, in <abbr class="means" title="A new phone has more than ten thousand times as much.">520 KB</abbr> of memory.</dd></div>
       <div><dt>Who and when</dt><dd>Just me, November 2026.</dd></div>
-      <div><dt>Made with</dt><dd>MicroPython, ESP32, asyncio, HTTP, Canvas</dd></div>
+      <div><dt>Made with</dt><dd><abbr class="means" title="A small version of the Python language that runs straight on a chip.">MicroPython</abbr>, <abbr class="means" title="A cheap chip with Wi-Fi, made for small gadgets.">ESP32</abbr>, <abbr class="means" title="The part of Python that lets one program switch between several jobs.">asyncio</abbr>, <abbr class="means" title="The way a browser asks for a web page and gets it.">HTTP</abbr>, <abbr class="means" title="The part of a web page that a program can draw on.">Canvas</abbr></dd></div>
     </dl>
-    <p class="pp-more">Below is <a class="quiet" href="#story">the full story</a>.</p>
+    <p class="pp-more">Below is <a class="quiet" href="#story">the full story</a>. <span class="js-only"><span class="by-mouse">Point at</span><span class="by-touch">Tap</span> a dotted word to see what it means.</span></p>
   </div>
   <figure class="pp-show charts-only"><div class="model" data-model="pet"></div><figcaption>The same dragon, drawings and rules as on the board, living thirty times faster. The big heart is only on this website. It fills up as the dragon gets happier, and pressing it pats the dragon.</figcaption></figure>
 </section>
 
 <section class="pp-story" id="story">
   <h2>The full story</h2>
-  <p>How one small chip runs all of it, and the bug that only showed up on the real board. It takes about 3 minutes to read. <span class="js-only"><span class="by-mouse">Point at</span><span class="by-touch">Tap</span> a dotted word to see what it means.</span></p>
+  <p>How one small chip runs all of it, and the bug that only showed up on the real board. It takes about 3 minutes to read.</p>
 </section>
 <div class="pp-body">
   <aside class="pp-rail">
@@ -88,7 +88,7 @@
   </aside>
   <article class="pp-main">
 <section>
-  <p>I had an ESP32 dev board with nothing attached to it. It has a dual-core 240 MHz chip, 520 KB of RAM, 4 MB of flash, Wi-Fi, one button and one LED. That’s far too little memory for Linux, but plenty for something small that lives entirely on the board.</p>
+  <p>I had an ESP32 <abbr class="means" title="A chip on a small board with a USB plug, sold for trying things out.">dev board</abbr> with nothing attached to it. It has a <abbr class="means" title="Two processors that each take up to 240 million steps a second.">dual-core 240 MHz</abbr> chip, 520 KB of <abbr class="means" title="The memory a chip works in. It’s empty again when the power goes.">RAM</abbr>, 4 MB of <abbr class="means" title="Memory that keeps its contents without power, like the storage in a phone.">flash</abbr>, Wi-Fi, one button and one LED. That’s far too little memory for <abbr class="means" title="The operating system that runs most servers.">Linux</abbr>, but plenty for something small that lives entirely on the board.</p>
   <p>I made it run a pet dragon. When you plug the board into any USB charger the dragon wakes up, and you can open <code>boardpet.local</code> on a laptop to see its screen. You can feed it, play with it, clean up after it and put it to bed. It hatches from an egg, grows up over a few days, and gets hungry while you’re away, even if the board was unplugged the whole time.</p>
 </section>
 
@@ -102,9 +102,9 @@
 
 <section>
   <h2 id="how-the-board-runs-it">How the board runs it</h2>
-  <p>The board runs MicroPython, which starts <code>main.py</code> every time it powers up. I didn’t use threads, so everything shares one <abbr class="means" title="A way to run several jobs on one processor by switching between them whenever one is waiting.">asyncio loop</abbr>. It runs the web server, reconnects the Wi-Fi, keeps the clock, steps the simulation once a second, blinks the LED and watches the BOOT button. Each task yields often enough that a page request never waits on the others.</p>
-  <p>The page is a single HTML file with its CSS and JavaScript inside it. The dragon is drawn on a canvas from bitmaps written as strings. There’s one for each growth stage, and it’s mirrored when the dragon turns around. The whole page is 5.9 KB gzipped, and the board sends it in 1 KB chunks so it never holds the file in RAM.</p>
-  <p>The pet’s rules are in a separate file that doesn’t import anything from the hardware. The same <code>pet.py</code> runs on the board, in 11 tests on my laptop, and behind a mock server that I used to work on the page without flashing the board.</p>
+  <p>The board runs <abbr class="means" title="A small version of the Python language that runs straight on a chip.">MicroPython</abbr>, which starts <code>main.py</code> every time it powers up. I didn’t use <abbr class="means" title="Parts of a program that run at the same time.">threads</abbr>, so everything shares one <abbr class="means" title="A way to run several jobs on one processor by switching between them whenever one is waiting.">asyncio loop</abbr>. It runs the <abbr class="means" title="The program that sends the page to a browser.">web server</abbr>, reconnects the Wi-Fi, keeps the clock, steps the simulation once a second, blinks the LED and watches the BOOT button. Each task <abbr class="means" title="Stops for a moment so that the others get a turn.">yields</abbr> often enough that a page request never waits on the others.</p>
+  <p>The page is a single <abbr class="means" title="The code that says what’s on a web page.">HTML</abbr> file with its <abbr class="means" title="The code that says how a page looks.">CSS</abbr> and <abbr class="means" title="The code that says what a page does.">JavaScript</abbr> inside it. The dragon is drawn on a <abbr class="means" title="The part of a web page that a program can draw on.">canvas</abbr> from <abbr class="means" title="Pictures stored dot by dot.">bitmaps</abbr> written as <abbr class="means" title="Pieces of text in a program.">strings</abbr>. There’s one for each growth stage, and it’s mirrored when the dragon turns around. The whole page is 5.9 KB <abbr class="means" title="Packed to take up less space, like a zip file.">gzipped</abbr>, and the board sends it in 1 KB chunks so it never holds the file in RAM.</p>
+  <p>The pet’s rules are in a separate file that doesn’t import anything from the hardware. The same <code>pet.py</code> runs on the board, in 11 tests on my laptop, and behind a <abbr class="means" title="A program on my laptop that answers like the real board does.">mock server</abbr> that I used to work on the page without <abbr class="means" title="Copying a program onto a chip.">flashing</abbr> the board.</p>
   <figure>
       <img src="../static/images/esp32-tamagotchi/stages.webp?v=2" width="1528" height="1028" loading="lazy" alt="Four LCD screens showing the growth stages: an egg, a small hatchling dragon, a young dragon and an adult dragon with wings">
       <figcaption>The egg, the hatchling, the young dragon and the adult. The egg hatches after five minutes, and it takes three days to become an adult.</figcaption>
@@ -113,9 +113,9 @@
 
 <section>
   <h2 id="time-while-its-unplugged">Time while it’s unplugged</h2>
-  <p>The ESP32 has no clock battery, so it forgets what time it is when you unplug it. On its own it can’t know whether it was off for a minute or a week. Every save records the time, and when the board starts it gets the real time from the internet over <abbr class="means" title="How computers get the exact time over the internet.">NTP</abbr>. It works out when it booted (now minus its uptime), takes the gap since the last save, and replays that gap through the simulation in one-minute steps, up to seven days.</p>
-  <p>My first version got this wrong, and the bug only showed up on the real board. Before the clock syncs, the pet still runs on the chip’s internal timer, and those seconds were meant to be subtracted from the gap so they wouldn’t count twice. My code subtracted the seconds from the current boot, which aren’t part of the gap at all. After a hard reset, the board said it had been unplugged for &minus;27 seconds. Now it only subtracts what the previous run had simulated without a clock.</p>
-  <p>To test it without waiting hours, I rewound the saved timestamp by three hours and hard-reset the board. This is what it printed.</p>
+  <p>The ESP32 has no clock battery, so it forgets what time it is when you unplug it. On its own it can’t know whether it was off for a minute or a week. Every save records the time, and when the board starts it gets the real time from the internet over <abbr class="means" title="How computers get the exact time over the internet.">NTP</abbr>. It works out when it booted (now minus its <abbr class="means" title="How long it has been on.">uptime</abbr>), takes the gap since the last save, and replays that gap through the simulation in one-minute steps, up to seven days.</p>
+  <p>My first version got this wrong, and the bug only showed up on the real board. Before the clock syncs, the pet still runs on the chip’s internal timer, and those seconds were meant to be subtracted from the gap so they wouldn’t count twice. My code subtracted the seconds from the current boot, which aren’t part of the gap at all. After a <abbr class="means" title="A restart that wipes the chip’s memory, as if the plug had been pulled.">hard reset</abbr>, the board said it had been unplugged for &minus;27 seconds. Now it only subtracts what the previous run had simulated without a clock.</p>
+  <p>To test it without waiting hours, I rewound the saved <abbr class="means" title="The date and time written down with each save.">timestamp</abbr> by three hours and hard-reset the board. This is what it printed.</p>
   <pre>BoardPet starting: Patrick egg
 wifi up: http://boardpet.local  (10.0.0.214)
 clock set (2026, 11, 19, 19, 45, 11, 3, 323)
@@ -152,6 +152,7 @@ after: age 3.05h  stage hatchling  hunger 43</pre>
 <script src="../static/js/projects.js?v=1"></script>
 <script src="../static/js/site.js?v=1"></script>
 <script src="../static/js/buttons.js?v=1"></script>
+<script src="../static/js/means.js?v=1"></script>
 <script src="../static/js/models/stage.js?v=1"></script>
 <script src="../static/js/models/pet.js?v=1"></script>
 <script src="../static/js/project.js?v=2"></script>

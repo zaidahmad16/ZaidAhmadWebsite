@@ -301,7 +301,7 @@ said = re.search(r'play with all (\w+)', text[HOME])
 check(said and how_many.get(said.group(1)) == len(re.findall(r'<article', inside(r'<div class="four">[\s\S]*?\n  </div>', home))), 'The home page says how many smaller projects there are, and it is not the number shown')
 
 # a figure only works when the page also loads what draws it
-NEEDS = [('class="btn', ['buttons']), ('data-plot=', ['viz/plot']), ('data-lender', ['viz/lender', 'viz/records']), ('class="hills', ['viz/hills']), ('class="forest', ['viz/forest']),
+NEEDS = [('class="btn', ['buttons']), ('class="means"', ['means']), ('data-plot=', ['viz/plot']), ('data-lender', ['viz/lender', 'viz/records']), ('class="hills', ['viz/hills']), ('class="forest', ['viz/forest']),
          ('data-chart=', ['viz/field', 'viz/records', 'viz/scenes', 'viz/controls', 'viz/pictures']), ('data-load=', ['viz/field', 'viz/records', 'viz/scenes', 'viz/controls'])]
 styles = {f: re.sub(r'/\*[\s\S]*?\*/|mask(?:-image)?:[^;}]*', '', read('static/css/%s.css' % f)) for f in ('site', 'home', 'project')}      # a mask only fades an edge
 scripted = ' '.join(read(os.path.join(d, f)) for d, _, names in os.walk('static/js') for f in names if f.endswith('.js'))
@@ -316,6 +316,9 @@ for path, page in pages.items():
     for drawn in re.findall(r'<figure\b[\s\S]*?</figure>|<section class="pp-steps[\s\S]*?</section>', page):                      # what's black in the light is white in the dark
         said = re.search(r'\b(black|white)\b', ' '.join([words(drawn)] + re.findall(r'aria-label="([^"]*)"', drawn)), re.I)
         check('<img' in drawn or not said, '%s calls something in a chart %s, which is only true in one theme. Say bold, grey or blue' % (path, said.group(1) if said else ''))
+    for says, word in re.findall(r'<abbr class="means" title="([^"]*)">([\s\S]*?)</abbr>', page):
+        says = html.unescape(says)
+        check(re.search(r'[\w%\u201d]\.$', says) and not re.search(r'[<:;\u2013\u2014]', says), '%s should explain "%s" in plain sentences: %s' % (path, plain(word), says))
     known = styled['site'] | styled['home' if path == HOME else 'project']
     unknown = sorted({c for names in re.findall(r'\sclass="([^"]*)"', page) for c in names.split() if c not in known and c not in scripted})
     check(not unknown, '%s uses classes that no stylesheet has: %s' % (path, ', '.join(unknown)))

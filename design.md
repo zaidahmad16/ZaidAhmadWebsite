@@ -111,7 +111,7 @@ What's done from the keyboard happens at once, since somebody who uses it does t
 - Say what a thing is. No slogans, no big words, no "passionate about".
 - First person, past tense for what's finished.
 - Commas and periods. No long dashes.
-- A technical word in the full story gets a dotted underline and one sentence that explains it.
+- A technical word gets a dotted underline and a note that explains it, the first time it comes up on a page and again in a later section that leans on it. That goes for the short part, the project rows on the home page and every tool under Made with. A note is one or two short sentences for somebody who has never written code, and a word has the same note everywhere.
 - Every number has to match the data. `scripts/check.py` looks.
 
 ## The terminal

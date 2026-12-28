@@ -74,7 +74,7 @@
 <!-- ═══ Projects. The words are on the left and something live is on the right, every time (viz/pictures.js). ═══ -->
 <section class="band" id="work">
   <h2>Projects</h2>
-  <p class="sub">Each one has its own page with the full story and the code.</p>
+  <p class="sub">Each one has its own page with the full story and the code.<span class="js-only"> <span class="by-mouse">Point at</span><span class="by-touch">Tap</span> a dotted word to see what it means.</span></p>
 
   <article class="row" id="road-tests">
     <div>
@@ -82,9 +82,9 @@
       <p class="what">A website that shows the routes used in Ontario road tests, so learners can practise them.</p>
       <dl>
         <div><dt>Problem</dt><dd>Ontario doesn&rsquo;t publish the routes. Learners trade guesses on Reddit.</dd></div>
-        <div><dt>What I did</dt><dd>I gathered people&rsquo;s own accounts of their tests and had a program read the street signs in 53 dashcam videos. Then I threw out the 92% of its readings that were wrong.</dd></div>
+        <div><dt>What I did</dt><dd>I gathered people&rsquo;s own accounts of their tests and had a program read the street signs in 53 <abbr class="means" title="A camera on a car&rsquo;s dashboard that films the road.">dashcam</abbr> videos. Then I threw out the 92% of its readings that were wrong.</dd></div>
         <div><dt>Result</dt><dd>13 routes at 3 test centres, free for anyone. The map shows how sure it is about every part of a route.</dd></div>
-        <div><dt>Made with</dt><dd>Python, text recognition, clustering, PostgreSQL, React</dd></div>
+        <div><dt>Made with</dt><dd><abbr class="means" title="A programming language. It&rsquo;s the usual one for data science.">Python</abbr>, <abbr class="means" title="Software that reads the text in a picture.">text recognition</abbr>, <abbr class="means" title="Sorting things into groups by how close together they are.">clustering</abbr>, <abbr class="means" title="A database. It stores a lot of information and finds any part of it quickly.">PostgreSQL</abbr>, <abbr class="means" title="A toolkit for web pages that change while you use them.">React</abbr></dd></div>
       </dl>
       <p class="acts"><a class="btn" href="projects/ontario-drive-test-map.html">Project page</a><a class="btn btn--plain" href="https://ontariodrivetestmap.fyi" target="_blank" rel="noopener">Live site</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/OntarioDriveTestMap" target="_blank" rel="noopener">GitHub</a><a class="btn btn--plain pdf-view-link" href="static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, project report">Report</a></p>
     </div>
@@ -99,10 +99,10 @@
       <h3><a href="projects/loan-default-bayesian-network.html">Loan Default Network</a></h3>
       <p class="what">A program that predicts which loans won&rsquo;t be paid back, and can say why.</p>
       <dl>
-        <div><dt>Problem</dt><dd>A bank has to explain why it turned somebody down. Many models can&rsquo;t.</dd></div>
-        <div><dt>What I did</dt><dd>I wrote a Bayesian network from scratch. It works out from past loans which facts about a borrower matter, and I tested it on loans it had never seen.</dd></div>
+        <div><dt>Problem</dt><dd>A bank has to explain why it turned somebody down. Many <abbr class="means" title="A model is a program that learned from past examples and uses them to judge a new one.">models</abbr> can&rsquo;t.</dd></div>
+        <div><dt>What I did</dt><dd>I wrote a <abbr class="means" title="A map of which facts depend on which others, with the chance of each one worked out from past data.">Bayesian network</abbr> from scratch. It works out from past loans which facts about a borrower matter, and I tested it on loans it had never seen.</dd></div>
         <div><dt>Result</dt><dd>With 1,000 loans it uses just 2 of 20 facts about a borrower, and anyone can check its reasons. With 150,000 it came close to the most accurate method.</dd></div>
-        <div><dt>Made with</dt><dd>Python, pandas, NumPy, scikit-learn</dd></div>
+        <div><dt>Made with</dt><dd><abbr class="means" title="A programming language. It&rsquo;s the usual one for data science.">Python</abbr>, <abbr class="means" title="An add-on for Python that works with tables of data.">pandas</abbr>, <abbr class="means" title="An add-on for Python that does math on a lot of numbers at once.">NumPy</abbr>, <abbr class="means" title="An add-on for Python with ready-made machine learning methods.">scikit-learn</abbr></dd></div>
       </dl>
       <p class="acts"><a class="btn" href="projects/loan-default-bayesian-network.html">Project page</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/comp3106-loan-default-bayesian-network" target="_blank" rel="noopener">GitHub</a><a class="btn btn--plain pdf-view-link" href="static/docs/loan-default-bayesian-network-report.pdf" target="_blank" rel="noopener" data-pdf-title="Loan Default Network, project report">Report</a></p>
     </div>
@@ -117,10 +117,10 @@
       <h3><a href="projects/carleton-course-map.html">Carleton Course Map</a></h3>
       <p class="what">A map of every course at Carleton and what comes before it.</p>
       <dl>
-        <div><dt>Problem</dt><dd>Prerequisites are buried in sentences across a calendar of 3,218 courses.</dd></div>
+        <div><dt>Problem</dt><dd><abbr class="means" title="A prerequisite is a course you have to pass before you can take another one.">Prerequisites</abbr> are buried in sentences across a <abbr class="means" title="The university&rsquo;s official list of everything it teaches.">calendar</abbr> of 3,218 courses.</dd></div>
         <div><dt>What I did</dt><dd>I collected every course, turned those sentences into links between courses, and built a site where students can explore their program and plan a degree.</dd></div>
         <div><dt>Result</dt><dd>More than 4,500 students have used it.</dd></div>
-        <div><dt>Made with</dt><dd>Python, web scraping, PostgreSQL, FastAPI, Next.js</dd></div>
+        <div><dt>Made with</dt><dd><abbr class="means" title="A programming language. It&rsquo;s the usual one for data science.">Python</abbr>, <abbr class="means" title="Having a program read web pages and collect what&rsquo;s on them.">web scraping</abbr>, <abbr class="means" title="A database. It stores a lot of information and finds any part of it quickly.">PostgreSQL</abbr>, <abbr class="means" title="An add-on for Python for building the part of a website that runs on a server.">FastAPI</abbr>, <abbr class="means" title="A toolkit for building websites.">Next.js</abbr></dd></div>
       </dl>
       <p class="acts"><a class="btn" href="projects/carleton-course-map.html">Project page</a><a class="btn btn--plain" href="https://carletoncoursemap.ca" target="_blank" rel="noopener">Live site</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/CarletonCourseMap" target="_blank" rel="noopener">GitHub</a></p>
     </div>
@@ -136,9 +136,9 @@
       <p class="what">A program that monitored my home network from a Raspberry Pi and emailed me when a device did something unusual.</p>
       <dl>
         <div><dt>Problem</dt><dd>I couldn&rsquo;t see what the devices in my house were doing on the network, or tell when something was wrong.</dd></div>
-        <div><dt>What I did</dt><dd>I wrote the code that captures and decodes the traffic, and trained a model on normal traffic. Then I tested it by scanning the Pi from my laptop.</dd></div>
-        <div><dt>Result</dt><dd>The model caught a slow port scan that fixed limits missed, with no false alarms in 91 minutes of normal traffic. It missed a large upload that the limits caught, so the program used both.</dd></div>
-        <div><dt>Made with</dt><dd>Python, scikit-learn, C, Raspberry Pi, AWS</dd></div>
+        <div><dt>What I did</dt><dd>I wrote the code that captures and <abbr class="means" title="Turns the raw numbers back into something a person can read.">decodes</abbr> the <abbr class="means" title="Everything the devices send to each other and to the internet.">traffic</abbr>, and trained a <abbr class="means" title="A program that learns from examples, here what a normal minute looks like.">model</abbr> on normal traffic. Then I tested it by scanning the Pi from my laptop.</dd></div>
+        <div><dt>Result</dt><dd>The model caught a slow <abbr class="means" title="One computer trying port after port on another, to find one that answers. A port is a numbered door.">port scan</abbr> that fixed limits missed, with no false alarms in 91 minutes of normal traffic. It missed a large upload that the limits caught, so the program used both.</dd></div>
+        <div><dt>Made with</dt><dd><abbr class="means" title="A programming language. It&rsquo;s the usual one for data science.">Python</abbr>, <abbr class="means" title="An add-on for Python with ready-made machine learning methods.">scikit-learn</abbr>, <abbr class="means" title="A programming language that&rsquo;s close to the machine, so its programs are small and fast.">C</abbr>, <abbr class="means" title="A full computer about the size of a deck of cards.">Raspberry Pi</abbr>, <abbr class="means" title="Amazon&rsquo;s service that rents out storage and other tools over the internet.">AWS</abbr></dd></div>
       </dl>
       <p class="acts"><a class="btn" href="projects/rpi-packet-analyzer.html">Project page</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/rpi-packet-analyzer" target="_blank" rel="noopener">GitHub</a></p>
     </div>
@@ -163,9 +163,9 @@
   <p class="sub charts-only">You can play with all four.</p>
   <div class="four">
     <article id="c-simulation"><div class="model charts-only" data-model="ghost"></div><h3><a href="projects/c-simulation.html">Ghost Hunting Simulation</a></h3><p>A C program where a team of hunters searches a haunted house, and everyone moves at the same time. The pixel art is only a visual I made for this website. The real program prints text.</p><p class="links-row"><a class="quiet" href="projects/c-simulation.html">Project page</a><a class="quiet" href="https://github.com/zaidahmad16/COMP2401-Final-Project" target="_blank" rel="noopener">GitHub</a></p></article>
-    <article id="esp32-tamagotchi"><div class="model charts-only" data-model="pet"></div><h3><a href="projects/esp32-tamagotchi.html">ESP32 Tamagotchi</a></h3><p>A pet dragon that lives on a bare circuit board and gets older even while it&rsquo;s unplugged. Written in MicroPython.<span class="charts-only"> The big heart is only on this website. Press it to pat the dragon.</span></p><p class="links-row"><a class="quiet" href="projects/esp32-tamagotchi.html">Project page</a><a class="quiet" href="https://github.com/zaidahmad16/esp32-tamagotchi" target="_blank" rel="noopener">GitHub</a></p></article>
-    <article id="nintendo-ds"><div class="model charts-only" data-model="ds"></div><h3><a href="projects/nintendo-ds.html">Nintendo DS Business Card</a></h3><p>A business card that runs on a real Nintendo DS. The top screen sorts coloured bars and the bottom one shows my card. Written in C.</p><p class="links-row"><a class="quiet" href="projects/nintendo-ds.html">Project page</a><a class="quiet" href="https://github.com/zaidahmad16/DS_Business_Card" target="_blank" rel="noopener">GitHub</a></p></article>
-    <article id="media-server"><div class="model charts-only" data-model="gate"></div><h3><a href="projects/home-media-server.html">Home Media Server</a></h3><p>An old laptop that runs a private Netflix for my house. From the internet, the only thing anyone can find is one encrypted door.</p><p class="links-row"><a class="quiet" href="projects/home-media-server.html">Project page</a></p></article>
+    <article id="esp32-tamagotchi"><div class="model charts-only" data-model="pet"></div><h3><a href="projects/esp32-tamagotchi.html">ESP32 Tamagotchi</a></h3><p>A pet dragon that lives on a bare circuit board and gets older even while it&rsquo;s unplugged. Written in <abbr class="means" title="A small version of the Python language that runs straight on a chip.">MicroPython</abbr>.<span class="charts-only"> The big heart is only on this website. Press it to pat the dragon.</span></p><p class="links-row"><a class="quiet" href="projects/esp32-tamagotchi.html">Project page</a><a class="quiet" href="https://github.com/zaidahmad16/esp32-tamagotchi" target="_blank" rel="noopener">GitHub</a></p></article>
+    <article id="nintendo-ds"><div class="model charts-only" data-model="ds"></div><h3><a href="projects/nintendo-ds.html">Nintendo DS Business Card</a></h3><p>A business card that runs on a real Nintendo DS. The top screen sorts coloured bars and the bottom one shows my card. Written in <abbr class="means" title="A programming language that&rsquo;s close to the machine, so its programs are small and fast.">C</abbr>.</p><p class="links-row"><a class="quiet" href="projects/nintendo-ds.html">Project page</a><a class="quiet" href="https://github.com/zaidahmad16/DS_Business_Card" target="_blank" rel="noopener">GitHub</a></p></article>
+    <article id="media-server"><div class="model charts-only" data-model="gate"></div><h3><a href="projects/home-media-server.html">Home Media Server</a></h3><p>An old laptop that runs a private Netflix for my house. From the internet, the only thing anyone can find is one <abbr class="means" title="Everything that goes through it is scrambled, so nobody on the way can read it.">encrypted</abbr> door.</p><p class="links-row"><a class="quiet" href="projects/home-media-server.html">Project page</a></p></article>
   </div>
 </section>
 
@@ -296,6 +296,7 @@
 <script src="static/js/projects.js?v=1"></script>
 <script src="static/js/site.js?v=1"></script>
 <script src="static/js/buttons.js?v=1"></script>
+<script src="static/js/means.js?v=1"></script>
 <script src="static/js/viz/hills.js?v=1"></script>
 <script src="static/js/viz/field.js?v=1"></script>
 <script src="static/js/viz/records.js?v=1"></script>

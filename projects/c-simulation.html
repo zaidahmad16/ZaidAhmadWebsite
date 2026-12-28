@@ -59,11 +59,11 @@
     <dl class="pp-facts">
       <div><dt>Problem</dt><dd>When parts of a program run at the same time and share things, two of them can end up waiting for each other forever.</dd></div>
       <div><dt>What I did</dt><dd>The ghost and every hunter run on their own, and every room has a lock. Anyone who needs two rooms locks them in the same order as everyone else, so they can&rsquo;t block each other.</dd></div>
-      <div><dt>Result</dt><dd>It ran for more than 1,000 turns without getting stuck, and gave back all the memory it used.</dd></div>
-      <div><dt>Who and when</dt><dd>My final project for a systems programming course at Carleton (COMP 2401), fall 2025.</dd></div>
-      <div><dt>Made with</dt><dd>C, POSIX threads, semaphores, Valgrind</dd></div>
+      <div><dt>Result</dt><dd>It ran for more than 1,000 turns without getting stuck, and gave back all the <abbr class="means" title="The space a program borrows from the computer while it runs.">memory</abbr> it used.</dd></div>
+      <div><dt>Who and when</dt><dd>My final project for a <abbr class="means" title="Writing programs that work closely with the computer itself, such as parts of an operating system.">systems programming</abbr> course at Carleton (COMP 2401), fall 2025.</dd></div>
+      <div><dt>Made with</dt><dd><abbr class="means" title="A programming language that’s close to the machine, so its programs are small and fast.">C</abbr>, <abbr class="means" title="The standard way on Linux to have parts of a program run at the same time.">POSIX threads</abbr>, <abbr class="means" title="Locks that make one part of a program wait until another is done.">semaphores</abbr>, <abbr class="means" title="A tool that watches a program run and reports memory it never gave back.">Valgrind</abbr></dd></div>
     </dl>
-  <p class="pp-more"><strong>The game and its pixel art are only a visual I made for this website. They aren&rsquo;t part of the project.</strong> The real program has no graphics. It runs in a terminal and <a class="quiet" href="#output">prints text</a>. Under the game is <a class="quiet" href="#story">how it works</a>.</p>
+  <p class="pp-more"><strong>The game and its pixel art are only a visual I made for this website. They aren&rsquo;t part of the project.</strong> The real program has no graphics. It runs in a <abbr class="means" title="A window where programs only show text.">terminal</abbr> and <a class="quiet" href="#output">prints text</a>. Under the game is <a class="quiet" href="#story">how it works</a>. <span class="js-only"><span class="by-mouse">Point at</span><span class="by-touch">Tap</span> a dotted word to see what it means.</span></p>
   <figure class="pp-show charts-only"><div class="model" data-model="ghost"></div><figcaption><span class="by-mouse">Click a room, or use the arrow keys,</span><span class="by-touch">Tap a room</span> to move the ghost. You leave evidence behind wherever you go, and three pieces of it give you away. Scare the hunters out before they find it.</figcaption></figure>
 </section>
 
@@ -86,14 +86,14 @@
 
 <section>
   <h2 id="how-it-works">How it works</h2>
-  <p>A team of hunters explores Willow House, a building with 13 rooms, while a ghost moves around and leaves evidence. Each hunter carries one piece of equipment (an EMF reader, a thermometer, a radio and so on) and collects the evidence it can detect. The program uses <abbr class="means" title="Comparing two numbers one bit at a time, which is very quick.">bitwise operations</abbr> to match what they found against the types of ghost.</p>
+  <p>A team of hunters explores Willow House, a building with 13 rooms, while a ghost moves around and leaves evidence. Each hunter carries one piece of equipment (an <abbr class="means" title="A gadget that ghost hunters use to pick up electric and magnetic fields.">EMF reader</abbr>, a thermometer, a radio and so on) and collects the evidence it can detect. The program uses <abbr class="means" title="Comparing two numbers one bit at a time, which is very quick.">bitwise operations</abbr> to match what they found against the types of ghost.</p>
   <p>The ghost and each hunter run on their own <abbr class="means" title="A part of a program that runs at the same time as the others.">POSIX thread</abbr>, so a game with four hunters has five threads. Every room has a <abbr class="means" title="A lock that a thread takes before it goes on, and gives back when it&rsquo;s done.">semaphore</abbr> that a thread has to take before it enters. The shared evidence file and the keyboard input have their own semaphores too.</p>
-  <p>Hunters remember their path with a breadcrumb stack. They add each room to it as they go, and take rooms off it when they need to return to the van. The ghost stays in a room while a hunter is there, and either leaves evidence or does nothing. It only moves when it’s alone. A hunter leaves once their fear or boredom reaches 15, and the ghost leaves when it gets bored too.</p>
+  <p>Hunters remember their path with a breadcrumb <abbr class="means" title="A pile where you only add to the top and only take from the top.">stack</abbr>. They add each room to it as they go, and take rooms off it when they need to return to the van. The ghost stays in a room while a hunter is there, and either leaves evidence or does nothing. It only moves when it’s alone. A hunter leaves once their fear or boredom reaches 15, and the ghost leaves when it gets bored too.</p>
 </section>
 
 <section>
   <h2 id="avoiding-deadlock">Avoiding deadlock</h2>
-  <p>A deadlock is when two threads each hold a room and wait forever for the other one’s. To prevent it, a thread that needs more than one room sorts them by memory address and locks them in that order. Every thread follows the same order, so they can never end up waiting for each other in a circle. The program doesn’t have to retry or back off.</p>
+  <p>A deadlock is when two threads each hold a room and wait forever for the other one’s. To prevent it, a thread that needs more than one room sorts them by <abbr class="means" title="The number of the place where something is kept in the computer’s memory.">memory address</abbr> and locks them in that order. Every thread follows the same order, so they can never end up waiting for each other in a circle. The program doesn’t have to retry or <abbr class="means" title="Let go of everything, wait a moment and try again.">back off</abbr>.</p>
   <figure class="charts-only">
     <div class="model" data-model="ghost" data-locks></div>
     <figcaption>The same visual, with the locks showing. A padlock means somebody is holding that room. Everyone starts out locking rooms in the same order. If they take their own room first instead, two of them get stuck for good within a minute or so.</figcaption>
@@ -117,7 +117,7 @@
     </figure>
     <figure>
       <img src="../static/images/c2401pt4.png" width="657" height="208" loading="lazy" alt="Valgrind's summary: 283 allocations, 283 frees, no leaks are possible, 0 errors">
-      <figcaption>Every block it allocated was freed, with no errors.</figcaption>
+      <figcaption>Every block it <abbr class="means" title="Took from the computer’s memory. Freeing it means giving it back.">allocated</abbr> was freed, with no errors.</figcaption>
     </figure>
   </div>
 </section>
@@ -140,6 +140,7 @@
 <script src="../static/js/projects.js?v=1"></script>
 <script src="../static/js/site.js?v=1"></script>
 <script src="../static/js/buttons.js?v=1"></script>
+<script src="../static/js/means.js?v=1"></script>
 <script src="../static/js/models/stage.js?v=1"></script>
 <script src="../static/js/models/ghost.js?v=1"></script>
 <script src="../static/js/project.js?v=2"></script>
