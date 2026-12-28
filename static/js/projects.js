@@ -8,7 +8,7 @@
 
 var projects = [
   { key: 'road', id: 'ontario-drive-test-map', name: 'Ontario Drive Test Map', short: 'Drive test map', at: 'road-tests', year: 2026,
-    line: 'The real routes used in Ontario road tests', live: 'https://ontariodrivetestmap.fyi', code: 'https://github.com/zaidahmad16/OntarioDriveTestMap', report: 'odtm-project-report.pdf' },
+    line: 'The routes used in Ontario road tests', live: 'https://ontariodrivetestmap.fyi', code: 'https://github.com/zaidahmad16/OntarioDriveTestMap', report: 'odtm-project-report.pdf' },
   { key: 'loan', id: 'loan-default-bayesian-network', name: 'Loan Default Network', short: 'Loan network', at: 'loans', year: 2026,
     line: 'Predicts which loans won\u2019t be paid back, and says why', code: 'https://github.com/zaidahmad16/comp3106-loan-default-bayesian-network', report: 'loan-default-bayesian-network-report.pdf' },
   { key: 'course', id: 'carleton-course-map', name: 'Carleton Course Map', short: 'Course map', at: 'courses', year: 2026,

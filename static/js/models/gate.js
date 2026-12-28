@@ -12,7 +12,7 @@ var SENDERS = [
 Models.add('gate', {
   label: 'Requests moving towards six parts of the media server, and a wall that stops the ones that aren\u2019t allowed',
   make: function (m, ui) {
-    var who = SENDERS[0], sent = [], next = 0, buttons;
+    var who = SENDERS[0], sent = [], next = 0, size = '', buttons;
     function opens(k) { return who.open.indexOf(k) >= 0; }
     function rowOf(k) { var pad = m.small ? 20 : 34; return pad + (m.H - pad * 2) * k / (DOORS.length - 1); }
     function names() { return m.W - (m.small ? 116 : 142); }             // where the list on the right starts
@@ -42,6 +42,7 @@ Models.add('gate', {
         });
       },
       draw: function (c, W, H) {
+        if (Models.calm.matches && size !== W + ' ' + H) { size = W + ' ' + H; still(); }       // a still has to be laid out again when its frame changes
         var x = wall(), end = names(), top = 0, col = m.col;
         DOORS.forEach(function (name, k) {
           var y = Math.round(rowOf(k)), on = opens(k);

@@ -137,8 +137,8 @@ CLAIMS = [
     (COURSE, 'Precalculus is first with ' + NUMBER, max(leads)),
     (COURSE, 'Another ' + NUMBER + ' lead nowhere else', sum(not n for n in leads)),
     ('static/js/term-commands.js', NUMBER + ' records a question', len(signs['s']) + len(risk) + len(code)),
-    ('static/js/term-commands.js', NUMBER + ' street signs', len(signs['s'])),
-    ('static/js/term-commands.js', 'street signs, ' + NUMBER + ' courses', len(code)),
+    ('static/js/term-commands.js', NUMBER + ' street names', len(signs['s'])),
+    ('static/js/term-commands.js', 'street names, ' + NUMBER + ' courses', len(code)),
 ]
 for where, around, value in CLAIMS:
     found = [next(g for g in m.groups() if g) for m in re.finditer(around, text.get(where) or read(where))]
