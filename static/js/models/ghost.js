@@ -323,15 +323,17 @@ Models.add('ghost', { label: 'A house at night, seen from above. Four hunters wi
     for (y = 0; y < 9; y++) for (x = 0; x < 9; x++) dot(q[2] - 9 + x, q[1] + 1 + y, INK, 1, 1, 1, 0.8); stamp(LOCK, q[2] - 8, q[1] + 2, { '#': col });
   }
 
-  /* the name of the room you point at, on its top edge, or on the bottom one while somebody's head is there */
-  var tag = { room: -1, low: false };
+  /* the name of the room you point at. It sits on the top edge, and moves along the edges when somebody's head is there */
+  var tag = { room: -1, at: 0 }, SPOTS = [[0.5, 0], [0.5, 1], [0, 0], [1, 0], [0, 1], [1, 1]];
   function nameTag(c, W, H) {
-    var name = house.rooms[hover][0], q = house.rooms[hover][1], k = S / D, w, x, y;
-    m.font({ size: 13, weight: 600 }); w = c.measureText(name).width + 14; x = clamp((((hover ? q[0] : 0) + q[2]) / 2 + ox) * k, w / 2 + 4, W - w / 2 - 4);
-    function at(low) { return clamp(((low ? q[3] + 6 : q[1] - 5) + oy) * k, 13, H - 13); }
-    function covers(low) { var y = at(low); return all.some(function (t) { return !t.gone && !t.hidden && Math.abs((t.x + ox) * k - x) < w / 2 + 6 * k && (t.y + 1 + oy) * k > y - 10 && (t.y - (t.ghost ? 16 : 28) + oy) * k < y + 10; }); }
-    if (tag.room !== hover) tag = { room: hover, low: false }; if (covers(tag.low) && !covers(!tag.low)) tag.low = !tag.low;
-    y = at(tag.low); c.fillStyle = 'rgb(9 10 16 / 0.82)'; c.fillRect(x - w / 2, y - 10, w, 20); m.text(name, x, y + 0.5, { size: 13, weight: 600, align: 'center', color: '#fff' });
+    var name = house.rooms[hover][0], q = house.rooms[hover][1], k = S / D, left = ((hover ? q[0] : 0) + ox) * k, room = (q[2] + ox) * k - left, w, now, p;
+    m.font({ size: 13, weight: 600 }); w = c.measureText(name).width + 14;
+    function place(i) { return [clamp(room > w ? left + w / 2 + (room - w) * SPOTS[i][0] : left + room / 2, w / 2 + 4, W - w / 2 - 4), clamp(((SPOTS[i][1] ? q[3] + 6 : q[1] - 5) + oy) * k, 13, H - 13)]; }
+    function covers(i) {                                                  // 0 nobody, 1 a hunter, 2 the ghost
+      var p = place(i); return all.reduce(function (worst, t) { var hit = !t.gone && !t.hidden && Math.abs((t.x + ox) * k - p[0]) < w / 2 + 6 * k && (t.y + 1 + oy) * k > p[1] - 10 && (t.y - (t.ghost ? 16 : 28) + oy) * k < p[1] + 10; return hit ? Math.max(worst, t.ghost ? 2 : 1) : worst; }, 0);
+    }
+    if (tag.room !== hover) tag = { room: hover, at: 0 }; now = covers(tag.at); SPOTS.forEach(function (s, i) { if (now && covers(i) < now) { tag.at = i; now = covers(i); } });
+    p = place(tag.at); c.fillStyle = 'rgb(9 10 16 / 0.82)'; c.fillRect(p[0] - w / 2, p[1] - 10, w, 20); m.text(name, p[0], p[1] + 0.5, { size: 13, weight: 600, align: 'center', color: '#fff' });
   }
 
   /* ── The words beside the house, where there's room ── */
