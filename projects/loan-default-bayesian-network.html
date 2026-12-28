@@ -77,10 +77,10 @@
       <li><button type="button" data-view="risk" aria-pressed="false">Line them up from safe to risky</button><div><p>Each loan is scored by a version of the model that never saw it. A perfect model would put every blue square on the right.</p></div></li>
       <li><button type="button" data-view="honest" aria-pressed="false">Check what it said against what happened</button><div><p>When the model says 25%, close to 25% really go bad. It&rsquo;s only wrong about the 74 riskiest loans, where it said 72% and about half went bad.</p></div></li>
       <li><button type="button" data-view="cutoff" aria-pressed="false">Choose where to say no</button><div>
-        <label class="range charts-only"><span>Turn down any loan above <b data-cut>50%</b></span><input type="range" min="1" max="17" value="10"></label>
+        <label class="range charts-only"><span>Turn down any loan with <b data-cut>50%</b> risk or more</span><input type="range" min="1" max="17" value="10"></label>
         <dl class="tally charts-only"><div><dt>Bad loans stopped</dt><dd data-out="stopped">114</dd></div><div><dt>Bad loans that got through</dt><dd data-out="missed">186</dd></div><div><dt>Good customers turned away</dt><dd data-out="refused">111</dd></div></dl>
         <p class="charts-only">A bad loan costs the bank five times what a lost customer does. Drag the line to the cheapest spot.</p>
-        <p class="plain-only">A bad loan costs the bank five times what a lost customer does, so the cheapest line is at 20%. It stops 260 of the 300 bad loans and turns away 410 good customers.</p></div></li>
+        <p class="plain-only">A bad loan costs the bank five times what a lost customer does, so the cheapest rule is to turn down any loan with 20% risk or more. That stops 260 of the 300 bad loans and turns away 410 good customers.</p></div></li>
     </ol>
   </div>
   <div class="stage charts-only" role="img" aria-label="1,000 loans as squares, the 300 that were never paid back in blue. They are sorted into the model&rsquo;s 20 answers, then lined up by risk, then compared with what really happened, then split by a cutoff."></div>

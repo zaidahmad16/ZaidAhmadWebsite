@@ -23,7 +23,7 @@ function tell() {
   for (var i = 0; i < loans.n; i++) if (loans.account[i] === account && loans.length[i] === length) like.push(loans.bad[i]);
   like.sort(function (a, b) { return b - a; }); var bad = like.filter(Boolean).length;
   risk.textContent = 'A ' + Math.round(chance * 100) + '% chance it isn\u2019t paid back';
-  verdict.textContent = chance >= CUTOFF ? 'The model says no. Anything above 20% costs the bank more than it earns.' : 'The model says yes. It only says no above 20%, where a loan costs the bank more than it earns.';
+  verdict.textContent = chance >= CUTOFF ? 'The model says no. It turns down any loan at 20% or more, which came out cheapest for the bank.' : 'The model says yes. It only turns down loans at 20% or more, which came out cheapest for the bank.';
   past.innerHTML = 'Of the 1,000 past loans, <b>' + like.length + '</b> looked like this one, and <b>' + bad + '</b> of them ' + (bad === 1 ? 'was' : 'were') + ' never paid back.';
   draw(like);
 }
