@@ -247,8 +247,8 @@ function drawMap(cam, from, to, e, seconds) {
 }
 function fade(ctx) {
   if (!wide || !o.fade) return;
-  var x = area().x, g = ctx.createLinearGradient(x - 90, 0, x + 50, 0); g.addColorStop(0, '#000'); g.addColorStop(1, 'transparent');
-  ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g; ctx.fillRect(0, 0, x + 50, H); ctx.globalCompositeOperation = 'source-over';
+  var x = area().x, g = ctx.createLinearGradient(x - 60, 0, x + 60, 0); g.addColorStop(0, '#000'); g.addColorStop(1, 'transparent');   // the words end 68px before the chart
+  ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g; ctx.fillRect(0, 0, x + 60, H); ctx.globalCompositeOperation = 'source-over';
 }
 /* Every kept reading from a Walkley video, stacked along the street it names. Only the street is known, not the spot,
    so they are spread evenly. `clear` keeps the middle free for a route line. */
@@ -270,7 +270,7 @@ function pile(cam, pitch, clear) {
     streets[k].forEach(function (i, n) {
       var s = slots[n % slots.length], row = Math.floor(n / slots.length), side = row % 2 ? 1 : -1, z = pitch - 1;
       var off = side * (clear ? clear + Math.floor(row / 2) * pitch : Math.ceil(row / 2) * pitch);
-      F.put(i, s[0] + s[2] * off - z / 2, s[1] + s[3] * off - z / 2, z, colour, wide && o.fade ? Math.max(0, Math.min(1, (s[0] - left + 90) / 140)) : 1);
+      F.put(i, s[0] + s[2] * off - z / 2, s[1] + s[3] * off - z / 2, z, colour, wide && o.fade ? Math.max(0, Math.min(1, (s[0] - left + 60) / 120)) : 1);
     });
   });
   return streets;
@@ -302,7 +302,8 @@ scene.answers = function () {                                             // the
   for (i = 0; i < L.n; i++) { var k = L.account[i] + '-' + L.length[i]; (box[k] = box[k] || []).push(i); }
   var fullest = Object.keys(box).reduce(function (m, k) { return Math.max(m, box[k].length); }, 0);
   for (p = 12; p > 2; p -= wide ? 1 : 1 / D) { per = Math.floor((w - 14) / p); if (per > 3 && Math.ceil(fullest / per) * p <= h - (wide ? 44 : 42)) break; }
-  (wide ? LENGTH : LENGTH_SHORT).forEach(function (t, c) { label(t, b.x + side + c * w + 1, b.y - 4, 'faint'); });
+  (w > 112 ? LENGTH : LENGTH_SHORT).forEach(function (t, c) { label(t, b.x + side + c * w + 1, b.y - 4, 'faint'); });
+  if (w <= 112) label('Length of the loan in months', b.x + side + 1, b.y - 25, 'faint');
   ACCOUNT.forEach(function (name, r) {
     var y = b.y + 24 + r * h; under.fillStyle = css(col.rule); under.fillRect(b.x, Math.round(y), b.w, 1);
     label(name, b.x, y + (wide ? 11 : 2), wide ? '' : 'faint');

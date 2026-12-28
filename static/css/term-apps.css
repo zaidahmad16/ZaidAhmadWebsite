@@ -9,7 +9,7 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs, 0.5rem);
+  gap: 0.75rem;
 }
 
 .ts-screen {
@@ -21,7 +21,7 @@
   /* A system monospace: the site's web-font JetBrains Mono has no box-drawing or block glyphs,
      and mixing in a fallback font for those breaks the column grid */
   font-family: ui-monospace, 'SF Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace;
-  font-size: var(--text-sm);
+  font-size: 0.8125rem;
   line-height: 1;
   color: var(--term-ink);
   white-space: pre;
