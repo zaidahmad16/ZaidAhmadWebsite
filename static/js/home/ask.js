@@ -6,29 +6,30 @@
 var band = document.getElementById('sql'), box = band.querySelector('textarea'), run = band.querySelector('.sql .btn'), note = band.querySelector('.sql-note');
 var answer = band.querySelector('.answer'), host = band.querySelector('.stage'), out = band.querySelector('.rows'), list = band.querySelector('.questions'), stage = null;
 
-function num(v) { return Number(v).toLocaleString('en'); }
+var say = Site.say, num = Site.num, pct = Site.pct;
 
-/* say(rows, total) is the answer. A question without ids in its result names the squares it is about in `about`. */
+/* tell(rows, total) is the answer. A question without ids in its result names the squares it is about in `about`. */
 var QUESTIONS = [
   { ask: 'Which loans fooled my model?', sql: 'SELECT id, amount, months, purpose, risk\nFROM loans\nWHERE paid_back = 0 AND risk < 0.1\nORDER BY risk',
-    say: function (r, n) { return num(n) + ' loans looked safe, with a risk under 10%, and were never paid back.'; }, unit: 'loans it got wrong' },
-  { ask: 'Do longer loans go bad more often?', sql: "SELECT CASE WHEN months <= 12 THEN '1 year or less'\n    WHEN months <= 24 THEN 'up to 2 years'\n    WHEN months <= 36 THEN 'up to 3 years'\n    ELSE 'over 3 years' END AS length,\n  count(*) AS loans,\n  round(100.0 * sum(paid_back = 0) / count(*)) AS percent_bad\nFROM loans\nGROUP BY length\nORDER BY percent_bad",
-    say: function (r) { return 'Yes. ' + r[r.length - 1][2] + '% of loans over three years went bad, against ' + r[0][2] + '% of the ones for a year or less.'; },
+    tell: function (r, n) { return say('{n} loans looked safe, with a risk under 10%, and were never paid back.', { n: num(n) }); }, unit: 'loans it got wrong' },
+  { ask: 'Do longer loans go bad more often?', sql: "SELECT CASE WHEN months <= 12 THEN '" + say('1 year or less') + "'\n    WHEN months <= 24 THEN '" + say('up to 2 years') + "'\n    WHEN months <= 36 THEN '" + say('up to 3 years') + "'\n    ELSE '" + say('over 3 years') + "' END AS length,\n  count(*) AS loans,\n  round(100.0 * sum(paid_back = 0) / count(*)) AS percent_bad\nFROM loans\nGROUP BY length\nORDER BY percent_bad",
+    tell: function (r) { return say('Yes. {long} of loans over three years went bad, against {short} of the ones for a year or less.', { long: pct(r[r.length - 1][2]), short: pct(r[0][2]) }); },
     about: function () { return 'SELECT id FROM loans WHERE months > 36 AND paid_back = 0'; }, unit: 'long loans that went bad' },
   { ask: 'Which course do the most others ask for?', sql: 'SELECT id, code, name, opens\nFROM courses\nORDER BY opens DESC\nLIMIT 25',
-    say: function (r) { return r[0][1] + ', ' + r[0][2] + '. The prerequisites of ' + num(r[0][3]) + ' other courses mention it.'; }, unit: 'busiest prerequisites' },
+    tell: function (r) { return say('{code}, {name}. The prerequisites of {n} other courses mention it.', { code: r[0][1], name: r[0][2], n: num(r[0][3]) }); }, unit: 'busiest prerequisites' },
   { ask: 'Where does the longest chain of courses end?', sql: 'WITH RECURSIVE back(code) AS (\n  SELECT code FROM (SELECT code FROM courses\n    ORDER BY depth DESC LIMIT 1)\n  UNION SELECT mentions FROM prerequisites\n  JOIN back ON course = code)\nSELECT id, code, name, depth\nFROM courses JOIN back USING (code)\nORDER BY depth DESC',
-    say: function (r, n) { return 'At ' + r[0][1] + ', ' + r[0][2] + '. It is ' + r[0][3] + ' courses deep, and its prerequisites lead back to ' + num(n - 1) + ' others.'; }, unit: 'courses on the way there' },
+    tell: function (r, n) { return say('At {code}, {name}. It is {deep} courses deep, and its prerequisites lead back to {n} others.', { code: r[0][1], name: r[0][2], deep: r[0][3], n: num(n - 1) }); }, unit: 'courses on the way there' },
   { ask: 'Which street did the cameras read most?', sql: "SELECT street, count(*) AS times,\n  count(DISTINCT video) AS videos\nFROM signs\nWHERE verdict = 'real'\nGROUP BY street\nORDER BY times DESC",
-    say: function (r) { return r[0][0] + '. Its signs were read ' + num(r[0][1]) + ' times across ' + r[0][2] + ' videos.'; },
+    tell: function (r) { return say('{street}. Its signs were read {n} times across {videos} videos.', { street: r[0][0], n: num(r[0][1]), videos: r[0][2] }); },
     about: function (r) { return "SELECT id FROM signs WHERE verdict = 'real' AND street = '" + r[0][0].replace(/'/g, "''") + "'"; }, unit: 'readings of it' }
 ];
 
 function cell(row, tag, text) { var c = document.createElement(tag); c.textContent = text === null ? 'null' : text; if (typeof text === 'number') c.className = 'n'; row.appendChild(c); return c; }
-function table(r) {
+/* The answers to these questions are in the page's language. A query somebody wrote shows what the database holds. */
+function table(r, ours) {
   var id = r.columns.indexOf('id'), t = document.createElement('table'), head = t.createTHead().insertRow(), body = t.createTBody();
-  r.columns.forEach(function (c, k) { if (k === id) return; var th = cell(head, 'th', c.replace(/_/g, ' ')); th.scope = 'col'; if (typeof (r.rows[0] || [])[k] === 'number') th.className = 'n'; });
-  r.rows.slice(0, 100).forEach(function (v) { var row = body.insertRow(); v.forEach(function (x, k) { if (k !== id) cell(row, 'td', x); }); if (id >= 0) row.dataset.i = v[id]; });
+  r.columns.forEach(function (c, k) { if (k === id) return; var name = c.replace(/_/g, ' '), th = cell(head, 'th', ours ? say(name) : name); th.scope = 'col'; if (typeof (r.rows[0] || [])[k] === 'number') th.className = 'n'; });
+  r.rows.slice(0, 100).forEach(function (v) { var row = body.insertRow(); v.forEach(function (x, k) { if (k !== id) { var td = cell(row, 'td', x); if (ours && Site.french) td.textContent = typeof x === 'number' ? num(x) : say(x); } }); if (id >= 0) row.dataset.i = v[id]; });
   out.hidden = !r.total; out.removeAttribute('aria-busy');
   if (r.total && blank) { out.insertBefore(t, blank); handOver(t); } else { out.textContent = ''; blank = null; if (r.total) out.appendChild(t); }
   out.scrollTop = 0;
@@ -55,25 +56,25 @@ function handOver(t) {
 
 var turn = 0;
 function query(q) {
-  var mine = ++turn; if (!DB.started()) note.textContent = 'Starting the database\u2026';
+  var mine = ++turn; if (!DB.started()) note.textContent = say('Starting the database\u2026');
   run.disabled = true;
   return DB.query(box.value).then(function (r) {
     if (mine !== turn) return;
     var id = r.columns.indexOf('id'), n = r.total;
-    table(r);
-    answer.textContent = q && n ? q.say(r.rows, n) : !r.columns.length ? 'Done. That query doesn\u2019t return rows.' : n === 1 ? '1 row.' : num(n) + ' rows.';
-    note.textContent = 'It took ' + (r.ms < 10 ? r.ms.toFixed(1) : Math.round(r.ms)) + ' ms.' + (n > 100 ? ' Showing the first 100 rows.' : '') + (id < 0 && n && !q ? ' Select id as well to see the squares.' : '');
+    table(r, !!q);
+    answer.textContent = q && n ? q.tell(r.rows, n) : !r.columns.length ? say('Done. That query doesn\u2019t return rows.') : Site.many(n, '{n} row.', '{n} rows.');
+    note.textContent = say('It took {n} ms.', { n: num(r.ms, r.ms < 10 ? 1 : 0) }) + (n > 100 ? ' ' + say('Showing the first 100 rows.') : '') + (id < 0 && n && !q ? ' ' + say('Select id as well to see the squares.') : '');
     if (id >= 0) pull(r.rows.map(function (v) { return v[id]; }), q ? q.unit : 'selected');
     else if (q && q.about && n) return DB.query(q.about(r.rows)).then(function (more) { if (mine === turn) pull(more.rows.map(function (v) { return v[0]; }), q.unit); });
     else pull(null);
   }).catch(function (e) {
     if (mine !== turn) return;
-    out.hidden = true; out.textContent = ''; blank = null; answer.textContent = 'That didn\u2019t run.'; note.textContent = /^(That took|The database)/.test(e.message) ? e.message : 'SQLite says ' + e.message + '.';
+    out.hidden = true; out.textContent = ''; blank = null; answer.textContent = say('That didn\u2019t run.'); note.textContent = e.ours ? e.message : say('SQLite says {what}.', { what: e.message });
   }).then(function () { if (mine === turn) run.disabled = false; });
 }
 
 var buttons = QUESTIONS.map(function (q) {
-  var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = q.ask; b.setAttribute('aria-pressed', 'false');
+  var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = say(q.ask); b.setAttribute('aria-pressed', 'false');
   b.addEventListener('click', function () { pick(q); }); li.appendChild(b); list.appendChild(li);
   return b;
 });

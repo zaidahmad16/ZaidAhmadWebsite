@@ -3,7 +3,7 @@
 (function () {
 'use strict';
 
-var EMAIL = 'zaidahmad8060@gmail.com', host = document.querySelector('.wall'), stage = null, timer = 0;
+var EMAIL = 'zaidahmad8060@gmail.com', host = document.querySelector('.wall'), stage = null, timer = 0, say = Site.say;
 var $ = function (s) { return document.querySelector(s); };
 
 /* ── The address, written in squares ── */
@@ -28,12 +28,12 @@ Site.staged.then(function (first) {
 /* ── Copy ── */
 function copy(button) {
   var was = button.dataset.label || (button.dataset.label = button.textContent);
-  function say(t) { button.textContent = t; clearTimeout(button.back); button.back = setTimeout(function () { button.textContent = was; }, 2000); }
-  if (!navigator.clipboard) { pickText(); return say('Selected'); }
+  function show(t) { button.textContent = say(t); clearTimeout(button.back); button.back = setTimeout(function () { button.textContent = was; }, 2000); }
+  if (!navigator.clipboard) { pickText(); return show('Selected'); }
   navigator.clipboard.writeText(EMAIL).then(function () {
-    say('Copied'); if (!stage) return;
+    show('Copied'); if (!stage) return;
     clearTimeout(timer); stage.show('lit'); timer = setTimeout(function () { stage.show('written'); }, 1700);
-  }, function () { pickText(); say('Selected'); });
+  }, function () { pickText(); show('Selected'); });
 }
 function pickText() { var r = document.createRange(), s = getSelection(); r.selectNodeContents($('.mail a')); s.removeAllRanges(); s.addRange(r); }
 $('[data-copy]').addEventListener('click', function (e) { copy(e.currentTarget); });
@@ -44,7 +44,7 @@ var form = $('#contact-form'), status = $('#cf-status'), button = form.querySele
 var NEEDS = { name: 'Add your name.', email: 'Add your email so I can reply.', message: 'Write a message first.' };
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 function check(f) {
-  var problem = !f.value.trim() ? NEEDS[f.name] : f.validity.typeMismatch ? 'That email doesn\u2019t look right. Check for a typo.' : '';
+  var problem = !f.value.trim() ? say(NEEDS[f.name]) : f.validity.typeMismatch ? say('That email doesn\u2019t look right. Check for a typo.') : '';
   $('#' + f.id + '-err').textContent = problem; if (problem) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
   return !problem;
 }
@@ -59,8 +59,8 @@ function noise(i) { var x = Math.sin(i * 57.3 + 12.9) * 43758.5453; return x - M
 function part(t, from, length) { return Math.max(0, Math.min(1, (t - from) / length)); }
 function Sending(b) {
   var text = b.querySelector('span'), said = text.textContent;
-  this.end = function (sent) { text.textContent = sent ? 'Sent' : said; return wait(sent ? 2200 : 0).then(function () { text.textContent = said; }); };
-  var cv = document.createElement('canvas'), c = cv.getContext('2d'); if (Site.calm.matches || !c) { text.textContent = 'Sending'; return; }
+  this.end = function (sent) { text.textContent = sent ? say('Sent') : said; return wait(sent ? 2200 : 0).then(function () { text.textContent = said; }); };
+  var cv = document.createElement('canvas'), c = cv.getContext('2d'); if (Site.calm.matches || !c) { text.textContent = say('Sending'); return; }
 
   var W = b.offsetWidth, H = b.offsetHeight, D = Math.min(window.devicePixelRatio || 1, 3);
   var cols = Math.ceil(W / CELL), rows = Math.ceil(H / CELL) | 1, mid = (rows - 1) / 2, x0 = Math.round((W - cols * CELL) / 2), y0 = Math.round((H - rows * CELL) / 2);
@@ -95,11 +95,11 @@ form.addEventListener('submit', function (e) {
   var began = performance.now(), failed = '', squares = new Sending(button);
   tell(''); button.dataset.state = 'sending'; button.setAttribute('aria-disabled', 'true');
   fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) }).then(function (r) {
-    return r.json().catch(function () { return {}; }).then(function (answer) { if (!r.ok || answer.success === false) failed = r.status === 429 ? 'Too many messages went out just now. Try again in a minute, or email me.' : 'The form service said no' + (answer.message ? ' (' + answer.message.replace(/\.$/, '') + ')' : '') + '. Email me instead.'; });
-  }, function () { failed = navigator.onLine === false ? 'You\u2019re offline. Your message is still here, so try again once you\u2019re back.' : 'That didn\u2019t send. Try again, or email me at ' + EMAIL + '.'; })
+    return r.json().catch(function () { return {}; }).then(function (answer) { if (!r.ok || answer.success === false) failed = r.status === 429 ? say('Too many messages went out just now. Try again in a minute, or email me.') : say(answer.message ? 'The form service said no ({why}). Email me instead.' : 'The form service said no. Email me instead.', { why: String(answer.message).replace(/\.$/, '') }); });
+  }, function () { failed = navigator.onLine === false ? say('You\u2019re offline. Your message is still here, so try again once you\u2019re back.') : say('That didn\u2019t send. Try again, or email me at {email}.', { email: EMAIL }); })
     .then(function () { return wait(Math.max(0, 700 - (performance.now() - began))); })      // a very quick reply still lets the squares fall
     .then(function () {
-      if (failed) tell(failed, true); else { button.dataset.state = 'sent'; tell('Sent. I\u2019ll reply to ' + form.elements.email.value.trim() + '.'); form.reset(); }
+      if (failed) tell(failed, true); else { button.dataset.state = 'sent'; tell(say('Sent. I\u2019ll reply to {email}.', { email: form.elements.email.value.trim() })); form.reset(); }
       return squares.end(!failed);
     }).then(function () { delete button.dataset.state; button.removeAttribute('aria-disabled'); });
 });

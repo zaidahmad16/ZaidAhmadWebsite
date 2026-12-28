@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<!-- Made from projects/loan-default-bayesian-network.html by scripts/french.py. Change that page and scripts/french/, not this one. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réseau de défauts de paiement · Zaid Ahmad</title>
+  <meta name="description" content="Un programme qui prédit quels prêts ne seront pas remboursés, et qui peut dire pourquoi. Un réseau bayésien écrit à partir de zéro en Python et testé sur 151 000 emprunteurs.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zaid Ahmad">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:locale:alternate" content="en_CA">
+  <meta property="og:title" content="Réseau de défauts de paiement · Zaid Ahmad">
+  <meta property="og:description" content="Un programme qui prédit quels prêts ne seront pas remboursés, et qui peut dire pourquoi. Un réseau bayésien écrit à partir de zéro en Python et testé sur 151 000 emprunteurs.">
+  <meta property="og:url" content="https://zaidahmad.dev/fr/projects/loan-default-bayesian-network">
+  <meta property="og:image" content="https://zaidahmad.dev/static/images/og/fr/loan-default-bayesian-network.png?v=1">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="Réseau de défauts de paiement. 1 000 prêts, du plus sûr au plus risqué, avec une ligne là où la banque devrait dire non">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fcfcfc">
+  <link rel="canonical" href="https://zaidahmad.dev/fr/projects/loan-default-bayesian-network">
+  <link rel="alternate" hreflang="en" href="https://zaidahmad.dev/projects/loan-default-bayesian-network">
+  <link rel="alternate" hreflang="fr" href="https://zaidahmad.dev/fr/projects/loan-default-bayesian-network">
+  <link rel="alternate" hreflang="x-default" href="https://zaidahmad.dev/projects/loan-default-bayesian-network">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <script src="../../static/js/theme.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../tokens.css?v=5">
+  <link rel="stylesheet" href="../../static/css/site.css?v=1">
+  <link rel="stylesheet" href="../../static/css/project.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="bar">
+  <a class="me" href="../index.html">Zaid Ahmad</a>
+  <nav aria-label="Menu principal">
+    <a class="bar-link" href="../index.html#work" data-menu>Projets<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="../index.html#experience">Expérience</a>
+    <a class="bar-link" href="../index.html#skills">Compétences</a>
+    <a class="bar-link" href="../index.html#contact">Contact</a>
+    <a class="bar-link" href="../../static/docs/ZaidAhmadResume.pdf">CV</a>
+  </nav>
+  <a class="bar-link bar-lang" href="../../projects/loan-default-bayesian-network.html" hreflang="en" lang="en"><span>English</span><span aria-hidden="true">EN</span></a>
+  <button class="bar-link bar-menu" type="button" data-menu>Menu</button>
+  <div class="bar-tools js-only">
+    <button class="bar-tool" type="button" data-open="search" aria-label="Recherche" title="Recherche (Ctrl K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button class="bar-tool" type="button" data-open="terminal" aria-label="Terminal" title="Terminal (Ctrl Maj L)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 5.5 5.5-5.5 5.5M13 18h7"/></svg></button>
+    <button class="bar-tool theme-toggle" type="button" aria-label="Thème sombre" title="Clair ou sombre"><svg class="att-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><defs><mask id="att-mask"><rect width="24" height="24" fill="#fff"/><circle class="att-mc" cx="33" cy="0" r="9" fill="#000"/></mask></defs><circle class="att-body" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#att-mask)"/><path class="att-rays" d="M12 1v2M12 21v2M1 12h2M21 12h2M5.64 5.64 4.22 4.22M18.36 5.64l1.42-1.42M5.64 18.36l-1.42 1.42M18.36 18.36l1.42 1.42"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="pp-top">
+  <div class="pp-words">
+    <p class="pp-back"><a class="quiet" href="../index.html#work">Tous les projets</a></p>
+    <h1>Réseau de défauts de paiement</h1>
+    <p class="pp-lead">Un programme qui prédit quels prêts ne seront pas remboursés, et qui peut dire pourquoi.</p>
+    <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/comp3106-loan-default-bayesian-network" target="_blank" rel="noopener">GitHub</a><a class="btn btn--plain pdf-view-link" href="../../static/docs/loan-default-bayesian-network-report.pdf" target="_blank" rel="noopener" data-pdf-title="Réseau de défauts de paiement, rapport de projet (en anglais)">Rapport (en anglais)</a></p>
+    <dl class="pp-facts">
+      <div><dt>Problème</dt><dd>Une banque doit expliquer pourquoi elle a refusé un prêt. Beaucoup de <abbr class="means" title="Un modèle est un programme qui a appris à partir d’exemples passés et qui s’en sert pour en juger un nouveau.">modèles</abbr> en sont incapables.</dd></div>
+      <div><dt>Ce que j’ai fait</dt><dd>J’ai écrit un <abbr class="means" title="Un schéma qui montre quels faits dépendent de quels autres, avec la probabilité de chacun calculée à partir de données passées.">réseau bayésien</abbr> à partir de zéro. Il trouve, d’après des prêts passés, ce qui compte chez un emprunteur et à quel point. Ensuite, je l’ai comparé à trois méthodes courantes sur des emprunteurs qu’aucune d’elles n’avait jamais vus.</dd></div>
+      <div><dt>Résultat</dt><dd>Avec 1 000 prêts, il se sert de seulement 2 des 20 faits au sujet d’un emprunteur. N’importe qui peut vérifier ses raisons, mais il est moins exact que la méthode la plus simple. Avec 150 000, il est arrivé tout près de la meilleure.</dd></div>
+      <div><dt>Qui et quand</dt><dd>En solo, pour mon cours d’IA à Carleton (COMP 3106). Automne 2026.</dd></div>
+      <div><dt>Fait avec</dt><dd><abbr class="means" title="Un langage de programmation. C’est le plus courant en science des données.">Python</abbr>, <abbr class="means" title="Une extension de Python pour travailler avec des tableaux de données.">pandas</abbr>, <abbr class="means" title="Une extension de Python qui fait des calculs sur beaucoup de nombres à la fois.">NumPy</abbr>, <abbr class="means" title="Une extension de Python avec des méthodes d’apprentissage automatique toutes prêtes.">scikit-learn</abbr></dd></div>
+    </dl>
+    <p class="pp-more">Plus bas, il y a <a class="quiet" href="#steps">le fonctionnement en cinq étapes</a>, puis <a class="quiet" href="#story">toute l’histoire</a>. <span class="js-only"><span class="by-mouse">Survolez</span><span class="by-touch">Touchez</span> un mot souligné en pointillé pour voir ce qu’il veut dire.</span></p>
+  </div>
+  <figure class="pp-show charts-only"><h2>Interrogez-le sur un prêt</h2><div class="lender" data-lender></div><figcaption>Ce sont les vraies réponses du modèle. Il les a apprises d’anciens prêts d’une banque allemande, donc les montants sont en marks. Chaque carré est un de ces prêts, et les bleus n’ont jamais été remboursés.</figcaption></figure>
+</section>
+
+<section class="pp-steps" id="steps" data-load="loans">
+  <div class="pp-steps-head">
+    <h2>Comment ça marche, étape par étape</h2>
+    <p>Les mêmes 1 000 prêts du début à la fin. Un carré est un prêt.</p>
+    <ol class="pp-views">
+      <li><button type="button" data-view="loans" aria-pressed="true">Partir de prêts déjà terminés</button><div><p>Une banque allemande a accordé ces 1 000 prêts, et on sait comment chacun s’est terminé. Les 300 bleus n’ont jamais été remboursés.</p></div></li>
+      <li><button type="button" data-view="answers" aria-pressed="false">Les classer selon les deux faits qui comptent</button><div><p>Le modèle a passé en revue les 20 faits sur chaque emprunteur et en a gardé deux, la durée du prêt et ce qu’il y a dans le compte. Chaque case reçoit une seule réponse, la probabilité qu’un prêt comme celui-là tourne mal.</p></div></li>
+      <li><button type="button" data-view="risk" aria-pressed="false">Les aligner du plus sûr au plus risqué</button><div><p>Chaque prêt est évalué par une version du modèle qui ne l’a jamais vu. Un modèle parfait mettrait tous les carrés bleus à droite.</p></div></li>
+      <li><button type="button" data-view="honest" aria-pressed="false">Comparer ce qu’il a dit à ce qui est arrivé</button><div><p>Quand le modèle dit 25 %, près de 25 % tournent vraiment mal. Il se trompe seulement sur les 74 prêts les plus risqués, où il disait 72 % et où environ la moitié ont mal tourné.</p></div></li>
+      <li><button type="button" data-view="cutoff" aria-pressed="false">Choisir où dire non</button><div>
+        <label class="range charts-only"><span>Refuser tout prêt dont le risque est de <b data-cut>50 %</b> ou plus</span><input type="range" min="1" max="17" value="10"></label>
+        <dl class="tally charts-only"><div><dt>Mauvais prêts bloqués</dt><dd data-out="stopped">114</dd></div><div><dt>Mauvais prêts passés</dt><dd data-out="missed">186</dd></div><div><dt>Bons clients refusés</dt><dd data-out="refused">111</dd></div></dl>
+        <p class="charts-only">Un mauvais prêt coûte à la banque cinq fois ce que coûte un client perdu. Glissez la ligne jusqu’à l’endroit le moins coûteux.</p>
+        <p class="plain-only">Un mauvais prêt coûte à la banque cinq fois ce que coûte un client perdu, donc la règle la moins coûteuse est de refuser tout prêt dont le risque est de 20 % ou plus. Ça bloque 260 des 300 mauvais prêts et refuse 410 bons clients.</p></div></li>
+    </ol>
+  </div>
+  <div class="stage charts-only" role="img" aria-label="1 000 prêts en carrés, dont les 300 jamais remboursés en bleu. Ils sont classés selon les 20 réponses du modèle, puis alignés selon le risque, puis comparés à ce qui est vraiment arrivé, puis séparés par un seuil."></div>
+</section>
+
+<section class="pp-story" id="story">
+  <h2>Toute l’histoire</h2>
+  <p>Comment je l’ai bâti, comment je l’ai testé et ce que je ferais autrement. Ça se lit en 8 minutes environ.</p>
+</section>
+<div class="pp-body">
+  <aside class="pp-rail">
+    <details class="pp-toc" open>
+      <summary>Sommaire</summary>
+      <ol>
+        <li><a href="#the-idea">L’idée</a></li>
+        <li><a href="#the-main-result">Le résultat principal</a></li>
+        <li><a href="#how-it-works">Comment ça marche</a></li>
+        <li><a href="#datasets-and-validation">Données et validation</a></li>
+        <li><a href="#the-demo">La démonstration</a></li>
+        <li><a href="#all-the-results">Tous les résultats</a></li>
+        <li><a href="#was-the-ordering-rule-worth-it">La règle d’ordre en valait-elle la peine?</a></li>
+        <li><a href="#what-id-do-differently">Ce que je ferais autrement</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+        <li><a href="#the-report">Le rapport</a></li>
+      </ol>
+    </details>
+    <p class="pp-built"><b>Outils</b>Python, pandas, NumPy, scikit-learn, réseaux bayésiens, recherche par escalade, validation croisée</p>
+  </aside>
+  <article class="pp-main">
+<section>
+  <h2 id="the-idea">L’idée</h2>
+  <p>C’était mon projet individuel pour COMP 3106 (Introduction to Artificial Intelligence) à l’Université Carleton, à l’automne 2026. La note dépendait d’une proposition avec une cible d’exactitude fixée d’avance, et j’en ai écrit chaque ligne moi-même.</p>
+  <p>Quand une banque décide d’un prêt, elle veut une bonne estimation du risque de <abbr class="means" title="Quand quelqu’un cesse de rembourser un prêt.">défaut de paiement</abbr>, et une raison qu’elle peut donner pour cette estimation. Un <abbr class="means" title="Un schéma qui montre quels faits dépendent de quels autres, avec la probabilité de chacun calculée à partir de données passées.">réseau bayésien</abbr> peut fournir les deux. C’est un <abbr class="means" title="En informatique, c’est un ensemble de points reliés par des lignes ou des flèches.">graphe</abbr> dont les flèches montrent quels faits sur l’emprunteur dépendent de quels autres, avec une <abbr class="means" title="Un tableau avec la probabilité de chaque résultat, pour chaque combinaison des faits qui pointent vers lui.">table de probabilités conditionnelles</abbr> pour chacun. Ensemble, ces tables donnent la <abbr class="means" title="La probabilité de toutes les combinaisons possibles de faits à la fois.">loi conjointe</abbr> complète, donc on peut poser des questions comme « quelle est la probabilité de défaut si le prêt est plus court? »</p>
+  <p>Un réseau appris directement des données peut dessiner des flèches absurdes, comme la durée du prêt qui « cause » l’âge de l’emprunteur, et une banque ne s’y fierait pas. J’ai donc donné à la <abbr class="means" title="La partie du programme qui décide quelles flèches dessiner.">recherche de structure</abbr> une règle simple. Les <abbr class="means" title="Les faits sur un emprunteur, comme son âge ou le montant qu’il veut emprunter.">variables</abbr> sont mises en ordre dès le départ (les traits fixes, puis le passé financier, puis les conditions du prêt, et le défaut en dernier), et une flèche peut seulement aller d’une variable à une autre qui vient après.</p>
+  <p>J’ai comparé trois réseaux, soit un <abbr class="means" title="Il a une flèche du défaut vers chaque fait et aucune autre, donc il traite les faits comme s’ils n’avaient rien à voir entre eux.">réseau naïf</abbr>, un réseau appris sans règle et un autre appris avec la règle d’ordre. Je les ai mesurés à <abbr class="means" title="Une méthode simple et rapide qui traite chaque fait sur un emprunteur comme s’il n’avait rien à voir avec les autres.">Bayes naïf</abbr>, à un <abbr class="means" title="Une méthode qui pose des questions à réponse oui ou non, l’une après l’autre, jusqu’à ce qu’elle arrive à une réponse.">arbre de décision</abbr> et aux <abbr class="means" title="Une méthode qui trouve les anciens emprunteurs qui ressemblent le plus à celui-ci et copie ce qui leur est arrivé.">k plus proches voisins</abbr> sur deux <abbr class="means" title="Un jeu de données est une collection d’exemples passés. Ici, chaque ligne est un emprunteur.">jeux de données</abbr> publics sur le crédit. Je voulais savoir si la règle donne un réseau auquel une banque pourrait se fier, sans trop perdre en exactitude. La cible de ma proposition était que le réseau avec la règle arrive à environ 0,02 d’<abbr class="means" title="À quel point un modèle place les prêts risqués au-dessus des prêts sûrs. 1 est parfait et 0,5 revient à deviner.">AUC</abbr> du meilleur modèle, et que ses flèches soient plus stables que celles du réseau sans la règle.</p>
+</section>
+
+<section>
+  <h2 id="the-main-result">Le résultat principal</h2>
+  <p>J’ai comparé six modèles sur deux jeux de données, un de 1 000 emprunteurs et un de 150 000. Sur le grand, la règle d’ordre a coûté 0,011 d’<abbr class="means" title="À quel point un modèle place les prêts risqués au-dessus des prêts sûrs. 1 est parfait et 0,5 revient à deviner.">AUC</abbr> par rapport au 0,844 du meilleur modèle. En retour, les flèches qu’elle dessine changent à peine quand les données changent.</p>
+  <figure class="plot" data-plot="squares">
+    <div class="pp-table-wrap"><table class="pp-table">
+      <thead><tr><th>Réseau</th><th>Flèches revenues</th><th>Flèches dessinées au moins une fois</th></tr></thead>
+      <tbody>
+        <tr><td>Avec la règle</td><td>18</td><td>20</td></tr>
+        <tr><td>Sans la règle</td><td>9</td><td>40</td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>Toutes les flèches que la recherche a dessinées au moins une fois sur Give Me Some Credit. Les bleues sont revenues dans au moins 80 % des <abbr class="means" title="De nouveaux jeux de données faits en tirant au hasard des lignes de l’original, pour voir si un résultat tient.">rééchantillonnages</abbr>.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2 id="how-it-works">Comment ça marche</h2>
+  <figure>
+    <div class="model charts-only" data-model="network"></div>
+    <figcaption class="charts-only">Le réseau qu’il a appris sur German Credit, avec les probabilités qu’il donne vraiment.</figcaption>
+  </figure>
+  <p>Tout le code du réseau bayésien est de moi, y compris la recherche de structure, les tables de probabilités et l’<abbr class="means" title="Calculer une réponse à partir de ce que le réseau a appris.">inférence</abbr>. J’ai utilisé <abbr class="means" title="Une extension de Python avec des méthodes d’apprentissage automatique toutes prêtes.">scikit-learn</abbr> seulement pour les modèles auxquels je l’ai comparé. Les colonnes numériques sont découpées en 3, 5 ou 8 <abbr class="means" title="Des groupes de valeurs proches, comme les prêts de 13 à 15 mois.">tranches</abbr>, un nombre choisi par <abbr class="means" title="On divise les données en parties, on entraîne sur toutes sauf une, on teste sur celle qui reste, et on recommence jusqu’à ce que chaque partie ait eu son tour.">validation croisée</abbr>, donc chaque <abbr class="means" title="Un fait sur un emprunteur dont le modèle peut se servir.">caractéristique</abbr> est <abbr class="means" title="Avec un nombre fixe de réponses possibles, au lieu de n’importe quel nombre.">catégorielle</abbr>.</p>
+  <p>La recherche de structure est une <abbr class="means" title="Faire sans cesse le petit changement qui aide le plus, et arrêter quand plus aucun n’aide.">escalade</abbr>. Elle part d’un graphe vide, essaie tous les coups permis à chaque étape et prend celui qui améliore le plus le score. Un coup ajoute, enlève ou inverse une flèche. Il ne peut pas créer un <abbr class="means" title="Des flèches qui reviennent à leur point de départ.">cycle</abbr> ni donner à un <abbr class="means" title="Un point du réseau. Il représente un fait.">nœud</abbr> plus de trois <abbr class="means" title="Les faits dont les flèches pointent vers celui-ci.">parents</abbr>, et il doit respecter l’ordre quand la règle est active.</p>
+  <p>Le score met en balance l’<abbr class="means" title="À quel point le réseau colle aux prêts qui ont servi à l’entraîner.">ajustement</abbr> et la complexité, selon la formule <code>score = ajustement − w × pénalité</code>. La pénalité grandit avec le nombre de cases dans les tables, donc la recherche ne bâtit pas un réseau avec plus de parents que quelques centaines de lignes peuvent en soutenir. Chaque case est remplie en comptant les lignes d’entraînement avec un lissage de Laplace, qui ajoute 1 à chaque compte pour qu’aucune probabilité ne tombe à exactement zéro.</p>
+  <p>Pour faire une prédiction, le programme calcule exactement <abbr class="means" title="La probabilité de défaut, compte tenu de tout ce qu’on sait sur l’emprunteur.">P(défaut = 1 | faits)</abbr>. Il multiplie la table du défaut par celles de ses enfants et <abbr class="means" title="Ajuste les nombres pour que toutes les probabilités totalisent 100 %.">normalise</abbr> le résultat. Il n’a pas besoin d’une routine d’<abbr class="means" title="Une façon d’obtenir une réponse d’un réseau quand il manque des faits.">élimination de variables</abbr> à part, parce que les enfants du défaut sont toujours <abbr class="means" title="Déjà connus. Ici, ils sont écrits dans le dossier de l’emprunteur.">observés</abbr>. Une vérification du genre « et si » change un seul fait et repose la question. Seules les caractéristiques de la <abbr class="means" title="Les quelques faits qui touchent directement à la réponse. Une fois qu’on les connaît, plus rien d’autre ne la change.">couverture de Markov</abbr> du défaut (ses parents, ses enfants et les autres parents de ses enfants) peuvent changer la réponse, parce que le défaut est <abbr class="means" title="Une fois qu’on connaît les faits de la couverture, les autres n’apprennent plus rien.">conditionnellement indépendant</abbr> de tout le reste.</p>
+</section>
+
+<section>
+  <h2 id="datasets-and-validation">Données et validation</h2>
+  <p>German Credit (Hofmann, 1994) contient 1 000 anciennes demandes de prêt, 20 caractéristiques et 30 % de mauvais prêts. Il vient avec une règle de coût, selon laquelle accepter un mauvais emprunteur coûte 5× ce que coûte le refus d’un bon. Give Me Some Credit (Kaggle, 2011) contient 150 000 emprunteurs, 10 caractéristiques et seulement 6,7 % de défauts. L’<abbr class="means" title="La part de toutes les réponses qui étaient bonnes.">exactitude</abbr> seule y est trompeuse, puisque dire « personne ne fera défaut » obtient 93 %. J’ai plutôt utilisé la <abbr class="means" title="Parmi les prêts que le modèle a signalés, la part qui a vraiment mal tourné.">précision</abbr>, le <abbr class="means" title="Parmi les prêts qui ont mal tourné, la part que le modèle a signalée.">rappel</abbr>, le <abbr class="means" title="Un score qui est élevé seulement quand la précision et le rappel le sont tous les deux.">F1</abbr> et l’AUC.</p>
+  <p>Pour chaque jeu de données, j’ai mis de côté au départ 20 % des lignes comme <abbr class="means" title="Des prêts que le modèle ne voit jamais pendant qu’il apprend. Ils montrent comment il se débrouille avec de nouveaux prêts.">ensemble de test</abbr> et je n’y ai pas touché avant la toute fin. Les autres 80 % ont servi à une <abbr class="means" title="Les données sont divisées en cinq parties. Chaque partie sert de test à son tour pendant que le modèle apprend des quatre autres.">validation croisée à 5 plis</abbr>, répétée 5 fois, pour choisir chaque <abbr class="means" title="Un réglage qu’on choisit avant l’entraînement, comme le nombre de questions qu’un arbre peut poser.">hyperparamètre</abbr>. Il s’agissait du nombre de tranches, du poids w de la pénalité, de la profondeur de l’arbre, du k des plus proches voisins et du <abbr class="means" title="La probabilité de défaut à partir de laquelle le modèle dit non.">seuil</abbr> de décision (le coût le plus bas sur German Credit, le F1 le plus haut sur Give Me Some Credit). Ensuite, j’ai <abbr class="means" title="Entraîné de nouveau depuis le début.">réentraîné</abbr> chaque modèle sur tout l’ensemble d’entraînement et je l’ai évalué une seule fois sur les lignes de test.</p>
+</section>
+
+<section>
+  <h2 id="the-demo">La démonstration</h2>
+  <p><code>demo.py</code> demande seulement les caractéristiques de la <abbr class="means" title="Les quelques faits qui touchent directement à la réponse. Une fois qu’on les connaît, plus rien d’autre ne la change.">couverture de Markov</abbr> du défaut. Il affiche la probabilité de défaut prédite et la décision au seuil choisi, et il classe chaque caractéristique selon l’ampleur de son effet sur la réponse. Je l’ai essayé avec deux emprunteurs de German Credit. Un prêt de 36 mois avec un compte à découvert est <abbr class="means" title="Marqué comme un prêt que la banque devrait refuser.">signalé</abbr>, avec une probabilité de défaut de 0,737, et un prêt de 12 mois sans aucun compte chèques est approuvé, à 0,079.</p>
+  <p>La même table montre une faiblesse, parce que la probabilité ne monte pas régulièrement avec la durée du prêt. Pour les comptes à découvert, elle est de 0,375 jusqu’à 12 mois, de 0,267 de 13 à 15, de 0,523 de 16 à 24, de 0,357 de 25 à 30 et de 0,737 après. Ça vient de la façon dont les mois ont été découpés en tranches et n’a rien à voir avec la règle. Les deux réponses en creux ont été apprises à partir de seulement 13 et 12 prêts.</p>
+</section>
+
+<section>
+  <h2 id="all-the-results">Tous les résultats</h2>
+  <p>Sur Give Me Some Credit, la règle coûte très peu d’exactitude. Le réseau avec la règle obtient une <abbr class="means" title="À quel point un modèle place les prêts risqués au-dessus des prêts sûrs. 1 est parfait et 0,5 revient à deviner.">AUC</abbr> de 0,833 sur l’ensemble de test, contre 0,844 pour le meilleur modèle. Bayes naïf, le réseau naïf et l’arbre de décision sont tous à 0,003 ou moins les uns des autres.</p>
+  <p>German Credit a donné l’inverse. Le réseau naïf et le Bayes naïf de scikit-learn, qui ont la même structure, gagnent en validation croisée, et les deux réseaux appris tombent de 0,07 à 0,08 d’AUC derrière eux. Avec seulement 800 lignes d’entraînement, une recherche de structure qui évalue toute la loi conjointe ne choisit pas toujours le meilleur <abbr class="means" title="Un modèle qui classe des choses en groupes, ici les prêts remboursés et ceux qui ne le sont pas.">classificateur</abbr>.</p>
+
+  <figure class="plot" data-plot="ranges" data-digits="3" data-min="0.6" data-max="0.9" data-x="AUC de test. 0,5 revient à deviner et 1 est parfait." data-groups="2:German Credit, 200 prêts de test|4:Give Me Some Credit, 30 000 emprunteurs de test">
+  <div class="pp-table-wrap">
+    <table class="pp-table">
+      <thead>
+        <tr><th>Modèle</th><th>German, AUC en VC</th><th>German, AUC de test</th><th>Credit, AUC en VC</th><th>Credit, AUC de test</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Bayes naïf (scikit-learn)</td><td>0,787 &plusmn; 0,030</td><td>0,775 [0,705; 0,843]</td><td>0,855 &plusmn; 0,005</td><td>0,844</td></tr>
+        <tr><td>Arbre de décision</td><td>0,700 &plusmn; 0,039</td><td>0,719 [0,639; 0,796]</td><td>0,847 &plusmn; 0,005</td><td>0,841</td></tr>
+        <tr><td>Plus proches voisins</td><td>0,743 &plusmn; 0,036</td><td>0,755 [0,683; 0,824]</td><td>0,755 &plusmn; 0,006</td><td>0,749</td></tr>
+        <tr><td>Réseau naïf (le mien)</td><td>0,785 &plusmn; 0,031</td><td>0,780 [0,710; 0,847]</td><td>0,855 &plusmn; 0,005</td><td>0,844</td></tr>
+        <tr><td>Appris, sans règle (le mien)</td><td>0,717 &plusmn; 0,042</td><td>0,745 [0,677; 0,812]</td><td>0,849 &plusmn; 0,006</td><td>0,842</td></tr>
+        <tr data-on><td>Appris, avec règle (le mien)</td><td>0,704 &plusmn; 0,041</td><td>0,756 [0,686; 0,825]</td><td>0,843 &plusmn; 0,005</td><td>0,833</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>Le score de chaque modèle sur des prêts qu’il n’avait jamais vus. Les barres de German Credit sont des <abbr class="means" title="La plage où se trouve très probablement le vrai score. Plus elle est large, moins le score est sûr.">intervalles à 95 %</abbr> obtenus par <abbr class="means" title="Tirer au hasard de nouveaux ensembles de prêts parmi les mêmes lignes et évaluer chacun.">rééchantillonnage</abbr>. Le tableau contient aussi les scores de validation croisée (VC), en moyenne ± <abbr class="means" title="Il dit de combien le score a bougé d’une ronde à l’autre.">écart type</abbr> sur 5×5 répétitions.</figcaption>
+  </figure>
+  <p>Sur les 200 prêts de test allemands, les deux réseaux appris ont fait les erreurs les moins coûteuses, pour un coût de 102. Seulement 60 de ces prêts étaient mauvais, donc cet écart tient à une poignée de personnes, et je me fie davantage à la validation croisée.</p>
+  <figure class="plot" data-plot="bars">
+    <div class="pp-table-wrap"><table class="pp-table">
+      <thead><tr><th>Modèle</th><th>Coût</th></tr></thead>
+      <tbody>
+        <tr data-on><td>Appris, avec règle (le mien)</td><td>102</td></tr>
+        <tr><td>Appris, sans règle (le mien)</td><td>102</td></tr>
+        <tr><td>Plus proches voisins</td><td>107</td></tr>
+        <tr><td>Bayes naïf (scikit-learn)</td><td>108</td></tr>
+        <tr><td>Réseau naïf (le mien)</td><td>109</td></tr>
+        <tr><td>Arbre de décision</td><td>123</td></tr>
+        <tr><td>Refuser tout le monde</td><td>140</td></tr>
+        <tr><td>Accepter tout le monde</td><td>300</td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>Ce que les erreurs de chaque modèle coûtent sur les 200 prêts de test allemands, où un mauvais prêt compte pour 5 et un bon refusé compte pour 1.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2 id="was-the-ordering-rule-worth-it">La règle d’ordre en valait-elle la peine?</h2>
+  <p>J’ai fait trois vérifications pour voir si la règle rend un réseau plus digne de confiance, ou seulement plus petit. J’ai <abbr class="means" title="Tiré au hasard de nouveaux jeux de données parmi les mêmes lignes.">rééchantillonné</abbr> les données d’entraînement pour voir à quelle fréquence chaque flèche revient. J’ai monté une caractéristique d’une tranche pour voir si le risque prédit bouge dans le sens attendu. J’ai aussi comparé la couverture du défaut dans le réseau aux caractéristiques sur lesquelles un arbre de décision se divise.</p>
+  <p>Avec la règle, les flèches sont beaucoup plus stables. Sur Give Me Some Credit, 18 des 20 flèches distinctes reviennent dans au moins 80 % des rééchantillonnages, contre 9 sur 40 sans elle. Une partie de ce gain vient seulement du fait que la règle fixe le sens possible entre deux caractéristiques. Si on ignore le sens, German Credit a 24 flèches stables avec la règle et 21 sans, donc elle aide beaucoup moins que le premier compte le laisse croire.</p>
+  <p>Sur German Credit, le réseau appris avec la règle se retrouve avec seulement deux flèches vers le défaut, à partir de l’état du compte chèques et de la durée du prêt. Aucune flèche ne remonte d’une condition du prêt vers un trait fixe comme l’âge, parce que la règle l’interdit. Un agent de prêts pourrait lire ce réseau en entier, même si, avec seulement 800 lignes d’entraînement, les effets qu’il estime ne sont pas parfaitement réguliers.</p>
+</section>
+
+<section>
+  <h2 id="what-id-do-differently">Ce que je ferais autrement</h2>
+  <ul>
+    <li>L’escalade à partir d’un graphe vide s’exécute une seule fois et peut rester coincée dans un <abbr class="means" title="Un endroit où chaque petit changement empire les choses, même s’il existe une meilleure réponse plus loin.">optimum local</abbr>. Des redémarrages aideraient, ou une recherche parmi les structures qui expriment les mêmes <abbr class="means" title="Des paires de faits où connaître l’un n’apprend rien sur l’autre.">indépendances</abbr>.</li>
+    <li>J’ai choisi l’ordre des variables à la main, niveau par niveau, et je n’ai jamais testé à quel point les résultats dépendent de ce choix.</li>
+    <li>J’ai laissé de côté la <abbr class="means" title="Une méthode courante qui additionne les faits, chacun avec son propre poids, et transforme le total en probabilité.">régression logistique</abbr>, une comparaison courante en évaluation du crédit, pour garder le projet assez petit.</li>
+    <li>Mes vérifications d’<abbr class="means" title="À quel point une personne peut voir pourquoi le modèle a donné sa réponse.">explicabilité</abbr> favorisent le réseau naïf parce que c’est le modèle le moins sélectif, avec une flèche du défaut vers chaque caractéristique. Elles devront être plus fines avant de pouvoir distinguer un réseau digne de confiance d’un réseau qui est seulement petit.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="conclusion">Conclusion</h2>
+  <p>J’ai atteint ma cible d’exactitude sur Give Me Some Credit, où le réseau avec la règle a perdu seulement 0,011 d’AUC. Je l’ai manquée sur German Credit, où un simple réseau naïf a battu les deux réseaux appris en validation croisée. La règle a bel et bien rendu les flèches plus stables, mais sur German Credit, la plus grande part de ce gain vient du sens fixé pour les flèches, et très peu de l’indication donnée à la recherche sur l’endroit où chercher. Une banque voudrait quand même plus de 800 lignes d’entraînement avant de se fier à ce que les flèches laissent entendre.</p>
+</section>
+
+<section>
+  <h2 id="the-report">Le rapport</h2>
+  <div class="reports">
+    <div><a class="pdf-view-link" href="../../static/docs/loan-default-bayesian-network-report.pdf" target="_blank" rel="noopener" data-pdf-title="Réseau de défauts de paiement, rapport de projet (en anglais)" tabindex="-1" aria-hidden="true"><img src="../../static/images/reports/loan.webp?v=1" width="396" height="512" loading="lazy" alt=""></a><div><h3>Explainable Bayesian Networks for Loan Default</h3><p>Ce que j’ai remis pour le cours, en neuf pages, avec les travaux sur lesquels il s’appuie, la méthode et tous les résultats. Il est en anglais.</p><p class="acts"><a class="btn btn--plain btn--small pdf-view-link" href="../../static/docs/loan-default-bayesian-network-report.pdf" target="_blank" rel="noopener" data-pdf-title="Réseau de défauts de paiement, rapport de projet (en anglais)">Lire le rapport</a></p></div></div>
+  </div>
+</section>
+  </article>
+</div>
+
+<a class="pp-next" href="carleton-course-map.html"><span>Projet suivant</span><div><b>Carte des cours de Carleton</b><span>Tous les cours de Carleton et ce qui vient avant chacun</span></div></a>
+</main>
+
+<footer class="foot">
+  <p>Site bâti par Zaid Ahmad, 2026. <button class="quiet js-only" type="button" data-open="terminal">Ouvrir le terminal</button></p>
+  <p>Prêts tirés des <a href="https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data" target="_blank" rel="noopener">données German Credit</a> de Hans Hofmann, UCI, CC BY 4.0.</p>
+</footer>
+
+<script src="../../static/js/french.js?v=1"></script>
+<script src="../../static/js/projects.js?v=1"></script>
+<script src="../../static/js/site.js?v=1"></script>
+<script src="../../static/js/buttons.js?v=1"></script>
+<script src="../../static/js/means.js?v=1"></script>
+<script src="../../static/js/viz/field.js?v=1"></script>
+<script src="../../static/js/viz/records.js?v=1"></script>
+<script src="../../static/js/viz/scenes.js?v=1"></script>
+<script src="../../static/js/viz/controls.js?v=1"></script>
+<script src="../../static/js/viz/lender.js?v=1"></script>
+<script src="../../static/js/models/stage.js?v=1"></script>
+<script src="../../static/js/models/network.js?v=1"></script>
+<script src="../../static/js/viz/plot.js?v=1"></script>
+<script src="../../static/js/project.js?v=2"></script>
+</body>
+</html>

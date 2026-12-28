@@ -76,23 +76,25 @@ function unpackCourses(file) {
   return c;
 }
 
-var WHY = ['', 'It came from the wrong Winchester, the one in England.', 'It came from a map drawn over the video.', 'It came from a logo that never left the screen.', 'That street doesn\u2019t meet the ones around it.'];
+var WHY = ['', 'Thrown out. It came from the wrong Winchester, the one in England.', 'Thrown out. It came from a map drawn over the video.', 'Thrown out. It came from a logo that never left the screen.', 'Thrown out. That street doesn\u2019t meet the ones around it.'];
 
 function pack(files) {
   var S = unpackSigns(files.signs), L = unpackLoans(files.loans), C = unpackCourses(files.courses);
   var R = { signs: S, loans: L, courses: C, map: files.map, firstLoan: S.n, firstCourse: S.n + L.n, n: S.n + L.n + C.n };
   R.kind = function (i) { return i < R.firstLoan ? 'sign' : i < R.firstCourse ? 'loan' : 'course'; };
   R.tell = function (i) {                                                 // about one record: a title, a sentence, and a few words that go beside the title
+    var say = scope.Site.say, many = scope.Site.many;                     // only a page asks, never the database
     if (i < R.firstLoan) {
-      var at = Math.floor(S.second[i] / 60), when = at ? at + (at > 1 ? ' minutes in' : ' minute in') : 'in the first minute';
-      return S.why[i] ? ['Read as \u201c' + S.read[S.street[i]] + '\u201d', 'Thrown out. ' + WHY[S.why[i]], when] : [S.name(i), 'A real sign, so I kept it.', when];
+      var at = Math.floor(S.second[i] / 60), when = at ? many(at, '{n} minute in', '{n} minutes in') : say('in the first minute');
+      return S.why[i] ? [say('Read as \u201c{name}\u201d', { name: S.read[S.street[i]] }), say(WHY[S.why[i]]), when] : [S.name(i), say('A real sign, so I kept it.'), when];
     }
     if (i < R.firstCourse) {
       var n = i - R.firstLoan;
-      return [L.amount[n].toLocaleString('en') + ' marks for ' + L.purposes[L.purpose[n]], 'My model said ' + Math.round(L.risk[n] * 100) + '% risk. It ' + (L.bad[n] ? 'went bad.' : 'was paid back.'), 'over ' + L.months[n] + ' months'];
+      return [say('{amount} marks for {what}', { amount: scope.Site.num(L.amount[n]), what: say(L.purposes[L.purpose[n]]) }),
+        say(L.bad[n] ? 'My model said {risk} risk. It went bad.' : 'My model said {risk} risk. It was paid back.', { risk: scope.Site.pct(Math.round(L.risk[n] * 100)) }), say('over {n} months', { n: L.months[n] })];
     }
     var k = i - R.firstCourse, before = C.pre[k].length, after = C.next[k].length;
-    return [C.code[k] + ' ' + C.name[k], (before ? 'Its prerequisites mention ' + before + (before > 1 ? ' courses' : ' course') : 'Needs nothing first') + (after ? ', and ' + after + (after > 1 ? ' others mention it.' : ' other mentions it.') : '.')];
+    return [C.code[k] + ' ' + C.name[k], (before ? many(before, 'Its prerequisites mention {n} course', 'Its prerequisites mention {n} courses') : say('Needs nothing first')) + (after ? many(after, ', and {n} other mentions it.', ', and {n} others mention it.') : '.')];
   };
   return R;
 }

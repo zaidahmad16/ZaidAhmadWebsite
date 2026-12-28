@@ -1,12 +1,25 @@
-/* site.js — what every page needs: the theme button, the bar and its menu, and the parts that are only fetched when
-   somebody asks for them (search, the terminal and its games, the resume, PDF reports). */
+/* site.js — what every page needs: the words in French, the theme button, the bar and its menu, and the parts that are only
+   fetched when somebody asks for them (search, the terminal and its games, the resume, PDF reports). */
 (function () {
 'use strict';
 
 var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)');
 var ROOT = new URL('../../', document.currentScript.src).href;            // the site's own folder, from any page
-var HOME = !!document.querySelector('[data-home]');
+var HOME = !!document.querySelector('[data-home]'), FR = window.French, PAGES = ROOT + (FR ? 'fr/' : '');     // the French pages are in fr/
 var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+/* ── French ──
+   A page in fr/ is written in French, and loads french.js for the words the scripts add. Both are made by scripts/french.py.
+   say() looks up a phrase, or gives it back when it has no French, and fills in each {name} from `put`. A name that code
+   looks things up by stays English until the moment it's shown. */
+function say(text, put) {
+  var t = FR && (FR[text] || (window.FrenchMore || {})[text]) || text;
+  return put ? t.replace(/\{(\w+)\}/g, function (all, k) { return k in put ? put[k] : all; }) : t;
+}
+function num(n, digits) { return Number(n).toLocaleString(FR ? 'fr-CA' : 'en', { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace(/^-(?=[0.,]+$)/, ''); }      // and never -0
+function pct(n, digits) { return num(n, digits) + (FR ? '\u00a0%' : '%'); }
+function many(n, one, more, put) { return say(n === 1 || FR && !n ? one : more, Object.assign({ n: num(n) }, put)); }      // none is singular in French
+if (FR) Site.projects.concat(Site.jobs).forEach(function (p) { ['name', 'short', 'line'].concat(p.from ? 'at' : []).forEach(function (k) { if (p[k]) p[k] = say(p[k]); }); });      // a project's `at` is a place on the page, a job's is a name
 
 /* ── Files that wait until they are needed ── */
 var V = 30, got = {};                                                     // raise it when any of these files change
@@ -29,6 +42,7 @@ var PARTS = {
   pokemon: { files: ['static/css/pokemon-battle.css'].concat(['data', 'engine', 'audio', 'scene', 'fx', 'menu'].map(function (n) { return 'static/js/pb/' + n + '.js'; }), 'static/js/pokemon-battle.js'), open: 'startPokemonBattle' },
   nullion: { files: ['static/js/nullion.js'], open: 'startNullion' }
 };
+if (FR) ['terminal', 'pokemon'].forEach(function (n) { PARTS[n].files.unshift('static/js/french-more.js'); });
 function part(name) { return load(PARTS[name].files).then(function () { return window[PARTS[name].open]; }); }
 /* right away when it's all here, because sound may only start inside the click */
 function open(name) {
@@ -121,8 +135,9 @@ function lock(who, on) {
 }
 
 /* ── Where things are ── */
-function projectUrl(p) { return ROOT + 'projects/' + p.id + '.html'; }
-function chapterUrl(p) { return (HOME ? '' : ROOT) + '#' + (p.at === 'smaller' ? p.id : p.at); }
+function projectUrl(p) { return PAGES + 'projects/' + p.id + '.html'; }
+function placeUrl(id) { return (HOME ? '' : PAGES) + '#' + id; }
+function chapterUrl(p) { return placeUrl(p.at === 'smaller' ? p.id : p.at); }
 
 /* ── The bar, and the menu under it ── */
 var bar = $('.bar'), menu, opener = null, rolling = null;
@@ -134,8 +149,9 @@ function buildMenu() {
   menu = document.createElement('div'); menu.className = 'menu'; menu.id = 'menu'; menu.hidden = true;
   menu.innerHTML = '<ul class="menu-projects">' + Site.projects.map(function (p) {
     return '<li><a href="' + (HOME ? chapterUrl(p) : projectUrl(p)) + '"><b>' + esc(p.name) + '</b><span>' + esc(p.line) + '</span></a></li>';
-  }).join('') + '</ul><ul class="menu-rest"><li><a href="' + (HOME ? '' : ROOT) + '#experience">Experience</a></li><li><a href="' + (HOME ? '' : ROOT) + '#skills">Skills</a></li><li><a href="' + (HOME ? '' : ROOT) + '#contact">Contact</a></li><li><a href="' + ROOT + 'static/docs/ZaidAhmadResume.pdf">Resume</a></li>' +
-    '<li><button type="button" data-open="search">Search</button></li><li><button type="button" data-open="terminal">Terminal</button></li></ul>';
+  }).join('') + '</ul><ul class="menu-rest">' + [[placeUrl('experience'), 'Experience'], [placeUrl('skills'), 'Skills'], [placeUrl('contact'), 'Contact'], [ROOT + 'static/docs/ZaidAhmadResume.pdf', 'Resume']].map(function (l) {
+    return '<li><a href="' + l[0] + '">' + say(l[1]) + '</a></li>';
+  }).join('') + [['search', 'Search'], ['terminal', 'Terminal']].map(function (b) { return '<li><button type="button" data-open="' + b[0] + '">' + say(b[1]) + '</button></li>'; }).join('') + '</ul>';
   bar.after(menu);
 }
 /* it opens out of the word that was pressed, and closes back into it */
@@ -174,6 +190,13 @@ document.addEventListener('keydown', function (e) {
 document.addEventListener('pointerdown', function (e) { if (opener && !e.target.closest('.menu, .bar')) closeMenu(); });
 document.addEventListener('focusin', function (e) { if (opener && !e.target.closest('.menu, .bar')) closeMenu(); });
 
+/* ── The other language opens at the part that's on the screen ── */
+var other = $('.bar-lang');
+if (other) other.addEventListener('click', function () {
+  var here = $$('main section[id], main article[id], main h2[id]').filter(function (e) { return e.getBoundingClientRect().top < innerHeight * 0.4; }).pop();
+  other.hash = here && scrollY > 200 ? here.id : '';
+});
+
 /* ── Links and buttons that open one of the parts ── */
 function openers(e) { return e.target.closest('[data-open], a[href$="ZaidAhmadResume.pdf"]:not([download]):not([target]), a.pdf-view-link'); }
 function nameOf(a) { return a.dataset.open || (/ZaidAhmadResume\.pdf$/.test(a.getAttribute('href')) ? 'resume' : 'pdf'); }
@@ -193,7 +216,8 @@ document.addEventListener('keydown', function (e) {
 });
 
 Site.root = ROOT; Site.home = HOME; Site.calm = calm; Site.moves = moves; Site.grows = grows; Site.glide = glide; Site.OUT = OUT; Site.load = load; Site.open = open; Site.lock = lock; Site.toggleTheme = toggleTheme; Site.theme = theme;
-Site.projectUrl = projectUrl; Site.chapterUrl = chapterUrl;
+Site.projectUrl = projectUrl; Site.placeUrl = placeUrl; Site.chapterUrl = chapterUrl;
+Site.french = !!FR; Site.say = say; Site.num = num; Site.pct = pct; Site.many = many;
 Site.skillId = function (name) { return 'skill-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'); };
 
 /* zaidahmad.dev/?nullion goes straight to the game (it was called Segfault first). A refresh doesn't bring it back. */

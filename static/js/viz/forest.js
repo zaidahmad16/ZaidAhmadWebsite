@@ -7,7 +7,7 @@
 
 var box = document.querySelector('.forest');
 if (!box || !document.documentElement.classList.contains('charts')) return;
-var canvas = box.querySelector('canvas'), c = canvas.getContext('2d'), handle = box.querySelector('.forest-point'), tabs = box.querySelector('.tabs'), say = box.querySelector('[data-say]'), again = box.querySelector('[data-again]');
+var canvas = box.querySelector('canvas'), c = canvas.getContext('2d'), handle = box.querySelector('.forest-point'), tabs = box.querySelector('.tabs'), told = box.querySelector('[data-say]'), again = box.querySelector('[data-again]'), say = Site.say;
 var TREES = 100, SAMPLE = 64, LAST = 15;                                   // the last pile holds every tree that needed 15 cuts or more
 var PLACES = [['On its own', 0.84, 0.86], ['At the edge', 0.50, 0.66], ['In the crowd', 0.27, 0.24]];
 var W, H, D, plot, piles, colour = {}, at = { x: PLACES[0][1], y: PLACES[0][2] }, tree = 0, shown = 0, timer = 0, dragging = false, seen = false, played = 0;
@@ -93,8 +93,8 @@ function draw() {
   if (shown) c.strokeRect(Math.round(X(b.x0)) + 1, Math.round(Y(b.y1)) + 1, Math.max(12, Math.round(X(b.x1) - X(b.x0)) - 1), Math.max(12, Math.round(Y(b.y0) - Y(b.y1)) - 1));
   c.fillStyle = colour.paper; square(X(at.x), Y(at.y), 19); c.fillStyle = colour.accent; square(X(at.x), Y(at.y), 15);
 
-  c.textBaseline = 'middle'; font(13); c.fillStyle = colour['ink-3']; c.textAlign = 'right'; c.fillText('more packets \u2192', W, plot.h + 15); c.textAlign = 'left';
-  c.fillStyle = colour.paper; c.fillRect(0, 0, 92, 24); c.fillStyle = colour['ink-3']; c.fillText('\u2191 more ports', 0, 10);
+  c.textBaseline = 'middle'; font(13); c.fillStyle = colour['ink-3']; c.textAlign = 'right'; c.fillText(say('more packets \u2192'), W, plot.h + 15); c.textAlign = 'left';
+  c.fillStyle = colour.paper; c.fillRect(0, 0, c.measureText(say('\u2191 more ports')).width + 8, 24); c.fillStyle = colour['ink-3']; c.fillText(say('\u2191 more ports'), 0, 10);
 
   /* one square per tree, piled up by how many cuts it needed */
   var slot = piles.w / LAST, per = small ? 3 : 4, t = small ? 6 : 10, floor = piles.y + piles.h;
@@ -105,18 +105,19 @@ function draw() {
     (counts[k] || []).forEach(function (of, n) { var mine = of === tree; c.fillStyle = mine ? colour.ink : colour.accent; c.fillRect(Math.round(x + (n % per) * t), floor - (Math.floor(n / per) + 1) * t + 1, t - 1, t - 1); });
     if (!small || k % 2) { c.fillStyle = colour['ink-3']; c.fillText(k + (k === LAST ? '+' : ''), x, floor + 19); }
   }
-  c.fillStyle = colour['ink-3']; c.fillText('Splits needed by each of the 100 trees', 0, floor + 40);
+  c.fillStyle = colour['ink-3']; c.fillText(say('Splits needed by each of the 100 trees'), 0, floor + 40);
 }
 
 /* ── What it says ── */
 var said = '';
 function tell(live) {
-  var fewer = others.filter(function (o) { return o < average; }).length, text = 'It took <b>' + average.toFixed(1) + ' splits</b> on average. ';
-  if (fewer > N / 2) text += (fewer === N ? 'All ' + N : fewer + ' of the ' + N) + ' example points took fewer, so it looks normal.';
-  else text += (fewer ? 'Only ' + (fewer === 1 ? 'one' : fewer) : 'None') + ' of the ' + N + ' example points took fewer' + (fewer < N * 0.05 ? ', so it looks unusual.' : '.');
-  if (text !== said) say.innerHTML = said = text;
+  var fewer = others.filter(function (o) { return o < average; }).length, odd = fewer < N * 0.05, on = { n: Site.num(average, 1) };
+  var text = say('It took <b>{n} splits</b> on average.', on) + ' ' + say(fewer === N ? 'All {all} example points took fewer, so it looks normal.' : fewer > N / 2 ? '{few} of the {all} example points took fewer, so it looks normal.' :
+    !fewer ? 'None of the {all} example points took fewer, so it looks unusual.' : fewer === 1 ? 'Only one of the {all} example points took fewer, so it looks unusual.' :
+    odd ? 'Only {few} of the {all} example points took fewer, so it looks unusual.' : 'Only {few} of the {all} example points took fewer.', { few: fewer, all: N });
+  if (text !== said) told.innerHTML = said = text;
   handle.style.transform = 'translate(' + (X(at.x) - 22) + 'px,' + (Y(at.y) - 22) + 'px)';
-  handle.setAttribute('aria-label', 'The blue point. Arrow keys move it.' + (live ? '' : ' Alone after ' + cuts.length + ' splits in this tree, ' + average.toFixed(1) + ' on average.'));
+  handle.setAttribute('aria-label', say('The blue point. Arrow keys move it.') + (live ? '' : ' ' + Site.many(cuts.length, 'Alone after {n} split in this tree, {mean} on average.', 'Alone after {n} splits in this tree, {mean} on average.', { mean: on.n })));
 }
 function cut() {                                                          // one more cut, until it's alone
   clearTimeout(timer);
@@ -141,7 +142,7 @@ function travel(p, b) {                                                   // ove
   }(began));
 }
 
-PLACES.forEach(function (p) { var b = document.createElement('button'); b.type = 'button'; b.textContent = p[0]; b.addEventListener('click', function () { played = 9; travel(p, b); }); choices.push(b); tabs.appendChild(b); });
+PLACES.forEach(function (p) { var b = document.createElement('button'); b.type = 'button'; b.textContent = say(p[0]); b.addEventListener('click', function () { played = 9; travel(p, b); }); choices.push(b); tabs.appendChild(b); });
 again.addEventListener('click', function () { tree = (tree + 7) % TREES; restart(120); });
 function spot(e) { var r = canvas.getBoundingClientRect(); return [(e.clientX - r.left - plot.x) / plot.w, 1 - (e.clientY - r.top - plot.y) / plot.h]; }
 box.querySelector('.forest-view').addEventListener('pointerdown', function (e) {

@@ -5,6 +5,7 @@
      make(m, ui)   returns { tick, draw, click, move, leave, key }
      m             the canvas context, its size, the page's colours, m.say() for the line of text and m.text() to draw words
      ui            adds buttons, lists and sliders. ui.hold is a button to keep pressed, ui.over one that lies on the picture
+   Both look up the French for what they are given. Words that change on the way there go through Site.say first.
    A model is made when it comes near the screen, runs only while it is on it, and with reduced motion nothing moves by
    itself. */
 (function () {
@@ -21,23 +22,23 @@ function Stage(root) {
   var def = DEFS[root.dataset.model], m = this, view = el('div', 'model-view'), cv = el('canvas'), bar = el('div', 'model-bar');
   var say = el('p', 'model-say'), live = el('p', 'model-live'), ctl = el('div', 'model-ctl');
   root.model = m; m.root = root; m.on = false; m.seen = false; m.t = 0; m.touched = false; m.model = null;
-  cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', def.label); live.setAttribute('role', 'status');
+  cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', Site.say(def.label)); live.setAttribute('role', 'status');
   view.appendChild(cv); bar.append(say, ctl); root.replaceChildren(view, bar, live);
   m.c = cv.getContext('2d'); m.col = {};
-  m.say = function (s) { if (say.textContent !== s) say.textContent = s; };
+  m.say = function (s, put) { s = Site.say(s, put); if (say.textContent !== s) say.textContent = s; };
 
   // after a control is used, screen readers hear the new result (not every tick of a running model)
   function used(fn) { return function (v) { m.touched = true; fn(v); m.paint(); live.textContent = say.textContent; }; }
-  function field(label, control) { var l = el('label', 'model-field'); l.append(el('span', '', label), control); ctl.appendChild(l); return l; }
+  function field(label, control) { var l = el('label', 'model-field'); l.append(el('span', '', Site.say(label)), control); ctl.appendChild(l); return l; }
   var ui = {
     btn: function (label, fn) {
-      var b = el('button', 'model-btn', label), f = used(fn); b.type = 'button';
+      var b = el('button', 'model-btn', Site.say(label)), f = used(fn); b.type = 'button';
       b.addEventListener('click', function () { f(); }); ctl.appendChild(b); return b;
     },
     /* One square fills for every step while it's held, and letting go ends it there. step(n) runs after each square and end(n)
        at the end. Enter and the space bar can be held too. A click that nobody held, from a screen reader, does all of it. */
     hold: function (label, most, step, end) {
-      var b = el('button', 'model-btn model-hold', label), row = el('span'), n = 0, timer = 0, held = false; b.type = 'button'; row.setAttribute('aria-hidden', 'true');
+      var b = el('button', 'model-btn model-hold', Site.say(label)), row = el('span'), n = 0, timer = 0, held = false; b.type = 'button'; row.setAttribute('aria-hidden', 'true');
       for (var i = 0; i < most; i++) row.appendChild(el('i'));
       b.appendChild(row); ctl.appendChild(b);
       function show(k) { Array.prototype.forEach.call(row.children, function (s, at) { s.className = at < k ? 'is-on' : ''; }); }
@@ -54,14 +55,14 @@ function Stage(root) {
     },
     /* the picture says where it lies, with b.at(x, y, w, h) */
     over: function (label, fn) {
-      var b = el('button', 'model-over'), f = used(fn), was = ''; b.type = 'button'; b.setAttribute('aria-label', label); b.title = label;
+      var b = el('button', 'model-over'), f = used(fn), was = ''; b.type = 'button'; b.title = Site.say(label); b.setAttribute('aria-label', b.title);
       b.addEventListener('click', function () { f(); }); view.appendChild(b);
       b.at = function (x, y, w, h) { var now = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px'; if (now !== was) b.style.cssText = was = now; };
       return b;
     },
     select: function (label, options, value, fn) {
       var s = el('select'), f = used(fn);
-      options.forEach(function (o) { var e = el('option', '', o[1]); e.value = o[0]; s.appendChild(e); });
+      options.forEach(function (o) { var e = el('option', '', Site.say(o[1])); e.value = o[0]; s.appendChild(e); });
       s.value = value; s.addEventListener('change', function () { f(s.value); }); field(label, s); return s;
     },
     range: function (label, min, max, value, fn) {
@@ -91,7 +92,7 @@ function Stage(root) {
   };
   m.font = function (o) { m.c.font = (o && o.weight || 400) + ' ' + (o && o.size || 13) + 'px ' + (o && o.mono ? MONO : SANS); };
   m.text = function (s, x, y, o) {
-    var c = m.c; m.font(o); c.textAlign = o && o.align || 'left'; c.textBaseline = 'middle'; c.fillStyle = o && o.color || m.col.ink2; c.fillText(s, x, y);
+    var c = m.c; s = Site.say(s); m.font(o); c.textAlign = o && o.align || 'left'; c.textBaseline = 'middle'; c.fillStyle = o && o.color || m.col.ink2; c.fillText(s, x, y);
     return c.measureText(s).width;
   };
 

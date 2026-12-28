@@ -36,7 +36,7 @@ Models.add('ds', { label: 'Two DS screens. One sorts coloured bars, the other is
         box(c, x - rim, y - rim, w + rim * 2, h + rim * 2, rim * 0.7); c.fillStyle = m.col.paper3; c.fill(); c.strokeStyle = m.col.line; c.lineWidth = 1; c.stroke();
         c.fillStyle = '#000'; c.fillRect(x, y, w, h); if (!k) c.drawImage(off, x, y, w, h); else if (card.complete && card.naturalWidth) c.drawImage(card, x, y, w, h);
       });
-      m.say(done >= 64 ? 'Sorted. Next set coming up.' : 'Counting sort, bar ' + done + ' of 64.');
+      m.say(done >= 64 ? 'Sorted. Next set coming up.' : 'Counting sort, bar {n} of 64.', { n: done });
     }
   };
 } });

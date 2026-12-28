@@ -6,19 +6,20 @@
 var root = document.documentElement, win, input, list, note, top, glass, items = null, shown = [], at = -1, closing = 0, courses = null, by = null;
 var ORDER = ['Projects', 'On this site', 'Do something', 'Experience', 'Skills', 'Courses'], MOST = { Courses: 8, Skills: 6 };
 
+var say = Site.say, home = Site.placeUrl;
 function make(parent, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; }
-function home(id) { return (Site.home ? '' : Site.root) + '#' + id; }
+function plain(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u2019/g, "'").replace(/\s+/g, ' '); }      // without capitals and accents, so experience finds Expérience
 
 /* ── What can be found ──   { group, name, note, also: more words that find it, href or run, first: shown before typing } */
 function build() {
-  var l = [], places = Site.projects.concat(Site.jobs), copy = document.querySelector('[data-copy]');
-  function add(group, name, note, also, act, first) { l.push(Object.assign({ group: group, name: name, note: note, also: also, first: first }, typeof act === 'string' ? { href: act } : { run: act })); }
+  var l = [], places = Site.projects.concat(Site.jobs), copy = document.querySelector('[data-copy]'), other = document.querySelector('.bar-lang');
+  function add(group, name, note, also, act, first) { l.push(Object.assign({ group: group, name: say(name), note: say(note), also: say(also), first: first }, typeof act === 'string' ? { href: act } : { run: act })); }
   Site.projects.forEach(function (p) {
     var used = Site.skills.reduce(function (w, g) { return w.concat(g.list.filter(function (k) { return k[1].split(' ').indexOf(p.key) >= 0; }).map(function (k) { return k[0]; })); }, []);
     add('Projects', p.name, p.line, p.short + ' ' + p.year + ' ' + used.join(' '), Site.projectUrl(p), true);
-    if (p.live) add('Projects', p.name + ', live site', p.live.replace('https://', ''), p.short, p.live);
-    if (p.code) add('Projects', p.name + ', code', 'GitHub', p.short + ' repo source', p.code);
-    if (p.report) add('Projects', p.name + ', report', 'PDF', p.short + ' paper write-up', function () { var a = make(null, 'a'); a.href = Site.root + 'static/docs/' + p.report; a.dataset.pdfTitle = p.name + ', project report'; Site.open('pdf', a); });
+    if (p.live) add('Projects', say('{name}, live site', p), p.live.replace('https://', ''), p.short, p.live);
+    if (p.code) add('Projects', say('{name}, code', p), 'GitHub', p.short + ' repo source', p.code);
+    if (p.report) add('Projects', say('{name}, report', p), 'PDF', p.short + ' paper write-up', function () { var a = make(null, 'a'); a.href = Site.root + 'static/docs/' + p.report; a.dataset.pdfTitle = say('{name}, project report', p); Site.open('pdf', a); });
   });
   [['Projects', 'work', 'work portfolio', true], ['Experience', 'experience', 'jobs work education school commits', true], ['Skills', 'skills', 'tools stack', true], ['Ask the data in SQL', 'sql', 'database query sqlite', true],
     ['Contact', 'contact', 'email hire message form', true], ['Smaller projects', 'smaller', 'dragon ds ghost server']
@@ -31,11 +32,12 @@ function build() {
   add('Do something', 'Open the terminal', 'Ctrl Shift L', 'shell command line bash', function () { Site.open('terminal'); }, true);
   add('Do something', 'Train a neural network', 'in the terminal, on 1,000 loans', 'machine learning model ai train', function () { Site.open('terminal', 'train'); }, true);
   add('Do something', root.getAttribute('data-theme') === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', '', 'theme dark light', Site.toggleTheme, true);
+  if (other) add('Do something', Site.french ? 'Read this page in English' : 'Lire cette page en fran\u00e7ais', '', 'french francais english anglais language langue', function () { other.click(); });
   if (copy) add('Do something', 'Copy my email address', copy.dataset.copy, 'contact mail', function () { copy.click(); });
   [['snake', 'Play Snake', 'eat the letters of my name'], ['htop', 'Open htop', 'my projects as running processes'], ['pokemon', 'Battle N', 'the last battle of Pok\u00e9mon Black', 'pokemon game'], ['nullion', 'Play Nullion', 'my computer science trivia game', 'segfault']].forEach(function (g) {
-    add('Do something', g[1], g[2], (g[3] || '') + ' game easter egg ' + g[0], function () { if (g[0] === 'snake' || g[0] === 'htop') Site.open('terminal', g[0]); else Site.open(g[0]); });
+    add('Do something', g[1], g[2], (g[3] || '') + ' ' + say('game easter egg') + ' ' + g[0], function () { if (g[0] === 'snake' || g[0] === 'htop') Site.open('terminal', g[0]); else Site.open(g[0]); });
   });
-  l.forEach(function (i) { i.low = i.name.toLowerCase(); i.keys = (i.name + ' ' + i.note + ' ' + i.also + ' ' + i.group).toLowerCase(); });
+  l.forEach(function (i) { i.low = plain(i.name); i.keys = plain(i.name + ' ' + i.note + ' ' + i.also + ' ' + say(i.group)); });
   return l;
 }
 /* the courses are a bigger file, so they join in once somebody types */
@@ -58,7 +60,7 @@ function score(it, words, all) {
   return words.every(function (w) { return (' ' + it.low).indexOf(' ' + w) >= 0; }) ? 40 : words.every(function (w) { return (' ' + it.keys).indexOf(' ' + w) >= 0; }) ? 20 : 8;
 }
 function find(text) {
-  var all = text.trim().toLowerCase().replace(/\s+/g, ' '), words = all.split(' '), groups = {}, best = {};
+  var all = plain(text.trim()), words = all.split(' '), groups = {}, best = {};
   if (!all) return items.filter(function (i) { return i.first; });
   items.concat(courses && courses.list || []).forEach(function (i) {
     var s = score(i, words, all); if (!s) return;
@@ -71,11 +73,11 @@ function find(text) {
 function search() {
   var group = null, box; shown = find(input.value); list.textContent = '';
   shown.forEach(function (it, k) {
-    if (it.group !== group) { group = it.group; box = make(list, 'div', 'search-group'); box.setAttribute('role', 'group'); var h = make(box, 'p', '', group); h.id = 'search-' + k + '-group'; box.setAttribute('aria-labelledby', h.id); }
+    if (it.group !== group) { group = it.group; box = make(list, 'div', 'search-group'); box.setAttribute('role', 'group'); var h = make(box, 'p', '', say(group)); h.id = 'search-' + k + '-group'; box.setAttribute('aria-labelledby', h.id); }
     var e = make(box, it.href ? 'a' : 'div', 'search-item'); if (it.href) { e.href = it.href; e.tabIndex = -1; } e.id = 'search-' + k; e.setAttribute('role', 'option');
     make(e, 'b', '', it.name); if (it.note) make(e, 'span', '', it.note);
   });
-  note.textContent = !shown.length ? 'Nothing matches that.' : input.value.trim() ? '' : 'Type to look through ' + Site.projects.length + ' projects, every skill and 3,218 courses.'; note.hidden = !note.textContent;
+  note.textContent = !shown.length ? say('Nothing matches that.') : input.value.trim() ? '' : say('Type to look through {n} projects, every skill and 3,218 courses.', { n: Site.projects.length }); note.hidden = !note.textContent;
   input.setAttribute('aria-expanded', String(!!shown.length)); mark(shown.length ? 0 : -1); list.scrollTop = 0;
 }
 function mark(k, seen) {
@@ -96,11 +98,11 @@ function choose(k, away) {
 
 /* ── The panel ── */
 function start() {
-  win = make(document.body, 'dialog', 'search'); win.setAttribute('aria-label', 'Search');
-  top = make(win, 'div', 'search-top'); glass = document.querySelector('.bar [data-open="search"] svg').cloneNode(true); top.appendChild(glass); input = make(top, 'input'); input.type = 'text'; input.placeholder = 'Search projects, skills and courses'; input.autocomplete = 'off'; input.spellcheck = false; input.enterKeyHint = 'go';
-  input.setAttribute('aria-label', 'Search the site'); input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-controls', 'search-list'); input.setAttribute('autocapitalize', 'none');
-  var shut = make(top, 'button', 'quiet', 'Close'); shut.type = 'button'; shut.addEventListener('click', function () { close(); });
-  list = make(win, 'div', 'search-list'); list.id = 'search-list'; list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Results');
+  win = make(document.body, 'dialog', 'search'); win.setAttribute('aria-label', say('Search'));
+  top = make(win, 'div', 'search-top'); glass = document.querySelector('.bar [data-open="search"] svg').cloneNode(true); top.appendChild(glass); input = make(top, 'input'); input.type = 'text'; input.placeholder = say('Search projects, skills and courses'); input.autocomplete = 'off'; input.spellcheck = false; input.enterKeyHint = 'go';
+  input.setAttribute('aria-label', say('Search the site')); input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-controls', 'search-list'); input.setAttribute('autocapitalize', 'none');
+  var shut = make(top, 'button', 'quiet', say('Close')); shut.type = 'button'; shut.addEventListener('click', function () { close(); });
+  list = make(win, 'div', 'search-list'); list.id = 'search-list'; list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', say('Results'));
   note = make(win, 'p', 'search-note'); note.setAttribute('role', 'status');
   input.addEventListener('input', function () { if (input.value.trim()) loadCourses(); search(); });
   input.addEventListener('keydown', function (e) {

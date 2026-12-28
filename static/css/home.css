@@ -43,7 +43,7 @@ h1 { font-size: clamp(50px, 6.4vw, 92px); line-height: 1; letter-spacing: -0.04e
 .row h3 a, .four h3 a { text-decoration: none; }
 .what { margin-top: 10px; font-size: clamp(18px, 1.35vw, 20px); line-height: 1.42; letter-spacing: -0.008em; color: var(--color-ink); }
 .row dl { margin: 22px 0 26px; }
-.row dl div { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 2px 14px; font-size: 16px; line-height: 1.52; }
+.row dl div { display: grid; grid-template-columns: var(--label, 6.4em) minmax(0, 1fr); gap: 2px 14px; font-size: 16px; line-height: 1.52; }
 .row dl div + div { margin-top: 11px; }
 .row dt { font-weight: 600; color: var(--color-ink); }
 .row-show .stage { height: clamp(330px, 31vw, 560px); border: 1px solid var(--color-rule); border-radius: 6px; }
@@ -98,6 +98,7 @@ html:not(.charts) .row { grid-template-columns: minmax(0, 1fr); max-width: 44rem
 .skills dt { font-weight: 550; color: var(--color-ink); }
 .skills dd { font-size: 14.5px; line-height: 1.55; }
 .skills dd a { text-decoration: none; }
+@media (min-width: 360px) { :lang(fr) .skills dd a { white-space: nowrap; } }          /* the names are longer in French */
 .skills div:target { background: var(--sel); box-shadow: 0 0 0 6px var(--sel); }
 .more { max-width: 74ch; margin-top: 24px; font-size: 16px; }
 @media (hover: hover) { .skills dd a:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } }
@@ -106,7 +107,7 @@ html:not(.charts) .row { grid-template-columns: minmax(0, 1fr); max-width: 44rem
 .ask { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 4.6vw, 84px); margin-top: clamp(24px, 3.6vh, 36px); }
 .questions { position: relative; isolation: isolate; padding: 0; list-style: none; border-bottom: 1px solid var(--color-rule); }
 .questions li { border-top: 1px solid var(--color-rule); }
-.questions button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0; font: 500 16.5px/1.4 var(--font-body); text-align: left; color: var(--color-ink-2); background: none; border: 0; cursor: pointer; transition: color var(--press); }
+.questions button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 9px 0; font: 500 16.5px/1.4 var(--font-body); text-align: left; color: var(--color-ink-2); background: none; border: 0; cursor: pointer; transition: color var(--press); }
 .questions button::before { content: ''; flex: none; width: 9px; height: 9px; background: var(--color-line); transition: background-color var(--press); }
 .questions button[aria-pressed="true"] { color: var(--color-ink); font-weight: 600; }
 @media (hover: hover) { .questions button:hover { color: var(--color-ink); } .questions button:not([aria-pressed="true"]):hover::before { background: var(--color-ink-3); } }

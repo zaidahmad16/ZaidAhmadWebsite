@@ -1,0 +1,405 @@
+Loan Default Network · Zaid Ahmad
+=> Réseau de défauts de paiement · Zaid Ahmad
+
+A program that predicts which loans won’t be paid back, and can say why. A Bayesian network written from scratch in Python and tested on 151,000 borrowers.
+=> Un programme qui prédit quels prêts ne seront pas remboursés, et qui peut dire pourquoi. Un réseau bayésien écrit à partir de zéro en Python et testé sur 151 000 emprunteurs.
+
+Loan Default Network. 1,000 loans from safest to riskiest, with a line where the bank should say no
+=> Réseau de défauts de paiement. 1 000 prêts, du plus sûr au plus risqué, avec une ligne là où la banque devrait dire non
+
+I wrote a [Bayesian network] from scratch. It works out from past loans which facts about a borrower matter and how much. Then I tested it against three standard methods on borrowers none of them had seen.
+=> J'ai écrit un [réseau bayésien] à partir de zéro. Il trouve, d'après des prêts passés, ce qui compte chez un emprunteur et à quel point. Ensuite, je l'ai comparé à trois méthodes courantes sur des emprunteurs qu'aucune d'elles n'avait jamais vus.
+
+With 1,000 loans it uses just 2 of the 20 facts about a borrower. Anyone can check its reasons, but it’s less accurate than the simplest method. With 150,000 it came close to the best one.
+=> Avec 1 000 prêts, il se sert de seulement 2 des 20 faits au sujet d'un emprunteur. N'importe qui peut vérifier ses raisons, mais il est moins exact que la méthode la plus simple. Avec 150 000, il est arrivé tout près de la meilleure.
+
+Just me, for my AI course at Carleton (COMP 3106). Fall 2026.
+=> En solo, pour mon cours d'IA à Carleton (COMP 3106). Automne 2026.
+
+Below is <a>how it works, in five steps</a>, then <a>the full story</a>. <span><span>Point at</span><span>Tap</span> a dotted word to see what it means.</span>
+=> Plus bas, il y a <a>le fonctionnement en cinq étapes</a>, puis <a>toute l'histoire</a>. <span><span>Survolez</span><span>Touchez</span> un mot souligné en pointillé pour voir ce qu'il veut dire.</span>
+
+Ask it about a loan
+=> Interrogez-le sur un prêt
+
+These are the model’s real answers. It learned them from old loans at a German bank, so the amounts are in marks. Each square is one of those loans, and the blue ones were never paid back.
+=> Ce sont les vraies réponses du modèle. Il les a apprises d'anciens prêts d'une banque allemande, donc les montants sont en marks. Chaque carré est un de ces prêts, et les bleus n'ont jamais été remboursés.
+
+How it works, step by step
+=> Comment ça marche, étape par étape
+
+The same 1,000 loans all the way through. One square is one loan.
+=> Les mêmes 1 000 prêts du début à la fin. Un carré est un prêt.
+
+Start with loans that already ended
+=> Partir de prêts déjà terminés
+
+A German bank made these 1,000 loans, and we know how each one turned out. The 300 blue ones were never paid back.
+=> Une banque allemande a accordé ces 1 000 prêts, et on sait comment chacun s'est terminé. Les 300 bleus n'ont jamais été remboursés.
+
+Sort them by the two facts that matter
+=> Les classer selon les deux faits qui comptent
+
+The model went through all 20 facts about each borrower and kept two, how long the loan is and what’s in the account. Every box gets one answer, the chance that a loan like that goes bad.
+=> Le modèle a passé en revue les 20 faits sur chaque emprunteur et en a gardé deux, la durée du prêt et ce qu'il y a dans le compte. Chaque case reçoit une seule réponse, la probabilité qu'un prêt comme celui-là tourne mal.
+
+Line them up from safe to risky
+=> Les aligner du plus sûr au plus risqué
+
+Each loan is scored by a version of the model that never saw it. A perfect model would put every blue square on the right.
+=> Chaque prêt est évalué par une version du modèle qui ne l'a jamais vu. Un modèle parfait mettrait tous les carrés bleus à droite.
+
+Check what it said against what happened
+=> Comparer ce qu'il a dit à ce qui est arrivé
+
+When the model says 25%, close to 25% really go bad. It’s only wrong about the 74 riskiest loans, where it said 72% and about half went bad.
+=> Quand le modèle dit 25 %, près de 25 % tournent vraiment mal. Il se trompe seulement sur les 74 prêts les plus risqués, où il disait 72 % et où environ la moitié ont mal tourné.
+
+Choose where to say no
+=> Choisir où dire non
+
+Bad loans stopped
+=> Mauvais prêts bloqués
+
+Bad loans that got through
+=> Mauvais prêts passés
+
+Good customers turned away
+=> Bons clients refusés
+
+A bad loan costs the bank five times what a lost customer does. Drag the line to the cheapest spot.
+=> Un mauvais prêt coûte à la banque cinq fois ce que coûte un client perdu. Glissez la ligne jusqu'à l'endroit le moins coûteux.
+
+A bad loan costs the bank five times what a lost customer does, so the cheapest rule is to turn down any loan with 20% risk or more. That stops 260 of the 300 bad loans and turns away 410 good customers.
+=> Un mauvais prêt coûte à la banque cinq fois ce que coûte un client perdu, donc la règle la moins coûteuse est de refuser tout prêt dont le risque est de 20 % ou plus. Ça bloque 260 des 300 mauvais prêts et refuse 410 bons clients.
+
+1,000 loans as squares, the 300 that were never paid back in blue. They are sorted into the model’s 20 answers, then lined up by risk, then compared with what really happened, then split by a cutoff.
+=> 1 000 prêts en carrés, dont les 300 jamais remboursés en bleu. Ils sont classés selon les 20 réponses du modèle, puis alignés selon le risque, puis comparés à ce qui est vraiment arrivé, puis séparés par un seuil.
+
+How I built it, how I tested it and what I’d do differently. It takes about 8 minutes to read.
+=> Comment je l'ai bâti, comment je l'ai testé et ce que je ferais autrement. Ça se lit en 8 minutes environ.
+
+The main result
+=> Le résultat principal
+
+Datasets and validation
+=> Données et validation
+
+The demo
+=> La démonstration
+
+All the results
+=> Tous les résultats
+
+Was the ordering rule worth it?
+=> La règle d'ordre en valait-elle la peine?
+
+What I’d do differently
+=> Ce que je ferais autrement
+
+The report
+=> Le rapport
+
+<b>Built with</b>Python, pandas, NumPy, scikit-learn, Bayesian networks, hill climbing search, cross-validation
+=> <b>Outils</b>Python, pandas, NumPy, scikit-learn, réseaux bayésiens, recherche par escalade, validation croisée
+
+This was my individual project for COMP 3106 (Introduction to Artificial Intelligence) at Carleton University in Fall 2026. It was graded on a proposal with a set accuracy target, and I wrote every line of it myself.
+=> C'était mon projet individuel pour COMP 3106 (Introduction to Artificial Intelligence) à l'Université Carleton, à l'automne 2026. La note dépendait d'une proposition avec une cible d'exactitude fixée d'avance, et j'en ai écrit chaque ligne moi-même.
+
+When a bank decides on a loan, it wants a good guess of whether the borrower will [default], and a reason it can give for that guess. A [Bayesian network] can give both. It’s a [graph] whose arrows show which facts about the borrower depend on which others, with a [conditional probability table] for each one. Together they give you the full [joint distribution], so you can ask questions like “what’s the chance of default given a shorter loan?”
+=> Quand une banque décide d'un prêt, elle veut une bonne estimation du risque de [défaut de paiement], et une raison qu'elle peut donner pour cette estimation. Un [réseau bayésien] peut fournir les deux. C'est un [graphe] dont les flèches montrent quels faits sur l'emprunteur dépendent de quels autres, avec une [table de probabilités conditionnelles] pour chacun. Ensemble, ces tables donnent la [loi conjointe] complète, donc on peut poser des questions comme « quelle est la probabilité de défaut si le prêt est plus court? »
+
+When somebody stops paying a loan back.
+=> Quand quelqu'un cesse de rembourser un prêt.
+
+In computer science this is a set of points joined by lines or arrows.
+=> En informatique, c'est un ensemble de points reliés par des lignes ou des flèches.
+
+A table with the chance of each outcome, for every combination of the facts that point to it.
+=> Un tableau avec la probabilité de chaque résultat, pour chaque combinaison des faits qui pointent vers lui.
+
+The chance of every possible combination of facts at once.
+=> La probabilité de toutes les combinaisons possibles de faits à la fois.
+
+A network learned straight from data can draw arrows that make no sense, such as loan term “causing” the borrower’s age, and a bank wouldn’t trust that. So I gave the [structure search] a simple rule. The [variables] are put in order up front (fixed traits, then financial history, then loan terms, then default last), and an arrow can only point from an earlier variable to a later one.
+=> Un réseau appris directement des données peut dessiner des flèches absurdes, comme la durée du prêt qui « cause » l'âge de l'emprunteur, et une banque ne s'y fierait pas. J'ai donc donné à la [recherche de structure] une règle simple. Les [variables] sont mises en ordre dès le départ (les traits fixes, puis le passé financier, puis les conditions du prêt, et le défaut en dernier), et une flèche peut seulement aller d'une variable à une autre qui vient après.
+
+The part of the program that decides which arrows to draw.
+=> La partie du programme qui décide quelles flèches dessiner.
+
+The facts about a borrower, such as their age or how much they want to borrow.
+=> Les faits sur un emprunteur, comme son âge ou le montant qu'il veut emprunter.
+
+I compared three networks, which were a [naive one], one learned with no rules and one learned with the ordering rule. I ran them against [naive Bayes], a [decision tree] and [k-nearest neighbour] on two public credit [datasets]. I wanted to know whether the rule gives a network that a bank could trust without giving up much accuracy. The target in my proposal was that the network with the rule should land within about 0.02 [AUC] of the best model, and that its arrows should be more stable than those of the network without it.
+=> J'ai comparé trois réseaux, soit un [réseau naïf], un réseau appris sans règle et un autre appris avec la règle d'ordre. Je les ai mesurés à [Bayes naïf], à un [arbre de décision] et aux [k plus proches voisins] sur deux [jeux de données] publics sur le crédit. Je voulais savoir si la règle donne un réseau auquel une banque pourrait se fier, sans trop perdre en exactitude. La cible de ma proposition était que le réseau avec la règle arrive à environ 0,02 d'[AUC] du meilleur modèle, et que ses flèches soient plus stables que celles du réseau sans la règle.
+
+It has an arrow from default to every fact and no others, so it treats the facts as if they had nothing to do with each other.
+=> Il a une flèche du défaut vers chaque fait et aucune autre, donc il traite les faits comme s'ils n'avaient rien à voir entre eux.
+
+A simple, fast method that treats every fact about a borrower as if it had nothing to do with the others.
+=> Une méthode simple et rapide qui traite chaque fait sur un emprunteur comme s'il n'avait rien à voir avec les autres.
+
+A method that asks one yes or no question after another until it reaches an answer.
+=> Une méthode qui pose des questions à réponse oui ou non, l'une après l'autre, jusqu'à ce qu'elle arrive à une réponse.
+
+A method that finds the past borrowers most like this one and copies what happened to them.
+=> Une méthode qui trouve les anciens emprunteurs qui ressemblent le plus à celui-ci et copie ce qui leur est arrivé.
+
+A dataset is a collection of past examples. Here every row is one borrower.
+=> Un jeu de données est une collection d'exemples passés. Ici, chaque ligne est un emprunteur.
+
+How well a model puts risky loans above safe ones. 1 is perfect and 0.5 is guessing.
+=> À quel point un modèle place les prêts risqués au-dessus des prêts sûrs. 1 est parfait et 0,5 revient à deviner.
+
+I compared six models on two datasets, one with 1,000 borrowers and one with 150,000. On the large one the ordering rule cost 0.011 [AUC] against the best model’s 0.844. In return, the arrows it draws hardly change when the data does.
+=> J'ai comparé six modèles sur deux jeux de données, un de 1 000 emprunteurs et un de 150 000. Sur le grand, la règle d'ordre a coûté 0,011 d'[AUC] par rapport au 0,844 du meilleur modèle. En retour, les flèches qu'elle dessine changent à peine quand les données changent.
+
+Network
+=> Réseau
+
+Arrows that came back
+=> Flèches revenues
+
+Arrows drawn at least once
+=> Flèches dessinées au moins une fois
+
+With the rule
+=> Avec la règle
+
+Without it
+=> Sans la règle
+
+Every arrow the search drew at least once on Give Me Some Credit. The blue ones came back in at least 80% of [resamples].
+=> Toutes les flèches que la recherche a dessinées au moins une fois sur Give Me Some Credit. Les bleues sont revenues dans au moins 80 % des [rééchantillonnages].
+
+New data sets made by drawing rows from the original at random, to see whether a result holds up.
+=> De nouveaux jeux de données faits en tirant au hasard des lignes de l'original, pour voir si un résultat tient.
+
+The network it learned on German Credit, with the probabilities it really gives.
+=> Le réseau qu'il a appris sur German Credit, avec les probabilités qu'il donne vraiment.
+
+All of the Bayesian network code is mine, including the structure search, the probability tables and the [inference]. I only used [scikit-learn] for the models I compared it against. Numeric columns are cut into 3, 5 or 8 [bins], chosen by [cross-validation], so every [feature] is [categorical].
+=> Tout le code du réseau bayésien est de moi, y compris la recherche de structure, les tables de probabilités et l'[inférence]. J'ai utilisé [scikit-learn] seulement pour les modèles auxquels je l'ai comparé. Les colonnes numériques sont découpées en 3, 5 ou 8 [tranches], un nombre choisi par [validation croisée], donc chaque [caractéristique] est [catégorielle].
+
+Working out an answer from what the network has learned.
+=> Calculer une réponse à partir de ce que le réseau a appris.
+
+Groups of nearby values, such as loans of 13 to 15 months.
+=> Des groupes de valeurs proches, comme les prêts de 13 à 15 mois.
+
+Split the data into parts, train on all but one, test on the one left out, and repeat until every part has had a turn.
+=> On divise les données en parties, on entraîne sur toutes sauf une, on teste sur celle qui reste, et on recommence jusqu'à ce que chaque partie ait eu son tour.
+
+One fact about a borrower that the model may use.
+=> Un fait sur un emprunteur dont le modèle peut se servir.
+
+With a fixed set of possible answers, instead of any number.
+=> Avec un nombre fixe de réponses possibles, au lieu de n'importe quel nombre.
+
+The structure search is [hill climbing]. It starts from an empty graph, tries every legal move at each step, and takes the one that improves the score most. A move adds, removes or flips one arrow. It can’t create a [cycle] or give a [node] more than three [parents], and it has to respect the ordering when the rule is on.
+=> La recherche de structure est une [escalade]. Elle part d'un graphe vide, essaie tous les coups permis à chaque étape et prend celui qui améliore le plus le score. Un coup ajoute, enlève ou inverse une flèche. Il ne peut pas créer un [cycle] ni donner à un [nœud] plus de trois [parents], et il doit respecter l'ordre quand la règle est active.
+
+Keep making the one small change that helps most, and stop when none of them help.
+=> Faire sans cesse le petit changement qui aide le plus, et arrêter quand plus aucun n'aide.
+
+Arrows that lead back to where they started.
+=> Des flèches qui reviennent à leur point de départ.
+
+One point of the network. It stands for one fact.
+=> Un point du réseau. Il représente un fait.
+
+The facts whose arrows point at this one.
+=> Les faits dont les flèches pointent vers celui-ci.
+
+The score trades off [fit] against complexity, as <code>score = fit − w × penalty</code>. The penalty grows with the number of table entries, so the search doesn’t build a network with more parents than a few hundred rows can support. Each table entry is filled in by counting training rows with Laplace smoothing, which adds 1 to every count so that no probability ends up at exactly zero.
+=> Le score met en balance l'[ajustement] et la complexité, selon la formule <code>score = ajustement − w × pénalité</code>. La pénalité grandit avec le nombre de cases dans les tables, donc la recherche ne bâtit pas un réseau avec plus de parents que quelques centaines de lignes peuvent en soutenir. Chaque case est remplie en comptant les lignes d'entraînement avec un lissage de Laplace, qui ajoute 1 à chaque compte pour qu'aucune probabilité ne tombe à exactement zéro.
+
+How closely the network matches the loans it learned from.
+=> À quel point le réseau colle aux prêts qui ont servi à l'entraîner.
+
+To make a prediction, the program works out [P(default = 1 | evidence)] exactly. It multiplies default’s own table with the tables of its children and [normalizes] the result. It doesn’t need a separate [variable-elimination] routine, because default’s children are always [observed]. A what-if check changes one piece of evidence and asks again. Only the features in default’s [Markov blanket] (its parents, its children and its children’s other parents) can move the answer, because default is [conditionally independent] of everything else.
+=> Pour faire une prédiction, le programme calcule exactement [P(défaut = 1 | faits)]. Il multiplie la table du défaut par celles de ses enfants et [normalise] le résultat. Il n'a pas besoin d'une routine d'[élimination de variables] à part, parce que les enfants du défaut sont toujours [observés]. Une vérification du genre « et si » change un seul fait et repose la question. Seules les caractéristiques de la [couverture de Markov] du défaut (ses parents, ses enfants et les autres parents de ses enfants) peuvent changer la réponse, parce que le défaut est [conditionnellement indépendant] de tout le reste.
+
+The chance of default, given everything that’s known about the borrower.
+=> La probabilité de défaut, compte tenu de tout ce qu'on sait sur l'emprunteur.
+
+Scales the numbers so that all the chances add up to 100%.
+=> Ajuste les nombres pour que toutes les probabilités totalisent 100 %.
+
+A way to get an answer from a network when some of the facts are missing.
+=> Une façon d'obtenir une réponse d'un réseau quand il manque des faits.
+
+Already known. Here they’re written in the borrower’s file.
+=> Déjà connus. Ici, ils sont écrits dans le dossier de l'emprunteur.
+
+The few facts that touch the answer directly. Once you know them, nothing else changes it.
+=> Les quelques faits qui touchent directement à la réponse. Une fois qu'on les connaît, plus rien d'autre ne la change.
+
+Once you know the facts in the blanket, the others tell you nothing new.
+=> Une fois qu'on connaît les faits de la couverture, les autres n'apprennent plus rien.
+
+German Credit (Hofmann, 1994) has 1,000 past loan applicants, 20 features and a 30% bad-loan rate. It comes with a cost rule, where approving a bad borrower costs 5× what refusing a good one does. Give Me Some Credit (Kaggle, 2011) has 150,000 borrowers, 10 features and only 6.7% defaults. Plain [accuracy] is misleading there, since saying “nobody defaults” scores 93%. I used [precision], [recall], [F1] and AUC instead.
+=> German Credit (Hofmann, 1994) contient 1 000 anciennes demandes de prêt, 20 caractéristiques et 30 % de mauvais prêts. Il vient avec une règle de coût, selon laquelle accepter un mauvais emprunteur coûte 5× ce que coûte le refus d'un bon. Give Me Some Credit (Kaggle, 2011) contient 150 000 emprunteurs, 10 caractéristiques et seulement 6,7 % de défauts. L'[exactitude] seule y est trompeuse, puisque dire « personne ne fera défaut » obtient 93 %. J'ai plutôt utilisé la [précision], le [rappel], le [F1] et l'AUC.
+
+The share of all answers that were right.
+=> La part de toutes les réponses qui étaient bonnes.
+
+Of the loans the model flagged, the share that really went bad.
+=> Parmi les prêts que le modèle a signalés, la part qui a vraiment mal tourné.
+
+Of the loans that went bad, the share the model flagged.
+=> Parmi les prêts qui ont mal tourné, la part que le modèle a signalée.
+
+One score that is only high when precision and recall both are.
+=> Un score qui est élevé seulement quand la précision et le rappel le sont tous les deux.
+
+For each dataset I set aside 20% of the rows as a [test set] at the start and didn’t touch it until the very end. I used the other 80% for [5-fold cross-validation], repeated 5 times, to choose every [hyperparameter]. Those were the number of bins, the penalty weight w, the tree depth, k for nearest neighbour, and the decision [cutoff] (lowest cost on German Credit, highest F1 on Give Me Some Credit). Then I [refit] every model on the full training set and scored it once on the test rows.
+=> Pour chaque jeu de données, j'ai mis de côté au départ 20 % des lignes comme [ensemble de test] et je n'y ai pas touché avant la toute fin. Les autres 80 % ont servi à une [validation croisée à 5 plis], répétée 5 fois, pour choisir chaque [hyperparamètre]. Il s'agissait du nombre de tranches, du poids w de la pénalité, de la profondeur de l'arbre, du k des plus proches voisins et du [seuil] de décision (le coût le plus bas sur German Credit, le F1 le plus haut sur Give Me Some Credit). Ensuite, j'ai [réentraîné] chaque modèle sur tout l'ensemble d'entraînement et je l'ai évalué une seule fois sur les lignes de test.
+
+Loans the model never sees while it learns. They show how it does on new ones.
+=> Des prêts que le modèle ne voit jamais pendant qu'il apprend. Ils montrent comment il se débrouille avec de nouveaux prêts.
+
+The data is split into five parts. Each part gets one turn as the test while the model learns from the other four.
+=> Les données sont divisées en cinq parties. Chaque partie sert de test à son tour pendant que le modèle apprend des quatre autres.
+
+A setting you choose before training, such as how many questions a tree may ask.
+=> Un réglage qu'on choisit avant l'entraînement, comme le nombre de questions qu'un arbre peut poser.
+
+The chance of default from which the model says no.
+=> La probabilité de défaut à partir de laquelle le modèle dit non.
+
+Trained it again from the start.
+=> Entraîné de nouveau depuis le début.
+
+<code>demo.py</code> only asks for the features in default’s [Markov blanket]. It prints the predicted chance of default and the decision at the chosen cutoff, and ranks each feature by how far it moves the answer. I ran it on two German Credit borrowers. A 36-month loan with an overdrawn account gets [flagged] at a 0.737 chance of default, and a 12-month loan with no checking account at all gets approved at 0.079.
+=> <code>demo.py</code> demande seulement les caractéristiques de la [couverture de Markov] du défaut. Il affiche la probabilité de défaut prédite et la décision au seuil choisi, et il classe chaque caractéristique selon l'ampleur de son effet sur la réponse. Je l'ai essayé avec deux emprunteurs de German Credit. Un prêt de 36 mois avec un compte à découvert est [signalé], avec une probabilité de défaut de 0,737, et un prêt de 12 mois sans aucun compte chèques est approuvé, à 0,079.
+
+Marked as a loan that the bank should turn down.
+=> Marqué comme un prêt que la banque devrait refuser.
+
+The same table shows a weakness, because the chance doesn’t rise steadily with the length of the loan. For overdrawn accounts it’s 0.375 up to 12 months, 0.267 for 13 to 15, 0.523 for 16 to 24, 0.357 for 25 to 30 and 0.737 after that. This comes from how the months were cut into bins and has nothing to do with the rule. The two answers that dip were learned from only 13 and 12 loans.
+=> La même table montre une faiblesse, parce que la probabilité ne monte pas régulièrement avec la durée du prêt. Pour les comptes à découvert, elle est de 0,375 jusqu'à 12 mois, de 0,267 de 13 à 15, de 0,523 de 16 à 24, de 0,357 de 25 à 30 et de 0,737 après. Ça vient de la façon dont les mois ont été découpés en tranches et n'a rien à voir avec la règle. Les deux réponses en creux ont été apprises à partir de seulement 13 et 12 prêts.
+
+On Give Me Some Credit, the rule costs very little accuracy. The network with the rule scores 0.833 [AUC] on the test set, against 0.844 for the best model. Naive Bayes, the naive network and the decision tree are all within 0.003 of each other.
+=> Sur Give Me Some Credit, la règle coûte très peu d'exactitude. Le réseau avec la règle obtient une [AUC] de 0,833 sur l'ensemble de test, contre 0,844 pour le meilleur modèle. Bayes naïf, le réseau naïf et l'arbre de décision sont tous à 0,003 ou moins les uns des autres.
+
+German Credit went the other way. The naive network and scikit-learn’s naive Bayes, which share the same structure, win in cross-validation, and both learned networks fall 0.07 to 0.08 AUC behind them. With only 800 training rows, a structure search that scores the whole joint distribution doesn’t always pick the best [classifier].
+=> German Credit a donné l'inverse. Le réseau naïf et le Bayes naïf de scikit-learn, qui ont la même structure, gagnent en validation croisée, et les deux réseaux appris tombent de 0,07 à 0,08 d'AUC derrière eux. Avec seulement 800 lignes d'entraînement, une recherche de structure qui évalue toute la loi conjointe ne choisit pas toujours le meilleur [classificateur].
+
+A model that sorts things into groups, here loans that get paid back and loans that don’t.
+=> Un modèle qui classe des choses en groupes, ici les prêts remboursés et ceux qui ne le sont pas.
+
+Test AUC. 0.5 is guessing and 1 is perfect.
+=> AUC de test. 0,5 revient à deviner et 1 est parfait.
+
+2:German Credit, 200 test loans|4:Give Me Some Credit, 30,000 test borrowers
+=> 2:German Credit, 200 prêts de test|4:Give Me Some Credit, 30 000 emprunteurs de test
+
+Model
+=> Modèle
+
+German CV AUC
+=> German, AUC en VC
+
+German test AUC
+=> German, AUC de test
+
+Credit CV AUC
+=> Credit, AUC en VC
+
+Credit test AUC
+=> Credit, AUC de test
+
+Naive Bayes (scikit-learn)
+=> Bayes naïf (scikit-learn)
+
+Decision tree
+=> Arbre de décision
+
+Nearest neighbour
+=> Plus proches voisins
+
+Naive network (mine)
+=> Réseau naïf (le mien)
+
+Learned, no rules (mine)
+=> Appris, sans règle (le mien)
+
+Learned, with rules (mine)
+=> Appris, avec règle (le mien)
+
+Each model’s score on loans it had never seen. The bars on German Credit are [95% intervals] from [resampling]. The table also has the cross-validation scores, as mean ± [s.d.] over 5×5 repeats.
+=> Le score de chaque modèle sur des prêts qu'il n'avait jamais vus. Les barres de German Credit sont des [intervalles à 95 %] obtenus par [rééchantillonnage]. Le tableau contient aussi les scores de validation croisée (VC), en moyenne ± [écart type] sur 5×5 répétitions.
+
+The range where the true score very likely is. The wider it is, the less sure the score.
+=> La plage où se trouve très probablement le vrai score. Plus elle est large, moins le score est sûr.
+
+Drawing new sets of loans at random from the same rows and scoring each one.
+=> Tirer au hasard de nouveaux ensembles de prêts parmi les mêmes lignes et évaluer chacun.
+
+Short for standard deviation. It says how much the score moved from one round to the next.
+=> Il dit de combien le score a bougé d'une ronde à l'autre.
+
+On the 200 German test loans, both learned networks made the cheapest mistakes, at a cost of 102. Only 60 of those loans were bad, so that gap is a handful of people, and I trust the cross-validation more.
+=> Sur les 200 prêts de test allemands, les deux réseaux appris ont fait les erreurs les moins coûteuses, pour un coût de 102. Seulement 60 de ces prêts étaient mauvais, donc cet écart tient à une poignée de personnes, et je me fie davantage à la validation croisée.
+
+Refusing everyone
+=> Refuser tout le monde
+
+Approving everyone
+=> Accepter tout le monde
+
+What each model’s mistakes cost on the 200 German test loans, where a bad loan counts 5 and a refused good one counts 1.
+=> Ce que les erreurs de chaque modèle coûtent sur les 200 prêts de test allemands, où un mauvais prêt compte pour 5 et un bon refusé compte pour 1.
+
+I ran three checks to see whether the rule makes a network easier to trust, or only smaller. I [resampled] the training data to see how often each arrow comes back. I raised a feature by one bin to see whether the predicted risk moves the way you’d expect. I also compared the network’s blanket of default with the features that a decision tree splits on.
+=> J'ai fait trois vérifications pour voir si la règle rend un réseau plus digne de confiance, ou seulement plus petit. J'ai [rééchantillonné] les données d'entraînement pour voir à quelle fréquence chaque flèche revient. J'ai monté une caractéristique d'une tranche pour voir si le risque prédit bouge dans le sens attendu. J'ai aussi comparé la couverture du défaut dans le réseau aux caractéristiques sur lesquelles un arbre de décision se divise.
+
+Drew new data sets from the same rows at random.
+=> Tiré au hasard de nouveaux jeux de données parmi les mêmes lignes.
+
+With the rule, the arrows are far more stable. On Give Me Some Credit, 18 of the 20 distinct arrows show up in at least 80% of resamples, against 9 of 40 without it. Some of that gain is only the rule fixing which way a pair of features can point. If you ignore direction, German Credit has 24 stable arrows with the rule and 21 without, so it helps much less than the first count suggests.
+=> Avec la règle, les flèches sont beaucoup plus stables. Sur Give Me Some Credit, 18 des 20 flèches distinctes reviennent dans au moins 80 % des rééchantillonnages, contre 9 sur 40 sans elle. Une partie de ce gain vient seulement du fait que la règle fixe le sens possible entre deux caractéristiques. Si on ignore le sens, German Credit a 24 flèches stables avec la règle et 21 sans, donc elle aide beaucoup moins que le premier compte le laisse croire.
+
+On German Credit, the network learned with the rule ends up with only two arrows into default, from checking account status and loan duration. No arrow runs from a loan term back to a fixed trait like age, because the rule doesn’t allow it. A loan officer could read that network in full, although with only 800 training rows, the effects it estimates aren’t perfectly steady.
+=> Sur German Credit, le réseau appris avec la règle se retrouve avec seulement deux flèches vers le défaut, à partir de l'état du compte chèques et de la durée du prêt. Aucune flèche ne remonte d'une condition du prêt vers un trait fixe comme l'âge, parce que la règle l'interdit. Un agent de prêts pourrait lire ce réseau en entier, même si, avec seulement 800 lignes d'entraînement, les effets qu'il estime ne sont pas parfaitement réguliers.
+
+Hill climbing from an empty graph runs once and can get stuck in a [local optimum]. Restarts would help, or a search over structures that encode the same [independencies].
+=> L'escalade à partir d'un graphe vide s'exécute une seule fois et peut rester coincée dans un [optimum local]. Des redémarrages aideraient, ou une recherche parmi les structures qui expriment les mêmes [indépendances].
+
+A spot where every small change makes things worse, even though a better answer exists further away.
+=> Un endroit où chaque petit changement empire les choses, même s'il existe une meilleure réponse plus loin.
+
+Pairs of facts where knowing one tells you nothing about the other.
+=> Des paires de faits où connaître l'un n'apprend rien sur l'autre.
+
+I picked the variable ordering by hand, tier by tier, and never tested how much the results depend on that choice.
+=> J'ai choisi l'ordre des variables à la main, niveau par niveau, et je n'ai jamais testé à quel point les résultats dépendent de ce choix.
+
+I left out [logistic regression], a standard comparison in credit scoring, to keep the project small enough.
+=> J'ai laissé de côté la [régression logistique], une comparaison courante en évaluation du crédit, pour garder le projet assez petit.
+
+A standard method that adds up the facts, each with its own weight, and turns the total into a chance.
+=> Une méthode courante qui additionne les faits, chacun avec son propre poids, et transforme le total en probabilité.
+
+My [explainability] checks look best for the naive network because it’s the least selective model, with an arrow from default to every feature. They need to be sharper before they can tell a trustworthy network from one that is only small.
+=> Mes vérifications d'[explicabilité] favorisent le réseau naïf parce que c'est le modèle le moins sélectif, avec une flèche du défaut vers chaque caractéristique. Elles devront être plus fines avant de pouvoir distinguer un réseau digne de confiance d'un réseau qui est seulement petit.
+
+How well a person can see why the model gave its answer.
+=> À quel point une personne peut voir pourquoi le modèle a donné sa réponse.
+
+I met my accuracy target on Give Me Some Credit, where the network with the rule lost only 0.011 AUC. I missed it on German Credit, where a plain naive network beat both learned ones in cross-validation. The rule did make the arrows more stable, but on German Credit most of that came from fixing which way an arrow points, and little of it from telling the search where to look. A bank would still want more than 800 training rows before trusting what the arrows imply.
+=> J'ai atteint ma cible d'exactitude sur Give Me Some Credit, où le réseau avec la règle a perdu seulement 0,011 d'AUC. Je l'ai manquée sur German Credit, où un simple réseau naïf a battu les deux réseaux appris en validation croisée. La règle a bel et bien rendu les flèches plus stables, mais sur German Credit, la plus grande part de ce gain vient du sens fixé pour les flèches, et très peu de l'indication donnée à la recherche sur l'endroit où chercher. Une banque voudrait quand même plus de 800 lignes d'entraînement avant de se fier à ce que les flèches laissent entendre.
+
+What I handed in for the course, in nine pages, with the work it builds on, the method and every result.
+=> Ce que j'ai remis pour le cours, en neuf pages, avec les travaux sur lesquels il s'appuie, la méthode et tous les résultats. Il est en anglais.
+
+Read the report
+=> Lire le rapport
+
+Every course at Carleton and what comes before it
+=> Tous les cours de Carleton et ce qui vient avant chacun
+
+Loans from the <a>German Credit data</a> by Hans Hofmann, UCI, CC BY 4.0.
+=> Prêts tirés des <a>données German Credit</a> de Hans Hofmann, UCI, CC BY 4.0.
+

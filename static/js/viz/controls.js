@@ -7,7 +7,7 @@
 function cutoff(el, stage) {
   var slider = el.querySelector('input[type="range"]'), at = el.querySelector('[data-cut]');
   function tell(r) {
-    slider.value = stage.cutoff(); at.textContent = r.cut + '%'; slider.setAttribute('aria-valuetext', r.cut + '%, cost ' + Stage.num(r.cost));
+    slider.value = stage.cutoff(); at.textContent = Site.pct(r.cut); slider.setAttribute('aria-valuetext', Site.say('{risk}, cost {cost}', { risk: Site.pct(r.cut), cost: Site.num(r.cost) }));
     ['stopped', 'missed', 'refused'].forEach(function (k) { el.querySelector('[data-out="' + k + '"]').textContent = Stage.num(r[k]); });
   }
   slider.addEventListener('input', function () { stage.cutoff(+slider.value); });
@@ -44,7 +44,7 @@ function finder(el, items, choose) {
       var li = document.createElement('li'), b = document.createElement('b'); li.id = id + '-' + n; li.setAttribute('role', 'option');
       b.textContent = it.code; li.appendChild(b); li.appendChild(document.createTextNode(it.name)); list.appendChild(li);
     });
-    if (!found.length && input.value.trim()) { var none = document.createElement('li'); none.className = 'none'; none.textContent = 'No course matches that.'; list.appendChild(none); }
+    if (!found.length && input.value.trim()) { var none = document.createElement('li'); none.className = 'none'; none.textContent = Site.say('No course matches that.'); list.appendChild(none); }
     list.hidden = !list.children.length; input.setAttribute('aria-expanded', String(!list.hidden)); mark(found.length ? 0 : -1);
   }
   function pick(it) { if (!it) return; set(it); shut(); choose(it); }
@@ -68,11 +68,10 @@ function course(el, stage) {
   var C = stage.records.courses, back = el.querySelector('[data-back]'), on = el.querySelector('[data-on]');
   var items = C.code.map(function (code, k) { return { id: k, code: code, name: C.name[k] }; });
   var box = finder(el.querySelector('.finder'), items, function (it) { stage.trace(it.id); });
-  function count(n, word) { return '<b>' + Stage.num(n) + (word ? ' ' + word + (n === 1 ? '' : 's') : '') + '</b>'; }
   function tell(t) {
     box.set(items[t.course]);
-    back.innerHTML = t.back ? 'Its prerequisites lead back to ' + count(t.back, 'course') + '.' : 'It needs nothing first.';
-    on.innerHTML = t.on ? 'It leads on to ' + count(t.on) + ' more.' : 'No other course mentions it.';
+    back.innerHTML = t.back ? Site.many(t.back, 'Its prerequisites lead back to <b>{n} course</b>.', 'Its prerequisites lead back to <b>{n} courses</b>.') : Site.say('It needs nothing first.');
+    on.innerHTML = t.on ? Site.many(t.on, 'It leads on to <b>{n}</b> other.', 'It leads on to <b>{n}</b> more.') : Site.say('No other course mentions it.');
   }
   box.set(items[stage.trace()]); stage.on('trace', tell);
 }

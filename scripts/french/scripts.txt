@@ -1,0 +1,2457 @@
+# ── The names, on every page ──
+
+Ontario Drive Test Map
+=> Carte des examens routiers de l'Ontario
+
+Drive test map
+=> Carte des examens
+
+The routes used in Ontario road tests
+=> Les itinéraires utilisés aux examens routiers de l'Ontario
+
+Loan Default Network
+=> Réseau de défauts de paiement
+
+Loan network
+=> Réseau de prêts
+
+Predicts which loans won’t be paid back, and says why
+=> Prédit quels prêts ne seront pas remboursés, et dit pourquoi
+
+Carleton Course Map
+=> Carte des cours de Carleton
+
+Course map
+=> Carte des cours
+
+Every course at Carleton and what comes before it
+=> Tous les cours de Carleton et ce qui vient avant chacun
+
+Packet Analyzer
+=> Analyseur de paquets
+
+Packet analyzer
+=> Analyseur de paquets
+
+Finds unusual traffic on my home network
+=> Repère le trafic inhabituel sur mon réseau à la maison
+
+Home Media Server
+=> Serveur multimédia maison
+
+Media server
+=> Serveur multimédia
+
+An old laptop that runs a private Netflix
+=> Un vieux portable qui sert de Netflix privé pour la maison
+
+ESP32 Tamagotchi
+=> Tamagotchi ESP32
+
+A pet dragon that lives on a bare circuit board
+=> Un dragon de compagnie qui vit sur une simple carte électronique
+
+Nintendo DS Business Card
+=> Carte professionnelle Nintendo DS
+
+DS business card
+=> Carte DS
+
+A business card that runs on a Nintendo DS
+=> Une carte professionnelle qui fonctionne sur une Nintendo DS
+
+Ghost Hunting Simulation
+=> Simulation de chasse aux fantômes
+
+Ghost simulation
+=> Simulation de fantômes
+
+A C program where hunters search a haunted house
+=> Un programme en C où des chasseurs fouillent une maison hantée
+
+Business Analyst
+=> Analyste d'affaires
+
+Immigration, Refugees and Citizenship Canada
+=> Immigration, Réfugiés et Citoyenneté Canada
+
+Software Developer
+=> Développement logiciel
+
+Logistics Lead
+=> Responsable de la logistique
+
+B.Sc. Computer Science
+=> B. Sc. en informatique
+
+Carleton University
+=> Université Carleton
+
+Data and machine learning
+=> Données et apprentissage automatique
+
+Building
+=> Développement
+
+Statistics
+=> Statistique
+
+Bayesian networks
+=> Réseaux bayésiens
+
+Clustering
+=> Regroupement
+
+Cross-validation
+=> Validation croisée
+
+Web scraping
+=> Extraction de données Web
+
+Text recognition
+=> Reconnaissance de texte
+
+Prometheus and Grafana
+=> Prometheus et Grafana
+
+WireGuard and firewalls
+=> WireGuard et pare-feu
+
+Git and GitHub
+=> Git et GitHub
+
+Requirements
+=> Analyse des exigences
+
+# ── The menu, and the project pages ──
+
+Experience
+=> Expérience
+
+Skills
+=> Compétences
+
+Resume
+=> CV
+
+Search
+=> Recherche
+
+Close
+=> Fermer
+
+Next step
+=> Étape suivante
+
+Sample, scrolls sideways
+=> Extrait, défile sur le côté
+
+Table, scrolls sideways
+=> Tableau, défile sur le côté
+
+Open this picture large
+=> Ouvrir cette image en grand
+
+# ── The charts made of squares ──
+
+start
+=> début
+
+from the wrong Winchester, the one in England
+=> du mauvais Winchester, celui d'Angleterre
+
+from maps drawn over the video
+=> de cartes affichées par-dessus la vidéo
+
+from logos that never left the screen
+=> de logos restés à l'écran tout le long
+
+on streets that don’t connect
+=> dans des rues qui ne se croisent pas
+
+real signs
+=> vrais panneaux
+
+Streets © OpenStreetMap contributors
+=> Rues © les contributeurs d'OpenStreetMap
+
+<b>{n}</b> were paid back
+=> <b>{n}</b> ont été remboursés
+
+<b>{n}</b> went bad
+=> <b>{n}</b> ne l'ont pas été
+
+Length of the loan in months
+=> Durée du prêt en mois
+
+Up to 12 months
+=> 12 mois ou moins
+
+13 to 15
+=> 13 à 15
+
+16 to 24
+=> 16 à 24
+
+25 to 30
+=> 25 à 30
+
+Over 30
+=> Plus de 30
+
+Over 30 months
+=> Plus de 30 mois
+
+Overdrawn
+=> À découvert
+
+Under 200 marks
+=> Moins de 200 marks
+
+200 marks or more
+=> 200 marks ou plus
+
+No account here
+=> Aucun compte ici
+
+0% risk
+=> 0 % de risque
+
+Chance of default according to the model
+=> Risque de défaut selon le modèle
+
+Approve
+=> Accorder
+
+Turn down
+=> Refuser
+
+Cost to the bank <b>{n}</b>, the lowest there is
+=> Coût pour la banque <b>{n}</b>, le plus bas possible
+
+Cost to the bank <b>{n}</b>
+=> Coût pour la banque <b>{n}</b>
+
+What the model said
+=> Ce que le modèle a prédit
+
+How many went bad
+=> Part non remboursée
+
+Said {a}%, was {b}%
+=> Prédit {a} %, réel {b} %
+
+Courses in the chain, counting the last one
+=> Cours dans la chaîne, le dernier compris
+
+Courses in the chain
+=> Cours dans la chaîne
+
+Needs nothing first
+=> Aucun préalable
+
+The end of a chain 14 courses long
+=> La fin d'une chaîne de 14 cours
+
+A chain of 14
+=> Une chaîne de 14
+
+<b>{n}</b> lead nowhere else
+=> <b>{n}</b> ne mènent à aucun autre
+
+{n} other course leads back to it.
+=> {n} autre cours remonte jusqu'à lui.
+
+{n} other courses lead back to it.
+=> {n} autres cours remontent jusqu'à lui.
+
+No other courses lead back to it.
+=> Aucun autre cours ne remonte jusqu'à lui.
+
+# ── What a square says about itself ──
+
+in the first minute
+=> dans la première minute
+
+{n} minute in
+=> après {n} minute
+
+{n} minutes in
+=> après {n} minutes
+
+Read as “{name}”
+=> Lu comme « {name} »
+
+Thrown out. It came from the wrong Winchester, the one in England.
+=> Rejeté. Il venait du mauvais Winchester, celui d'Angleterre.
+
+Thrown out. It came from a map drawn over the video.
+=> Rejeté. Il venait d'une carte affichée par-dessus la vidéo.
+
+Thrown out. It came from a logo that never left the screen.
+=> Rejeté. Il venait d'un logo resté à l'écran tout le long.
+
+Thrown out. That street doesn’t meet the ones around it.
+=> Rejeté. Cette rue ne croise pas celles d'à côté.
+
+A real sign, so I kept it.
+=> Un vrai panneau, alors je l'ai gardé.
+
+{amount} marks for {what}
+=> {amount} marks pour {what}
+
+a new car
+=> une auto neuve
+
+a used car
+=> une auto d'occasion
+
+furniture
+=> des meubles
+
+a radio or TV
+=> une radio ou une télé
+
+appliances
+=> des électroménagers
+
+repairs
+=> des réparations
+
+education
+=> des études
+
+a holiday
+=> des vacances
+
+retraining
+=> un recyclage professionnel
+
+a business
+=> une entreprise
+
+something else
+=> autre chose
+
+My model said {risk} risk. It went bad.
+=> Risque de {risk} selon mon modèle. Il n'a pas été remboursé.
+
+My model said {risk} risk. It was paid back.
+=> Risque de {risk} selon mon modèle. Il a été remboursé.
+
+over {n} months
+=> sur {n} mois
+
+Its prerequisites mention {n} course
+=> Ses préalables mentionnent {n} cours
+
+Its prerequisites mention {n} courses
+=> Ses préalables mentionnent {n} cours
+
+, and {n} other mentions it.
+=> , et {n} autre cours le mentionne.
+
+, and {n} others mention it.
+=> , et {n} autres cours le mentionnent.
+
+# ── The controls of the charts ──
+
+{risk}, cost {cost}
+=> {risk}, coût {cost}
+
+No course matches that.
+=> Aucun cours ne correspond.
+
+Its prerequisites lead back to <b>{n} course</b>.
+=> Ses préalables remontent à <b>{n} cours</b>.
+
+Its prerequisites lead back to <b>{n} courses</b>.
+=> Ses préalables remontent à <b>{n} cours</b>.
+
+It needs nothing first.
+=> Il n'exige aucun préalable.
+
+It leads on to <b>{n}</b> other.
+=> Il mène à <b>{n}</b> autre.
+
+It leads on to <b>{n}</b> more.
+=> Il mène à <b>{n}</b> autres.
+
+No other course mentions it.
+=> Aucun autre cours ne le mentionne.
+
+A {risk} chance it isn’t paid back
+=> Un risque de {risk} qu'il ne soit pas remboursé
+
+The model says no. It turns down any loan at 20% or more, which came out cheapest for the bank.
+=> Le modèle dit non. Il refuse tout prêt à 20 % ou plus, le seuil le moins cher pour la banque.
+
+The model says yes. It only turns down loans at 20% or more, which came out cheapest for the bank.
+=> Le modèle dit oui. Il refuse seulement les prêts à 20 % ou plus, le seuil le moins cher pour la banque.
+
+Of the 1,000 past loans, <b>{all}</b> looked like this one, and <b>{n}</b> of them was never paid back.
+=> Parmi les 1 000 prêts passés, <b>{all}</b> ressemblaient à celui-ci, et <b>{n}</b> d'entre eux n'a jamais été remboursé.
+
+Of the 1,000 past loans, <b>{all}</b> looked like this one, and <b>{n}</b> of them were never paid back.
+=> Parmi les 1 000 prêts passés, <b>{all}</b> ressemblaient à celui-ci, et <b>{n}</b> d'entre eux n'ont jamais été remboursés.
+
+How long is the loan?
+=> Quelle est la durée du prêt?
+
+What’s in their account at this bank?
+=> Combien y a-t-il dans le compte à cette banque?
+
+The loans didn’t load, so the model can’t answer. Try again in a moment.
+=> Les prêts n'ont pas pu être chargés, alors le modèle ne peut pas répondre. Réessayez dans un moment.
+
+{low} to {high}
+=> {low} à {high}
+
+{low} to {high} at worst
+=> {low} à {high} au pire
+
+{n} of {all}
+=> {n} sur {all}
+
+Show the numbers
+=> Afficher les chiffres
+
+# ── The points that are cut apart, on the packet analyzer's page ──
+
+On its own
+=> À l'écart
+
+At the edge
+=> Au bord
+
+In the crowd
+=> Dans la foule
+
+more packets →
+=> plus de paquets →
+
+↑ more ports
+=> ↑ plus de ports
+
+Splits needed by each of the 100 trees
+=> Divisions nécessaires à chacun des 100 arbres
+
+It took <b>{n} splits</b> on average.
+=> Il a fallu <b>{n} divisions</b> en moyenne.
+
+All {all} example points took fewer, so it looks normal.
+=> Les {all} points d'exemple en ont tous demandé moins, donc il a l'air normal.
+
+{few} of the {all} example points took fewer, so it looks normal.
+=> {few} des {all} points d'exemple en ont demandé moins, donc il a l'air normal.
+
+None of the {all} example points took fewer, so it looks unusual.
+=> Aucun des {all} points d'exemple n'en a demandé moins, donc il a l'air inhabituel.
+
+Only one of the {all} example points took fewer, so it looks unusual.
+=> Un seul des {all} points d'exemple en a demandé moins, donc il a l'air inhabituel.
+
+Only {few} of the {all} example points took fewer, so it looks unusual.
+=> Seulement {few} des {all} points d'exemple en ont demandé moins, donc il a l'air inhabituel.
+
+Only {few} of the {all} example points took fewer.
+=> Seulement {few} des {all} points d'exemple en ont demandé moins.
+
+The blue point. Arrow keys move it.
+=> Le point bleu. Les flèches du clavier le déplacent.
+
+Alone after {n} split in this tree, {mean} on average.
+=> Seul après {n} division dans cet arbre, {mean} en moyenne.
+
+Alone after {n} splits in this tree, {mean} on average.
+=> Seul après {n} divisions dans cet arbre, {mean} en moyenne.
+
+# ── The questions for the database ──
+
+Which loans fooled my model?
+=> Quels prêts ont trompé mon modèle?
+
+{n} loans looked safe, with a risk under 10%, and were never paid back.
+=> {n} prêts semblaient sûrs, avec un risque de moins de 10 %, et n'ont jamais été remboursés.
+
+loans it got wrong
+=> prêts où il s'est trompé
+
+Do longer loans go bad more often?
+=> Les longs prêts sont-ils moins souvent remboursés?
+
+1 year or less
+=> 1 an ou moins
+
+up to 2 years
+=> jusqu'à 2 ans
+
+up to 3 years
+=> jusqu'à 3 ans
+
+over 3 years
+=> plus de 3 ans
+
+Yes. {long} of loans over three years went bad, against {short} of the ones for a year or less.
+=> Oui. Parmi les prêts de plus de trois ans, {long} n'ont pas été remboursés, contre {short} de ceux d'un an ou moins.
+
+long loans that went bad
+=> longs prêts jamais remboursés
+
+Which course do the most others ask for?
+=> Quel cours est demandé par le plus d'autres cours?
+
+{code}, {name}. The prerequisites of {n} other courses mention it.
+=> {code}, {name}. Les préalables de {n} autres cours le mentionnent.
+
+busiest prerequisites
+=> préalables les plus demandés
+
+Where does the longest chain of courses end?
+=> Où finit la plus longue chaîne de cours?
+
+At {code}, {name}. It is {deep} courses deep, and its prerequisites lead back to {n} others.
+=> À {code}, {name}. Sa chaîne compte {deep} cours, et ses préalables remontent à {n} autres.
+
+courses on the way there
+=> cours pour s'y rendre
+
+Which street did the cameras read most?
+=> Quelle rue les caméras ont-elles lue le plus souvent?
+
+{street}. Its signs were read {n} times across {videos} videos.
+=> {street}. Ses panneaux ont été lus {n} fois dans {videos} vidéos.
+
+readings of it
+=> lectures de cette rue
+
+Starting the database…
+=> Démarrage de la base de données…
+
+Done. That query doesn’t return rows.
+=> C'est fait. Cette requête ne renvoie aucune ligne.
+
+{n} row.
+=> {n} ligne.
+
+{n} rows.
+=> {n} lignes.
+
+It took {n} ms.
+=> La réponse a pris {n} ms.
+
+Showing the first 100 rows.
+=> Voici les 100 premières lignes.
+
+Select id as well to see the squares.
+=> Ajoutez id à la requête pour voir les carrés.
+
+selected
+=> sélectionnés
+
+That didn’t run.
+=> La requête n'a pas fonctionné.
+
+SQLite says {what}.
+=> SQLite répond « {what} ».
+
+That took over {n} seconds, so I stopped it.
+=> La requête a pris plus de {n} secondes, alors je l'ai arrêtée.
+
+The database couldn’t start here.
+=> La base de données n'a pas pu démarrer ici.
+
+# the columns of the answers
+
+amount
+=> montant
+
+months
+=> mois
+
+purpose
+=> but du prêt
+
+risk
+=> risque
+
+length
+=> durée
+
+loans
+=> prêts
+
+percent bad
+=> % non remboursés
+
+name
+=> nom
+
+opens
+=> mentions
+
+depth
+=> longueur de la chaîne
+
+street
+=> rue
+
+times
+=> fois
+
+videos
+=> vidéos
+
+# ── My code in 2026 ──
+
+CCSS course graph
+=> Graphe des cours, CCSS
+
+This website
+=> Ce site Web
+
+<b>My code in 2026.</b> One square is one commit, which is one saved change to a project. There were {n}, stacked here by week, and the data projects are blue.
+=> <b>Mon code en 2026.</b> Un carré est un commit, c'est-à-dire une modification enregistrée dans un projet. Il y en a eu {n}, empilés ici par semaine, et les projets de données sont en bleu.
+
+Commits by week in 2026
+=> Commits par semaine en 2026
+
+Jan
+=> janv.
+
+Feb
+=> févr.
+
+Mar
+=> mars
+
+Apr
+=> avr.
+
+May
+=> mai
+
+Jun
+=> juin
+
+Jul
+=> juill.
+
+Aug
+=> août
+
+Sep
+=> sept.
+
+Oct
+=> oct.
+
+Nov
+=> nov.
+
+Dec
+=> déc.
+
+# ── The form ──
+
+Selected
+=> Sélectionné
+
+Copied
+=> Copié
+
+Add your name.
+=> Ajoutez votre nom.
+
+Add your email so I can reply.
+=> Ajoutez votre courriel pour que je puisse vous répondre.
+
+Write a message first.
+=> Écrivez d'abord un message.
+
+That email doesn’t look right. Check for a typo.
+=> Ce courriel semble incorrect. Vérifiez s'il y a une faute de frappe.
+
+Sent
+=> Envoyé
+
+Sending
+=> Envoi en cours
+
+Too many messages went out just now. Try again in a minute, or email me.
+=> Trop de messages viennent de partir. Réessayez dans une minute, ou écrivez-moi par courriel.
+
+The form service said no ({why}). Email me instead.
+=> Le service du formulaire a refusé ({why}). Écrivez-moi plutôt par courriel.
+
+The form service said no. Email me instead.
+=> Le service du formulaire a refusé. Écrivez-moi plutôt par courriel.
+
+You’re offline. Your message is still here, so try again once you’re back.
+=> Vous êtes hors ligne. Votre message est encore ici, alors réessayez une fois la connexion revenue.
+
+That didn’t send. Try again, or email me at {email}.
+=> Le message n'est pas parti. Réessayez, ou écrivez-moi à {email}.
+
+Sent. I’ll reply to {email}.
+=> C'est envoyé. Je répondrai à {email}.
+
+# ── Search ──
+
+Projects
+=> Projets
+
+On this site
+=> Sur ce site
+
+Do something
+=> Actions
+
+Courses
+=> Cours
+
+{name}, live site
+=> {name}, site en ligne
+
+{name}, code
+=> {name}, code
+
+{name}, report
+=> {name}, rapport (en anglais)
+
+{name}, project report
+=> {name}, rapport de projet (en anglais)
+
+work portfolio
+=> travail portfolio réalisations
+
+jobs work education school commits
+=> emplois travail stage études école université commits
+
+tools stack
+=> outils technologies
+
+Ask the data in SQL
+=> Interroger les données en SQL
+
+database query sqlite
+=> base de données requête question sqlite
+
+email hire message form
+=> courriel embaucher message formulaire écrire
+
+Smaller projects
+=> Petits projets
+
+dragon ds ghost server
+=> dragon ds fantôme serveur
+
+Open the resume
+=> Ouvrir le CV (en anglais)
+
+cv
+=> curriculum vitæ resume
+
+Open the terminal
+=> Ouvrir le terminal
+
+Ctrl Shift L
+=> Ctrl Maj L
+
+shell command line bash
+=> ligne de commande shell bash
+
+Train a neural network
+=> Entraîner un réseau de neurones
+
+in the terminal, on 1,000 loans
+=> dans le terminal, sur 1 000 prêts
+
+machine learning model ai train
+=> apprentissage automatique modèle ia
+
+Switch to light mode
+=> Passer au thème clair
+
+Switch to dark mode
+=> Passer au thème sombre
+
+theme dark light
+=> thème sombre clair foncé couleurs
+
+Read this page in English
+=> Read this page in English
+
+Copy my email address
+=> Copier mon adresse courriel
+
+contact mail
+=> contact mail email écrire
+
+Play Snake
+=> Jouer à Snake
+
+eat the letters of my name
+=> mangez les lettres de mon nom
+
+Open htop
+=> Ouvrir htop
+
+my projects as running processes
+=> mes projets sous forme de programmes en marche
+
+Battle N
+=> Affronter N
+
+the last battle of Pokémon Black
+=> le dernier combat de Pokémon Version Noire
+
+Play Nullion
+=> Jouer à Nullion
+
+my computer science trivia game
+=> mon jeu-questionnaire d'informatique (en anglais)
+
+pokemon game
+=> pokemon combat
+
+game easter egg
+=> jeu surprise caché
+
+Nothing matches that.
+=> Aucun résultat.
+
+Type to look through {n} projects, every skill and 3,218 courses.
+=> Tapez pour chercher dans {n} projets, toutes les compétences et 3 218 cours.
+
+Search projects, skills and courses
+=> Chercher un projet, une compétence, un cours
+
+Search the site
+=> Chercher dans le site
+
+Results
+=> Résultats
+
+# ── The resume and the reports ──
+
+Zoom
+=> Zoom
+
+Zoom out
+=> Zoom arrière
+
+Back to 100%
+=> Revenir à 100 %
+
+Zoom in
+=> Zoom avant
+
+Open in a tab
+=> Ouvrir dans un onglet
+
+Download
+=> Télécharger
+
+{title}, pages
+=> {title}, pages
+
+Go to that part
+=> Aller à cette partie
+
+Unmute
+=> Activer le son
+
+Mute
+=> Couper le son
+
+Skip to the resume
+=> Passer au CV
+
+Play the scene
+=> Voir la scène
+
+Nullion, the daily computer science trivia game
+=> Nullion, le jeu-questionnaire d'informatique du jour (en anglais)
+
+# ── The DS card ──
+
+Two DS screens. One sorts coloured bars, the other is the business card.
+=> Deux écrans de DS. L'un trie des barres colorées, l'autre est la carte professionnelle.
+
+Shuffle
+=> Mélanger
+
+Sorted. Next set coming up.
+=> C'est trié. Une autre série arrive.
+
+Counting sort, bar {n} of 64.
+=> Tri par comptage, barre {n} sur 64.
+
+# ── The door of the media server ──
+
+Requests moving towards six parts of the media server, and a wall that stops the ones that aren’t allowed
+=> Des demandes qui avancent vers six parties du serveur multimédia, et un mur qui arrête celles qui ne sont pas permises
+
+Encrypted door
+=> Porte chiffrée
+
+Films and shows
+=> Films et séries
+
+Request page
+=> Page de demandes
+
+Downloads
+=> Téléchargements
+
+Command line
+=> Ligne de commande
+
+Remote desktop
+=> Bureau à distance
+
+A stranger
+=> Un inconnu
+
+My phone
+=> Mon téléphone
+
+At home
+=> À la maison
+
+One encrypted door answers a stranger. The rest is dropped without a reply.
+=> Une seule porte chiffrée répond à un inconnu. Le reste est ignoré sans réponse.
+
+Once my phone is through that door, it can watch and ask for things.
+=> Une fois cette porte passée, mon téléphone peut regarder des films et en demander.
+
+Only a computer in the house can change anything.
+=> Seul un ordinateur de la maison peut changer quoi que ce soit.
+
+# ── The loan network ──
+
+The learned network. 21 facts joined by 31 arrows, and only two of the arrows point at default.
+=> Le réseau appris. 21 faits reliés par 31 flèches, dont seulement deux pointent vers le défaut.
+
+age
+=> âge
+
+status and sex
+=> état civil et sexe
+
+foreign worker
+=> travailleur étranger
+
+dependents
+=> personnes à charge
+
+checking account
+=> compte chèques
+
+savings
+=> épargne
+
+credit history
+=> antécédents de crédit
+
+existing credits
+=> crédits en cours
+
+employment
+=> ancienneté d'emploi
+
+job
+=> métier
+
+housing
+=> logement
+
+property
+=> biens
+
+residence
+=> résidence
+
+telephone
+=> téléphone
+
+other plans
+=> autres versements
+
+credit amount
+=> montant du prêt
+
+loan length
+=> durée du prêt
+
+installment rate
+=> taux de versement
+
+other debtors
+=> autres débiteurs
+
+default
+=> défaut
+
+Checking account
+=> Compte chèques
+
+Loan length
+=> Durée du prêt
+
+13 to 15 months
+=> 13 à 15 mois
+
+16 to 24 months
+=> 16 à 24 mois
+
+25 to 30 months
+=> 25 à 30 mois
+
+Fixed traits
+=> Traits fixes
+
+Financial history
+=> Historique financier
+
+Loan terms
+=> Conditions du prêt
+
+Outcome
+=> Résultat
+
+chance of default
+=> risque de défaut
+
+cutoff 20%
+=> seuil 20 %
+
+Changing “{fact}” can’t move the answer once the account and loan length are known.
+=> Changer « {fact} » ne peut pas faire bouger la réponse une fois qu'on connaît le compte et la durée du prêt.
+
+{risk} chance of default, so the loan is flagged.
+=> Risque de défaut de {risk}, donc le prêt est signalé.
+
+{risk} chance of default, so the loan is approved.
+=> Risque de défaut de {risk}, donc le prêt est accordé.
+
+# ── The bytes of a packet ──
+
+The 70 bytes of one DNS packet, decoded field by field.
+=> Les 70 octets d'un paquet DNS, décodés champ par champ.
+
+Previous
+=> Précédent
+
+Next field
+=> Champ suivant
+
+To
+=> Vers
+
+the router
+=> le routeur
+
+From
+=> De
+
+a laptop
+=> un portable
+
+Carries
+=> Transporte
+
+Version and header size
+=> Version et taille de l'en-tête
+
+4, 20 bytes
+=> 4, 20 octets
+
+Priority
+=> Priorité
+
+normal
+=> normale
+
+Length
+=> Longueur
+
+56 bytes
+=> 56 octets
+
+ID
+=> Numéro
+
+Flags
+=> Indicateurs
+
+don’t split
+=> ne pas diviser
+
+Hops left
+=> Sauts restants
+
+Checksum
+=> Somme de contrôle
+
+correct
+=> correcte
+
+From port
+=> Port de départ
+
+To port
+=> Port d'arrivée
+
+53, which is DNS
+=> 53, celui du DNS
+
+36 bytes
+=> 36 octets
+
+Question ID
+=> Numéro de la question
+
+a question, look it up for me
+=> une question, cherche pour moi
+
+Questions
+=> Questions
+
+Answers so far
+=> Réponses jusqu'ici
+
+Name
+=> Nom
+
+Asking for
+=> Demande
+
+an IPv4 address
+=> une adresse IPv4
+
+Class
+=> Classe
+
+internet
+=> Internet
+
+Byte {from} of 70.
+=> Octet {from} sur 70.
+
+Bytes {from} to {to} of 70.
+=> Octets {from} à {to} sur 70.
+
+# ── The dragon ──
+
+A pixel dragon on a small green screen, walking around.
+=> Un dragon en pixels qui se promène sur un petit écran vert.
+
+Asleep. Turn the lights on first.
+=> Il dort. Allumez d'abord la lumière.
+
+Pat the dragon
+=> Caresser le dragon
+
+Feed
+=> Nourrir
+
+Play
+=> Jouer
+
+Clean
+=> Nettoyer
+
+Medicine
+=> Soigner
+
+Not sick, no medicine needed.
+=> Il n'est pas malade, pas besoin de médicament.
+
+Lights off
+=> Éteindre
+
+Lights on
+=> Allumer
+
+Hold to unplug
+=> Débrancher (maintenir)
+
+Unplugged for {n} hour.
+=> Débranché depuis {n} heure.
+
+Unplugged for {n} hours.
+=> Débranché depuis {n} heures.
+
+Unplugged.
+=> Débranché.
+
+Back after {n} hour.
+=> De retour après {n} heure.
+
+Back after {n} hours.
+=> De retour après {n} heures.
+
+Keep it held down. Each square is an hour without power.
+=> Gardez le bouton enfoncé. Chaque carré est une heure sans courant.
+
+Sick. It needs medicine.
+=> Malade. Il lui faut un médicament.
+
+Full {full}, happy {happy}, energy {energy}, clean {clean}.
+=> Repu {full}, content {happy}, énergie {energy}, propre {clean}.
+
+# ── The road test route ──
+
+Map of a road test route beside a list of its streets. Streets enough people described are solid, the rest are dashed.
+=> Carte d'un itinéraire d'examen routier à côté de la liste de ses rues. Les rues décrites par assez de gens sont en trait plein, les autres en pointillé.
+
+People who must agree
+=> Personnes qui doivent être d'accord
+
+{sure} of {all} km confirmed. The dashed parts are not.
+=> {sure} km confirmés sur {all}. Les parties en pointillé ne le sont pas.
+
+# ── The ghost ──
+
+A house at night, seen from above. Four hunters with torches look for clues in 13 rooms, and you are the ghost.
+=> Une maison la nuit, vue d'en haut. Quatre chasseurs avec des lampes de poche cherchent des preuves dans 13 pièces, et vous êtes le fantôme.
+
+electric field
+=> champ électrique
+
+floating orbs
+=> orbes flottants
+
+radio voice
+=> voix à la radio
+
+cold spot
+=> zone froide
+
+handprints
+=> empreintes de mains
+
+writing
+=> écriture
+
+infrared shape
+=> forme infrarouge
+
+EMF reader
+=> le détecteur EMF
+
+orb camera
+=> le détecteur d'orbes
+
+radio
+=> la radio
+
+thermometer
+=> le thermomètre
+
+UV light
+=> la lampe UV
+
+notebook
+=> le cahier
+
+infrared camera
+=> la caméra infrarouge
+
+the van
+=> la fourgonnette
+
+the hallway
+=> le couloir
+
+the master bedroom
+=> la chambre principale
+
+the boy’s bedroom
+=> la chambre du garçon
+
+the bathroom
+=> la salle de bain
+
+the basement
+=> le sous-sol
+
+the basement hallway
+=> le couloir du sous-sol
+
+the right storage room
+=> la réserve de droite
+
+the left storage room
+=> la réserve de gauche
+
+the kitchen
+=> la cuisine
+
+the living room
+=> le salon
+
+the garage
+=> le garage
+
+the utility room
+=> la buanderie
+
+Van
+=> Fourgonnette
+
+Hallway
+=> Couloir
+
+Master Bedroom
+=> Chambre principale
+
+Boy’s Bedroom
+=> Chambre du garçon
+
+Bathroom
+=> Salle de bain
+
+Basement
+=> Sous-sol
+
+Basement Hallway
+=> Couloir du sous-sol
+
+Right Storage Room
+=> Réserve de droite
+
+Left Storage Room
+=> Réserve de gauche
+
+Kitchen
+=> Cuisine
+
+Living Room
+=> Salon
+
+Garage
+=> Garage
+
+Utility Room
+=> Buanderie
+
+Poltergeist
+=> un poltergeist
+
+Mimic
+=> un imitateur
+
+Hantu
+=> un hantu
+
+Jinn
+=> un djinn
+
+Phantom
+=> une apparition
+
+Banshee
+=> une banshee
+
+Goryo
+=> un goryo
+
+Bully
+=> une brute
+
+Myling
+=> un myling
+
+Obake
+=> un obake
+
+Yurei
+=> un yurei
+
+Oni
+=> un oni
+
+Moroi
+=> un moroi
+
+Revenant
+=> un revenant
+
+Shade
+=> une ombre
+
+Onryo
+=> un onryo
+
+Twin
+=> un jumeau
+
+Deogen
+=> un deogen
+
+Thaye
+=> un thaye
+
+Yokai
+=> un yokai
+
+Wraith
+=> un spectre
+
+Raiju
+=> un raiju
+
+Mare
+=> un cauchemar
+
+Spirit
+=> un esprit
+
+The ghost
+=> Le fantôme
+
+{who} holds {room} and waits for {other}.
+=> {who} tient {room} et attend {other}.
+
+They worked out that you’re {kind}.
+=> Ils ont compris que vous êtes {kind}.
+
+Three clues were enough. Keep them away from what you leave behind.
+=> Trois preuves ont suffi. Tenez-les loin de ce que vous laissez derrière vous.
+
+You got bored and left.
+=> L'ennui vous a fait partir.
+
+Nobody came near you for a while. Go and find them next time.
+=> Personne ne s'est approché de vous pendant un moment. La prochaine fois, allez les trouver.
+
+They all gave up. The house is yours.
+=> Ils ont tous abandonné. La maison est à vous.
+
+{scared} ran away scared and {bored} got bored.
+=> La peur en a chassé {scared} et l'ennui en a chassé {bored}.
+
+Ran away scared
+=> A fui de peur
+
+Got bored and left
+=> A quitté par ennui
+
+Back with the answer
+=> De retour avec la réponse
+
+Waits for {room}
+=> Attend {room}
+
+Holds {room} and {other}
+=> Tient {room} et {other}
+
+Holds {room}
+=> Tient {room}
+
+Walking
+=> En marche
+
+Asleep
+=> En sommeil
+
+Back to the van
+=> Retour à la fourgonnette
+
+Has the {tool}
+=> Porte {tool}
+
+In the van
+=> Dans la fourgonnette
+
+Five threads
+=> Cinq fils
+
+The hunters
+=> Les chasseurs
+
+You
+=> Vous
+
+Fear
+=> Peur
+
+Bored
+=> Ennui
+
+locks taken
+=> verrous pris
+
+times somebody waited
+=> attentes à une porte
+
+deadlock
+=> interblocage
+
+deadlocks
+=> interblocage
+
+You’re {kind}
+=> Vous êtes {kind}
+
+You leave behind
+=> Vous laissez
+
+What they know
+=> Ce qu'ils savent
+
+nothing yet
+=> rien encore
+
+Only one ghost fits
+=> Un seul fantôme possible
+
+{n} of 24 ghosts fit
+=> {n} possibles sur 24
+
+Deadlock
+=> Interblocage
+
+Neither can go on, and soon nobody can.
+=> Aucun ne peut avancer, et bientôt personne ne le pourra.
+
+Whoever goes through a door holds both rooms. Everyone takes the lower numbered room first, so nobody can block each other for good.
+=> Quiconque passe une porte tient les deux pièces. Tout le monde prend d'abord la pièce au plus petit numéro, donc personne ne peut se bloquer pour de bon.
+
+Now everyone takes the room they are in first. Wait for two of them to meet at a door.
+=> Maintenant, chacun prend d'abord la pièce où il se trouve. Attendez que deux d'entre eux se rencontrent à une porte.
+
+You’re the ghost. Tap a room to go there.
+=> Vous êtes le fantôme. Touchez une pièce pour y aller.
+
+You’re the ghost. Click a room to go there.
+=> Vous êtes le fantôme. Cliquez sur une pièce pour y aller.
+
+You’re getting bored. Find somebody.
+=> Vous commencez à vous ennuyer. Trouvez quelqu'un.
+
+They have all three clues. Stop them before they reach the van.
+=> Ils ont les trois preuves. Arrêtez-les avant qu'ils atteignent la fourgonnette.
+
+They have {n} of the 3 clues they need, and {left}.
+=> Ils ont {n} des 3 preuves qu'il leur faut, et {left}.
+
+nobody is still inside
+=> il ne reste personne dans la maison
+
+one hunter is still inside
+=> il reste un chasseur dans la maison
+
+two hunters are still inside
+=> il reste deux chasseurs dans la maison
+
+three hunters are still inside
+=> il reste trois chasseurs dans la maison
+
+all four hunters are still inside
+=> les quatre chasseurs sont encore dans la maison
+
+Stay close to a hunter to scare them off.
+=> Restez près d'un chasseur pour le faire fuir.
+
+Same order
+=> Même ordre
+
+Own room first
+=> Sa pièce d'abord
+
+New game
+=> Nouvelle partie
+
+Next turn
+=> Tour suivant
+
+The house didn’t load. Try again in a moment.
+=> La maison n'a pas pu être chargée. Réessayez dans un moment.
+
+# ── The terminal ──
+
+What the terminal printed
+=> Ce que le terminal a affiché
+
+Command
+=> Commande
+
+Full screen
+=> Plein écran
+
+Try one of these.
+=> Essayez l'une de ces commandes.
+
+teach a small neural network the loans and watch it learn
+=> apprendre les prêts à un petit réseau de neurones et le regarder faire
+
+ask the 17,691 records a question
+=> poser une question aux 17 691 données
+
+my projects as files
+=> mes projets sous forme de fichiers
+
+the projects as running processes
+=> les projets sous forme de processus
+
+everything else
+=> tout le reste
+
+and {n} more character
+=> et {n} caractère de plus
+
+and {n} more characters
+=> et {n} caractères de plus
+
+and {n} more line
+=> et {n} ligne de plus
+
+and {n} more lines
+=> et {n} lignes de plus
+
+There’s no command called {name}.
+=> Il n'y a pas de commande {name}.
+
+Did you mean
+=> Vouliez-vous dire
+
+Try
+=> Essayez
+
+Stopped.
+=> Arrêt.
+
+# What each command does
+
+what you can type
+=> ce que vous pouvez écrire
+
+help [command]
+=> help [commande]
+
+what is in a folder
+=> ce qu'il y a dans un dossier
+
+ls [folder]
+=> ls [dossier]
+
+go to a folder
+=> aller dans un dossier
+
+cd [folder]
+=> cd [dossier]
+
+the folder you are in
+=> le dossier où vous êtes
+
+read a file
+=> lire un fichier
+
+cat <file>
+=> cat <fichier>
+
+the first lines of a file
+=> les premières lignes d'un fichier
+
+head [-5] <file>
+=> head [-5] <fichier>
+
+the last lines of a file
+=> les dernières lignes d'un fichier
+
+tail [-5] <file>
+=> tail [-5] <fichier>
+
+count lines, words and letters
+=> compter les lignes, les mots et les lettres
+
+wc <file>
+=> wc <fichier>
+
+sort <file>
+=> sort <fichier>
+
+find a word in every write-up
+=> chercher un mot dans toutes les pages de projet
+
+grep <word> [file]
+=> grep <mot> [fichier]
+
+a project, a course, a skill or a part of the page
+=> un projet, un cours, une compétence ou une partie de la page
+
+open <name>
+=> open <nom>
+
+sql [query]
+=> sql [requête]
+
+my latest commits
+=> mes derniers commits
+
+git log [project]
+=> git log [projet]
+
+light or dark
+=> clair ou sombre
+
+theme [light|dark]
+=> theme [clair|sombre]
+
+the time for you and for me
+=> l'heure pour vous et pour moi
+
+say it back
+=> répéter ce que vous écrivez
+
+echo <words>
+=> echo <mots>
+
+who I am
+=> qui je suis
+
+what you have typed
+=> ce que vous avez écrit
+
+an empty screen
+=> un écran vide
+
+close the terminal
+=> fermer le terminal
+
+who I am, on one screen
+=> qui je suis, en un écran
+
+teach a small neural network the loans
+=> apprendre les prêts à un petit réseau de neurones
+
+sudo apt install <game>
+=> sudo apt install <jeu>
+
+sudo <command>
+=> sudo <commande>
+
+rm <file>
+=> rm <fichier>
+
+man <command>
+=> man <commande>
+
+Data
+=> Données
+
+Files
+=> Fichiers
+
+Look around
+=> Explorer
+
+The rest
+=> Le reste
+
+Tab finishes a word, the up arrow brings back a command, and | sends one command into the next.
+=> Tab complète un mot, la flèche vers le haut ramène une commande, et | envoie une commande dans la suivante.
+
+For example
+=> Par exemple
+
+# The files
+
+every street name the camera read in 53 videos
+=> tous les noms de rue lus par la caméra dans 53 vidéos
+
+1,000 loans and the risk my model gave each one
+=> 1 000 prêts et le risque que mon modèle a donné à chacun
+
+3,218 courses and their prerequisites
+=> 3 218 cours et leurs préalables
+
+streets around two test centres and the routes on them
+=> les rues autour de deux centres d'examen et leurs itinéraires
+
+the date of every commit in 2026
+=> la date de chaque commit de 2026
+
+the write-up of each project
+=> la page de chaque projet
+
+what the charts are drawn from
+=> les données derrière les graphiques
+
+write-up
+=> page du projet
+
+{from} to {to}
+=> de {from} à {to}
+
+{from} to now
+=> depuis {from}
+
+Email
+=> Courriel
+
+Form
+=> Formulaire
+
+That file didn’t load.
+=> Ce fichier ne s'est pas chargé.
+
+That file didn’t load. Are you offline?
+=> Ce fichier ne s'est pas chargé. Êtes-vous hors ligne?
+
+That’s a PDF. Try open resume.
+=> C'est un PDF. Essayez open cv.
+
+Which file? Try ls.
+=> Quel fichier? Essayez ls.
+
+{name} isn’t here. Try ls.
+=> {name} n'est pas ici. Essayez ls.
+
+{name} is a folder. Try ls {name}.
+=> {name} est un dossier. Essayez ls {name}.
+
+{name} isn’t here.
+=> {name} n'est pas ici.
+
+{name} is a file. Try cat {name}.
+=> {name} est un fichier. Essayez cat {name}.
+
+{n} line
+=> {n} ligne
+
+{n} lines
+=> {n} lignes
+
+{n} word
+=> {n} mot
+
+{n} words
+=> {n} mots
+
+{n} letter
+=> {n} lettre
+
+{n} letters
+=> {n} lettres
+
+What should I look for? Try grep postgres.
+=> Que faut-il chercher? Essayez grep postgres.
+
+and {n} more
+=> et {n} de plus
+
+None of the write-ups mention “{word}”.
+=> Aucune page de projet ne mentionne « {word} ».
+
+# open
+
+open course map
+=> open carte des cours
+
+open course map live
+=> open carte des cours site
+
+open resume
+=> open cv
+
+Opening the resume.
+=> Ouverture du CV.
+
+Opening {name}.
+=> Ouverture de {name}.
+
+Going to {place}.
+=> Section {place}.
+
+projects
+=> projets
+
+experience
+=> expérience
+
+skills
+=> compétences
+
+courses
+=> cours
+
+road tests
+=> examens routiers
+
+smaller projects
+=> petits projets
+
+{name} is open in a new tab.
+=> {name} s'ouvre dans un nouvel onglet.
+
+{code} isn’t in Carleton’s undergraduate calendar.
+=> {code} n'est pas dans le répertoire de premier cycle de Carleton.
+
+{name} has no live site.
+=> {name} n'a pas de site en ligne.
+
+{name} has no public code.
+=> {name} n'a pas de code public.
+
+Where I’ve used {name}.
+=> Où j'ai utilisé {name}.
+
+I don’t know what {name} is. Try a project, a skill, or a course like COMP 3105.
+=> Je ne connais pas {name}. Essayez un projet, une compétence ou un cours comme COMP 3105.
+
+# sql and git
+
+This is SQLite, running in the page. {tables} lists the tables and {quit} leaves.
+=> C'est SQLite, qui fonctionne dans la page. {tables} énumère les tables et {quit} permet de sortir.
+
+Done in {ms} ms. That query doesn’t return rows.
+=> C'est fait en {ms} ms. Cette requête ne donne pas de lignes.
+
+{n} row in {ms} ms
+=> {n} ligne en {ms} ms
+
+{n} rows in {ms} ms
+=> {n} lignes en {ms} ms
+
+, the first {n} shown
+=> , dont les {n} premières affichées
+
+{n} row
+=> {n} ligne
+
+{n} rows
+=> {n} lignes
+
+There’s no table called {name}.
+=> Il n'y a pas de table {name}.
+
+the tables
+=> les tables
+
+their columns
+=> leurs colonnes
+
+back to the terminal
+=> retour au terminal
+
+I only know .tables, .schema, .help and .quit.
+=> Je connais seulement .tables, .schema, .help et .quit.
+
+Only git log works here.
+=> Seulement git log fonctionne ici.
+
+Try git log.
+=> Essayez git log.
+
+There’s no history here for {name}.
+=> Il n'y a pas d'historique ici pour {name}.
+
+# theme, date, whoami and fastfetch
+
+light
+=> clair
+
+dark
+=> sombre
+
+It’s light or dark.
+=> C'est clair ou sombre.
+
+{time} for you
+=> {time} pour vous
+
+{time} in Ottawa
+=> {time} à Ottawa
+
+Zaid Ahmad, computer science student at Carleton University, AI and machine learning stream.
+=> Zaid Ahmad. J'étudie l'informatique à l'Université Carleton, volet IA et apprentissage automatique.
+
+Looking for a data science internship for summer 2027.
+=> Je cherche un stage en science des données pour l'été 2027.
+
+Degree
+=> Diplôme
+
+Computer science at Carleton, AI and ML stream
+=> Informatique à Carleton, volet IA et apprentissage automatique
+
+Minor
+=> Mineure
+
+Graduating
+=> Fin prévue
+
+May 2029
+=> Mai 2029
+
+Looking for
+=> Je cherche
+
+A data science internship for summer 2027
+=> Un stage en science des données pour l'été 2027
+
+Uses
+=> Outils
+
+{n} of them
+=> {n} en tout
+
+13,473 street names, 3,218 courses, 1,000 loans
+=> 13 473 noms de rue, 3 218 cours, 1 000 prêts
+
+counting
+=> calcul en cours
+
+{n} in 2026
+=> {n} en 2026
+
+Laptop
+=> Portable
+
+Server
+=> Serveur
+
+Arch Linux on an old laptop, core i5, 8 GB
+=> Arch Linux sur un vieux portable, Core i5, 8 Go
+
+{browser}, here for {time}
+=> {browser}, ici depuis {time}
+
+{browser} on {system}
+=> {browser} sur {system}
+
+unknown
+=> inconnu
+
+{n} hour
+=> {n} heure
+
+{n} hours
+=> {n} heures
+
+{n} minute
+=> {n} minute
+
+{n} minutes
+=> {n} minutes
+
+{n} second
+=> {n} seconde
+
+{n} seconds
+=> {n} secondes
+
+How wrong a small neural network is about the loans, for 2,304 ways to set it. The white square is learning.
+=> À quel point un petit réseau de neurones se trompe sur les prêts, pour 2 304 réglages. Le carré blanc apprend.
+
+A bowl drawn in dots, turning slowly, with a white dot rolling to the bottom of it
+=> Un bol dessiné en points qui tourne lentement, et un point blanc qui roule jusqu'au fond
+
+# train
+
+It takes --hidden, --passes, --rate and --decay.
+=> Les options sont --hidden, --passes, --rate et --decay.
+
+{flag} goes from {from} to {to}.
+=> {flag} va de {from} à {to}.
+
+A neural network with {n} hidden unit learns from 800 loans. The other 200 stay hidden from it.
+=> Un réseau de neurones avec {n} unité cachée apprend avec 800 prêts. Il ne voit jamais les 200 autres.
+
+A neural network with {n} hidden units learns from 800 loans. The other 200 stay hidden from it.
+=> Un réseau de neurones avec {n} unités cachées apprend avec 800 prêts. Il ne voit jamais les 200 autres.
+
+The lines show how wrong it is after each pass. Lower is better.
+=> Les lignes montrent à quel point il se trompe après chaque passe. Plus c'est bas, mieux c'est.
+
+How wrong the network is after each pass
+=> À quel point le réseau se trompe après chaque passe
+
+pass {k} of {n}
+=> passe {k} sur {n}
+
+{n} learned from
+=> {n} prêts appris
+
+{n} never seen
+=> {n} jamais vus
+
+pass 1
+=> passe 1
+
+learned from
+=> prêts appris
+
+never seen
+=> jamais vus
+
+On the 200 it never saw, how often does each rate a bad loan riskier than a good one?
+=> Pour les 200 prêts jamais vus, à quelle fréquence chacun juge-t-il un mauvais prêt plus risqué qu'un bon?
+
+Tossing a coin
+=> Pile ou face
+
+My Bayesian network
+=> Mon réseau bayésien
+
+This one
+=> Celui-ci
+
+It was at its best after pass {k}. After that it learned the 800 loans by heart and got worse at new ones.
+=> Il était à son meilleur après la passe {k}. Ensuite, il a appris les 800 prêts par cœur et s'est trompé davantage sur les nouveaux.
+
+stops it from doing that
+=> l'empêche de faire ça
+
+With only 200 loans, the last two are too close to call.
+=> Avec seulement 200 prêts, les deux derniers sont trop proches pour les départager.
+
+My network uses two facts and can show why it said no. This one uses four and can’t.
+=> Mon réseau utilise deux faits et peut montrer pourquoi il a dit non. Celui-ci en utilise quatre et ne peut pas le montrer.
+
+lets it learn the loans by heart
+=> le laisse apprendre les prêts par cœur
+
+# apt, sudo and rm, in the words the real ones use in French
+
+Reading package lists... Done
+=> Lecture des listes de paquets... Fait
+
+Building dependency tree... Done
+=> Construction de l'arbre des dépendances... Fait
+
+The following NEW packages will be installed:
+=> Les NOUVEAUX paquets suivants seront installés :
+
+Need to get {size} kB of archives.
+=> Il est nécessaire de prendre {size} ko dans les archives.
+
+Get:1 zaidahmad.dev {name} [{size} kB]
+=> Réception de :1 zaidahmad.dev {name} [{size} ko]
+
+Unpacking {name} ...
+=> Dépaquetage de {name} ...
+
+Setting up {name} ...
+=> Paramétrage de {name} ...
+
+zaid-ahmad is installed.
+=> Le paquet zaid-ahmad est installé.
+
+Which game? There’s snake, pokemon and nullion.
+=> Quel jeu? Il y a snake, pokemon et nullion.
+
+Unable to locate package {name}. There’s snake, pokemon and nullion.
+=> Impossible de trouver le paquet {name}. Il y a snake, pokemon et nullion.
+
+Only apt install works here.
+=> Seulement apt install fonctionne ici.
+
+That needs sudo. Try sudo apt install snake.
+=> Il faut sudo pour ça. Essayez sudo apt install snake.
+
+zaid is not in the sudoers file.
+=> zaid n'apparaît pas dans le fichier sudoers.
+
+These files are read only.
+=> Ces fichiers sont en lecture seule.
+
+It is dangerous to operate recursively on /. Use --no-preserve-root to override this failsafe.
+=> Il est dangereux d'agir récursivement sur /. Utilisez --no-preserve-root pour inhiber cette mesure de sûreté.
+
+Removing 17,691 records.
+=> Suppression de 17 691 données.
+
+# ── Snake ──
+
+Snake game. Arrow keys to move, P to pause, Q to quit.
+=> Jeu du serpent. Flèches pour bouger, P pour la pause, Q pour quitter.
+
+lvl {n}
+=> niv. {n}
+
+L{n}
+=> N{n}
+
+score {n}
+=> score {n}
+
+hi {n}
+=> max {n}
+
+muted
+=> muet
+
+level
+=> niveau
+
+mute
+=> muet
+
+unmute
+=> son
+
+quit
+=> quitter
+
+retry
+=> rejouer
+
+move
+=> bouger
+
+resume
+=> reprendre
+
+pause
+=> pause
+
+Level
+=> Niveau
+
+best
+=> record
+
+eat the letters in order:
+=> mangez les lettres en ordre :
+
+PAUSED
+=> PAUSE
+
+game over
+=> partie terminée
+
+up
+=> haut
+
+down
+=> bas
+
+left
+=> gauche
+
+right
+=> droite
+
+Score {score}, best {best} on level {level}.
+=> Score {score}, record {best} au niveau {level}.
+
+plays again
+=> pour rejouer
+
+# ── htop ──
+
+htop process viewer. Arrow keys to move, Enter to open a project, F10 to quit.
+=> Liste de processus htop. Flèches pour se déplacer, Entrée pour ouvrir un projet, F10 pour quitter.
+
+Tasks:
+=> Tâches :
+
+{tasks}, {threads} thr;
+=> {tasks}, {threads} fils,
+
+{n} running
+=> {n} en cours
+
+Load average:
+=> Charge moyenne :
+
+Uptime:
+=> Actif depuis :
+
+Help
+=> Aide
+
+Setup
+=> Config
+
+Filter
+=> Filtre
+
+Tree
+=> Arbre
+
+SortBy
+=> Trier
+
+Kill
+=> Tuer
+
+Quit
+=> Quitter
+
+Next
+=> Suivant
+
+Cancel
+=> Annuler
+
+Send
+=> Envoyer
+
+Sort
+=> Trier
+
+Done
+=> Fermer
+
+Enter
+=> Entrée
+
+Search:
+=> Recherche :
+
+Send signal:
+=> Envoyer un signal :
+
+Sort by
+=> Trier par
+
+Released under the GNU GPLv2+. This copy was hand-built for zaid's portfolio.
+=> Publié sous licence GNU GPLv2+. Cette copie a été faite à la main pour le portfolio de zaid.
+
+CPU usage bar:
+=> Barre du processeur :
+
+Memory bar:
+=> Barre de la mémoire :
+
+low-priority
+=> basse priorité
+
+kernel
+=> noyau
+
+used%
+=> utilisé%
+
+used
+=> utilisée
+
+buffers
+=> tampons
+
+cache
+=> cache
+
+used/total
+=> utilisée/totale
+
+Status: R: running; S: sleeping; T: stopped; Z: zombie (retired projects end up here)
+=> État, R en cours, S en sommeil, T arrêté, Z zombie (les projets à la retraite finissent ici)
+
+Arrows
+=> Flèches
+
+scroll process list
+=> parcourir la liste des processus
+
+attach to a project (opens its page)
+=> se connecter à un projet (ouvre sa page)
+
+incremental name search
+=> chercher un nom, lettre par lettre
+
+select sort column
+=> choisir la colonne de tri
+
+sort by CPU / MEM / TIME
+=> trier par CPU / MEM / TIME
+
+invert
+=> inverser
+
+kill process / send signal (projects are hard to kill)
+=> tuer un processus ou envoyer un signal (les projets ont la vie dure)
+
+show this help screen
+=> afficher cette aide
+
+Mouse: click a row to select it, double-click (or tap it again) to attach.
+=> Souris, cliquez sur une ligne pour la choisir, puis double-cliquez (ou touchez-la encore) pour s'y connecter.
+
+Press any key to return.
+=> Appuyez sur une touche pour revenir.
+
+htop: attaching to yourself is a philosophical question
+=> htop : se connecter à soi-même est une question philosophique
+
+strace: attach: ptrace(PTRACE_SEIZE, {pid}): Operation not permitted
+=> strace : attach : ptrace(PTRACE_SEIZE, {pid}) : Opération non permise
+
+attaching to {name} (pid {pid}, zombie)… reading its last words
+=> connexion à {name} (pid {pid}, zombie)… lecture de ses dernières paroles
+
+attaching to {name} (pid {pid})…
+=> connexion à {name} (pid {pid})…
+
+htop: ignoring {signal}
+=> htop : {signal} ignoré
+
+kill: ({pid}) - Operation not permitted
+=> kill : ({pid}) - Opération non permise
+
+{name}: not killing your own desktop — that's how you lose this terminal
+=> {name} : on ne tue pas son propre bureau, sinon on perd ce terminal
+
+{name} is already dead (zombie — the project is retired). Nothing to kill.
+=> {name} est déjà mort (zombie, le projet est à la retraite). Rien à tuer.
+
+{name}: stopped (send SIGCONT to resume)
+=> {name} : arrêté (envoyez SIGCONT pour reprendre)
+
+{name}: continued
+=> {name} : reparti
+
+{name} (pid {old}) killed — Restart=always, respawned as pid {pid}
+=> {name} (pid {old}) tué. Restart=always, il est revenu avec le pid {pid}
+
+{name}: SIGTERM ignored — still shipping
+=> {name} : SIGTERM ignoré, le travail continue
+
+{name}: SIGHUP — reloaded config
+=> {name} : SIGHUP, configuration rechargée
+
+{name}: {signal} handled, carrying on
+=> {name} : {signal} reçu, on continue
+
+signal {n}
+=> signal {n}
+
+rebuild_routes: can't stop now, mid three-point turn
+=> rebuild_routes : impossible d'arrêter, en plein virage en trois points
+
+run_final: 73% sure you didn't mean that
+=> run_final : sûr à 73 % que ce n'est pas ce que vous vouliez
+
+coursemap: prerequisite not met, SIGTERM requires COMP 2401
+=> coursemap : préalable manquant, SIGTERM exige COMP 2401
+
+jellyfin: not in the middle of an episode
+=> jellyfin : pas au milieu d'un épisode
+
+main.py: the dragon is asleep, try again later
+=> main.py : le dragon dort, réessayez plus tard
+
+melonDS: the business card has no power button
+=> melonDS : la carte professionnelle n'a pas de bouton d'arrêt
+
+ghost_hunt: you can't kill what's already dead
+=> ghost_hunt : on ne peut pas tuer ce qui est déjà mort
+
+Setup: no config file — this htop was hand-built
+=> Config : pas de fichier, ce htop a été fait à la main
+
+Filter: try F3 search instead
+=> Filtre : essayez plutôt la recherche avec F3
+
+Tree view: everything here is a child of zaid
+=> Arbre : tout ici est un enfant de zaid
+
+renice: failed to set priority: Permission denied
+=> renice : impossible de changer la priorité : Permission non accordée

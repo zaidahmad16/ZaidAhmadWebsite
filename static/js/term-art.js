@@ -7,6 +7,7 @@
 (function () {
 'use strict';
 
+var say = Site.say;
 var PITCH = 3, TINTS = ['#26668b', '#3f8bac', '#57aec1', '#7fcddb', '#a8ebf2'], LOW = [47, 116, 153], MIDDLE = [87, 174, 193], HIGH = [214, 246, 250], PAPER = [12, 19, 24], WHITE = [255, 255, 255], DIM = '#8a9eac';
 
 /* A colour the way a picture's pixels hold it. `share` is how far it is from the background towards `rgb`. */
@@ -27,7 +28,7 @@ function Dots(parent, cols, rows, label) {
       h.putImageData(picture, 0, 0); g.imageSmoothingEnabled = false; g.globalCompositeOperation = 'copy'; g.drawImage(small, 0, 0, c.width, c.height);
       g.globalCompositeOperation = 'destination-in'; g.fillStyle = holes; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'source-over';
     },
-    say: function (x, y, text, colour, side) { g.font = '400 ' + Math.round(12 * k) + 'px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace'; g.textBaseline = 'middle'; g.textAlign = side || 'left'; g.fillStyle = colour; g.fillText(text, x * step, y * step); }
+    text: function (x, y, text, colour, side) { g.font = '400 ' + Math.round(12 * k) + 'px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace'; g.textBaseline = 'middle'; g.textAlign = side || 'left'; g.fillStyle = colour; g.fillText(text, x * step, y * step); }
   };
 }
 
@@ -45,7 +46,7 @@ function load() {
 }
 function tone(h) { var a = h < 0.5 ? LOW : MIDDLE, b = h < 0.5 ? MIDDLE : HIGH, t = h < 0.5 ? h * 2 : h * 2 - 1; return a.map(function (v, k) { return v + (b[k] - v) * t; }); }
 function surface(parent) {
-  var W = 116, R = 82, LINES = 14, FINE = 90, WIDE = 39.4, TALL = 50, SHADES = 40, dots = Dots(parent, W, R, 'A bowl drawn in dots, turning slowly, with a white dot rolling to the bottom of it');
+  var W = 116, R = 82, LINES = 14, FINE = 90, WIDE = 39.4, TALL = 50, SHADES = 40, dots = Dots(parent, W, R, say('A bowl drawn in dots, turning slowly, with a white dot rolling to the bottom of it'));
   var near = new Float32Array(W * R), tall = new Float32Array(W * R), lit = new Uint8Array(W * R), T = Math.sin(0.62), U = Math.cos(0.62), z, turn = 0.5, c, s, ball, trail, seen = false, going = false, last = 0;
   var fill = [], mesh = [], line = [], faint = [], X, Y, D, k;            // [x, y, height] for every point, since only the angle changes
   for (k = 0; k <= SHADES; k++) { line.push(ink(tone(k / SHADES))); faint.push(ink(tone(k / SHADES), 0.15)); }
@@ -85,7 +86,7 @@ function surface(parent) {
 
 /* ── How training goes, one line for the loans it learns from and one for the loans it never sees ── */
 function chart(parent, passes) {
-  var narrow = parent.clientWidth < 620, W = Math.floor(Math.min(parent.clientWidth, 690) / PITCH), R = 62, L = 13, E = W - (narrow ? 2 : 38), B = R - 9, dots = Dots(parent, W, R, 'How wrong the network is after each pass'), learned = [], unseen = [], RULE = ink([87, 120, 140], 0.36);
+  var narrow = parent.clientWidth < 620, W = Math.floor(Math.min(parent.clientWidth, 690) / PITCH), R = 62, L = 13, E = W - (narrow ? 2 : 38), B = R - 9, dots = Dots(parent, W, R, say('How wrong the network is after each pass')), learned = [], unseen = [], RULE = ink([87, 120, 140], 0.36);
   function draw() {
     var all = learned.concat(unseen), lo = Math.floor(Math.min.apply(null, all.concat(0.48)) * 20 + 0.0001) / 20, hi = Math.ceil(Math.max.apply(null, all.concat(0.6)) * 20 - 0.0001) / 20, gap = hi - lo > 0.61 ? 0.2 : hi - lo > 0.26 ? 0.1 : 0.05, top = narrow ? 8 : 3, marks = [], v, x;
     function Y(v) { return Math.round(B - (v - lo) / (hi - lo) * (B - top)); }
@@ -100,12 +101,12 @@ function chart(parent, passes) {
       }
     });
     dots.show();
-    marks.forEach(function (v) { dots.say(L - 2, Y(v) + 0.5, v.toFixed(gap < 0.1 ? 2 : 1), DIM, 'right'); }); dots.say(L, R - 3, 'pass 1', DIM); dots.say(E, R - 3, String(passes), DIM, 'right');
+    marks.forEach(function (v) { dots.text(L - 2, Y(v) + 0.5, Site.num(v, gap < 0.1 ? 2 : 1), DIM, 'right'); }); dots.text(L, R - 3, say('pass 1'), DIM); dots.text(E, R - 3, Site.num(passes), DIM, 'right');
     if (!learned.length) return;                                          // each line's name at its end, or above on a phone
-    if (narrow) { dots.say(E, 2.5, 'never seen', '#ffffff', 'right'); dots.say(E - 28, 2.5, 'learned from', TINTS[2], 'right'); return; }
+    if (narrow) { dots.text(E, 2.5, say('never seen'), '#ffffff', 'right'); dots.text(E - 28, 2.5, say('learned from'), TINTS[2], 'right'); return; }
     var p = Y(learned[learned.length - 1]), q = Y(unseen[unseen.length - 1]), end = L + (E - L) * (learned.length - 1) / Math.max(1, passes - 1) + 3, m = (p + q) / 2;
     if (Math.abs(p - q) < 6) { q = m - 3 * (q > p ? -1 : 1); p = m + 3 * (q > m ? -1 : 1); }
-    dots.say(end, p + 0.5, 'learned from', TINTS[2]); dots.say(end, q + 0.5, 'never seen', '#ffffff');
+    dots.text(end, p + 0.5, say('learned from'), TINTS[2]); dots.text(end, q + 0.5, say('never seen'), '#ffffff');
   }
   return { add: function (a, b) { learned.push(a); unseen.push(b); }, draw: draw };
 }

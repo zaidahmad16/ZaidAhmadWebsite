@@ -279,7 +279,8 @@ for p in projects:
     facts = [plain(x) for x in re.findall(r'<dt>(.*?)</dt>', inside(r'<dl class="pp-facts">[\s\S]*?</dl>', page))]
     check(facts in (FACTS, FACTS[1:]), '%s should have these facts in this order: %s. It has: %s' % (path, ', '.join(FACTS), ', '.join(facts)))
     check(plain(inside(r'<p class="pp-lead">.*?</p>', page)), '%s has no sentence under its name that says what it is' % path)
-    check(inside(r'<header class="bar">[\s\S]*?</header>', page) == top_bar, '%s has a different bar at the top than the other project pages' % path)
+    ours = top_bar.replace('fr/projects/%s.html' % projects[0]['id'], 'fr/' + path)              # its link to French goes to the same page
+    check(inside(r'<header class="bar">[\s\S]*?</header>', page) == ours, '%s has a different bar at the top than the other project pages' % path)
     if 'pp-main' in page:
         sections = [(i, plain(t)) for i, t in re.findall(r'<h2 id="([^"]+)"[^>]*>([\s\S]*?)</h2>', page[page.index('pp-main'):])]
         contents = [(i, plain(t)) for i, t in re.findall(r'<a href="#([^"]+)">([\s\S]*?)</a>', inside(r'<details class="pp-toc[\s\S]*?</details>', page))]

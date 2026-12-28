@@ -1,0 +1,183 @@
+ESP32 Tamagotchi · Zaid Ahmad
+=> Tamagotchi ESP32 · Zaid Ahmad
+
+A pet dragon that lives on a bare circuit board and gets older even while it’s unplugged. Written in MicroPython for an ESP32.
+=> Un dragon de compagnie qui vit sur une simple carte électronique et qui vieillit même quand elle est débranchée. Écrit en MicroPython pour un ESP32.
+
+ESP32 Tamagotchi. A pet dragon made of large pixels on a green screen
+=> Tamagotchi ESP32. Un dragon de compagnie fait de gros pixels sur un écran vert
+
+A pet dragon that lives on a bare circuit board and gets older even while it’s unplugged.
+=> Un dragon de compagnie qui vit sur une simple carte électronique et qui vieillit même quand elle est débranchée.
+
+The dragon hatches, grows up and gets hungry on the board. The board has no screen of its own, so you see the dragon on any phone or laptop on my Wi-Fi.
+=> Le dragon éclot, grandit et a faim sur la carte. Comme elle n'a pas d'écran, on voit le dragon sur n'importe quel téléphone ou portable connecté à mon Wi-Fi.
+
+The board forgets what time it is whenever it loses power, so it can’t know how long the pet was left alone.
+=> La carte oublie l'heure chaque fois qu'elle perd le courant, donc elle ne peut pas savoir combien de temps le dragon est resté seul.
+
+It asks the internet for the time when it starts, then lives through everything it missed, one minute at a time.
+=> Elle demande l'heure à Internet quand elle démarre, puis elle vit tout ce qu'elle a manqué, une minute à la fois.
+
+It catches up on as much as a week unplugged, in [520 KB] of memory.
+=> Elle peut rattraper jusqu'à une semaine sans courant, avec [520 Ko] de mémoire.
+
+A new phone has more than ten thousand times as much.
+=> Un téléphone neuf en a plus de dix mille fois autant.
+
+Just me, November 2026.
+=> En solo, novembre 2026.
+
+A cheap chip with Wi-Fi, made for small gadgets.
+=> Une puce Wi-Fi bon marché, faite pour les petits gadgets.
+
+The part of Python that lets one program switch between several jobs.
+=> La partie de Python qui permet à un seul programme de passer d'une tâche à l'autre.
+
+The way a browser asks for a web page and gets it.
+=> La façon dont un navigateur demande une page Web et la reçoit.
+
+Below is <a>the full story</a>. <span><span>Point at</span><span>Tap</span> a dotted word to see what it means.</span>
+=> Plus bas, il y a <a>toute l'histoire</a>. <span><span>Survolez</span><span>Touchez</span> un mot souligné en pointillé pour voir ce qu'il veut dire.</span>
+
+The same dragon, drawings and rules as on the board, living thirty times faster. The big heart is only on this website. It fills up as the dragon gets happier, and pressing it pats the dragon.
+=> Le même dragon, les mêmes dessins et les mêmes règles que sur la carte, mais il vit trente fois plus vite. Le gros cœur existe seulement sur ce site Web. Il se remplit à mesure que le dragon devient plus heureux, et appuyer dessus caresse le dragon.
+
+How one small chip runs all of it, and the bug that only showed up on the real board. It takes about 3 minutes to read.
+=> Comment une seule petite puce s'occupe de tout, et le bogue qui est apparu seulement sur la vraie carte. Ça se lit en 3 minutes environ.
+
+What it looks like
+=> À quoi ça ressemble
+
+How the board runs it
+=> Comment la carte s'occupe de tout
+
+Time while it’s unplugged
+=> Le temps pendant qu'elle est débranchée
+
+Getting sick
+=> Tomber malade
+
+Saving without wearing out the flash
+=> Enregistrer sans user la mémoire flash
+
+<b>Built with</b>MicroPython, ESP32, asyncio, HTTP, NTP, mDNS, Canvas
+=> <b>Outils</b>MicroPython, ESP32, asyncio, HTTP, NTP, mDNS, Canvas
+
+I had an ESP32 [dev board] with nothing attached to it. It has a [dual-core 240 MHz] chip, 520 KB of [RAM], 4 MB of [flash], Wi-Fi, one button and one LED. That’s far too little memory for [Linux], but plenty for something small that lives entirely on the board.
+=> J'avais une [carte de développement] ESP32 avec rien de branché dessus. Elle a une puce [à deux cœurs de 240 MHz], 520 Ko de [mémoire vive], 4 Mo de [mémoire flash], le Wi-Fi, un bouton et une DEL. C'est beaucoup trop peu de mémoire pour [Linux], mais assez pour quelque chose de petit qui vit entièrement sur la carte.
+
+A chip on a small board with a USB plug, sold for trying things out.
+=> Une puce sur une petite carte avec une prise USB, vendue pour faire des essais.
+
+Two processors that each take up to 240 million steps a second.
+=> Deux processeurs qui font chacun jusqu'à 240 millions de pas par seconde.
+
+The memory a chip works in. It’s empty again when the power goes.
+=> La mémoire dans laquelle une puce travaille. Elle se vide quand le courant est coupé.
+
+Memory that keeps its contents without power, like the storage in a phone.
+=> Une mémoire qui garde son contenu sans courant, comme le stockage d'un téléphone.
+
+The operating system that runs most servers.
+=> Le système d'exploitation de la plupart des serveurs.
+
+I made it run a pet dragon. When you plug the board into any USB charger the dragon wakes up, and you can open <code>boardpet.local</code> on a laptop to see its screen. You can feed it, play with it, clean up after it and put it to bed. It hatches from an egg, grows up over a few days, and gets hungry while you’re away, even if the board was unplugged the whole time.
+=> J'y ai mis un dragon de compagnie. Quand on branche la carte sur n'importe quel chargeur USB, le dragon se réveille, et on peut ouvrir <code>boardpet.local</code> sur un portable pour voir son écran. On peut le nourrir, jouer avec lui, nettoyer sa place et le mettre au lit. Il sort d'un œuf, grandit en quelques jours et a faim en votre absence, même si la carte est restée débranchée tout ce temps.
+
+The pet's page: an LCD-style screen showing a pixel dragon hatchling and one poop, with Full, Happy, Energy and Clean meters and Feed, Snack, Play, Clean, Medicine and Lights off buttons
+=> La page du dragon, avec un écran à cristaux liquides qui montre un bébé dragon en pixels et une crotte, les jauges Full, Happy, Energy et Clean, et les boutons Feed, Snack, Play, Clean, Medicine et Lights off
+
+The page that the board sends to a phone or laptop. The Clean button is outlined because the dragon needs it.
+=> La page que la carte envoie à un téléphone ou à un portable. Le bouton Clean est encadré parce que le dragon en a besoin.
+
+The board runs [MicroPython], which starts <code>main.py</code> every time it powers up. I didn’t use [threads], so everything shares one [asyncio loop]. It runs the [web server], reconnects the Wi-Fi, keeps the clock, steps the simulation once a second, blinks the LED and watches the BOOT button. Each task [yields] often enough that a page request never waits on the others.
+=> La carte utilise [MicroPython], qui lance <code>main.py</code> chaque fois qu'elle s'allume. Je n'ai pas utilisé de [fils d'exécution], donc tout partage une seule [boucle asyncio]. Elle fait fonctionner le [serveur Web], reconnecte le Wi-Fi, tient l'heure, fait avancer la simulation une fois par seconde, fait clignoter la DEL et surveille le bouton BOOT. Chaque tâche [cède la place] assez souvent pour qu'une demande de page n'attende jamais les autres.
+
+Parts of a program that run at the same time.
+=> Des parties d'un programme qui fonctionnent en même temps.
+
+A way to run several jobs on one processor by switching between them whenever one is waiting.
+=> Une façon de faire plusieurs tâches sur un seul processeur, en passant de l'une à l'autre dès que l'une d'elles attend.
+
+The program that sends the page to a browser.
+=> Le programme qui envoie la page à un navigateur.
+
+Stops for a moment so that the others get a turn.
+=> Elle s'arrête un moment pour que les autres aient leur tour.
+
+The page is a single [HTML] file with its [CSS] and [JavaScript] inside it. The dragon is drawn on a [canvas] from [bitmaps] written as [strings]. There’s one for each growth stage, and it’s mirrored when the dragon turns around. The whole page is 5.9 KB [gzipped], and the board sends it in 1 KB chunks so it never holds the file in RAM.
+=> La page est un seul fichier [HTML] qui contient son [CSS] et son [JavaScript]. Le dragon est dessiné sur un [canvas] à partir d'[images matricielles] écrites sous forme de [chaînes de caractères]. Il y en a une pour chaque stade de croissance, et elle est inversée quand le dragon se retourne. Toute la page pèse 5,9 Ko une fois [compressée], et la carte l'envoie par morceaux de 1 Ko pour ne jamais garder le fichier en mémoire vive.
+
+The code that says how a page looks.
+=> Le code qui dit de quoi une page a l'air.
+
+The code that says what a page does.
+=> Le code qui dit ce que fait une page.
+
+Pictures stored dot by dot.
+=> Des images enregistrées point par point.
+
+Pieces of text in a program.
+=> Des morceaux de texte dans un programme.
+
+Packed to take up less space, like a zip file.
+=> Réduite pour prendre moins de place, comme un fichier zip.
+
+The pet’s rules are in a separate file that doesn’t import anything from the hardware. The same <code>pet.py</code> runs on the board, in 11 tests on my laptop, and behind a [mock server] that I used to work on the page without [flashing] the board.
+=> Les règles du dragon sont dans un fichier à part qui n'importe rien du matériel. Le même <code>pet.py</code> fonctionne sur la carte, dans 11 tests sur mon portable, et derrière un [serveur simulé] qui m'a servi à travailler sur la page sans [reprogrammer] la carte.
+
+A program on my laptop that answers like the real board does.
+=> Un programme sur mon portable qui répond comme le fait la vraie carte.
+
+Copying a program onto a chip.
+=> Copier un programme sur une puce.
+
+Four LCD screens showing the growth stages: an egg, a small hatchling dragon, a young dragon and an adult dragon with wings
+=> Quatre écrans à cristaux liquides qui montrent les stades de croissance, soit un œuf, un petit bébé dragon, un jeune dragon et un dragon adulte avec des ailes
+
+The egg, the hatchling, the young dragon and the adult. The egg hatches after five minutes, and it takes three days to become an adult.
+=> L'œuf, le bébé, le jeune dragon et l'adulte. L'œuf éclot après cinq minutes, et il faut trois jours pour devenir adulte.
+
+The ESP32 has no clock battery, so it forgets what time it is when you unplug it. On its own it can’t know whether it was off for a minute or a week. Every save records the time, and when the board starts it gets the real time from the internet over [NTP]. It works out when it booted (now minus its [uptime]), takes the gap since the last save, and replays that gap through the simulation in one-minute steps, up to seven days.
+=> L'ESP32 n'a pas de pile pour son horloge, donc il oublie l'heure quand on le débranche. À lui seul, il ne peut pas savoir s'il a été éteint une minute ou une semaine. Chaque enregistrement note l'heure, et au démarrage, la carte demande l'heure exacte à Internet par [NTP]. Elle calcule à quel moment elle a démarré (l'heure actuelle moins son [temps de fonctionnement]), prend l'écart depuis le dernier enregistrement, et rejoue cet écart dans la simulation par pas d'une minute, jusqu'à sept jours.
+
+How computers get the exact time over the internet.
+=> La façon dont les ordinateurs obtiennent l'heure exacte par Internet.
+
+How long it has been on.
+=> Depuis combien de temps elle est allumée.
+
+My first version got this wrong, and the bug only showed up on the real board. Before the clock syncs, the pet still runs on the chip’s internal timer, and those seconds were meant to be subtracted from the gap so they wouldn’t count twice. My code subtracted the seconds from the current boot, which aren’t part of the gap at all. After a [hard reset], the board said it had been unplugged for −27 seconds. Now it only subtracts what the previous run had simulated without a clock.
+=> Ma première version se trompait, et le bogue est apparu seulement sur la vraie carte. Avant que l'horloge soit à l'heure, le dragon vit déjà selon la minuterie interne de la puce, et ces secondes devaient être soustraites de l'écart pour ne pas compter deux fois. Mon code soustrayait les secondes du démarrage en cours, qui ne font pas du tout partie de l'écart. Après un [redémarrage forcé], la carte disait avoir été débranchée pendant −27 secondes. Maintenant, elle soustrait seulement ce que la fois précédente avait simulé sans horloge.
+
+A restart that wipes the chip’s memory, as if the plug had been pulled.
+=> Un redémarrage qui efface la mémoire de la puce, comme si on avait débranché la carte.
+
+To test it without waiting hours, I rewound the saved [timestamp] by three hours and hard-reset the board. This is what it printed.
+=> Pour le tester sans attendre des heures, j'ai reculé de trois heures l'[horodatage] enregistré et j'ai forcé un redémarrage de la carte. Voici ce qu'elle a affiché.
+
+The date and time written down with each save.
+=> La date et l'heure notées avec chaque enregistrement.
+
+The egg had hatched and hunger had dropped from 80 to 43. That matches the rates, because hunger empties in about eight hours and nothing drains while it’s still an egg.
+=> L'œuf avait éclos et la jauge de faim était passée de 80 à 43. Ça correspond aux vitesses prévues, parce que cette jauge se vide en huit heures environ et que rien ne baisse tant que c'est encore un œuf.
+
+A real Tamagotchi dies if you neglect it. I didn’t want to come home to a dead pet after leaving it unplugged for a week, so this one only gets grumpy. Its meters stop at zero. If one stays there for an hour, or three poops pile up, the dragon gets sick, the LED on the board blinks fast, and happiness drains twice as quickly until it gets medicine. While it’s asleep, everything drains four times slower and its energy refills.
+=> Un vrai Tamagotchi meurt si on le néglige. Je ne voulais pas retrouver un dragon mort après avoir laissé la carte débranchée une semaine, alors celui-ci devient seulement grognon. Ses jauges s'arrêtent à zéro. Si l'une d'elles y reste une heure, ou si trois crottes s'accumulent, le dragon tombe malade, la DEL de la carte clignote vite, et sa joie baisse deux fois plus vite jusqu'à ce qu'il reçoive un médicament. Pendant qu'il dort, tout baisse quatre fois plus lentement et son énergie remonte.
+
+Three LCD screens: the dragon asleep with the lights dimmed, a hungry dragon under a rain cloud next to two poops, and a sick adult dragon with three poops
+=> Trois écrans à cristaux liquides qui montrent le dragon endormi avec les lumières tamisées, un dragon affamé sous un nuage de pluie à côté de deux crottes, et un dragon adulte malade avec trois crottes
+
+Asleep with the lights off, hungry with a mess to clean, and sick.
+=> Endormi avec les lumières éteintes, affamé avec du ménage à faire, et malade.
+
+[Flash memory] wears out a little with every write, so the board only saves after every action and every five minutes. A power cut can lose up to five minutes of idle time, but the next boot replays from the last saved time anyway. Each save goes into a temporary file that is then renamed over the old one, so if you pull the plug halfway through, the previous save is still intact.
+=> La [mémoire flash] s'use un peu à chaque écriture, donc la carte enregistre seulement après chaque action et toutes les cinq minutes. Une panne de courant peut faire perdre jusqu'à cinq minutes d'inactivité, mais le démarrage suivant reprend de toute façon à partir de la dernière heure enregistrée. Chaque enregistrement va dans un fichier temporaire qui prend ensuite la place de l'ancien, donc si on débranche la carte au milieu, l'enregistrement précédent est encore intact.
+
+The kind that keeps its contents without power, like the storage in a phone.
+=> Une mémoire qui garde son contenu sans courant, comme le stockage d'un téléphone.
+
+A business card that runs on a Nintendo DS
+=> Une carte professionnelle qui fonctionne sur une Nintendo DS
+

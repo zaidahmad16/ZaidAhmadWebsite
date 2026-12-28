@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<!-- Made from projects/esp32-tamagotchi.html by scripts/french.py. Change that page and scripts/french/, not this one. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamagotchi ESP32 · Zaid Ahmad</title>
+  <meta name="description" content="Un dragon de compagnie qui vit sur une simple carte électronique et qui vieillit même quand elle est débranchée. Écrit en MicroPython pour un ESP32.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zaid Ahmad">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:locale:alternate" content="en_CA">
+  <meta property="og:title" content="Tamagotchi ESP32 · Zaid Ahmad">
+  <meta property="og:description" content="Un dragon de compagnie qui vit sur une simple carte électronique et qui vieillit même quand elle est débranchée. Écrit en MicroPython pour un ESP32.">
+  <meta property="og:url" content="https://zaidahmad.dev/fr/projects/esp32-tamagotchi">
+  <meta property="og:image" content="https://zaidahmad.dev/static/images/og/fr/esp32-tamagotchi.png?v=1">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="Tamagotchi ESP32. Un dragon de compagnie fait de gros pixels sur un écran vert">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fcfcfc">
+  <link rel="canonical" href="https://zaidahmad.dev/fr/projects/esp32-tamagotchi">
+  <link rel="alternate" hreflang="en" href="https://zaidahmad.dev/projects/esp32-tamagotchi">
+  <link rel="alternate" hreflang="fr" href="https://zaidahmad.dev/fr/projects/esp32-tamagotchi">
+  <link rel="alternate" hreflang="x-default" href="https://zaidahmad.dev/projects/esp32-tamagotchi">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <script src="../../static/js/theme.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../tokens.css?v=5">
+  <link rel="stylesheet" href="../../static/css/site.css?v=1">
+  <link rel="stylesheet" href="../../static/css/project.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="bar">
+  <a class="me" href="../index.html">Zaid Ahmad</a>
+  <nav aria-label="Menu principal">
+    <a class="bar-link" href="../index.html#work" data-menu>Projets<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="../index.html#experience">Expérience</a>
+    <a class="bar-link" href="../index.html#skills">Compétences</a>
+    <a class="bar-link" href="../index.html#contact">Contact</a>
+    <a class="bar-link" href="../../static/docs/ZaidAhmadResume.pdf">CV</a>
+  </nav>
+  <a class="bar-link bar-lang" href="../../projects/esp32-tamagotchi.html" hreflang="en" lang="en"><span>English</span><span aria-hidden="true">EN</span></a>
+  <button class="bar-link bar-menu" type="button" data-menu>Menu</button>
+  <div class="bar-tools js-only">
+    <button class="bar-tool" type="button" data-open="search" aria-label="Recherche" title="Recherche (Ctrl K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button class="bar-tool" type="button" data-open="terminal" aria-label="Terminal" title="Terminal (Ctrl Maj L)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 5.5 5.5-5.5 5.5M13 18h7"/></svg></button>
+    <button class="bar-tool theme-toggle" type="button" aria-label="Thème sombre" title="Clair ou sombre"><svg class="att-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><defs><mask id="att-mask"><rect width="24" height="24" fill="#fff"/><circle class="att-mc" cx="33" cy="0" r="9" fill="#000"/></mask></defs><circle class="att-body" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#att-mask)"/><path class="att-rays" d="M12 1v2M12 21v2M1 12h2M21 12h2M5.64 5.64 4.22 4.22M18.36 5.64l1.42-1.42M5.64 18.36l-1.42 1.42M18.36 18.36l1.42 1.42"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="pp-top">
+  <div class="pp-words">
+    <p class="pp-back"><a class="quiet" href="../index.html#work">Tous les projets</a></p>
+    <h1>Tamagotchi ESP32</h1>
+    <p class="pp-lead">Un dragon de compagnie qui vit sur une simple carte électronique et qui vieillit même quand elle est débranchée.</p>
+    <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/esp32-tamagotchi" target="_blank" rel="noopener">GitHub</a></p>
+    <dl class="pp-facts">
+      <div><dt>À quoi ça sert</dt><dd>Le dragon éclot, grandit et a faim sur la carte. Comme elle n’a pas d’écran, on voit le dragon sur n’importe quel téléphone ou portable connecté à mon Wi-Fi.</dd></div>
+      <div><dt>Problème</dt><dd>La carte oublie l’heure chaque fois qu’elle perd le courant, donc elle ne peut pas savoir combien de temps le dragon est resté seul.</dd></div>
+      <div><dt>Ce que j’ai fait</dt><dd>Elle demande l’heure à Internet quand elle démarre, puis elle vit tout ce qu’elle a manqué, une minute à la fois.</dd></div>
+      <div><dt>Résultat</dt><dd>Elle peut rattraper jusqu’à une semaine sans courant, avec <abbr class="means" title="Un téléphone neuf en a plus de dix mille fois autant.">520 Ko</abbr> de mémoire.</dd></div>
+      <div><dt>Qui et quand</dt><dd>En solo, novembre 2026.</dd></div>
+      <div><dt>Fait avec</dt><dd><abbr class="means" title="Une petite version du langage Python qui fonctionne directement sur une puce.">MicroPython</abbr>, <abbr class="means" title="Une puce Wi-Fi bon marché, faite pour les petits gadgets.">ESP32</abbr>, <abbr class="means" title="La partie de Python qui permet à un seul programme de passer d’une tâche à l’autre.">asyncio</abbr>, <abbr class="means" title="La façon dont un navigateur demande une page Web et la reçoit.">HTTP</abbr>, <abbr class="means" title="La partie d’une page Web où un programme peut dessiner.">Canvas</abbr></dd></div>
+    </dl>
+    <p class="pp-more">Plus bas, il y a <a class="quiet" href="#story">toute l’histoire</a>. <span class="js-only"><span class="by-mouse">Survolez</span><span class="by-touch">Touchez</span> un mot souligné en pointillé pour voir ce qu’il veut dire.</span></p>
+  </div>
+  <figure class="pp-show charts-only"><div class="model" data-model="pet"></div><figcaption>Le même dragon, les mêmes dessins et les mêmes règles que sur la carte, mais il vit trente fois plus vite. Le gros cœur existe seulement sur ce site Web. Il se remplit à mesure que le dragon devient plus heureux, et appuyer dessus caresse le dragon.</figcaption></figure>
+</section>
+
+<section class="pp-story" id="story">
+  <h2>Toute l’histoire</h2>
+  <p>Comment une seule petite puce s’occupe de tout, et le bogue qui est apparu seulement sur la vraie carte. Ça se lit en 3 minutes environ.</p>
+</section>
+<div class="pp-body">
+  <aside class="pp-rail">
+    <details class="pp-toc" open>
+      <summary>Sommaire</summary>
+      <ol>
+        <li><a href="#what-it-looks-like">À quoi ça ressemble</a></li>
+        <li><a href="#how-the-board-runs-it">Comment la carte s’occupe de tout</a></li>
+        <li><a href="#time-while-its-unplugged">Le temps pendant qu’elle est débranchée</a></li>
+        <li><a href="#getting-sick">Tomber malade</a></li>
+        <li><a href="#saving-without-wearing-out-the-flash">Enregistrer sans user la mémoire flash</a></li>
+      </ol>
+    </details>
+    <p class="pp-built"><b>Outils</b>MicroPython, ESP32, asyncio, HTTP, NTP, mDNS, Canvas</p>
+  </aside>
+  <article class="pp-main">
+<section>
+  <p>J’avais une <abbr class="means" title="Une puce sur une petite carte avec une prise USB, vendue pour faire des essais.">carte de développement</abbr> ESP32 avec rien de branché dessus. Elle a une puce <abbr class="means" title="Deux processeurs qui font chacun jusqu’à 240 millions de pas par seconde.">à deux cœurs de 240 MHz</abbr>, 520 Ko de <abbr class="means" title="La mémoire dans laquelle une puce travaille. Elle se vide quand le courant est coupé.">mémoire vive</abbr>, 4 Mo de <abbr class="means" title="Une mémoire qui garde son contenu sans courant, comme le stockage d’un téléphone.">mémoire flash</abbr>, le Wi-Fi, un bouton et une DEL. C’est beaucoup trop peu de mémoire pour <abbr class="means" title="Le système d’exploitation de la plupart des serveurs.">Linux</abbr>, mais assez pour quelque chose de petit qui vit entièrement sur la carte.</p>
+  <p>J’y ai mis un dragon de compagnie. Quand on branche la carte sur n’importe quel chargeur USB, le dragon se réveille, et on peut ouvrir <code>boardpet.local</code> sur un portable pour voir son écran. On peut le nourrir, jouer avec lui, nettoyer sa place et le mettre au lit. Il sort d’un œuf, grandit en quelques jours et a faim en votre absence, même si la carte est restée débranchée tout ce temps.</p>
+</section>
+
+<section>
+  <h2 id="what-it-looks-like">À quoi ça ressemble</h2>
+  <figure class="narrow">
+      <img src="../../static/images/esp32-tamagotchi/page.webp?v=2" width="840" height="1218" loading="lazy" alt="La page du dragon, avec un écran à cristaux liquides qui montre un bébé dragon en pixels et une crotte, les jauges Full, Happy, Energy et Clean, et les boutons Feed, Snack, Play, Clean, Medicine et Lights off">
+      <figcaption>La page que la carte envoie à un téléphone ou à un portable. Le bouton Clean est encadré parce que le dragon en a besoin.</figcaption>
+    </figure>
+</section>
+
+<section>
+  <h2 id="how-the-board-runs-it">Comment la carte s’occupe de tout</h2>
+  <p>La carte utilise <abbr class="means" title="Une petite version du langage Python qui fonctionne directement sur une puce.">MicroPython</abbr>, qui lance <code>main.py</code> chaque fois qu’elle s’allume. Je n’ai pas utilisé de <abbr class="means" title="Des parties d’un programme qui fonctionnent en même temps.">fils d’exécution</abbr>, donc tout partage une seule <abbr class="means" title="Une façon de faire plusieurs tâches sur un seul processeur, en passant de l’une à l’autre dès que l’une d’elles attend.">boucle asyncio</abbr>. Elle fait fonctionner le <abbr class="means" title="Le programme qui envoie la page à un navigateur.">serveur Web</abbr>, reconnecte le Wi-Fi, tient l’heure, fait avancer la simulation une fois par seconde, fait clignoter la DEL et surveille le bouton BOOT. Chaque tâche <abbr class="means" title="Elle s’arrête un moment pour que les autres aient leur tour.">cède la place</abbr> assez souvent pour qu’une demande de page n’attende jamais les autres.</p>
+  <p>La page est un seul fichier <abbr class="means" title="Le code qui dit ce qu’il y a sur une page Web.">HTML</abbr> qui contient son <abbr class="means" title="Le code qui dit de quoi une page a l’air.">CSS</abbr> et son <abbr class="means" title="Le code qui dit ce que fait une page.">JavaScript</abbr>. Le dragon est dessiné sur un <abbr class="means" title="La partie d’une page Web où un programme peut dessiner.">canvas</abbr> à partir d’<abbr class="means" title="Des images enregistrées point par point.">images matricielles</abbr> écrites sous forme de <abbr class="means" title="Des morceaux de texte dans un programme.">chaînes de caractères</abbr>. Il y en a une pour chaque stade de croissance, et elle est inversée quand le dragon se retourne. Toute la page pèse 5,9 Ko une fois <abbr class="means" title="Réduite pour prendre moins de place, comme un fichier zip.">compressée</abbr>, et la carte l’envoie par morceaux de 1 Ko pour ne jamais garder le fichier en mémoire vive.</p>
+  <p>Les règles du dragon sont dans un fichier à part qui n’importe rien du matériel. Le même <code>pet.py</code> fonctionne sur la carte, dans 11 tests sur mon portable, et derrière un <abbr class="means" title="Un programme sur mon portable qui répond comme le fait la vraie carte.">serveur simulé</abbr> qui m’a servi à travailler sur la page sans <abbr class="means" title="Copier un programme sur une puce.">reprogrammer</abbr> la carte.</p>
+  <figure>
+      <img src="../../static/images/esp32-tamagotchi/stages.webp?v=2" width="1528" height="1028" loading="lazy" alt="Quatre écrans à cristaux liquides qui montrent les stades de croissance, soit un œuf, un petit bébé dragon, un jeune dragon et un dragon adulte avec des ailes">
+      <figcaption>L’œuf, le bébé, le jeune dragon et l’adulte. L’œuf éclot après cinq minutes, et il faut trois jours pour devenir adulte.</figcaption>
+    </figure>
+</section>
+
+<section>
+  <h2 id="time-while-its-unplugged">Le temps pendant qu’elle est débranchée</h2>
+  <p>L’ESP32 n’a pas de pile pour son horloge, donc il oublie l’heure quand on le débranche. À lui seul, il ne peut pas savoir s’il a été éteint une minute ou une semaine. Chaque enregistrement note l’heure, et au démarrage, la carte demande l’heure exacte à Internet par <abbr class="means" title="La façon dont les ordinateurs obtiennent l’heure exacte par Internet.">NTP</abbr>. Elle calcule à quel moment elle a démarré (l’heure actuelle moins son <abbr class="means" title="Depuis combien de temps elle est allumée.">temps de fonctionnement</abbr>), prend l’écart depuis le dernier enregistrement, et rejoue cet écart dans la simulation par pas d’une minute, jusqu’à sept jours.</p>
+  <p>Ma première version se trompait, et le bogue est apparu seulement sur la vraie carte. Avant que l’horloge soit à l’heure, le dragon vit déjà selon la minuterie interne de la puce, et ces secondes devaient être soustraites de l’écart pour ne pas compter deux fois. Mon code soustrayait les secondes du démarrage en cours, qui ne font pas du tout partie de l’écart. Après un <abbr class="means" title="Un redémarrage qui efface la mémoire de la puce, comme si on avait débranché la carte.">redémarrage forcé</abbr>, la carte disait avoir été débranchée pendant −27 secondes. Maintenant, elle soustrait seulement ce que la fois précédente avait simulé sans horloge.</p>
+  <p>Pour le tester sans attendre des heures, j’ai reculé de trois heures l’<abbr class="means" title="La date et l’heure notées avec chaque enregistrement.">horodatage</abbr> enregistré et j’ai forcé un redémarrage de la carte. Voici ce qu’elle a affiché.</p>
+  <pre>BoardPet starting: Patrick egg
+wifi up: http://boardpet.local  (10.0.0.214)
+clock set (2026, 11, 19, 19, 45, 11, 3, 323)
+unplugged for 10803.0 s
+
+after: age 3.05h  stage hatchling  hunger 43</pre>
+  <p>L’œuf avait éclos et la jauge de faim était passée de 80 à 43. Ça correspond aux vitesses prévues, parce que cette jauge se vide en huit heures environ et que rien ne baisse tant que c’est encore un œuf.</p>
+</section>
+
+<section>
+  <h2 id="getting-sick">Tomber malade</h2>
+  <p>Un vrai Tamagotchi meurt si on le néglige. Je ne voulais pas retrouver un dragon mort après avoir laissé la carte débranchée une semaine, alors celui-ci devient seulement grognon. Ses jauges s’arrêtent à zéro. Si l’une d’elles y reste une heure, ou si trois crottes s’accumulent, le dragon tombe malade, la DEL de la carte clignote vite, et sa joie baisse deux fois plus vite jusqu’à ce qu’il reçoive un médicament. Pendant qu’il dort, tout baisse quatre fois plus lentement et son énergie remonte.</p>
+  <figure>
+      <img src="../../static/images/esp32-tamagotchi/moods.webp?v=2" width="2304" height="502" loading="lazy" alt="Trois écrans à cristaux liquides qui montrent le dragon endormi avec les lumières tamisées, un dragon affamé sous un nuage de pluie à côté de deux crottes, et un dragon adulte malade avec trois crottes">
+      <figcaption>Endormi avec les lumières éteintes, affamé avec du ménage à faire, et malade.</figcaption>
+    </figure>
+</section>
+
+<section>
+  <h2 id="saving-without-wearing-out-the-flash">Enregistrer sans user la mémoire flash</h2>
+  <p>La <abbr class="means" title="Une mémoire qui garde son contenu sans courant, comme le stockage d’un téléphone.">mémoire flash</abbr> s’use un peu à chaque écriture, donc la carte enregistre seulement après chaque action et toutes les cinq minutes. Une panne de courant peut faire perdre jusqu’à cinq minutes d’inactivité, mais le démarrage suivant reprend de toute façon à partir de la dernière heure enregistrée. Chaque enregistrement va dans un fichier temporaire qui prend ensuite la place de l’ancien, donc si on débranche la carte au milieu, l’enregistrement précédent est encore intact.</p>
+</section>
+
+  </article>
+</div>
+
+<a class="pp-next" href="nintendo-ds.html"><span>Projet suivant</span><div><b>Carte professionnelle Nintendo DS</b><span>Une carte professionnelle qui fonctionne sur une Nintendo DS</span></div></a>
+</main>
+
+<footer class="foot">
+  <p>Site bâti par Zaid Ahmad, 2026. <button class="quiet js-only" type="button" data-open="terminal">Ouvrir le terminal</button></p>
+</footer>
+
+<script src="../../static/js/french.js?v=1"></script>
+<script src="../../static/js/projects.js?v=1"></script>
+<script src="../../static/js/site.js?v=1"></script>
+<script src="../../static/js/buttons.js?v=1"></script>
+<script src="../../static/js/means.js?v=1"></script>
+<script src="../../static/js/models/stage.js?v=1"></script>
+<script src="../../static/js/models/pet.js?v=1"></script>
+<script src="../../static/js/project.js?v=2"></script>
+</body>
+</html>

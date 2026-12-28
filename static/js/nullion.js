@@ -16,7 +16,7 @@ function startNullion() {
   var wrap = document.createElement('div');
   wrap.setAttribute('role', 'dialog');
   wrap.setAttribute('aria-modal', 'true');
-  wrap.setAttribute('aria-label', 'Nullion: the daily CS trivia zoom');
+  wrap.setAttribute('aria-label', Site.say('Nullion, the daily computer science trivia game'));
   wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#0d0a24';  // the game is dark-only
   var frame = document.createElement('iframe');
   frame.src = ORIGIN + '/?embed=1&theme=' + theme();

@@ -4,7 +4,7 @@
 (function () {
 'use strict';
 
-var COMMANDS = TermCommands.all, MOST = 240, LONGEST = 1500;    // lines from one command, and letters in one line
+var say = Site.say, many = Site.many, COMMANDS = TermCommands.all, MOST = 240, LONGEST = 1500;    // lines from one command, and letters in one line
 var win, body, out, line, who, input, path;
 var past = recall(), asked = [], step = -1, draft = '', busy = null, sub = null, skip = null, closing = 0;
 
@@ -19,16 +19,16 @@ function remember(text) {
 
 /* ── The window ── */
 function build() {
-  win = make(document.body, 'dialog', 'term'); win.setAttribute('aria-label', 'Terminal');
+  win = make(document.body, 'dialog', 'term'); win.setAttribute('aria-label', say('Terminal'));
   var top = make(win, 'div', 'term-top'); path = make(top, 'p');
-  function tool(cls, name, d, act) { var b = make(top, 'button', cls); b.type = 'button'; b.title = name; b.setAttribute('aria-label', name); b.innerHTML = '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; b.addEventListener('click', act); return b; }
+  function tool(cls, name, d, act) { var b = make(top, 'button', cls); b.type = 'button'; b.title = say(name); b.setAttribute('aria-label', say(name)); b.innerHTML = '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; b.addEventListener('click', act); return b; }
   tool('term-full', 'Full screen', 'M2.5 5.5v-3h3M12.5 9.5v3h-3M9.5 2.5h3v3M5.5 12.5h-3v-3', function () { this.setAttribute('aria-pressed', String(win.classList.toggle('is-full'))); if (!playing()) input.focus({ preventScroll: true }); });
   tool('', 'Close', 'M3.5 3.5l8 8M11.5 3.5l-8 8', close);
   body = make(win, 'div', 'term-body'); body.id = 'term-body'; body.tabIndex = -1; body.autofocus = true;     // or a phone puts a ring around Close
-  out = make(body, 'div', 'term-out'); out.setAttribute('role', 'log'); out.setAttribute('aria-label', 'What the terminal printed');
+  out = make(body, 'div', 'term-out'); out.setAttribute('role', 'log'); out.setAttribute('aria-label', say('What the terminal printed'));
   line = make(body, 'form', 'term-line'); who = make(line, 'label'); who.htmlFor = 'term-input';
   input = make(line, 'input'); input.id = 'term-input'; input.type = 'text'; input.autocomplete = 'off'; input.spellcheck = false; input.enterKeyHint = 'go';
-  input.setAttribute('autocapitalize', 'none'); input.setAttribute('autocorrect', 'off'); input.setAttribute('aria-label', 'Command');
+  input.setAttribute('autocapitalize', 'none'); input.setAttribute('autocorrect', 'off'); input.setAttribute('aria-label', say('Command'));
   prompt();
 
   line.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value; input.value = ''; run(t); });
@@ -57,9 +57,9 @@ function build() {
 function hello() {
   var here = make(out, 'div'); echo('fastfetch'); here.replaceWith(out.lastChild);
   print(COMMANDS.fastfetch.run([], null, term));
-  print([['Try one of these.']].concat([
+  print([[say('Try one of these.')]].concat([
     ['train', 'teach a small neural network the loans and watch it learn'], ['sql', 'ask the 17,691 records a question'], ['ls projects', 'my projects as files'], ['htop', 'the projects as running processes'], ['snake', 'eat the letters of my name'], ['help', 'everything else']
-  ].map(function (c) { return [{ t: c[0], run: c[0] }, { t: c[1], c: 'dim', col: 14 }]; })));
+  ].map(function (c) { return [{ t: c[0], run: c[0] }, { t: say(c[1]), c: 'dim', col: 14 }]; })));
 }
 /* keep the prompt above an on-screen keyboard */
 function fit() {
@@ -97,10 +97,10 @@ function print(lines, cls, block) {
   if (!lines || !lines.length) return null;
   block = block || make(null, 'div', 'term-block' + (lines.table ? ' is-table' : '') + (cls ? ' ' + cls : ''));
   lines.slice(0, MOST).forEach(function (l) {
-    var d = make(block, 'div'); if (typeof l === 'string') l = l.length > LONGEST ? [l.slice(0, LONGEST), { t: ' and ' + (l.length - LONGEST).toLocaleString('en') + ' more characters', c: 'dim' }] : [l];
+    var d = make(block, 'div'); if (typeof l === 'string') l = l.length > LONGEST ? [l.slice(0, LONGEST), { t: ' ' + many(l.length - LONGEST, 'and {n} more character', 'and {n} more characters'), c: 'dim' }] : [l];
     l.forEach(function (p) { part(d, p); }); if (!d.hasChildNodes() || !(d.textContent || d.firstElementChild)) d.textContent = ' ';
   });
-  if (lines.length > MOST) make(block, 'div', 'dim', 'and ' + (lines.length - MOST).toLocaleString('en') + ' more lines');
+  if (lines.length > MOST) make(block, 'div', 'dim', many(lines.length - MOST, 'and {n} more line', 'and {n} more lines'));
   out.appendChild(block); return block;
 }
 function prompt() {
@@ -131,7 +131,7 @@ function apart(a, b) {                                                    // how
 function unknown(text, name) {
   var near = TermCommands.names().map(function (n) { return [apart(name, n), n]; }).sort(function (a, b) { return a[0] - b[0]; })[0], guess = near[0] <= (name.length > 4 ? 2 : 1) ? near[1] : null;
   if (TermCommands.knows(text)) guess = 'open ' + text;
-  return [['There\u2019s no command called ' + name + '. '].concat(guess ? ['Did you mean ', { t: guess, run: guess }, '?'] : ['Try ', { t: 'help', run: 'help' }, '.'])];
+  return [[say('There\u2019s no command called {name}.', { name: name }) + ' '].concat(guess ? [say('Did you mean') + ' ', { t: guess, run: guess }, '?'] : [say('Try') + ' ', { t: 'help', run: 'help' }, '.'])];
 }
 var term = {
   print: print, part: part, going: function () { return false; }, close: close, leave: close, run: run, history: function () { return past.slice(); }, clear: function () { out.textContent = ''; },
@@ -163,7 +163,7 @@ function run(text) {
   if (busy) return;
   var from = echo(text); if (!text) { settle(from); return; }
   remember(text);
-  var job = { stop: function () { if (busy === job) { busy = null; print([[{ t: 'Stopped.', c: 'dim' }]]); ready(); } } }, first = words(text)[0].toLowerCase(), work;
+  var job = { stop: function () { if (busy === job) { busy = null; print([[{ t: say('Stopped.'), c: 'dim' }]]); ready(); } } }, first = words(text)[0].toLowerCase(), work;
   busy = job; line.classList.add('is-waiting'); term.going = function () { return busy === job; }; term.follow = function () { body.scrollTop = body.scrollHeight; };
   if (sub) work = Promise.resolve().then(function () { var a = sub.answer(text); if (a === null) sub = null; return a; });
   else if (/^(select|with)$/.test(first)) work = Promise.resolve().then(function () { return COMMANDS.sql.run([], null, term, 'sql ' + text); });

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<!-- Made from projects/c-simulation.html by scripts/french.py. Change that page and scripts/french/, not this one. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulation de chasse aux fantômes · Zaid Ahmad</title>
+  <meta name="description" content="Un programme en C qui simule une équipe de chasseurs dans une maison hantée, où le fantôme et tous les chasseurs agissent en même temps. La page contient un petit jeu qui montre comment ça marche.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zaid Ahmad">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:locale:alternate" content="en_CA">
+  <meta property="og:title" content="Simulation de chasse aux fantômes · Zaid Ahmad">
+  <meta property="og:description" content="Un programme en C qui simule une équipe de chasseurs dans une maison hantée, où le fantôme et tous les chasseurs agissent en même temps. La page contient un petit jeu qui montre comment ça marche.">
+  <meta property="og:url" content="https://zaidahmad.dev/fr/projects/c-simulation">
+  <meta property="og:image" content="https://zaidahmad.dev/static/images/og/fr/c-simulation.png?v=1">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="Simulation de chasse aux fantômes. Une maison sombre dessinée en pixels, avec quatre chasseurs, leurs lampes de poche et un fantôme">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fcfcfc">
+  <link rel="canonical" href="https://zaidahmad.dev/fr/projects/c-simulation">
+  <link rel="alternate" hreflang="en" href="https://zaidahmad.dev/projects/c-simulation">
+  <link rel="alternate" hreflang="fr" href="https://zaidahmad.dev/fr/projects/c-simulation">
+  <link rel="alternate" hreflang="x-default" href="https://zaidahmad.dev/projects/c-simulation">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <script src="../../static/js/theme.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../tokens.css?v=5">
+  <link rel="stylesheet" href="../../static/css/site.css?v=1">
+  <link rel="stylesheet" href="../../static/css/project.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="bar">
+  <a class="me" href="../index.html">Zaid Ahmad</a>
+  <nav aria-label="Menu principal">
+    <a class="bar-link" href="../index.html#work" data-menu>Projets<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="../index.html#experience">Expérience</a>
+    <a class="bar-link" href="../index.html#skills">Compétences</a>
+    <a class="bar-link" href="../index.html#contact">Contact</a>
+    <a class="bar-link" href="../../static/docs/ZaidAhmadResume.pdf">CV</a>
+  </nav>
+  <a class="bar-link bar-lang" href="../../projects/c-simulation.html" hreflang="en" lang="en"><span>English</span><span aria-hidden="true">EN</span></a>
+  <button class="bar-link bar-menu" type="button" data-menu>Menu</button>
+  <div class="bar-tools js-only">
+    <button class="bar-tool" type="button" data-open="search" aria-label="Recherche" title="Recherche (Ctrl K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button class="bar-tool" type="button" data-open="terminal" aria-label="Terminal" title="Terminal (Ctrl Maj L)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 5.5 5.5-5.5 5.5M13 18h7"/></svg></button>
+    <button class="bar-tool theme-toggle" type="button" aria-label="Thème sombre" title="Clair ou sombre"><svg class="att-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><defs><mask id="att-mask"><rect width="24" height="24" fill="#fff"/><circle class="att-mc" cx="33" cy="0" r="9" fill="#000"/></mask></defs><circle class="att-body" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#att-mask)"/><path class="att-rays" d="M12 1v2M12 21v2M1 12h2M21 12h2M5.64 5.64 4.22 4.22M18.36 5.64l1.42-1.42M5.64 18.36l-1.42 1.42M18.36 18.36l1.42 1.42"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="pp-top pp-top--wide">
+  <div class="pp-words">
+    <p class="pp-back"><a class="quiet" href="../index.html#work">Tous les projets</a></p>
+    <h1>Simulation de chasse aux fantômes</h1>
+    <p class="pp-lead">Un programme en C qui simule une équipe de chasseurs dans une maison hantée, où le fantôme et tous les chasseurs agissent en même temps.</p>
+    <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/COMP2401-Final-Project" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+    <dl class="pp-facts">
+      <div><dt>Problème</dt><dd>Quand des parties d’un programme fonctionnent en même temps et partagent des choses, deux d’entre elles peuvent finir par s’attendre l’une l’autre pour toujours.</dd></div>
+      <div><dt>Ce que j’ai fait</dt><dd>Le fantôme et chaque chasseur agissent de leur côté, et chaque pièce a un verrou. Quiconque a besoin de deux pièces les verrouille dans le même ordre que tous les autres, donc ils ne peuvent pas se bloquer entre eux.</dd></div>
+      <div><dt>Résultat</dt><dd>Il a fonctionné pendant plus de 1 000 tours sans se coincer, et il a rendu toute la <abbr class="means" title="L’espace qu’un programme emprunte à l’ordinateur pendant qu’il fonctionne.">mémoire</abbr> qu’il avait utilisée.</dd></div>
+      <div><dt>Qui et quand</dt><dd>Mon projet final pour un cours de <abbr class="means" title="Écrire des programmes qui travaillent tout près de l’ordinateur lui-même, comme des parties d’un système d’exploitation.">programmation système</abbr> à Carleton (COMP 2401), automne 2025.</dd></div>
+      <div><dt>Fait avec</dt><dd><abbr class="means" title="Un langage de programmation proche de la machine, ce qui donne des programmes petits et rapides.">C</abbr>, <abbr class="means" title="La façon habituelle, sous Linux, de faire fonctionner des parties d’un programme en même temps.">fils d’exécution POSIX</abbr>, <abbr class="means" title="Des verrous qui font attendre une partie d’un programme jusqu’à ce qu’une autre ait fini.">sémaphores</abbr>, <abbr class="means" title="Un outil qui observe un programme pendant qu’il fonctionne et signale la mémoire qu’il n’a jamais rendue.">Valgrind</abbr></dd></div>
+    </dl>
+  <p class="pp-more"><strong>Le jeu et ses dessins en pixels sont seulement un visuel que j’ai fait pour ce site Web. Ils ne font pas partie du projet.</strong> Le vrai programme n’a pas d’images. Il fonctionne dans un <abbr class="means" title="Une fenêtre où les programmes affichent seulement du texte.">terminal</abbr> et <a class="quiet" href="#output">affiche du texte</a>. Sous le jeu, il y a <a class="quiet" href="#story">le fonctionnement</a>. <span class="js-only"><span class="by-mouse">Survolez</span><span class="by-touch">Touchez</span> un mot souligné en pointillé pour voir ce qu’il veut dire.</span></p>
+  <figure class="pp-show charts-only"><div class="model" data-model="ghost"></div><figcaption><span class="by-mouse">Cliquez sur une pièce, ou utilisez les flèches du clavier,</span><span class="by-touch">Touchez une pièce</span> pour déplacer le fantôme. Vous laissez des preuves partout où vous allez, et trois d’entre elles vous trahissent. Faites fuir les chasseurs avant qu’ils les trouvent.</figcaption></figure>
+</section>
+
+<div id="story"></div>
+<div class="pp-body">
+  <aside class="pp-rail">
+    <details class="pp-toc" open>
+      <summary>Sommaire</summary>
+      <ol>
+        <li><a href="#how-it-works">Comment ça marche</a></li>
+        <li><a href="#avoiding-deadlock">Éviter l’interblocage</a></li>
+        <li><a href="#output">Ce que le programme affiche</a></li>
+        <li><a href="#the-game-on-this-page">Le jeu de cette page</a></li>
+      </ol>
+    </details>
+    <p class="pp-built"><b>Outils</b>C, fils d’exécution POSIX, sémaphores, Linux</p>
+  </aside>
+  <article class="pp-main">
+
+
+<section>
+  <h2 id="how-it-works">Comment ça marche</h2>
+  <p>Une équipe de chasseurs explore Willow House, un bâtiment de 13 pièces, pendant qu’un fantôme s’y déplace et laisse des preuves. Chaque chasseur porte un seul appareil (un <abbr class="means" title="Un gadget dont les chasseurs de fantômes se servent pour capter des champs électriques et magnétiques.">détecteur EMF</abbr>, un thermomètre, une radio et ainsi de suite) et recueille les preuves que cet appareil peut détecter. Le programme utilise des <abbr class="means" title="Comparer deux nombres un bit à la fois, ce qui est très rapide.">opérations bit à bit</abbr> pour comparer leurs trouvailles aux types de fantômes.</p>
+  <p>Le fantôme et chaque chasseur ont leur propre <abbr class="means" title="Une partie d’un programme qui fonctionne en même temps que les autres.">fil d’exécution POSIX</abbr>, donc une partie avec quatre chasseurs a cinq fils. Chaque pièce a un <abbr class="means" title="Un verrou qu’un fil prend avant de continuer, et qu’il rend quand il a fini.">sémaphore</abbr> qu’un fil doit prendre avant d’y entrer. Le fichier de preuves partagé et la saisie au clavier ont aussi leurs propres sémaphores.</p>
+  <p>Les chasseurs se souviennent de leur chemin grâce à une <abbr class="means" title="Un tas où on ajoute seulement sur le dessus et où on prend seulement sur le dessus.">pile</abbr>, comme avec des miettes de pain. Ils y ajoutent chaque pièce en avançant, et ils en retirent quand ils doivent revenir à la fourgonnette. Le fantôme reste dans une pièce tant qu’un chasseur s’y trouve, et il laisse une preuve ou ne fait rien. Il se déplace seulement quand il est seul. Un chasseur part quand sa peur ou son ennui atteint 15, et le fantôme part aussi quand il s’ennuie.</p>
+</section>
+
+<section>
+  <h2 id="avoiding-deadlock">Éviter l’interblocage</h2>
+  <p>Il y a interblocage quand deux fils tiennent chacun une pièce et attendent pour toujours celle de l’autre. Pour l’empêcher, un fil qui a besoin de plus d’une pièce les trie par <abbr class="means" title="Le numéro de l’endroit où quelque chose est gardé dans la mémoire de l’ordinateur.">adresse mémoire</abbr> et les verrouille dans cet ordre. Tous les fils suivent le même ordre, donc ils ne peuvent jamais finir par s’attendre en cercle. Le programme n’a pas besoin de réessayer ni de <abbr class="means" title="Tout lâcher, attendre un moment et réessayer.">reculer</abbr>.</p>
+  <figure class="charts-only">
+    <div class="model" data-model="ghost" data-locks></div>
+    <figcaption>Le même visuel, avec les verrous affichés. Un cadenas veut dire que quelqu’un tient cette pièce. Au départ, tout le monde verrouille les pièces dans le même ordre. S’ils prennent plutôt leur propre pièce d’abord, deux d’entre eux restent coincés pour de bon après une minute environ.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2 id="output">Ce que le programme affiche</h2>
+  <div class="pair">
+    <figure>
+      <img src="../../static/images/c2401.png" width="1190" height="503" loading="lazy" alt="Sortie du terminal. Un djinn est détecté dans le garage, puis les quatre chasseurs sont nommés et reçoivent un détecteur EMF, un détecteur d’orbes, une radio et un thermomètre">
+      <figcaption>Le début d’une partie. Le fantôme est un djinn dans le garage, et chaque chasseur reçoit un appareil.</figcaption>
+    </figure>
+    <figure>
+      <img src="../../static/images/c2401pt2.png" width="595" height="571" loading="lazy" alt="Sortie du terminal. Les résultats de l’enquête disent que les quatre chasseurs sont partis parce qu’ils s’ennuyaient, qu’aucune preuve n’a été trouvée, que le fantôme était un djinn et qu’il a gagné">
+      <figcaption>La fin de cette partie. Les quatre chasseurs se sont ennuyés et sont partis, donc le fantôme a gagné.</figcaption>
+    </figure>
+    <figure>
+      <img src="../../static/images/c2401pt3.png" width="839" height="117" loading="lazy" alt="La commande valgrind avec la vérification complète des fuites, qui lance la simulation">
+      <figcaption>Le même programme sous <abbr class="means" title="Un outil qui observe un programme pendant qu’il fonctionne et signale la mémoire qu’il n’a jamais rendue.">Valgrind</abbr>.</figcaption>
+    </figure>
+    <figure>
+      <img src="../../static/images/c2401pt4.png" width="657" height="208" loading="lazy" alt="Le résumé de Valgrind indique 283 allocations, 283 libérations, aucune fuite possible et 0 erreur">
+      <figcaption>Chaque bloc <abbr class="means" title="Pris dans la mémoire de l’ordinateur. Le libérer veut dire le rendre.">alloué</abbr> a été libéré, sans erreur.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2 id="the-game-on-this-page">Le jeu de cette page</h2>
+  <p>Le jeu et les dessins en pixels ne sont pas dans le programme en C. Ils ont été faits pour ce site Web, pour montrer ce qui se passe dans une partie. Personne ne joue au vrai programme, parce que tous les déplacements y sont faits au hasard. Le jeu utilise la même maison, les mêmes 24 sortes de fantômes et 7 sortes de preuves, les mêmes limites de peur et d’ennui, et le même ordre pour verrouiller les pièces. Il va beaucoup plus lentement pour qu’on puisse le suivre.</p>
+</section>
+
+  </article>
+</div>
+
+<a class="pp-next" href="ontario-drive-test-map.html"><span>Projet suivant</span><div><b>Carte des examens routiers de l’Ontario</b><span>Les itinéraires utilisés aux examens routiers de l’Ontario</span></div></a>
+</main>
+
+<footer class="foot">
+  <p>Site bâti par Zaid Ahmad, 2026. <button class="quiet js-only" type="button" data-open="terminal">Ouvrir le terminal</button></p>
+</footer>
+
+<script src="../../static/js/french.js?v=1"></script>
+<script src="../../static/js/projects.js?v=1"></script>
+<script src="../../static/js/site.js?v=1"></script>
+<script src="../../static/js/buttons.js?v=1"></script>
+<script src="../../static/js/means.js?v=1"></script>
+<script src="../../static/js/models/stage.js?v=1"></script>
+<script src="../../static/js/models/ghost.js?v=1"></script>
+<script src="../../static/js/project.js?v=2"></script>
+</body>
+</html>

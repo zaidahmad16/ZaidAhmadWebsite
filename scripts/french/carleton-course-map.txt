@@ -1,0 +1,297 @@
+Carleton Course Map · Zaid Ahmad
+=> Carte des cours de Carleton · Zaid Ahmad
+
+A website that maps every undergraduate course at Carleton University and what comes before it. 304 programs, 3,218 courses, used by more than 4,500 students.
+=> Un site Web qui montre tous les cours de premier cycle de l'Université Carleton et ce qui vient avant chacun. 304 programmes, 3 218 cours, utilisé par plus de 4 500 étudiants.
+
+Carleton Course Map. Every course at Carleton as a small square, joined to the ones that come before it
+=> Carte des cours de Carleton. Chaque cours de Carleton est un petit carré, relié à ceux qui viennent avant lui
+
+A map of every course at Carleton and what comes before it, so students can plan a degree.
+=> Une carte de tous les cours de Carleton et de ce qui vient avant chacun, pour que les étudiants puissent planifier leurs études.
+
+[Prerequisites] are buried in sentences across a [calendar] of 3,218 courses. To plan a degree you had to piece it together yourself.
+=> Les [préalables] sont enfouis dans les phrases d'un [répertoire] de 3 218 cours. Pour planifier ses études, il fallait tout reconstituer soi-même.
+
+I collected every course, turned those sentences into links between courses, and built a site where you pick a program and see all four years on one page.
+=> J'ai recueilli tous les cours, transformé ces phrases en liens entre les cours, et bâti un site où on choisit un programme et où on voit les quatre années sur une seule page.
+
+It covers 304 programs, and more than 4,500 students have used it.
+=> Il couvre 304 programmes, et plus de 4 500 étudiants l'ont utilisé.
+
+Just me, starting in spring 2026.
+=> En solo, depuis le printemps 2026.
+
+A library for drawing boxes joined by lines that you can drag and zoom.
+=> Une bibliothèque pour dessiner des boîtes reliées par des lignes, qu'on peut déplacer et agrandir.
+
+Below is <a>what all that data looks like</a>, then <a>the full story</a>. <span><span>Point at</span><span>Tap</span> a dotted word to see what it means.</span>
+=> Plus bas, il y a <a>ce à quoi ressemblent toutes ces données</a>, puis <a>toute l'histoire</a>. <span><span>Survolez</span><span>Touchez</span> un mot souligné en pointillé pour voir ce qu'il veut dire.</span>
+
+The site showing a Computer Science degree as a grid of courses, two terms for each of the four years, joined by arrows from each course to the ones that need it
+=> Le site qui montre un baccalauréat en informatique sous forme de grille de cours, deux sessions pour chacune des quatre années, avec des flèches de chaque cours vers ceux qui l'exigent
+
+The finished site, showing the AI and Machine Learning stream of Computer Science, which is my own program. An arrow means you need the first course to take the second.
+=> Le site terminé, avec le volet IA et apprentissage automatique du programme d'informatique, qui est mon propre programme. Une flèche veut dire qu'il faut le premier cours pour suivre le second.
+
+What the data looks like
+=> À quoi ressemblent les données
+
+One square is one course. The further right it is, the more courses come one after another before it.
+=> Un carré est un cours. Plus il est à droite, plus il y a de cours à suivre l'un après l'autre avant lui.
+
+Every course and what it needs
+=> Tous les cours et ce qu'ils exigent
+
+A line joins each course to the ones its prerequisites mention. Courses on the left need nothing first. On the far right is the end of a chain 14 courses long.
+=> Une ligne relie chaque cours à ceux que mentionnent ses préalables. Les cours à gauche n'exigent rien avant. Complètement à droite, c'est la fin d'une chaîne de 14 cours.
+
+Follow one course
+=> Suivre un cours
+
+What everything leads back to
+=> Ce à quoi tout remonte
+
+The bigger the square, the more courses lead back to it, and the blue ones are math. [Precalculus] is first with 533, and math has the eleven biggest. Another 2,344 lead nowhere else.
+=> Plus le carré est gros, plus il y a de cours qui y remontent, et les bleus sont des mathématiques. Le [précalcul] est au premier rang avec 533, et les maths ont les onze plus gros. À l'inverse, 2 344 cours ne mènent nulle part ailleurs.
+
+The math you need before calculus. Most people learn it in high school.
+=> Les maths qu'il faut avant le calcul différentiel et intégral. La plupart des gens les apprennent au secondaire.
+
+All 3,218 courses as squares, placed by how long the chain of prerequisites behind each one is, with lines between them.
+=> Les 3 218 cours en carrés, placés selon la longueur de la chaîne de préalables derrière chacun, avec des lignes entre eux.
+
+Where the data came from, what broke, and the bug that took the longest. It takes about 6 minutes to read.
+=> D'où viennent les données, ce qui a mal tourné, et le bogue qui a pris le plus de temps. Ça se lit en 6 minutes environ.
+
+The problem
+=> Le problème
+
+Earlier versions
+=> Les premières versions
+
+Scraping the calendar
+=> Recueillir les données du répertoire
+
+The database and backend
+=> La base de données et le serveur
+
+The frontend
+=> L'interface
+
+The arrow problem
+=> Le problème des flèches
+
+Deployment
+=> La mise en ligne
+
+<b>Built with</b>Python, Parsel, FastAPI, PostgreSQL, Next.js, React Flow, Railway
+=> <b>Outils</b>Python, Parsel, FastAPI, PostgreSQL, Next.js, React Flow, Railway
+
+My friend in Engineering showed me the course tree his department gives to first-years. It’s a PDF with a grid of every required course and what each one unlocks, with all four years on one page. He could read his whole degree at a glance.
+=> Un ami en génie m'a montré l'arbre de cours que son département donne aux étudiants de première année. C'est un PDF avec une grille de tous les cours obligatoires et de ce que chacun débloque, les quatre années sur une seule page. Il pouvait lire tout son programme d'un coup d'œil.
+
+My program didn’t have one, so I had pieced mine together with the [academic calendar] in one tab and the prerequisites, written out as paragraphs, in another. That takes longer than it should, and you still miss things. I decided to build a map for every program at Carleton.
+=> Mon programme n'en avait pas, alors j'avais reconstitué le mien avec le [répertoire des cours] dans un onglet et les préalables, écrits en paragraphes, dans un autre. C'est plus long que ça devrait l'être, et on en oublie quand même. J'ai décidé de bâtir une carte pour chaque programme de Carleton.
+
+It covers 304 programs and 3,218 courses today.
+=> Elle couvre aujourd'hui 304 programmes et 3 218 cours.
+
+The course map's first page, with a search box over a list of programs
+=> La première page de la carte des cours, avec un champ de recherche au-dessus d'une liste de programmes
+
+The first page, where you search for a Carleton program to open its map.
+=> La première page, où on cherche un programme de Carleton pour ouvrir sa carte.
+
+You pick a program and get a map of its prerequisites over four years. The courses are in a grid by year and semester, with Fall on the left and Winter on the right. A solid arrow is a prerequisite, and a dashed one means you can take both at the same time. The colour shows the type of course, with a black border for required, green for math and science, orange for [electives] and red for [complementary studies]. Carleton Engineering uses the same colours in its own PDFs, so students already know what they mean.
+=> On choisit un programme et on obtient une carte de ses préalables sur quatre ans. Les cours sont dans une grille par année et par session, l'automne à gauche et l'hiver à droite. Une flèche pleine est un préalable, et une flèche en tirets veut dire qu'on peut suivre les deux cours en même temps. La couleur montre le type de cours, avec une bordure noire pour les cours obligatoires, du vert pour les maths et les sciences, de l'orange pour les [cours au choix] et du rouge pour les [études complémentaires]. La faculté de génie de Carleton utilise les mêmes couleurs dans ses propres PDF, donc les étudiants savent déjà ce qu'elles veulent dire.
+
+Courses you pick yourself, to fill the free spots in a degree.
+=> Des cours qu'on choisit soi-même, pour remplir les places libres d'un programme.
+
+Courses outside your own field that some degrees ask for.
+=> Des cours hors de son domaine que certains programmes exigent.
+
+When you click a course you get its description, how many credits it’s worth, which semesters it runs, and who teaches it, with RateMyProfessors ratings that are updated monthly. Elective slots show up as placeholders so the grid doesn’t look wrong in a semester with open choices. It works on phones too. More students check it there than I expected, in the middle of registration, to find out if they qualify for a course.
+=> Quand on clique sur un cours, on voit sa description, le nombre de crédits qu'il vaut, les sessions où il se donne et qui l'enseigne, avec les notes de RateMyProfessors mises à jour chaque mois. Les places pour les cours au choix ont une case vide, pour que la grille n'ait pas l'air fautive dans une session avec des choix libres. Ça marche aussi sur un téléphone. Plus d'étudiants que je ne le pensais s'en servent là, en pleine inscription, pour savoir s'ils sont admissibles à un cours.
+
+The four year map of the Computer Science degree with the AI and Machine Learning stream, courses in a grid joined by arrows
+=> La carte sur quatre ans du programme d'informatique avec le volet IA et apprentissage automatique, les cours dans une grille et reliés par des flèches
+
+The four years of the B.C.S. in Artificial Intelligence and Machine Learning.
+=> Les quatre années du baccalauréat en informatique, volet intelligence artificielle et apprentissage automatique.
+
+An early version of the map, white boxes in a plain grid
+=> Une première version de la carte, des boîtes blanches dans une grille toute simple
+
+An early version, with a basic grid, no dark theme and no legend.
+=> Une première version, avec une grille de base, sans thème sombre ni légende.
+
+A later version on a dark background with coloured boxes and arrows
+=> Une version suivante sur fond sombre avec des boîtes et des flèches colorées
+
+Halfway there, with the dark theme, working arrows and the colours in place.
+=> À mi-chemin, avec le thème sombre, des flèches qui marchent et les couleurs en place.
+
+The courses and prerequisites come from Carleton’s undergraduate calendar. [Carleton Central] only adds who is teaching each course. Getting clean data took much longer than I expected, and I threw away my first [scraper] along the way.
+=> Les cours et les préalables viennent du répertoire de premier cycle de Carleton. [Carleton Central] ajoute seulement qui enseigne chaque cours. Obtenir des données propres a pris beaucoup plus de temps que prévu, et j'ai jeté mon premier [robot de collecte] en cours de route.
+
+The site where Carleton students sign up for their courses.
+=> Le site où les étudiants de Carleton s'inscrivent à leurs cours.
+
+A program that reads web pages and collects what’s on them.
+=> Un programme qui lit des pages Web et recueille ce qui s'y trouve.
+
+I started with Beautiful Soup, a Python [library] for reading web pages, because it’s well documented and quick to get going with. As the scraper grew, the [selectors] got clunky and it got slow. Prerequisites are formatted differently in every department, and even by the year a course was added, so I needed something more precise.
+=> J'ai commencé avec Beautiful Soup, une [bibliothèque] Python pour lire des pages Web, parce qu'elle est bien documentée et rapide à prendre en main. À mesure que le robot grossissait, les [sélecteurs] devenaient lourds et tout ralentissait. Les préalables sont présentés différemment dans chaque département, et même selon l'année où un cours a été ajouté, alors il me fallait quelque chose de plus précis.
+
+Code that somebody else wrote and shares, so you don’t have to write it yourself.
+=> Du code que quelqu'un d'autre a écrit et partage, pour qu'on n'ait pas à l'écrire soi-même.
+
+The rules that tell the scraper which part of a page to read.
+=> Les règles qui disent au robot quelle partie d'une page lire.
+
+I switched to [Parsel], which is what [Scrapy] runs on. With [XPath] I could get through inconsistent [HTML] without stacking workarounds on top of each other. I didn’t enjoy rewriting code that worked, but it was the right call.
+=> J'ai adopté [Parsel], sur lequel repose [Scrapy]. Avec [XPath], je pouvais venir à bout d'un [HTML] irrégulier sans empiler les contournements. Je n'ai pas aimé réécrire du code qui marchait, mais c'était la bonne décision.
+
+A Python library that picks pieces out of web pages.
+=> Une bibliothèque Python qui extrait des morceaux de pages Web.
+
+A well-known tool for collecting data from websites.
+=> Un outil bien connu pour recueillir des données sur des sites Web.
+
+A way to point at one part of a web page by where it sits.
+=> Une façon de désigner une partie d'une page Web par l'endroit où elle se trouve.
+
+[Parsing] the prerequisites was the worst part. Carleton writes them in plain English with no consistent format, and they include AND chains, OR choices, [nested] combinations, minimum grades and year standing. One department writes “Prerequisite: COMP 1405 or COMP 1406” and another writes “Prerequisite(s): One of COMP 1405, COMP 1406 with a grade of C- or higher”. Some list year standing instead of specific courses, and some formats showed up exactly once in the entire catalog.
+=> L'[analyse] des préalables a été le pire. Carleton les écrit en phrases anglaises ordinaires, sans format constant, avec des chaînes de ET, des choix de OU, des combinaisons [imbriquées], des notes minimales et des années d'études. Un département écrit « Prerequisite: COMP 1405 or COMP 1406 » et un autre écrit « Prerequisite(s): One of COMP 1405, COMP 1406 with a grade of C- or higher ». Certains demandent une année d'études au lieu de cours précis, et certains formats sont apparus une seule fois dans tout le répertoire.
+
+Working out what a piece of text means, so that a program can use it.
+=> Trouver ce qu'un texte veut dire, pour qu'un programme puisse s'en servir.
+
+One choice inside another, such as “A and either B or C”.
+=> Un choix à l'intérieur d'un autre, comme « A et soit B, soit C ».
+
+Every time I thought I had handled every case, a new program had one I hadn’t seen. I lost count of how many times I rewrote pieces of the parser. A lot of courses also have no data about which semesters they run in. I didn’t want to leave those off the map, so I use a [heuristic]. Odd course numbers tend to run in Fall and even ones in Winter. It holds up well enough across most departments, and real data takes priority where it exists.
+=> Chaque fois que je pensais avoir couvert tous les cas, un nouveau programme en avait un que je n'avais jamais vu. J'ai perdu le compte des fois où j'ai réécrit des morceaux de l'analyseur. Beaucoup de cours n'ont pas non plus de données sur les sessions où ils se donnent. Je ne voulais pas les laisser hors de la carte, alors j'utilise une [heuristique]. Les cours à numéro impair se donnent plutôt à l'automne et les pairs, à l'hiver. Ça tient assez bien dans la plupart des départements, et les vraies données ont la priorité quand elles existent.
+
+A rule of thumb that is right most of the time.
+=> Une règle approximative qui a raison la plupart du temps.
+
+A course can have several prerequisites joined by AND and OR, and those can be nested, so they don’t fit neatly into rows and columns. I store the whole tree as [JSONB] in [PostgreSQL] instead of building a separate prerequisites table with its own relationship logic. The database is on [Neon] and the [backend] is [FastAPI].
+=> Un cours peut avoir plusieurs préalables reliés par ET et OU, qui peuvent être imbriqués, donc ils entrent mal dans des lignes et des colonnes. Je garde l'arbre entier en [JSONB] dans [PostgreSQL] au lieu de bâtir une table de préalables à part avec sa propre logique de relations. La base de données est chez [Neon] et la [partie serveur] est en [FastAPI].
+
+A kind of column that can hold a whole nested structure instead of a single value.
+=> Un type de colonne qui peut contenir toute une structure imbriquée au lieu d'une seule valeur.
+
+A company that runs PostgreSQL databases for other people’s websites.
+=> Une entreprise qui héberge des bases de données PostgreSQL pour les sites Web des autres.
+
+While setting them up, I pasted a database [connection string] into <code>.env</code> twice, which merged two URLs into one broken string. The error looked like the application had crashed, and I stared at code that was completely fine for a while before I checked the [environment variable]. Another time I accidentally pasted my real Neon password into a chat window while asking for help with something unrelated. I stopped everything and changed my credentials.
+=> En les configurant, j'ai collé deux fois une [chaîne de connexion] dans <code>.env</code>, ce qui a fusionné deux adresses en une chaîne inutilisable. L'erreur donnait l'impression que l'application avait planté, et j'ai longtemps fixé du code qui n'avait rien avant de vérifier la [variable d'environnement]. Une autre fois, j'ai collé par accident mon vrai mot de passe Neon dans une fenêtre de clavardage en demandant de l'aide pour autre chose. J'ai tout arrêté et j'ai changé mes identifiants.
+
+The address and the password that a program uses to reach its database.
+=> L'adresse et le mot de passe dont un programme se sert pour joindre sa base de données.
+
+A setting that a program gets from outside its own code.
+=> Un réglage qu'un programme reçoit de l'extérieur de son propre code.
+
+The [frontend] is [Next.js], and the map is drawn with [React Flow], which handles the boxes, the arrows, zooming and panning. A library called dagre works out where each course goes from the [graph] itself. Without it I would have been [hardcoding] positions for hundreds of courses.
+=> L'[interface] est en [Next.js], et la carte est dessinée avec [React Flow], qui s'occupe des boîtes, des flèches, du zoom et du déplacement. Une bibliothèque appelée dagre calcule la place de chaque cours à partir du [graphe] lui-même. Sans elle, j'aurais dû [coder en dur] la position de centaines de cours.
+
+Points joined by lines. Here the points are courses and the lines are prerequisites.
+=> Des points reliés par des lignes. Ici, les points sont des cours et les lignes sont des préalables.
+
+Typing every value into the code by hand.
+=> Taper chaque valeur à la main dans le code.
+
+[Tailwind] v4 broke things early on, because it wasn’t compatible with [Turbopack]. [Classes] weren’t applied and [builds] failed, and nothing pointed clearly at Tailwind. I spent too long assuming the problem was in my Next.js config. Going back to v3 fixed it, and the site still uses that version.
+=> [Tailwind] v4 a causé des problèmes dès le début, parce qu'il n'était pas compatible avec [Turbopack]. Les [classes] n'étaient pas appliquées, les [compilations] échouaient, et rien ne pointait clairement vers Tailwind. J'ai cru trop longtemps que le problème était dans ma configuration de Next.js. Le retour à la v3 a tout réglé, et le site utilise encore cette version.
+
+A set of ready-made styles for web pages.
+=> Un ensemble de styles tout prêts pour les pages Web.
+
+The tool that puts a Next.js site’s files together.
+=> L'outil qui assemble les fichiers d'un site Next.js.
+
+Names that say which style a piece of the page gets.
+=> Des noms qui disent quel style reçoit un morceau de la page.
+
+A build turns the code into the files that go online.
+=> Une compilation transforme le code en fichiers prêts à mettre en ligne.
+
+Then the [dev server] started dying at random. I had two <code>next.config.js</code> files in different places, so Next.js loaded both, Turbopack started duplicate processes and the memory use got out of control. I deleted the extra file and capped the [Node.js heap] at 2 GB, and it was stable after that.
+=> Ensuite, le [serveur de développement] s'est mis à planter au hasard. J'avais deux fichiers <code>next.config.js</code> à des endroits différents, donc Next.js chargeait les deux, Turbopack lançait des processus en double et la mémoire débordait. J'ai supprimé le fichier de trop et limité la [mémoire de Node.js] à 2 Go, et tout a été stable par la suite.
+
+A copy of the site that runs on my own laptop while I work on it.
+=> Une copie du site qui fonctionne sur mon propre portable pendant que j'y travaille.
+
+The memory that programs written in JavaScript may use on my laptop.
+=> La mémoire que les programmes écrits en JavaScript peuvent utiliser sur mon portable.
+
+This took longer than anything else, because I spent most of the time trying to fix the wrong thing.
+=> C'est ce qui a pris le plus de temps, parce que j'ai surtout essayé de réparer la mauvaise chose.
+
+Arrows that started at the same course were stacking into one thick line. I tried two of React Flow’s arrow types, smoothstep and step. I also built a custom [component] that drew right-angled paths and tried to spread the arrows over the height of each box. Some of this helped in some cases and made others worse, and the code got messier with every change.
+=> Les flèches qui partaient du même cours s'empilaient en une seule ligne épaisse. J'ai essayé deux types de flèches de React Flow, smoothstep et step. J'ai aussi bâti un [composant] sur mesure qui traçait des chemins à angle droit et tentait de répartir les flèches sur la hauteur de chaque boîte. Ça aidait dans certains cas et en empirait d'autres, et le code devenait plus brouillon à chaque modification.
+
+A piece of a web page that’s written once and used wherever it’s needed.
+=> Un morceau de page Web écrit une seule fois et utilisé partout où on en a besoin.
+
+Eventually I worked out that some of the arrows were wrong as well as overlapping. A chain like COMP 1805 → MATH 1104 → STAT 2605 showed up because I was generating arrows by [regex-parsing] the raw prerequisite text of each course. The parser found any course code mentioned in a description and drew an arrow, whether the relationship existed or not. I had been treating bad data as a drawing bug.
+=> J'ai fini par comprendre que certaines flèches étaient fausses en plus de se chevaucher. Une chaîne comme COMP 1805 → MATH 1104 → STAT 2605 apparaissait parce que je produisais les flèches en passant des [expressions régulières] sur le texte brut des préalables de chaque cours. L'analyseur trouvait n'importe quel code de cours mentionné dans une description et dessinait une flèche, que le lien existe ou non. Je traitais de mauvaises données comme un bogue de dessin.
+
+Finding text that matches a pattern, such as four letters and four digits.
+=> Des motifs qui servent à trouver du texte, comme quatre lettres suivies de quatre chiffres.
+
+To fix it, I stopped generating arrows from text. I added a <code>program_edges</code> table with the source course, the target course and the type of arrow for each program. A script fills in the first set from the official Carleton maps and gets roughly 70% of them right. I can fix the rest with a [PUT endpoint] for each program, and once an arrow is set it’s stored permanently.
+=> Pour régler ça, j'ai arrêté de produire des flèches à partir du texte. J'ai ajouté une table <code>program_edges</code> avec le cours de départ, le cours d'arrivée et le type de flèche pour chaque programme. Un script remplit la première série à partir des cartes officielles de Carleton et en réussit à peu près 70 %. Je peux corriger le reste avec une [adresse PUT] pour chaque programme, et une flèche corrigée est gardée pour de bon.
+
+An address on the server that takes in a correction and saves it.
+=> Une adresse du serveur qui reçoit une correction et l'enregistre.
+
+With the right arrows and one centred [handle] on each box, React Flow’s own smoothstep routing worked fine without any help. I deleted my custom component, and the code got shorter and cleaner.
+=> Avec les bonnes flèches et un seul [point d'attache] centré sur chaque boîte, le tracé smoothstep de React Flow marchait très bien sans aide. J'ai supprimé mon composant sur mesure, et le code est devenu plus court et plus propre.
+
+The spot on a box where its arrows attach.
+=> L'endroit d'une boîte où ses flèches s'attachent.
+
+I tried three platforms, and the first two didn’t work out.
+=> J'ai essayé trois plateformes, et les deux premières n'ont pas fait l'affaire.
+
+On [Vercel], the [monorepo] needed explicit config pointing to the right build directory. I got that wrong and fixed it, then ran into conflicts with Cloudflare’s [proxy], where the errors looked like problems in my application. I moved on after spending more time on it than I should have.
+=> Sur [Vercel], le [monodépôt] demandait une configuration explicite vers le bon dossier. Je l'ai mal faite, je l'ai corrigée, puis j'ai eu des conflits avec le [serveur mandataire] de Cloudflare, où les erreurs ressemblaient à des problèmes de mon application. J'ai changé de plateforme après y avoir mis plus de temps que j'aurais dû.
+
+A company that puts websites online.
+=> Une entreprise qui met des sites Web en ligne.
+
+One repository that holds both the website and the server behind it.
+=> Un seul dépôt qui contient à la fois le site Web et le serveur derrière.
+
+A service in the middle. Visitors talk to it, and it talks to the site.
+=> Un service intermédiaire. Les visiteurs lui parlent, et il parle au site.
+
+I tried [Render] next, for the backend. I had briefly tried Fly.io earlier and left the [Dockerfile] it generated in the [repo]. Render found that file and used it instead of detecting a Python app, and the deployment broke without saying why. It took me a long time to find the file, and deleting it fixed everything immediately.
+=> J'ai ensuite essayé [Render], pour la partie serveur. J'avais fait un court essai de Fly.io avant et laissé le [Dockerfile] qu'il avait produit dans le [dépôt]. Render a trouvé ce fichier et s'en est servi au lieu de reconnaître une application Python, et la mise en ligne échouait sans dire pourquoi. J'ai mis longtemps à trouver le fichier, et le supprimer a tout réglé sur-le-champ.
+
+Another company that puts programs online.
+=> Une autre entreprise qui met des programmes en ligne.
+
+A recipe for packing a program together with everything it needs to run.
+=> Une recette pour emballer un programme avec tout ce qu'il lui faut pour fonctionner.
+
+Short for repository. It’s the folder with a project’s code and its whole history.
+=> Le dossier qui contient le code d'un projet et tout son historique.
+
+I ended up on [Railway]. The config was simple, and I never had to think about it again.
+=> J'ai fini sur [Railway]. La configuration était simple, et je n'ai plus jamais eu à y penser.
+
+I spent a lot of my debugging time looking in the wrong place. I treated the arrows as a drawing problem when the data was wrong, the Render failure came from a forgotten file, and the <code>.env</code> crash was a paste error.
+=> J'ai passé beaucoup de temps de débogage à chercher au mauvais endroit. Je traitais les flèches comme un problème de dessin alors que les données étaient fausses, l'échec sur Render venait d'un fichier oublié, et le plantage de <code>.env</code> était une erreur de collage.
+
+Switching scrapers in the middle of the project cost time at first and saved more later. Keeping the repo clean matters too, since one leftover Dockerfile cost me an afternoon. I also put the site online before it was finished. It still isn’t perfect, but it works, and more than 4,500 students have used it.
+=> Changer de robot de collecte au milieu du projet a d'abord coûté du temps et en a ensuite fait gagner davantage. Garder le dépôt propre compte aussi, puisqu'un seul Dockerfile oublié m'a coûté un après-midi. J'ai aussi mis le site en ligne avant qu'il soit fini. Il n'est toujours pas parfait, mais il marche, et plus de 4 500 étudiants l'ont utilisé.
+
+Finds unusual traffic on my home network
+=> Repère le trafic inhabituel sur mon réseau à la maison
+

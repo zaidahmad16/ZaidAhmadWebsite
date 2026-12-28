@@ -7,6 +7,8 @@
   <meta name="description" content="An old laptop that runs a private Netflix for my house. From the internet, the only thing anyone can find is one encrypted door.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:locale:alternate" content="fr_CA">
   <meta property="og:title" content="Home Media Server · Zaid Ahmad">
   <meta property="og:description" content="An old laptop that runs a private Netflix for my house. From the internet, the only thing anyone can find is one encrypted door.">
   <meta property="og:url" content="https://zaidahmad.dev/projects/home-media-server">
@@ -17,6 +19,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#fcfcfc">
   <link rel="canonical" href="https://zaidahmad.dev/projects/home-media-server">
+  <link rel="alternate" hreflang="en" href="https://zaidahmad.dev/projects/home-media-server">
+  <link rel="alternate" hreflang="fr" href="https://zaidahmad.dev/fr/projects/home-media-server">
+  <link rel="alternate" hreflang="x-default" href="https://zaidahmad.dev/projects/home-media-server">
   <link rel="icon" href="../favicon.ico" sizes="48x48">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -40,6 +45,7 @@
     <a class="bar-link" href="../index.html#contact">Contact</a>
     <a class="bar-link" href="../static/docs/ZaidAhmadResume.pdf">Resume</a>
   </nav>
+  <a class="bar-link bar-lang" href="../fr/projects/home-media-server.html" hreflang="fr" lang="fr"><span>Français</span><span aria-hidden="true">FR</span></a>
   <button class="bar-link bar-menu" type="button" data-menu>Menu</button>
   <div class="bar-tools js-only">
     <button class="bar-tool" type="button" data-open="search" aria-label="Search" title="Search (Ctrl K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
@@ -129,7 +135,7 @@
     <ol class="flow">
       <li><b>Ask</b><span>Seerr</span><p>Pick a movie or show on your phone.</p></li>
       <li><b>Find</b><span>Sonarr or Radarr</span><p>Search for it in the quality I’ve set.</p></li>
-      <li class="is-in"><b>Download</b><span>nzbget</span><p>Download it through an encrypted tunnel.</p></li>
+      <li class="is-in" data-label="inside the VPN"><b>Download</b><span>nzbget</span><p>Download it through an encrypted tunnel.</p></li>
       <li><b>Sort</b><span>Sonarr or Radarr</span><p>Rename it and file it in the library.</p></li>
       <li><b>Watch</b><span>Jellyfin</span><p>Stream it to the TV, a phone or a browser.</p></li>
     </ol>

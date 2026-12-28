@@ -47,8 +47,8 @@ Models.add('packet', { label: 'The 70 bytes of one DNS packet, decoded field by 
         m.text((b < 16 ? '0' : '') + b.toString(16), bx + cw / 2 - 1, by + ch / 2, { mono: true, align: 'center', size: cw > 40 ? 15 : cw > 26 ? 12.5 : 11, color: on ? m.col.accentInk : own ? m.col.ink : m.col.ink3 });
       });
       var y = 46 + ch * 5 + (m.small ? 16 : 24);
-      m.text(f[2] + ', ' + f[3].toLowerCase(), 0, y, { size: 14 }); m.text(f[4], 0, y + (m.small ? 25 : 34), { size: m.small ? 19 : 28, weight: 650, color: m.col.ink });
-      m.say((f[1] === 1 ? 'Byte ' + f[0] : 'Bytes ' + f[0] + ' to ' + (f[0] + f[1] - 1)) + ' of 70.');
+      m.text(f[2] + ', ' + Site.say(f[3]).toLowerCase(), 0, y, { size: 14 }); m.text(f[4], 0, y + (m.small ? 25 : 34), { size: m.small ? 19 : 28, weight: 650, color: m.col.ink });
+      m.say(f[1] === 1 ? 'Byte {from} of 70.' : 'Bytes {from} to {to} of 70.', { from: f[0], to: f[0] + f[1] - 1 });
     }
   };
 } });

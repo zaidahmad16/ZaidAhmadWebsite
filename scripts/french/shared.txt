@@ -1,0 +1,296 @@
+Skip to the page
+=> Aller au contenu
+
+Main
+=> Menu principal
+
+Projects
+=> Projets
+
+Experience
+=> Expérience
+
+Skills
+=> Compétences
+
+Resume
+=> CV
+
+Search
+=> Recherche
+
+Search (Ctrl K)
+=> Recherche (Ctrl K)
+
+Terminal (Ctrl Shift L)
+=> Terminal (Ctrl Maj L)
+
+Dark theme
+=> Thème sombre
+
+Light or dark
+=> Clair ou sombre
+
+Ontario Drive Test Map
+=> Carte des examens routiers de l'Ontario
+
+Loan Default Network
+=> Réseau de défauts de paiement
+
+Carleton Course Map
+=> Carte des cours de Carleton
+
+A website that shows the routes used in Ontario road tests, so learners can practise them.
+=> Un site Web qui montre les itinéraires des examens routiers de l'Ontario, pour que les conducteurs débutants puissent s'y exercer.
+
+Problem
+=> Problème
+
+What I did
+=> Ce que j'ai fait
+
+A camera on a car’s dashboard that films the road.
+=> Une caméra posée sur le tableau de bord d'une voiture, qui filme la route.
+
+Result
+=> Résultat
+
+13 routes at 3 test centres, free for anyone. The map shows how sure it is about every part of a route.
+=> 13 itinéraires dans 3 centres d'examen, gratuits pour tout le monde. La carte montre à quel point elle est sûre de chaque partie d'un itinéraire.
+
+Made with
+=> Fait avec
+
+A programming language. It’s the usual one for data science.
+=> Un langage de programmation. C'est le plus courant en science des données.
+
+Software that reads the text in a picture.
+=> Un logiciel qui lit le texte dans une image.
+
+Sorting things into groups by how close together they are.
+=> Classer des choses en groupes selon leur proximité.
+
+A database. It stores a lot of information and finds any part of it quickly.
+=> Une base de données. Elle garde beaucoup d'information et en retrouve vite n'importe quelle partie.
+
+A toolkit for web pages that change while you use them.
+=> Une boîte à outils pour les pages Web qui changent pendant qu'on s'en sert.
+
+Live site
+=> Site en ligne
+
+Ontario Drive Test Map, project report
+=> Carte des examens routiers de l'Ontario, rapport de projet (en anglais)
+
+Report
+=> Rapport (en anglais)
+
+A program that predicts which loans won’t be paid back, and can say why.
+=> Un programme qui prédit quels prêts ne seront pas remboursés, et qui peut dire pourquoi.
+
+A bank has to explain why it turned somebody down. Many [models] can’t.
+=> Une banque doit expliquer pourquoi elle a refusé un prêt. Beaucoup de [modèles] en sont incapables.
+
+A model is a program that learned from past examples and uses them to judge a new one.
+=> Un modèle est un programme qui a appris à partir d'exemples passés et qui s'en sert pour en juger un nouveau.
+
+A map of which facts depend on which others, with the chance of each one worked out from past data.
+=> Un schéma qui montre quels faits dépendent de quels autres, avec la probabilité de chacun calculée à partir de données passées.
+
+An add-on for Python that works with tables of data.
+=> Une extension de Python pour travailler avec des tableaux de données.
+
+An add-on for Python that does math on a lot of numbers at once.
+=> Une extension de Python qui fait des calculs sur beaucoup de nombres à la fois.
+
+An add-on for Python with ready-made machine learning methods.
+=> Une extension de Python avec des méthodes d'apprentissage automatique toutes prêtes.
+
+Loan Default Network, project report
+=> Réseau de défauts de paiement, rapport de projet (en anglais)
+
+Turn down any loan with <b>50%</b> risk or more
+=> Refuser tout prêt dont le risque est de <b>50 %</b> ou plus
+
+A prerequisite is a course you have to pass before you can take another one.
+=> Un préalable est un cours qu'il faut réussir avant de pouvoir en suivre un autre.
+
+The university’s official list of everything it teaches.
+=> La liste officielle de tout ce que l'université enseigne.
+
+Having a program read web pages and collect what’s on them.
+=> Faire lire des pages Web par un programme qui recueille ce qui s'y trouve.
+
+An add-on for Python for building the part of a website that runs on a server.
+=> Une extension de Python pour bâtir la partie d'un site Web qui fonctionne sur un serveur.
+
+A toolkit for building websites.
+=> Une boîte à outils pour bâtir des sites Web.
+
+Pick any course
+=> Choisissez un cours
+
+A code or a name
+=> Un code ou un nom
+
+Its prerequisites lead back to <b>39 courses</b>, the blue ones.
+=> Ses préalables remontent à <b>39 cours</b>, les bleus.
+
+It leads on to <b>3</b> more.
+=> Il mène à <b>3</b> autres.
+
+Packet Analyzer
+=> Analyseur de paquets
+
+A program that monitored my home network from a Raspberry Pi and emailed me when a device did something unusual.
+=> Un programme qui surveillait mon réseau à la maison à partir d'un Raspberry Pi et m'envoyait un courriel quand un appareil faisait quelque chose d'inhabituel.
+
+Turns the raw numbers back into something a person can read.
+=> Remet les nombres bruts sous une forme qu'une personne peut lire.
+
+Everything the devices send to each other and to the internet.
+=> Tout ce que les appareils s'envoient entre eux et envoient sur Internet.
+
+A program that learns from examples, here what a normal minute looks like.
+=> Un programme qui apprend à partir d'exemples, ici à quoi ressemble une minute normale.
+
+One computer trying port after port on another, to find one that answers. A port is a numbered door.
+=> Un ordinateur qui essaie un port après l'autre sur un autre ordinateur, pour en trouver un qui répond. Un port est une porte numérotée.
+
+A programming language that’s close to the machine, so its programs are small and fast.
+=> Un langage de programmation proche de la machine, ce qui donne des programmes petits et rapides.
+
+A full computer about the size of a deck of cards.
+=> Un ordinateur complet, à peu près de la taille d'un jeu de cartes.
+
+Amazon’s service that rents out storage and other tools over the internet.
+=> Le service d'Amazon qui loue de l'espace de stockage et d'autres outils par Internet.
+
+Fixed limits
+=> Limites fixes
+
+My model
+=> Mon modèle
+
+Normal traffic<span>91 minutes it wasn’t trained on</span>
+=> Trafic normal<span>91 minutes absentes de l'entraînement</span>
+
+1 false alarm
+=> 1 fausse alerte
+
+No false alarms
+=> Aucune fausse alerte
+
+Fast port scan<span>About 500 ports a minute</span>
+=> Balayage de ports rapide<span>Environ 500 ports à la minute</span>
+
+Caught
+=> Repéré
+
+Slow port scan<span>9 ports a minute</span>
+=> Balayage de ports lent<span>9 ports à la minute</span>
+
+Missed
+=> Manqué
+
+Large upload<span>150 MB in two minutes</span>
+=> Gros envoi<span>150 Mo en deux minutes</span>
+
+In a port scan, one computer tries port after port on another to find one that answers. The fixed limits allowed 20 ports a minute, so the slow scan got past them.
+=> Dans un balayage de ports, un ordinateur essaie un port après l'autre sur un autre ordinateur pour en trouver un qui répond. Les limites fixes permettaient 20 ports à la minute, alors le balayage lent leur a échappé.
+
+Ghost Hunting Simulation
+=> Simulation de chasse aux fantômes
+
+ESP32 Tamagotchi
+=> Tamagotchi ESP32
+
+A small version of the Python language that runs straight on a chip.
+=> Une petite version du langage Python qui fonctionne directement sur une puce.
+
+Nintendo DS Business Card
+=> Carte professionnelle Nintendo DS
+
+Home Media Server
+=> Serveur multimédia maison
+
+Everything that goes through it is scrambled, so nobody on the way can read it.
+=> Tout ce qui y passe est brouillé, donc personne en chemin ne peut le lire.
+
+Prometheus and Grafana
+=> Prometheus et Grafana
+
+Built by Zaid Ahmad, 2026.
+=> Site bâti par Zaid Ahmad, 2026.
+
+Open the terminal
+=> Ouvrir le terminal
+
+Ghost simulation
+=> Simulation de fantômes
+
+DS business card
+=> Carte DS
+
+text recognition
+=> reconnaissance de texte
+
+clustering
+=> regroupement
+
+web scraping
+=> extraction de données Web
+
+All projects
+=> Tous les projets
+
+Who and when
+=> Qui et quand
+
+The full story
+=> Toute l'histoire
+
+Contents
+=> Sommaire
+
+The idea
+=> L'idée
+
+How it works
+=> Comment ça marche
+
+Cost
+=> Coût
+
+Next project
+=> Projet suivant
+
+What it does
+=> À quoi ça sert
+
+What I learned
+=> Ce que j'ai appris
+
+The code that says what’s on a web page.
+=> Le code qui dit ce qu'il y a sur une page Web.
+
+The part of a website that runs on a server, where visitors don’t see it.
+=> La partie d'un site Web qui fonctionne sur un serveur, où les visiteurs ne la voient pas.
+
+The part of a website that you see and click.
+=> La partie d'un site Web qu'on voit et sur laquelle on clique.
+
+A service that runs a website’s server and its database.
+=> Un service qui héberge le serveur d'un site Web et sa base de données.
+
+It runs each program in its own sealed box, so one can’t break another.
+=> Il fait fonctionner chaque programme dans sa propre boîte scellée, pour qu'aucun ne puisse en briser un autre.
+
+A secure way to type commands on another computer.
+=> Une façon sécurisée de taper des commandes sur un autre ordinateur.
+
+A window where programs only show text.
+=> Une fenêtre où les programmes affichent seulement du texte.
+
+The part of a web page that a program can draw on.
+=> La partie d'une page Web où un programme peut dessiner.

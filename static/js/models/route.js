@@ -78,7 +78,7 @@ Models.add('route', { label: 'Map of a road test route beside a list of its stre
       });
       c.fillStyle = m.col.ink; c.fillRect(list.x + 124 + need * list.p - 1.5, list.y - 2, 1, list.row * streets.length + 4);
       var sure = 0; runs.forEach(function (r) { if (r.n >= need) sure += r.L; });
-      m.say((sure / 1000).toFixed(1) + ' of ' + (len / 1000).toFixed(1) + ' km confirmed. The dashed parts are not.');
+      m.say('{sure} of {all} km confirmed. The dashed parts are not.', { sure: Site.num(sure / 1000, 1), all: Site.num(len / 1000, 1) });
     }
   };
 } });

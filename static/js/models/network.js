@@ -3,7 +3,7 @@
 (function () {
 'use strict';
 
-var calm = Models.calm;
+var calm = Models.calm, say = Site.say;
 var COLS = [['age', 'status and sex', 'foreign worker', 'dependents'],
   ['checking account', 'savings', 'credit history', 'existing credits', 'employment', 'job', 'housing', 'property', 'residence', 'telephone', 'other plans'],
   ['purpose', 'credit amount', 'loan length', 'installment rate', 'other debtors'], ['default']];
@@ -31,7 +31,7 @@ Models.add('network', { label: 'The learned network. 21 facts joined by 31 arrow
       m.font();
       COLS.forEach(function (list, k) {
         var span = H - top - 8, step = Math.min(span / list.length, 82), y0 = top + (span - step * list.length) / 2;
-        list.forEach(function (n, i) { pos[n] = [W * xs[k] + 5 + (k === 1 && i % 2 ? (m.small ? 12 : 26) : 0), y0 + step * (i + 0.5), m.small ? 8 : c.measureText(n).width + 14]; });
+        list.forEach(function (n, i) { pos[n] = [W * xs[k] + 5 + (k === 1 && i % 2 ? (m.small ? 12 : 26) : 0), y0 + step * (i + 0.5), m.small ? 8 : c.measureText(say(n)).width + 14]; });
       });
       if (!m.small) ['Fixed traits', 'Financial history', 'Loan terms', 'Outcome'].forEach(function (s, k) { m.text(s, W * xs[k], 10, { color: m.col.ink3 }); });
       EDGES.forEach(function (e) {
@@ -44,15 +44,16 @@ Models.add('network', { label: 'The learned network. 21 facts joined by 31 arrow
       Object.keys(pos).forEach(function (n) {
         var p = pos[n], z = hot(n) ? 11 : 7, low = m.small && n === 'loan length', w; c.fillStyle = n === hover ? m.col.ink : hot(n) ? m.col.accent : m.col.ink3; c.fillRect(p[0] - z / 2, p[1] - z / 2, z, z);
         if (n === 'default' || (m.small && !hot(n) && n !== hover)) return;
-        m.font({ weight: hot(n) ? 600 : 400 }); w = c.measureText(n).width; var x = low ? p[0] - w / 2 : p[0] + 11, y = low ? p[1] + 17 : p[1];
+        m.font({ weight: hot(n) ? 600 : 400 }); w = c.measureText(say(n)).width; var x = low ? p[0] - w / 2 : p[0] + 11, y = low ? p[1] + 17 : p[1];
         c.fillStyle = m.col.paper; c.fillRect(x - 3, y - 9, w + 6, 18); m.text(n, x, y + 0.5, { weight: hot(n) ? 600 : 400, color: hot(n) || n === hover ? m.col.ink : m.col.ink2 });
       });
       var d = pos['default'], w = Math.min(W - d[0] - 4, 140), x = d[0] - 5, v = P[account][months];
-      m.text(shown.toFixed(1) + '%', x, d[1] - 34, { size: m.small ? 20 : 36, weight: 700, color: m.col.ink });
+      m.text(Site.pct(shown, 1), x, d[1] - 34, { size: m.small ? 20 : 36, weight: 700, color: m.col.ink });
       m.text(m.small ? 'default' : 'chance of default', x, d[1] + 22);
       c.fillStyle = m.col.paper3; c.fillRect(x, d[1] + 40, w, 8); c.fillStyle = m.col.accent; c.fillRect(x, d[1] + 40, w * shown / 100, 8);
-      c.fillStyle = m.col.ink; c.fillRect(x + w * CUTOFF / 100, d[1] + 35, 1.5, 18); m.text(m.small ? '20%' : 'cutoff 20%', x + w * CUTOFF / 100, d[1] + 64, { color: m.col.ink3 });
-      m.say(hover && !hot(hover) ? 'Changing \u201c' + hover + '\u201d can\u2019t move the answer once the account and loan length are known.' : v.toFixed(1) + '% chance of default, so the loan is ' + (v >= CUTOFF ? 'flagged.' : 'approved.'));
+      c.fillStyle = m.col.ink; c.fillRect(x + w * CUTOFF / 100, d[1] + 35, 1.5, 18); m.text(m.small ? Site.pct(CUTOFF) : 'cutoff 20%', x + w * CUTOFF / 100, d[1] + 64, { color: m.col.ink3 });
+      if (hover && !hot(hover)) m.say('Changing \u201c{fact}\u201d can\u2019t move the answer once the account and loan length are known.', { fact: say(hover) });
+      else m.say(v >= CUTOFF ? '{risk} chance of default, so the loan is flagged.' : '{risk} chance of default, so the loan is approved.', { risk: Site.pct(v, 1) });
     }
   };
 } });

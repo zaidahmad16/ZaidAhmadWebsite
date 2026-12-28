@@ -15,7 +15,10 @@ Models.add('gate', {
     var who = SENDERS[0], sent = [], next = 0, size = '', buttons;
     function opens(k) { return who.open.indexOf(k) >= 0; }
     function rowOf(k) { var pad = m.small ? 20 : 34; return pad + (m.H - pad * 2) * k / (DOORS.length - 1); }
-    function names() { return m.W - (m.small ? 116 : 142); }             // where the list on the right starts
+    function names() {                                                    // where the list on the right starts
+      m.font({ size: m.small ? 13 : 15, weight: 500 });
+      return m.W - DOORS.reduce(function (most, d) { return Math.max(most, Math.ceil(m.c.measureText(Site.say(d)).width) + 4); }, m.small ? 116 : 142);
+    }
     function wall() { return Math.round(names() * (m.small ? 0.6 : 0.62)); }
     function pick(s) {
       who = s; sent = sent.filter(function (p) { return p.x < wall() - 20 && !p.hit; }); m.say(s.say);

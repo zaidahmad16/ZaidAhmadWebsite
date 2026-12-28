@@ -4,6 +4,7 @@
 (function () {
 'use strict';
 
+var say = Site.say;
 var WORD = 'ZAIDAHMAD';
 // Half-block rendering: each character is one cell wide and each text line holds two cells (▀ ▄),
 // so cells are small and roughly square, and the snake can step often for smooth movement.
@@ -89,8 +90,8 @@ function drawStatus() {
   var hi = pad4(Math.max(hiFor(level), score));
   var wide = cols >= 64;   // narrow screens (phones) get a compact bar so the name still fits
   var s = wide
-    ? ' snake ' + VERSION + ' │ lvl ' + level + ' │ score ' + pad4(score) + ' │ hi ' + hi + ' │ '
-    : ' L' + level + ' │ ' + pad4(score) + ' │ hi ' + hi + ' │ ';
+    ? ' snake ' + VERSION + ' │ ' + say('lvl {n}', { n: level }) + ' │ ' + say('score {n}', { n: pad4(score) }) + ' │ ' + say('hi {n}', { n: hi }) + ' │ '
+    : ' ' + say('L{n}', { n: level }) + ' │ ' + pad4(score) + ' │ ' + say('hi {n}', { n: hi }) + ' │ ';
   put(0, 0, s, 'ts-bar');
   var x = s.length;
   for (var i = 0; i < WORD.length; i++) {
@@ -100,7 +101,8 @@ function drawStatus() {
     if (wide) put(x + 1, 0, ' ', 'ts-bar');
     x += wide ? 2 : 1;
   }
-  if (muted && cols - x > 8) put(cols - 7, 0, ' muted ', 'ts-bar ts-dim');
+  var quiet = ' ' + say('muted') + ' ';
+  if (muted && cols - x > quiet.length + 1) put(cols - quiet.length, 0, quiet, 'ts-bar ts-dim');
 }
 
 function drawKeys(items) {
@@ -108,7 +110,7 @@ function drawKeys(items) {
   fillRow(y, '');
   items.forEach(function (it) {
     put(x, y, it[0], 'ts-key', it[2]); x += it[0].length;
-    put(x, y, ' ' + it[1] + '  ', 'ts-keylabel', it[2]); x += it[1].length + 3;
+    var does = say(it[1]); put(x, y, ' ' + does + '  ', 'ts-keylabel', it[2]); x += does.length + 3;
   });
 }
 
@@ -166,32 +168,30 @@ function drawMenu() {
   box(x, y, w, h, 'snake ' + VERSION);
   var tw = Math.max.apply(null, TITLE.map(function (l) { return l.length; })), tx = Math.floor((cols - tw) / 2);
   TITLE.forEach(function (l, i) { put(tx, y + 2 + i, l, 'ts-title'); });
-  var lv = 'Level  ';
-  var row = y + 7, lx = Math.floor((cols - 17) / 2);
-  put(lx, row, lv, 'ts-dlg');
+  var row = y + 7, lx = Math.floor((cols - 17) / 2), lv = say('Level');
+  put(lx + 5 - lv.length, row, lv, 'ts-dlg');
   put(lx + 7, row, '◀', 'ts-dlg ts-btn', 'down');
   put(lx + 9, row, ' ' + level + ' ', 'ts-dlg ts-sel');
   put(lx + 13, row, '▶', 'ts-dlg ts-btn', 'up');
-  center(row + 1, 'best   ' + pad4(hiFor(level)) + '  ', 'ts-dlg ts-dimtext');
-  center(row + 3, 'eat the letters in order:', 'ts-dlg ts-dimtext');
+  center(row + 1, say('best') + '   ' + pad4(hiFor(level)) + '  ', 'ts-dlg ts-dimtext');
+  center(row + 3, say('eat the letters in order:'), 'ts-dlg ts-dimtext');
   center(row + 4, WORD.split('').join(' '), 'ts-dlg ts-foodtext');
-  center(row + 6, '[ start ]', 'ts-dlg ts-btn ts-strong', 'start');
+  center(row + 6, '[ ' + say('start') + ' ]', 'ts-dlg ts-btn ts-strong', 'start');
 }
 
 function drawPaused() {
   var w = 18, x = Math.floor((cols - w) / 2), y = boardTop() + Math.floor(L / 2) - 1;
   box(x, y, w, 3, null);
-  center(y + 1, 'PAUSED', 'ts-dlg ts-strong', 'pause');
+  center(y + 1, say('PAUSED'), 'ts-dlg ts-strong', 'pause');
 }
 
 function drawOver() {
-  var w = 30, h = 7, x = Math.floor((cols - w) / 2), y = boardTop() + Math.floor((L - h) / 2);
-  box(x, y, w, h, 'game over', 'ts-frame ts-hit');
-  center(y + 2, 'score ' + pad4(score) + '   best ' + pad4(hiFor(level)), 'ts-dlg');
-  var bx = Math.floor((cols - 31) / 2);
-  put(bx, y + 4, '[ retry ]', 'ts-dlg ts-btn', 'retry');
-  put(bx + 11, y + 4, '[ level ]', 'ts-dlg ts-btn', 'menu');
-  put(bx + 22, y + 4, '[ quit ]', 'ts-dlg ts-btn', 'quit');
+  var keys = [['retry', 'retry'], ['level', 'menu'], ['quit', 'quit']].map(function (k) { return ['[ ' + say(k[0]) + ' ]', k[1]]; });
+  var all = keys.reduce(function (n, k) { return n + k[0].length + 2; }, -2), w = Math.max(30, all), h = 7;
+  var x = Math.floor((cols - w) / 2), y = boardTop() + Math.floor((L - h) / 2), bx = Math.floor((cols - all) / 2);
+  box(x, y, w, h, say('game over'), 'ts-frame ts-hit');
+  center(y + 2, say('score {n}', { n: pad4(score) }) + '   ' + say('best') + ' ' + pad4(hiFor(level)), 'ts-dlg');
+  keys.forEach(function (k) { put(bx, y + 4, k[0], 'ts-dlg ts-btn', k[1]); bx += k[0].length + 2; });
 }
 
 // ── Game ─────────────────────────────────────────────────────────────────
@@ -355,11 +355,11 @@ function onTouchEnd(e) {
 function buildPad() {
   pad = document.createElement('div');
   pad.className = 'ts-pad';
-  [['▲', 'ArrowUp', 'ts-pad-up'], ['◀', 'ArrowLeft', 'ts-pad-left'], ['▼', 'ArrowDown', 'ts-pad-down'],
-   ['▶', 'ArrowRight', 'ts-pad-right'], ['↵', 'Enter', 'ts-pad-ok'], ['P', 'p', 'ts-pad-p']].forEach(function (b) {
+  [['▲', 'ArrowUp', 'ts-pad-up', 'up'], ['◀', 'ArrowLeft', 'ts-pad-left', 'left'], ['▼', 'ArrowDown', 'ts-pad-down', 'down'],
+   ['▶', 'ArrowRight', 'ts-pad-right', 'right'], ['↵', 'Enter', 'ts-pad-ok', 'start'], ['P', 'p', 'ts-pad-p', 'pause']].forEach(function (b) {
     var el = document.createElement('button');
     el.type = 'button'; el.className = 'ts-pad-btn ' + b[2]; el.textContent = b[0];
-    el.setAttribute('aria-label', b[1]);
+    el.setAttribute('aria-label', say(b[3]));
     el.addEventListener('click', function (ev) {
       ev.preventDefault();
       onKey({ key: b[1], preventDefault: function () {}, stopImmediatePropagation: function () {} });
@@ -381,7 +381,7 @@ function start(o) {
   opts = o;
   reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   muted = loadMute();
-  scr = TermScreen.create({ body: o.body, label: 'Snake game. Arrow keys to move, P to pause, Q to quit.' });
+  scr = TermScreen.create({ body: o.body, label: say('Snake game. Arrow keys to move, P to pause, Q to quit.') });
   root = scr.root; pre = scr.pre;
   root.appendChild(buildPad());
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();

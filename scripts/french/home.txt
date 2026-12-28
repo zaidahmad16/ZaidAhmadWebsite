@@ -1,0 +1,264 @@
+Zaid Ahmad · Data Science
+=> Zaid Ahmad · Science des données
+
+Computer science student at Carleton University, focused on data science, with a minor in statistics. Looking for a data science internship for summer 2027. Every project here has its problem, its result, its code and the real data behind it.
+=> J'étudie l'informatique à l'Université Carleton, avec un accent sur la science des données et une mineure en statistique. Je cherche un stage en science des données pour l'été 2027. Chaque projet vient avec son problème, son résultat, son code et ses vraies données.
+
+Zaid Ahmad, computer science student at Carleton University, focused on data science. Under the name, 13,473 street names, 1,000 loans and 3,218 courses as charts made of small squares
+=> Zaid Ahmad, études en informatique à l'Université Carleton, axées sur la science des données. Sous le nom, 13 473 noms de rue, 1 000 prêts et 3 218 cours en graphiques faits de petits carrés
+
+Computer science student at Carleton University, focused on data science, with a minor in statistics.
+=> J'étudie l'informatique à l'Université Carleton, avec un accent sur la science des données et une mineure en statistique.
+
+Looking for a data science internship for summer 2027.
+=> Je cherche un stage en science des données pour l'été 2027.
+
+See my projects
+=> Voir mes projets
+
+Resume as a PDF
+=> CV en PDF (en anglais)
+
+Email
+=> Courriel
+
+The data behind my three biggest projects.<span> <b>One square is one real record</b>, so <span>point at</span><span>tap</span> any of them.</span>
+=> Les données derrière mes trois plus grands projets.<span> <b>Chaque carré est une vraie donnée</b>, alors <span>survolez</span><span>touchez</span> n'importe lequel.</span>
+
+13,473 street names a program read off dashcam videos.<span> The blue ones were real signs.</span><span> 1,011 of them were real signs near a test centre.</span>
+=> 13 473 noms de rue qu'un programme a lus dans des vidéos de caméra de bord.<span> Les bleus étaient de vrais panneaux.</span><span> Parmi eux, 1 011 étaient de vrais panneaux près d'un centre d'examen.</span>
+
+Start of the drive
+=> Début du trajet
+
+36 minutes in
+=> Après 36 minutes
+
+1,000 loans.<span> The blue ones were never paid back.</span><span> 300 of them were never paid back.</span>
+=> 1 000 prêts.<span> Les bleus n'ont jamais été remboursés.</span><span> De ce nombre, 300 n'ont jamais été remboursés.</span>
+
+Looked safest
+=> Jugés les plus sûrs
+
+Looked riskiest
+=> Jugés les plus risqués
+
+3,218 courses<span>. The blue ones are computer science, math and statistics.</span><span> and the 3,984 links between them.</span>
+=> 3 218 cours<span>. En bleu, l'informatique, les mathématiques et la statistique.</span><span> et les 3 984 liens entre eux.</span>
+
+Smallest subject
+=> Plus petite matière
+
+Largest
+=> Plus grande
+
+Each one has its own page with the full story and the code.<span> <span>Point at</span><span>Tap</span> a dotted word to see what it means.</span>
+=> Chacun a sa propre page avec toute l'histoire et le code.<span> <span>Survolez</span><span>Touchez</span> un mot souligné en pointillé pour voir ce qu'il veut dire.</span>
+
+Ontario doesn’t publish the routes. Learners trade guesses on Reddit.
+=> L'Ontario ne publie pas les itinéraires. Les conducteurs débutants s'échangent des suppositions sur Reddit.
+
+I gathered people’s own accounts of their tests and had a program read the street signs in 53 [dashcam] videos. Then I threw out the 92% of its readings that were wrong.
+=> J'ai rassemblé ce que des gens ont raconté de leur examen et j'ai fait lire par un programme les panneaux de rue de 53 vidéos de [caméra de bord]. Ensuite, j'ai jeté les 92 % de ses lectures qui étaient fausses.
+
+Project page
+=> Page du projet
+
+A street map of south Ottawa. The driving test routes are bold lines, and blue squares along the streets are the signs a program read there.
+=> Un plan des rues du sud d'Ottawa. Les itinéraires d'examen sont en traits gras, et les carrés bleus le long des rues sont les panneaux qu'un programme y a lus.
+
+The bold lines are the test routes near one centre in Ottawa. Each blue square is a street sign read from a video.
+=> Les traits gras sont les itinéraires d'examen près d'un centre d'Ottawa. Chaque carré bleu est un panneau de rue lu dans une vidéo.
+
+I wrote a [Bayesian network] from scratch. It works out from past loans which facts about a borrower matter, and I tested it on loans it had never seen.
+=> J'ai écrit un [réseau bayésien] à partir de zéro. Il trouve, d'après des prêts passés, ce qui compte chez un emprunteur, et je l'ai testé sur des prêts qu'il n'avait jamais vus.
+
+With 1,000 loans it uses just 2 of 20 facts about a borrower, and anyone can check its reasons. With 150,000 it came close to the most accurate method.
+=> Avec 1 000 prêts, il se sert de seulement 2 faits sur 20 au sujet d'un emprunteur, et n'importe qui peut vérifier ses raisons. Avec 150 000, il est arrivé tout près de la méthode la plus exacte.
+
+1,000 loans stacked by the risk the model gave them, from 0% on the left to 85% on the right. The ones that were never paid back are blue, and there are more of them on the right.
+=> 1 000 prêts empilés selon le risque que le modèle leur a donné, de 0 % à gauche à 85 % à droite. Ceux qui n'ont jamais été remboursés sont bleus, et il y en a plus à droite.
+
+1,000 loans, from safest to riskiest. The blue ones were never paid back.
+=> 1 000 prêts, du plus sûr au plus risqué. Les bleus n'ont jamais été remboursés.
+
+That stops <b>114</b> bad loans, lets <b>186</b> through and turns away <b>111</b> good customers.
+=> Ça bloque <b>114</b> mauvais prêts, en laisse passer <b>186</b> et refuse <b>111</b> bons clients.
+
+A map of every course at Carleton and what comes before it.
+=> Une carte de tous les cours de Carleton et de ce qui vient avant chacun.
+
+[Prerequisites] are buried in sentences across a [calendar] of 3,218 courses.
+=> Les [préalables] sont enfouis dans les phrases d'un [répertoire] de 3 218 cours.
+
+I collected every course, turned those sentences into links between courses, and built a site where students can explore their program and plan a degree.
+=> J'ai recueilli tous les cours, transformé ces phrases en liens entre les cours, et bâti un site où les étudiants peuvent explorer leur programme et planifier leurs études.
+
+More than 4,500 students have used it.
+=> Plus de 4 500 étudiants l'ont utilisé.
+
+Every course as a square, with the ones that need nothing first on the left. The chosen course and everything its prerequisites lead back to are blue.
+=> Chaque cours est un carré, et ceux qui n'exigent rien avant sont à gauche. Le cours choisi et tout ce à quoi remontent ses préalables sont en bleu.
+
+I couldn’t see what the devices in my house were doing on the network, or tell when something was wrong.
+=> Je ne pouvais pas voir ce que les appareils de la maison faisaient sur le réseau, ni savoir quand quelque chose clochait.
+
+I wrote the code that captures and [decodes] the [traffic], and trained a [model] on normal traffic. Then I tested it by scanning the Pi from my laptop.
+=> J'ai écrit le code qui capte et [décode] le [trafic], et j'ai entraîné un [modèle] sur du trafic normal. Ensuite, je l'ai testé en balayant les ports du Pi avec mon portable.
+
+The model caught a slow [port scan] that fixed limits missed, with no false alarms in 91 minutes of normal traffic. It missed a large upload that the limits caught, so the program used both.
+=> Le modèle a repéré un [balayage de ports] lent que les limites fixes ont manqué, sans aucune fausse alerte en 91 minutes de trafic normal. Il a manqué un gros envoi que les limites ont repéré, alors le programme se servait des deux.
+
+Smaller projects
+=> Petits projets
+
+You can play with all four.
+=> Vous pouvez jouer avec les quatre.
+
+A C program where a team of hunters searches a haunted house, and everyone moves at the same time. The pixel art is only a visual I made for this website. The real program prints text.
+=> Un programme en C où une équipe de chasseurs fouille une maison hantée, et où tout le monde bouge en même temps. Les dessins en pixels sont seulement un visuel que j'ai fait pour ce site Web. Le vrai programme affiche du texte.
+
+A pet dragon that lives on a bare circuit board and gets older even while it’s unplugged. Written in [MicroPython].<span> The big heart is only on this website. Press it to pat the dragon.</span>
+=> Un dragon de compagnie qui vit sur une simple carte électronique et qui vieillit même quand elle est débranchée. Écrit en [MicroPython].<span> Le gros cœur existe seulement sur ce site Web. Appuyez dessus pour caresser le dragon.</span>
+
+A business card that runs on a real Nintendo DS. The top screen sorts coloured bars and the bottom one shows my card. Written in [C].
+=> Une carte professionnelle qui fonctionne sur une vraie Nintendo DS. L'écran du haut trie des barres colorées et celui du bas montre ma carte. Écrite en [C].
+
+An old laptop that runs a private Netflix for my house. From the internet, the only thing anyone can find is one [encrypted] door.
+=> Un vieux portable qui sert de Netflix privé pour la maison. Depuis Internet, tout ce qu'on peut trouver, c'est une seule porte [chiffrée].
+
+June to August 2026
+=> Juin à août 2026
+
+Business Analyst
+=> Analyste d'affaires
+
+Immigration, Refugees and Citizenship Canada, through the federal student work program
+=> Immigration, Réfugiés et Citoyenneté Canada, par le Programme fédéral d'expérience de travail étudiant
+
+Sorted and documented more than 25 IT requests in Azure DevOps. When a team’s claim was vague, I went back and got numbers people could check. I also turned the writing rules that lived in people’s heads into one written standard for the team.
+=> J'ai trié et documenté plus de 25 demandes informatiques dans Azure DevOps. Quand l'affirmation d'une équipe était vague, je retournais chercher des chiffres vérifiables. J'ai aussi transformé les règles d'écriture que chacun avait en tête en une seule norme écrite pour l'équipe.
+
+May to August 2026
+=> Mai à août 2026
+
+Software Developer
+=> Développement logiciel
+
+Carleton Computer Science Society, volunteer
+=> Carleton Computer Science Society, bénévolat
+
+Built the search and the core courses filter for the society’s course explorer, and set up its tests to run by themselves on every change. I also drew the club’s ring of personal sites as a graph that moves.
+=> J'ai bâti la recherche et le filtre des cours obligatoires de l'explorateur de cours de l'association, et fait en sorte que ses tests s'exécutent tout seuls à chaque modification. J'ai aussi dessiné l'anneau de sites personnels du club sous forme de graphe animé.
+
+September 2025 to July 2026
+=> Septembre 2025 à juillet 2026
+
+Logistics Lead
+=> Responsable de la logistique
+
+Ran the venue, the equipment and the event day with one other person, for a hackathon of more than 500 people.
+=> À deux, nous avons géré les lieux, l'équipement et la journée de l'événement, pour un hackathon de plus de 500 personnes.
+
+2024 to 2029
+=> 2024 à 2029
+
+B.Sc. Computer Science
+=> B. Sc. en informatique
+
+Carleton University, AI and machine learning stream, minor in statistics
+=> Université Carleton, volet IA et apprentissage automatique, mineure en statistique
+
+Courses so far include Statistical Modeling, Artificial Intelligence, Databases, Design and Analysis of Algorithms, Data Structures, Linear Algebra, Discrete Structures and Web Applications. I also hold Government of Canada reliability status, issued in 2026.
+=> Parmi les cours suivis jusqu'ici, il y a la modélisation statistique, l'intelligence artificielle, les bases de données, la conception et l'analyse d'algorithmes, les structures de données, l'algèbre linéaire, les structures discrètes et les applications Web. J'ai aussi la cote de fiabilité du gouvernement du Canada, accordée en 2026.
+
+With the places I used each one.
+=> Avec les endroits où j'ai utilisé chacune.
+
+Data and machine learning
+=> Données et apprentissage automatique
+
+Statistics
+=> Statistique
+
+Loan network
+=> Réseau de prêts
+
+Bayesian networks
+=> Réseaux bayésiens
+
+Clustering
+=> Regroupement
+
+Drive test map
+=> Carte des examens
+
+Cross-validation
+=> Validation croisée
+
+Web scraping
+=> Extraction de données Web
+
+Text recognition
+=> Reconnaissance de texte
+
+Packet analyzer
+=> Analyseur de paquets
+
+WireGuard and firewalls
+=> WireGuard et pare-feu
+
+Media server
+=> Serveur multimédia
+
+Building
+=> Développement
+
+Course map
+=> Carte des cours
+
+Git and GitHub
+=> Git et GitHub
+
+Requirements
+=> Analyse des exigences
+
+I’ve also used Power BI, Java, Go, C++, MongoDB, Supabase, Firebase, Node.js, Express, React Native, Vite, Tailwind, Electron, Hugo, Google Cloud, Vercel, Bash and pytest.
+=> J'ai aussi utilisé Power BI, Java, Go, C++, MongoDB, Supabase, Firebase, Node.js, Express, React Native, Vite, Tailwind, Electron, Hugo, Google Cloud, Vercel, Bash et pytest.
+
+Ask my data a question
+=> Posez une question à mes données
+
+Every record on this page is in a small database that runs in your browser. Pick a question, or write your own in SQL.
+=> Toutes les données de cette page sont dans une petite base de données qui fonctionne dans votre navigateur. Choisissez une question, ou écrivez la vôtre en SQL.
+
+SQL query
+=> Requête SQL
+
+Run
+=> Exécuter
+
+The tables are signs, loans, courses and prerequisites.
+=> Les tables s'appellent signs, loans, courses et prerequisites.
+
+Query results
+=> Résultats de la requête
+
+I’m in Ottawa and looking for a data science internship for summer 2027. I go back to Carleton that September.
+=> Je suis à Ottawa et je cherche un stage en science des données pour l'été 2027. Je retournerai à Carleton en septembre.
+
+Copy
+=> Copier
+
+Name
+=> Nom
+
+Send message
+=> Envoyer le message
+
+Resume<span>PDF</span>
+=> CV<span>PDF, en anglais</span>
+
+Streets from <a>OpenStreetMap</a> contributors. Loans from the <a>German Credit data</a> by Hans Hofmann, UCI, CC BY 4.0. Courses from Carleton’s undergraduate calendar.
+=> Rues des contributeurs d'<a>OpenStreetMap</a>. Prêts tirés des <a>données German Credit</a> de Hans Hofmann, UCI, CC BY 4.0. Cours du répertoire de premier cycle de Carleton.
+

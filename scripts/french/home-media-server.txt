@@ -1,0 +1,404 @@
+Home Media Server · Zaid Ahmad
+=> Serveur multimédia maison · Zaid Ahmad
+
+An old laptop that runs a private Netflix for my house. From the internet, the only thing anyone can find is one encrypted door.
+=> Un vieux portable qui sert de Netflix privé pour la maison. Depuis Internet, tout ce qu'on peut trouver, c'est une seule porte chiffrée.
+
+Home Media Server. A wall that lets requests through one encrypted door and stops the rest
+=> Serveur multimédia maison. Un mur qui laisse passer les demandes par une seule porte chiffrée et arrête le reste
+
+An old laptop that runs a private Netflix for my house.
+=> Un vieux portable qui sert de Netflix privé pour la maison.
+
+Someone picks something to watch on their phone, and a little later it’s ready on the TV.
+=> Quelqu'un choisit quelque chose à regarder sur son téléphone, et un peu plus tard, c'est prêt sur la télé.
+
+A computer that’s always on and always online is a target.
+=> Un ordinateur toujours allumé et toujours en ligne est une cible.
+
+I put [Linux] on the laptop, set up about ten programs that hand each request along, and locked it down in layers, so if one fails the next still holds.
+=> J'ai installé [Linux] sur le portable, mis en place une dizaine de programmes qui se passent chaque demande, et tout verrouillé par couches, pour que si l'une cède, la suivante tienne encore.
+
+A free operating system. It does the job that Windows does on most laptops.
+=> Un système d'exploitation gratuit. Il fait le travail de Windows sur la plupart des portables.
+
+From the internet, the only thing anyone can find is one [encrypted] door. It costs about CA$14 a month to run.
+=> Depuis Internet, tout ce qu'on peut trouver, c'est une seule porte [chiffrée]. Le tout coûte environ 14 $ CA par mois.
+
+Just me. It’s been running since 2026.
+=> En solo. Il fonctionne depuis 2026.
+
+One of the many versions of Linux. You put it together yourself, piece by piece.
+=> Une des nombreuses versions de Linux. On l'assemble soi-même, morceau par morceau.
+
+An app like Netflix, for films and shows that are on your own computer.
+=> Une application comme Netflix, pour les films et les séries qui sont sur son propre ordinateur.
+
+It makes an encrypted tunnel from my phone to the house.
+=> Il crée un tunnel chiffré entre mon téléphone et la maison.
+
+The part of Linux that decides which traffic may pass.
+=> La partie de Linux qui décide quel trafic peut passer.
+
+It blocks any device that keeps failing to log in.
+=> Il bloque tout appareil qui échoue sans cesse à se connecter.
+
+Below is <a>the full story</a>. There’s no code to link to, since it’s other people’s programs and my settings. <span><span>Point at</span><span>Tap</span> a dotted word to see what it means.</span>
+=> Plus bas, il y a <a>toute l'histoire</a>. Il n'y a pas de code à montrer, puisque ce sont les programmes d'autres personnes et mes réglages. <span><span>Survolez</span><span>Touchez</span> un mot souligné en pointillé pour voir ce qu'il veut dire.</span>
+
+Every square is a request to the server. Pick who’s asking and see what gets through.
+=> Chaque carré est une demande faite au serveur. Choisissez qui demande et voyez ce qui passe.
+
+What it’s built from, how it’s locked down, and what went wrong. It takes about 8 minutes to read.
+=> De quoi il est fait, comment il est protégé et ce qui a mal tourné. Ça se lit en 8 minutes environ.
+
+What it’s built from
+=> De quoi il est fait
+
+The result
+=> Le résultat
+
+Locking it down
+=> Le protéger
+
+How the programs find each other
+=> Comment les programmes se trouvent
+
+When downloads filled up the Wi-Fi
+=> Quand les téléchargements remplissaient le Wi-Fi
+
+What I’d change next
+=> Ce que je changerais ensuite
+
+<b>Built with</b>Arch Linux, Docker, Jellyfin, WireGuard, ufw, iptables, fail2ban, systemd
+=> <b>Outils</b>Arch Linux, Docker, Jellyfin, WireGuard, ufw, iptables, fail2ban, systemd
+
+It’s an ordinary Dell Inspiron 15 with a two-core Intel i5 processor, 8 GB of memory, a 500 GB hard drive, and Wi-Fi that only works on the older, slower 2.4 GHz band. I wiped it, installed Arch Linux, and changed its settings so that closing the lid or tapping the power button does nothing. The only way to turn it off is to hold the power button down, so nobody switches it off by accident.
+=> C'est un Dell Inspiron 15 ordinaire avec un processeur Intel i5 à deux cœurs, 8 Go de mémoire, un disque dur de 500 Go et un Wi-Fi qui marche seulement sur la bande de 2,4 GHz, plus ancienne et plus lente. Je l'ai effacé, j'ai installé Arch Linux et j'ai changé ses réglages pour que fermer le couvercle ou appuyer sur le bouton d'alimentation ne fasse rien. La seule façon de l'éteindre est de garder le bouton enfoncé, donc personne ne l'éteint par accident.
+
+Building it taught me Linux administration, Docker networking, [firewalls] and [VPNs]. I learned most of that by [debugging] it when things broke.
+=> En le bâtissant, j'ai appris l'administration de Linux, les réseaux de Docker, les [pare-feu] et les [VPN]. J'en ai appris le plus gros par le [débogage], quand quelque chose brisait.
+
+A firewall is a guard that decides which connections may come in.
+=> Un pare-feu est un gardien qui décide quelles connexions peuvent entrer.
+
+A VPN is an encrypted tunnel between two places on the internet.
+=> Un VPN est un tunnel chiffré entre deux endroits sur Internet.
+
+Finding out why something doesn’t work.
+=> Trouver pourquoi quelque chose ne marche pas.
+
+Everything runs on the one laptop, and almost all of it is free, [open source] software. The only costs are three subscriptions.
+=> Tout fonctionne sur ce seul portable, et presque tout est un logiciel gratuit [à code source ouvert]. Les seuls coûts sont trois abonnements.
+
+Anyone may read its code, change it and use it for free.
+=> N'importe qui peut lire son code, le modifier et l'utiliser gratuitement.
+
+Part
+=> Pièce
+
+The laptop everything runs on, switched on day and night.
+=> Le portable sur lequel tout fonctionne, allumé jour et nuit.
+
+Already owned
+=> Je l'avais déjà
+
+The operating system. It does the job Windows does on most laptops.
+=> Le système d'exploitation. Il fait le travail de Windows sur la plupart des portables.
+
+Free
+=> Gratuit
+
+Runs each program in its own sealed box, so one can’t break another.
+=> Il fait fonctionner chaque programme dans sa propre boîte scellée, pour qu'aucun ne puisse en briser un autre.
+
+The request website people use on their phones.
+=> Le site de demandes que les gens utilisent sur leur téléphone.
+
+Looks after TV shows. It finds new episodes, then renames and files them.
+=> Il s'occupe des séries télé. Il trouve les nouveaux épisodes, puis les renomme et les classe.
+
+Does the same job as Sonarr, for movies.
+=> Il fait le même travail que Sonarr, pour les films.
+
+Usenet indexer
+=> Indexeur Usenet
+
+A search engine for Usenet. It tells Sonarr and Radarr where a file is stored.
+=> Un moteur de recherche pour Usenet. Il dit à Sonarr et à Radarr où un fichier est conservé.
+
+US$30 a year
+=> 30 $ US par an
+
+Usenet provider
+=> Fournisseur Usenet
+
+The servers that hold the files.
+=> Les serveurs qui contiennent les fichiers.
+
+€1.64 a month
+=> 1,64 € par mois
+
+The downloader. It pulls a file down piece by piece, then checks and repairs it.
+=> Le téléchargeur. Il récupère un fichier morceau par morceau, puis le vérifie et le répare.
+
+Gluetun and Mullvad
+=> Gluetun et Mullvad
+
+Gluetun keeps an encrypted tunnel open to Mullvad, a paid VPN, and every download goes through it.
+=> Gluetun garde un tunnel chiffré ouvert vers Mullvad, un VPN payant, et tous les téléchargements y passent.
+
+€5 a month
+=> 5 € par mois
+
+The app you watch on. It works like Netflix, for my own library.
+=> L'application où on regarde. Elle marche comme Netflix, pour ma propre médiathèque.
+
+My own VPN, for reaching the server from outside the house.
+=> Mon propre VPN, pour joindre le serveur de l'extérieur de la maison.
+
+The firewall. It decides who’s allowed to connect.
+=> Le pare-feu. Il décide qui a le droit de se connecter.
+
+Bans any device that keeps failing to log in.
+=> Il bannit tout appareil qui échoue sans cesse à se connecter.
+
+That comes to about CA$14 a month, and about half of it is the VPN.
+=> Ça fait environ 14 $ CA par mois, et le VPN en représente à peu près la moitié.
+
+Every request goes through five steps.
+=> Chaque demande passe par cinq étapes.
+
+Ask
+=> Demander
+
+Pick a movie or show on your phone.
+=> Choisir un film ou une série sur son téléphone.
+
+Find
+=> Trouver
+
+Sonarr or Radarr
+=> Sonarr ou Radarr
+
+Search for it in the quality I’ve set.
+=> Le chercher dans la qualité que j'ai fixée.
+
+Download
+=> Télécharger
+
+Download it through an encrypted tunnel.
+=> Le télécharger par un tunnel chiffré.
+
+Sort
+=> Classer
+
+Rename it and file it in the library.
+=> Le renommer et le ranger dans la médiathèque.
+
+Watch
+=> Regarder
+
+Stream it to the TV, a phone or a browser.
+=> Le diffuser sur la télé, un téléphone ou un navigateur.
+
+All five steps run on the one laptop. Only the download goes through the VPN.
+=> Les cinq étapes se font toutes sur le même portable. Seul le téléchargement passe par le VPN.
+
+Downloads come from Usenet. It started in 1980 as a network of discussion boards, and today it’s mostly used to store files. You pay a provider for access to its servers and use an indexer to find things on them. This is what happens to one request, from start to finish.
+=> Les téléchargements viennent d'Usenet. Il a commencé en 1980 comme un réseau de forums de discussion, et il sert aujourd'hui surtout à conserver des fichiers. On paie un fournisseur pour avoir accès à ses serveurs et on utilise un indexeur pour y trouver des choses. Voici ce qui arrive à une demande, du début à la fin.
+
+Someone opens Seerr on their phone, searches for a show and taps Request. Seerr passes the request to Sonarr, or to Radarr if it’s a movie.
+=> Quelqu'un ouvre Seerr sur son téléphone, cherche une série et la demande. Seerr passe la demande à Sonarr, ou à Radarr si c'est un film.
+
+Sonarr works out which episodes are missing and asks the indexer for them. The indexer sends back a small file called an NZB, which lists where every piece of the episode is stored. Sonarr picks the best match for the quality I’ve set, like [1080p].
+=> Sonarr détermine quels épisodes manquent et les demande à l'indexeur. L'indexeur renvoie un petit fichier appelé NZB, qui indique où se trouve chaque morceau de l'épisode. Sonarr choisit ce qui correspond le mieux à la qualité que j'ai fixée, comme [1080p].
+
+Full HD, the sharpness of most TVs.
+=> La pleine HD, la netteté de la plupart des télés.
+
+Sonarr hands the NZB to nzbget. nzbget downloads every piece from the Usenet provider through the VPN tunnel, checks that nothing is broken, rebuilds any missing pieces and unpacks the finished file.
+=> Sonarr remet le NZB à nzbget. Celui-ci télécharge tous les morceaux du fournisseur Usenet par le tunnel VPN, vérifie que rien n'est brisé, reconstruit les morceaux manquants et décompresse le fichier terminé.
+
+Sonarr gives the file a tidy name with the show, season and episode number, and moves it into the library folder.
+=> Sonarr donne au fichier un nom propre, avec la série, la saison et le numéro de l'épisode, et le déplace dans le dossier de la médiathèque.
+
+Jellyfin picks up the new file and adds its poster and description, so it’s ready to watch. Seerr notices too and marks the request as available.
+=> Jellyfin détecte le nouveau fichier et y ajoute son affiche et sa description, et on peut alors le regarder. Seerr le remarque aussi et marque la demande comme disponible.
+
+Jellyfin runs directly on the laptop instead of in Docker, so it can use the laptop’s graphics chip. When a TV can’t play a file as it is, Jellyfin converts it on the fly on that chip, which handles video much faster than the processor can.
+=> Jellyfin fonctionne directement sur le portable au lieu d'être dans Docker, pour pouvoir se servir de sa puce graphique. Quand une télé ne peut pas lire un fichier tel quel, Jellyfin le convertit au vol sur cette puce, qui traite la vidéo beaucoup plus vite que le processeur.
+
+The library is 165 GB on a 500 GB drive, and only one [port] is open to the internet.
+=> La médiathèque occupe 165 Go sur un disque de 500 Go, et un seul [port] est ouvert sur Internet.
+
+A numbered door on a computer. Every program that takes connections has its own.
+=> Une porte numérotée sur un ordinateur. Chaque programme qui accepte des connexions a la sienne.
+
+fastfetch output on archserver, with the Arch Linux logo in ASCII art beside the specs. Arch Linux on a Dell Inspiron 15-3567 with an Intel i5-7200U, Intel HD Graphics 620, 7.61 GiB of memory and a 449 GiB disk
+=> Ce qu'affiche fastfetch sur archserver, avec le logo d'Arch Linux en art ASCII à côté des caractéristiques. Arch Linux sur un Dell Inspiron 15-3567 avec un Intel i5-7200U, une puce Intel HD Graphics 620, 7,61 Gio de mémoire et un disque de 449 Gio
+
+The server’s specs, listed by a program called fastfetch that I ran over [SSH].
+=> Les caractéristiques du serveur, affichées par un programme appelé fastfetch que j'ai lancé par [SSH].
+
+The server is protected in layers, so if one fails, the next still keeps people out.
+=> Le serveur est protégé par couches, donc si l'une cède, la suivante garde quand même les gens dehors.
+
+Only one door to the internet
+=> Une seule porte vers Internet
+
+Almost everything on the server can only be reached from inside my house. From the internet, the only thing that answers is WireGuard, a VPN I run on the laptop itself. A VPN is an encrypted tunnel. My phone connects to it from anywhere and then acts as if it were at home. Anything else sent to the server from outside gets no answer, so a stranger scanning it for weak spots finds nothing.
+=> Presque tout sur le serveur est accessible seulement de l'intérieur de ma maison. Depuis Internet, la seule chose qui répond est WireGuard, un VPN qui fonctionne sur le portable lui-même. Un VPN est un tunnel chiffré. Mon téléphone s'y connecte de n'importe où et se comporte ensuite comme s'il était à la maison. Tout ce qu'on envoie d'autre au serveur de l'extérieur reste sans réponse, donc un inconnu qui le balaie à la recherche de points faibles ne trouve rien.
+
+Coming from
+=> D'où on vient
+
+What it can reach
+=> Ce qu'on peut joindre
+
+The internet
+=> Internet
+
+Only the WireGuard door. Everything else is ignored.
+=> Seulement la porte WireGuard. Tout le reste est ignoré.
+
+My phone over WireGuard
+=> Mon téléphone par WireGuard
+
+Jellyfin, the request site and the media programs.
+=> Jellyfin, le site de demandes et les programmes multimédias.
+
+Inside the house
+=> L'intérieur de la maison
+
+The same, plus the command line and remote desktop.
+=> La même chose, plus la ligne de commande et le bureau à distance.
+
+My home internet got in the way twice. My internet provider blocks the door number (the port) that WireGuard normally uses, so the [router] uses a different number on the outside and passes that traffic along. The router’s automatic door-opening feature, UPnP, switches itself off every so often, which would close that door. A timer on the laptop asks the router to open it again two minutes after every start-up, and every eight hours after that.
+=> Ma connexion Internet résidentielle m'a compliqué la tâche deux fois. Mon fournisseur Internet bloque le numéro de porte (le port) que WireGuard utilise normalement, alors le [routeur] utilise un autre numéro à l'extérieur et transmet ce trafic. La fonction du routeur qui ouvre des portes automatiquement, UPnP, se désactive de temps en temps, ce qui fermerait cette porte. Une minuterie sur le portable demande au routeur de la rouvrir deux minutes après chaque démarrage, puis toutes les huit heures.
+
+The box that joins a home to the internet.
+=> La boîte qui relie une maison à Internet.
+
+Downloads can’t skip the VPN
+=> Les téléchargements ne peuvent pas contourner le VPN
+
+This is a second, separate VPN that goes the other way. For privacy, every download leaves through an encrypted tunnel to a paid VPN service instead of straight from my home connection. A program called Gluetun holds the tunnel. The downloader has no internet connection of its own. It uses Gluetun’s, so the tunnel is its only way out. If the tunnel ever drops, downloads stop instead of falling back to my normal connection.
+=> C'est un deuxième VPN, distinct, qui va dans l'autre sens. Pour protéger ma vie privée, chaque téléchargement sort par un tunnel chiffré vers un service VPN payant au lieu de partir directement de ma connexion à la maison. Un programme appelé Gluetun tient le tunnel. Le téléchargeur n'a pas de connexion Internet à lui. Il utilise celle de Gluetun, donc le tunnel est sa seule sortie. Si le tunnel tombe, les téléchargements s'arrêtent au lieu de passer par ma connexion normale.
+
+To check, I look up which address the downloader is coming from. It’s the VPN’s address in Virginia instead of mine.
+=> Pour vérifier, je regarde de quelle adresse vient le téléchargeur. C'est celle du VPN, en Virginie, au lieu de la mienne.
+
+Docker was ignoring the firewall
+=> Docker ignorait le pare-feu
+
+The laptop has a firewall called ufw, which is a list of rules for who’s allowed in. Mine only lets in devices from my house and my WireGuard connections. Then I found out that Docker writes its own rules without asking, and they’re checked before the firewall’s. Every Docker program was open to anyone who could reach the laptop.
+=> Le portable a un pare-feu appelé ufw, qui est une liste de règles sur qui a le droit d'entrer. Le mien laisse entrer seulement les appareils de ma maison et mes connexions WireGuard. Puis j'ai découvert que Docker écrit ses propres règles sans demander, et qu'elles passent avant celles du pare-feu. Tous les programmes dans Docker étaient ouverts à quiconque pouvait joindre le portable.
+
+Docker has a place for your own rules, and it took me three tries to get them right. My first rules also cut off the programs’ own internet access. Then I found out that the firewall blocks all Docker traffic by default. After that, the replies coming back from the internet were thrown away, because no rule let them in.
+=> Docker réserve un endroit pour les règles qu'on veut ajouter, et il m'a fallu trois essais pour bien les écrire. Mes premières règles coupaient aussi l'accès des programmes à Internet. Ensuite, j'ai découvert que le pare-feu bloque par défaut tout le trafic de Docker. Après ça, les réponses qui revenaient d'Internet étaient jetées, parce qu'aucune règle ne les laissait entrer.
+
+I also forgot to save that last fix into the instructions that rebuild the rules every time the laptop starts. After one restart, the download tunnel could send but couldn’t receive anything, and downloads were down for hours before I found the cause. The fix is in those instructions now, and I ran them again to make sure it stays.
+=> J'ai aussi oublié d'enregistrer cette dernière correction dans les instructions qui rebâtissent les règles à chaque démarrage du portable. Après un redémarrage, le tunnel de téléchargement pouvait envoyer mais ne recevait rien, et les téléchargements ont été en panne pendant des heures avant que je trouve la cause. La correction est maintenant dans ces instructions, et je les ai exécutées de nouveau pour m'assurer qu'elle reste.
+
+These are the rules as they run on the server. The first two let in my home network and my WireGuard clients. The third lets replies back in, and the last one drops everything else that arrives over Wi-Fi.
+=> Voici les règles telles qu'elles sont sur le serveur. Les deux premières laissent entrer mon réseau à la maison et mes clients WireGuard. La troisième laisse revenir les réponses, et la dernière bloque tout ce qui arrive d'autre par le Wi-Fi.
+
+Who can log in
+=> Qui peut se connecter
+
+To change anything, I log in over SSH, a secure [command line]. It only accepts my account, and only with a [digital key] stored on my own computer. Passwords don’t work at all, and root, the all-powerful admin account, can’t log in. SSH and [remote desktop] only answer from inside the house.
+=> Pour changer quoi que ce soit, je me connecte par SSH, une [ligne de commande] sécurisée. Il accepte seulement mon compte, et seulement avec une [clé numérique] gardée sur mon propre ordinateur. Les mots de passe ne marchent pas du tout, et root, le compte administrateur tout-puissant, ne peut pas se connecter. SSH et le [bureau à distance] répondent seulement de l'intérieur de la maison.
+
+A way to run a computer by typing instead of clicking.
+=> Une façon de se servir d'un ordinateur en tapant au lieu de cliquer.
+
+A long secret in a file that proves who you are. It’s far harder to guess than a password.
+=> Un long secret dans un fichier, qui prouve votre identité. C'est beaucoup plus difficile à deviner qu'un mot de passe.
+
+Seeing and using a computer’s screen from another one.
+=> Voir et utiliser l'écran d'un ordinateur à partir d'un autre.
+
+A program called fail2ban watches the login attempts. A device that fails four times within ten minutes is banned for an hour, for both SSH and remote desktop. Remote desktop also uses its own account, which can’t change system settings, can’t touch Docker and can’t use SSH.
+=> Un programme appelé fail2ban surveille les tentatives de connexion. Un appareil qui échoue quatre fois en dix minutes est banni pendant une heure, pour SSH comme pour le bureau à distance. Le bureau à distance a aussi son propre compte, qui ne peut ni changer les réglages du système, ni toucher à Docker, ni utiliser SSH.
+
+Checks and updates
+=> Vérifications et mises à jour
+
+I wrote a [script] called <code>security-check.sh</code> that looks over everything at once. It checks that the VPN tunnel is up, that the downloader is coming from the VPN’s address and that all six programs are running. It also confirms that fail2ban and the firewall are on and that SSH still has its safe settings, and it lists everything that’s listening for connections.
+=> J'ai écrit un [script] appelé <code>security-check.sh</code> qui passe tout en revue d'un coup. Il vérifie que le tunnel VPN est actif, que le téléchargeur passe par l'adresse du VPN et que les six programmes fonctionnent. Il confirme aussi que fail2ban et le pare-feu sont actifs et que SSH a encore ses réglages sûrs, et il énumère tout ce qui attend des connexions.
+
+A small program that does one job.
+=> Un petit programme qui fait une seule tâche.
+
+Once a week the laptop updates itself. Arch Linux posts a notice when an update needs a person to do something by hand, so the laptop looks for those first. If there’s one it hasn’t seen, it skips the upgrade and waits for me to read it. Otherwise it installs everything, keeps the previous version of each [package] in case I need to go back, and makes a note when it needs a restart.
+=> Une fois par semaine, le portable se met à jour tout seul. Arch Linux publie un avis quand une mise à jour exige que quelqu'un fasse quelque chose à la main, alors le portable cherche d'abord ces avis. S'il en trouve un nouveau, il saute la mise à jour et attend que je le lise. Sinon, il installe tout, garde la version précédente de chaque [paquet] au cas où je devrais revenir en arrière, et note quand il a besoin d'un redémarrage.
+
+A program, packed up so that the system can install it.
+=> Un programme, emballé pour que le système puisse l'installer.
+
+Inside Docker, every program gets a numbered address, a bit like an apartment number, and those numbers get shuffled when programs restart. Sonarr had saved the downloader’s address as number 5. After one round of restarts, number 5 was Radarr, so Sonarr was sending its downloads to the wrong program.
+=> Dans Docker, chaque programme reçoit une adresse numérotée, un peu comme un numéro d'appartement, et ces numéros changent quand les programmes redémarrent. Sonarr avait retenu que l'adresse du téléchargeur était le numéro 5. Après une série de redémarrages, le numéro 5 était Radarr, donc Sonarr envoyait ses téléchargements au mauvais programme.
+
+The usual fix is letting programs find each other by name, but the VPN program’s own firewall blocked that. Now every program sends its requests to the laptop’s own address inside Docker, which never changes. Docker forwards each request to wherever that program is living now, and one extra firewall rule lets it through.
+=> La solution habituelle est de laisser les programmes se trouver par leur nom, mais le pare-feu du programme VPN bloquait ça. Maintenant, chaque programme envoie ses demandes à l'adresse du portable dans Docker, qui ne change jamais. Docker transmet chaque demande là où le programme se trouve à ce moment-là, et une règle de plus dans le pare-feu la laisse passer.
+
+The laptop’s Wi-Fi gets about 65 [Mbit/s] to the router. When nzbget downloaded flat out, it used the whole connection, and everything else had to wait in line behind it. Ping, the time it takes a message to reach the router and come back, went up to 660 milliseconds. Searches in Seerr came back empty because they gave up waiting.
+=> Le Wi-Fi du portable atteint environ 65 [Mbit/s] jusqu'au routeur. Quand nzbget téléchargeait à pleine vitesse, il prenait toute la connexion, et tout le reste attendait derrière lui. Le ping, le temps qu'un message met à atteindre le routeur et à revenir, montait à 660 millisecondes. Les recherches dans Seerr revenaient vides parce qu'elles cessaient d'attendre.
+
+Megabits a second. Eight megabits make one megabyte, so this is about 8 MB a second.
+=> Des mégabits par seconde. Huit mégabits font un mégaoctet, donc c'est environ 8 Mo par seconde.
+
+Milliseconds to the router and back
+=> Millisecondes pour l'aller-retour jusqu'au routeur
+
+Download speed
+=> Vitesse de téléchargement
+
+Average ping, ms
+=> Ping moyen, ms
+
+Fastest
+=> Le plus rapide
+
+Slowest
+=> Le plus lent
+
+Flat out, 4.3 MB/s
+=> Pleine vitesse, 4,3 Mo/s
+
+Capped at 2.5 MB/s
+=> Limité à 2,5 Mo/s
+
+Flat out, Seerr searches failed five times out of five. With the cap they answered in under half a second.
+=> À pleine vitesse, les recherches dans Seerr ont échoué cinq fois sur cinq. Avec la limite, elles répondaient en moins d'une demi-seconde.
+
+Capping downloads at 2.5 MB/s fixed it. Keeping the cap on all the time would waste the night, when nobody’s watching, so the downloader runs at full speed from 1 a.m. to 5 a.m. and caps itself again after that.
+=> Limiter les téléchargements à 2,5 Mo/s a réglé le problème. Garder la limite en tout temps gaspillerait la nuit, quand personne ne regarde rien, alors le téléchargeur va à pleine vitesse de 1 h à 5 h du matin et reprend la limite ensuite.
+
+Move the [containers] into a [Docker Compose] file. Each one was started by hand, so rebuilding the server today means remembering every setting.
+=> Mettre les [conteneurs] dans un fichier [Docker Compose]. Chacun a été démarré à la main, donc rebâtir le serveur aujourd'hui demande de se souvenir de tous les réglages.
+
+The sealed boxes that Docker runs programs in.
+=> Les boîtes scellées dans lesquelles Docker fait fonctionner les programmes.
+
+One file that lists every program with its settings, so they can all be started again at once.
+=> Un seul fichier qui énumère tous les programmes avec leurs réglages, pour pouvoir les redémarrer tous d'un coup.
+
+Add backups. The app settings and the whole library live on one hard drive, and nothing copies them anywhere else.
+=> Ajouter des sauvegardes. Les réglages des applications et toute la médiathèque sont sur un seul disque dur, et rien ne les copie ailleurs.
+
+Run a network cable to the router. The Wi-Fi is the bottleneck, and a cable would make the download schedule unnecessary.
+=> Tirer un câble réseau jusqu'au routeur. Le Wi-Fi est le goulot d'étranglement, et un câble rendrait l'horaire de téléchargement inutile.
+
+The Arch Linux logo on a black background above the words I use Arch btw
+=> Le logo d'Arch Linux sur fond noir, au-dessus des mots « I use Arch btw »
+
+A parody motivational poster of a laughing man holding a basketball, captioned There's no limit to the LARP
+=> Une parodie d'affiche de motivation, avec un homme qui rit en tenant un ballon de basketball et la légende « There's no limit to the LARP »
+
+A pet dragon that lives on a bare circuit board
+=> Un dragon de compagnie qui vit sur une simple carte électronique
+
+inside the VPN
+=> dans le VPN

@@ -6,7 +6,7 @@
 (function () {
 'use strict';
 
-var VENDOR = Site.root + 'static/vendor/pdfjs/', WIDEST = 860, MIN = 0.5, MAX = 4, lib = null;
+var VENDOR = Site.root + 'static/vendor/pdfjs/', WIDEST = 860, MIN = 0.5, MAX = 4, lib = null, say = Site.say;
 
 function make(parent, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; }
 function pdfjs() {
@@ -19,17 +19,17 @@ function Viewer(o) {
   win.setAttribute('aria-label', o.title); make(bar, 'b', '', o.title);
 
   /* ── The bar ── */
-  tools = make(bar, 'div', 'viewer-zoom'); tools.setAttribute('role', 'group'); tools.setAttribute('aria-label', 'Zoom');
-  function tool(text, label, act) { var b = make(tools, 'button', '', text); b.type = 'button'; b.setAttribute('aria-label', label); b.addEventListener('click', act); return b; }
+  tools = make(bar, 'div', 'viewer-zoom'); tools.setAttribute('role', 'group'); tools.setAttribute('aria-label', say('Zoom'));
+  function tool(text, label, act) { var b = make(tools, 'button', '', text); b.type = 'button'; b.setAttribute('aria-label', say(label)); b.addEventListener('click', act); return b; }
   tool('\u2212', 'Zoom out', function () { setZoom(zoom / 1.2); });
-  percent = tool('100%', 'Back to 100%', function () { setZoom(1); });
+  percent = tool(Site.pct(100), 'Back to 100%', function () { setZoom(1); });
   tool('+', 'Zoom in', function () { setZoom(zoom * 1.2); });
-  var tab = make(bar, 'a', 'btn btn--plain viewer-tab', 'Open in a tab'), save = make(bar, 'a', 'btn btn--plain', 'Download'), shut = make(bar, 'button', 'btn', 'Close');
+  var tab = make(bar, 'a', 'btn btn--plain viewer-tab', say('Open in a tab')), save = make(bar, 'a', 'btn btn--plain', say('Download')), shut = make(bar, 'button', 'btn', say('Close'));
   tab.href = save.href = url; tab.target = '_blank'; tab.rel = 'noopener'; save.download = url.split('/').pop(); shut.type = 'button';
   shut.addEventListener('click', function () { v.close(); });
 
   /* ── The sheets ── */
-  var desk = v.desk = make(win, 'div', 'viewer-desk'); desk.tabIndex = 0; desk.setAttribute('role', 'region'); desk.setAttribute('aria-label', o.title + ', pages');
+  var desk = v.desk = make(win, 'div', 'viewer-desk'); desk.tabIndex = 0; desk.setAttribute('role', 'region'); desk.setAttribute('aria-label', say('{title}, pages', o));
   var empty = make(desk, 'div', 'sheet'); empty.style.cssText = 'width:min(' + WIDEST + 'px,100%);aspect-ratio:8.5/11';
 
   function size() {
@@ -67,7 +67,7 @@ function Viewer(o) {
         var r = [m[0] * q[0] + m[2] * q[1] + m[4], m[1] * q[0] + m[3] * q[1] + m[5], m[0] * q[2] + m[2] * q[3] + m[4], m[1] * q[2] + m[3] * q[3] + m[5]], x = Math.min(r[0], r[2]), y = Math.min(r[1], r[3]);
         l.style.cssText = 'left:' + x / p.w * 100 + '%;top:' + y / p.h * 100 + '%;width:' + Math.abs(r[2] - r[0]) / p.w * 100 + '%;height:' + Math.abs(r[3] - r[1]) / p.h * 100 + '%';
         if (a.url) { l.href = a.url; l.target = '_blank'; l.rel = 'noopener'; l.setAttribute('aria-label', a.url.replace(/^mailto:/, '')); return; }
-        l.href = '#'; l.setAttribute('aria-label', 'Go to that part');
+        l.href = '#'; l.setAttribute('aria-label', say('Go to that part'));
         l.addEventListener('click', function (e) {
           e.preventDefault();
           Promise.resolve(typeof a.dest === 'string' ? doc.getDestination(a.dest) : a.dest).then(function (d) { return doc.getPageIndex(d[0]); }).then(function (n) { desk.scrollTo({ top: pages[n].sheet.offsetTop - 20 }); }).catch(function () {});
@@ -82,7 +82,7 @@ function Viewer(o) {
     var d = desk.getBoundingClientRect(), sheet, b; if (x === undefined) { x = d.left + d.width / 2; y = d.top + d.height / 2; }
     sheet = pages.reduce(function (m, p) { var r = p.sheet.getBoundingClientRect(), far = Math.max(r.top - y, y - r.bottom); return !m || far < m[0] ? [far, p.sheet, r] : m; }, null); b = sheet[2];
     var fx = (x - b.left) / b.width, fy = (y - b.top) / b.height;
-    zoom = z; percent.textContent = Math.round(z * 100) + '%'; size();
+    zoom = z; percent.textContent = Site.pct(Math.round(z * 100)); size();
     b = sheet[1].getBoundingClientRect(); desk.scrollLeft += b.left + fx * b.width - x; desk.scrollTop += b.top + fy * b.height - y;
   }
   desk.addEventListener('wheel', function (e) {                           // Ctrl and the wheel, or a pinch on a trackpad

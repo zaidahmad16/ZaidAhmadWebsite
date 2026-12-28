@@ -1,0 +1,129 @@
+Ghost Hunting Simulation · Zaid Ahmad
+=> Simulation de chasse aux fantômes · Zaid Ahmad
+
+A C program that simulates a team of hunters searching a haunted house, with the ghost and every hunter running at the same time. The page has a small game that shows how it works.
+=> Un programme en C qui simule une équipe de chasseurs dans une maison hantée, où le fantôme et tous les chasseurs agissent en même temps. La page contient un petit jeu qui montre comment ça marche.
+
+Ghost Hunting Simulation. A dark house in pixel art, with four hunters, their torches and a ghost
+=> Simulation de chasse aux fantômes. Une maison sombre dessinée en pixels, avec quatre chasseurs, leurs lampes de poche et un fantôme
+
+A C program that simulates a team of hunters searching a haunted house, with the ghost and every hunter running at the same time.
+=> Un programme en C qui simule une équipe de chasseurs dans une maison hantée, où le fantôme et tous les chasseurs agissent en même temps.
+
+When parts of a program run at the same time and share things, two of them can end up waiting for each other forever.
+=> Quand des parties d'un programme fonctionnent en même temps et partagent des choses, deux d'entre elles peuvent finir par s'attendre l'une l'autre pour toujours.
+
+The ghost and every hunter run on their own, and every room has a lock. Anyone who needs two rooms locks them in the same order as everyone else, so they can’t block each other.
+=> Le fantôme et chaque chasseur agissent de leur côté, et chaque pièce a un verrou. Quiconque a besoin de deux pièces les verrouille dans le même ordre que tous les autres, donc ils ne peuvent pas se bloquer entre eux.
+
+It ran for more than 1,000 turns without getting stuck, and gave back all the [memory] it used.
+=> Il a fonctionné pendant plus de 1 000 tours sans se coincer, et il a rendu toute la [mémoire] qu'il avait utilisée.
+
+The space a program borrows from the computer while it runs.
+=> L'espace qu'un programme emprunte à l'ordinateur pendant qu'il fonctionne.
+
+My final project for a [systems programming] course at Carleton (COMP 2401), fall 2025.
+=> Mon projet final pour un cours de [programmation système] à Carleton (COMP 2401), automne 2025.
+
+Writing programs that work closely with the computer itself, such as parts of an operating system.
+=> Écrire des programmes qui travaillent tout près de l'ordinateur lui-même, comme des parties d'un système d'exploitation.
+
+[C], [POSIX threads], [semaphores], [Valgrind]
+=> [C], [fils d'exécution POSIX], [sémaphores], [Valgrind]
+
+The standard way on Linux to have parts of a program run at the same time.
+=> La façon habituelle, sous Linux, de faire fonctionner des parties d'un programme en même temps.
+
+Locks that make one part of a program wait until another is done.
+=> Des verrous qui font attendre une partie d'un programme jusqu'à ce qu'une autre ait fini.
+
+A tool that watches a program run and reports memory it never gave back.
+=> Un outil qui observe un programme pendant qu'il fonctionne et signale la mémoire qu'il n'a jamais rendue.
+
+<strong>The game and its pixel art are only a visual I made for this website. They aren’t part of the project.</strong> The real program has no graphics. It runs in a [terminal] and <a>prints text</a>. Under the game is <a>how it works</a>. <span><span>Point at</span><span>Tap</span> a dotted word to see what it means.</span>
+=> <strong>Le jeu et ses dessins en pixels sont seulement un visuel que j'ai fait pour ce site Web. Ils ne font pas partie du projet.</strong> Le vrai programme n'a pas d'images. Il fonctionne dans un [terminal] et <a>affiche du texte</a>. Sous le jeu, il y a <a>le fonctionnement</a>. <span><span>Survolez</span><span>Touchez</span> un mot souligné en pointillé pour voir ce qu'il veut dire.</span>
+
+<span>Click a room, or use the arrow keys,</span><span>Tap a room</span> to move the ghost. You leave evidence behind wherever you go, and three pieces of it give you away. Scare the hunters out before they find it.
+=> <span>Cliquez sur une pièce, ou utilisez les flèches du clavier,</span><span>Touchez une pièce</span> pour déplacer le fantôme. Vous laissez des preuves partout où vous allez, et trois d'entre elles vous trahissent. Faites fuir les chasseurs avant qu'ils les trouvent.
+
+Avoiding deadlock
+=> Éviter l'interblocage
+
+What the program prints
+=> Ce que le programme affiche
+
+The game on this page
+=> Le jeu de cette page
+
+<b>Built with</b>C, POSIX threads, semaphores, Linux
+=> <b>Outils</b>C, fils d'exécution POSIX, sémaphores, Linux
+
+A team of hunters explores Willow House, a building with 13 rooms, while a ghost moves around and leaves evidence. Each hunter carries one piece of equipment (an [EMF reader], a thermometer, a radio and so on) and collects the evidence it can detect. The program uses [bitwise operations] to match what they found against the types of ghost.
+=> Une équipe de chasseurs explore Willow House, un bâtiment de 13 pièces, pendant qu'un fantôme s'y déplace et laisse des preuves. Chaque chasseur porte un seul appareil (un [détecteur EMF], un thermomètre, une radio et ainsi de suite) et recueille les preuves que cet appareil peut détecter. Le programme utilise des [opérations bit à bit] pour comparer leurs trouvailles aux types de fantômes.
+
+A gadget that ghost hunters use to pick up electric and magnetic fields.
+=> Un gadget dont les chasseurs de fantômes se servent pour capter des champs électriques et magnétiques.
+
+Comparing two numbers one bit at a time, which is very quick.
+=> Comparer deux nombres un bit à la fois, ce qui est très rapide.
+
+The ghost and each hunter run on their own [POSIX thread], so a game with four hunters has five threads. Every room has a [semaphore] that a thread has to take before it enters. The shared evidence file and the keyboard input have their own semaphores too.
+=> Le fantôme et chaque chasseur ont leur propre [fil d'exécution POSIX], donc une partie avec quatre chasseurs a cinq fils. Chaque pièce a un [sémaphore] qu'un fil doit prendre avant d'y entrer. Le fichier de preuves partagé et la saisie au clavier ont aussi leurs propres sémaphores.
+
+A part of a program that runs at the same time as the others.
+=> Une partie d'un programme qui fonctionne en même temps que les autres.
+
+A lock that a thread takes before it goes on, and gives back when it’s done.
+=> Un verrou qu'un fil prend avant de continuer, et qu'il rend quand il a fini.
+
+Hunters remember their path with a breadcrumb [stack]. They add each room to it as they go, and take rooms off it when they need to return to the van. The ghost stays in a room while a hunter is there, and either leaves evidence or does nothing. It only moves when it’s alone. A hunter leaves once their fear or boredom reaches 15, and the ghost leaves when it gets bored too.
+=> Les chasseurs se souviennent de leur chemin grâce à une [pile], comme avec des miettes de pain. Ils y ajoutent chaque pièce en avançant, et ils en retirent quand ils doivent revenir à la fourgonnette. Le fantôme reste dans une pièce tant qu'un chasseur s'y trouve, et il laisse une preuve ou ne fait rien. Il se déplace seulement quand il est seul. Un chasseur part quand sa peur ou son ennui atteint 15, et le fantôme part aussi quand il s'ennuie.
+
+A pile where you only add to the top and only take from the top.
+=> Un tas où on ajoute seulement sur le dessus et où on prend seulement sur le dessus.
+
+A deadlock is when two threads each hold a room and wait forever for the other one’s. To prevent it, a thread that needs more than one room sorts them by [memory address] and locks them in that order. Every thread follows the same order, so they can never end up waiting for each other in a circle. The program doesn’t have to retry or [back off].
+=> Il y a interblocage quand deux fils tiennent chacun une pièce et attendent pour toujours celle de l'autre. Pour l'empêcher, un fil qui a besoin de plus d'une pièce les trie par [adresse mémoire] et les verrouille dans cet ordre. Tous les fils suivent le même ordre, donc ils ne peuvent jamais finir par s'attendre en cercle. Le programme n'a pas besoin de réessayer ni de [reculer].
+
+The number of the place where something is kept in the computer’s memory.
+=> Le numéro de l'endroit où quelque chose est gardé dans la mémoire de l'ordinateur.
+
+Let go of everything, wait a moment and try again.
+=> Tout lâcher, attendre un moment et réessayer.
+
+The same visual, with the locks showing. A padlock means somebody is holding that room. Everyone starts out locking rooms in the same order. If they take their own room first instead, two of them get stuck for good within a minute or so.
+=> Le même visuel, avec les verrous affichés. Un cadenas veut dire que quelqu'un tient cette pièce. Au départ, tout le monde verrouille les pièces dans le même ordre. S'ils prennent plutôt leur propre pièce d'abord, deux d'entre eux restent coincés pour de bon après une minute environ.
+
+Terminal output. A jinn is detected in the garage, then four hunters are named and given an EMF reader, orbs, a radio and a thermometer
+=> Sortie du terminal. Un djinn est détecté dans le garage, puis les quatre chasseurs sont nommés et reçoivent un détecteur EMF, un détecteur d'orbes, une radio et un thermomètre
+
+The start of a run. The ghost is a jinn in the garage, and each hunter gets one piece of equipment.
+=> Le début d'une partie. Le fantôme est un djinn dans le garage, et chaque chasseur reçoit un appareil.
+
+Terminal output. Investigation results: all four hunters left bored, no evidence found, the ghost was a jinn, ghost wins
+=> Sortie du terminal. Les résultats de l'enquête disent que les quatre chasseurs sont partis parce qu'ils s'ennuyaient, qu'aucune preuve n'a été trouvée, que le fantôme était un djinn et qu'il a gagné
+
+How that run ended. All four hunters got bored and left, so the ghost won.
+=> La fin de cette partie. Les quatre chasseurs se sont ennuyés et sont partis, donc le fantôme a gagné.
+
+The command valgrind with full leak checking, starting the simulation
+=> La commande valgrind avec la vérification complète des fuites, qui lance la simulation
+
+The same program running under [Valgrind].
+=> Le même programme sous [Valgrind].
+
+Valgrind's summary: 283 allocations, 283 frees, no leaks are possible, 0 errors
+=> Le résumé de Valgrind indique 283 allocations, 283 libérations, aucune fuite possible et 0 erreur
+
+Every block it [allocated] was freed, with no errors.
+=> Chaque bloc [alloué] a été libéré, sans erreur.
+
+Took from the computer’s memory. Freeing it means giving it back.
+=> Pris dans la mémoire de l'ordinateur. Le libérer veut dire le rendre.
+
+The game and the pixel art aren’t in the C program. They were made for this website to show what happens in a run. Nobody plays the real program, because every move in it is random. The game uses the same house, the same 24 kinds of ghost and 7 kinds of evidence, the same limits on fear and boredom, and the same order for locking rooms. It runs much slower so you can follow it.
+=> Le jeu et les dessins en pixels ne sont pas dans le programme en C. Ils ont été faits pour ce site Web, pour montrer ce qui se passe dans une partie. Personne ne joue au vrai programme, parce que tous les déplacements y sont faits au hasard. Le jeu utilise la même maison, les mêmes 24 sortes de fantômes et 7 sortes de preuves, les mêmes limites de peur et d'ennui, et le même ordre pour verrouiller les pièces. Il va beaucoup plus lentement pour qu'on puisse le suivre.
+
+The routes used in Ontario road tests
+=> Les itinéraires utilisés aux examens routiers de l'Ontario
+

@@ -1,0 +1,71 @@
+Zaid Ahmad
+Contact
+Menu
+Terminal
+GitHub
+LinkedIn
+cuHacking
+Python
+SQL
+pandas
+NumPy
+scikit-learn
+PostgreSQL
+SQLite
+Excel
+IRCC
+Infrastructure
+Linux
+Docker
+Kubernetes
+AWS
+systemd
+Cloudflare
+Railway
+GitHub Actions
+Azure DevOps
+FastAPI
+React
+Next.js
+TypeScript
+CCSS
+JavaScript
+C
+Leaflet
+React Flow
+d3-force
+Vitest
+Message
+GitHub<span>zaidahmad16</span>
+LinkedIn<span>Zaid Ahmad</span>
+Tamagotchi
+Carleton
+Raspberry Pi
+Conclusion
+Explainable Bayesian Networks for Loan Default
+Walkley
+Canotek
+Smiths Falls
+Score
+Building OntarioDriveTestMap
+Estimating Road-Test Routes from Partial, Non-Independent Crowd Reports
+[Arch Linux], [Docker], [Jellyfin], [WireGuard], [iptables], [fail2ban]
+Dell Inspiron 15
+Arch Linux
+Seerr
+Sonarr
+Radarr
+nzbget
+Jellyfin
+WireGuard
+ufw
+fail2ban
+[C], [devkitARM], [libnds], [grit], [melonDS]
+[MicroPython], [ESP32], [asyncio], [HTTP], [Canvas]
+[Python], [C], [scikit-learn], [Raspberry Pi], [Prometheus], [Grafana], [AWS]
+Python 3
+Prometheus
+Grafana
+k3s (Kubernetes)
+Français
+FR

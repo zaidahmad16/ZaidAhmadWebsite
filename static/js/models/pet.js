@@ -4,7 +4,7 @@
 (function () {
 'use strict';
 
-var clamp = Models.clamp, pick = Models.pick, calm = Models.calm;
+var clamp = Models.clamp, pick = Models.pick, calm = Models.calm, say = Site.say, many = Site.many;
 
 Models.add('pet', { label: 'A pixel dragon on a small green screen, walking around.', make: function (m, ui) {
   var ADULT = ['.....#...#................', '.....#...#.......#........', '....#######.....###.......', '...###E####....#####......', '..##########..#######.....', '.###########.#########....', '#############.##########..', '.#.#.#.#####.....########.', '..........####.....#######', '...........####....#####..', '...........###############', '...........##############.', '............############.#', '............#.####..###..#', '...........##.####.###..#.', '..........###.###..###.##.', '..........###.###.###.....'];
@@ -26,21 +26,21 @@ Models.add('pet', { label: 'A pixel dragon on a small green screen, walking arou
   function does(k, msg) { act = k; acts = 6; note = msg; }
   function stir(by) { slosh = Math.min(2.2, slosh + by); }
   function pat() {                                                     // the one button on the board does this. It only counts every 30 seconds, one second here.
-    if (off) return; if (s.asleep) { note = 'Asleep. Turn the lights on first.'; return; }
+    if (off) return; if (s.asleep) { note = say('Asleep. Turn the lights on first.'); return; }
     if (performance.now() - patted > 1000) { s.happy = clamp(s.happy + 5, 0, 100); patted = performance.now(); }
     does('heart', ''); stir(1.5); air.push([3 + Models.rnd(5), 0], [3 + Models.rnd(5), -2]);
   }
   var heart = ui.over('Pat the dragon', pat);
-  ui.btn('Feed', function () { if (s.asleep) { note = 'Asleep. Turn the lights on first.'; return; } s.hunger = clamp(s.hunger + 35, 0, 100); s.energy = clamp(s.energy + 5, 0, 100); does('meat', ''); });
-  ui.btn('Play', function () { if (s.asleep) { note = 'Asleep. Turn the lights on first.'; return; } s.happy = clamp(s.happy + 25, 0, 100); s.energy = clamp(s.energy - 8, 0, 100); does('heart', ''); });
+  ui.btn('Feed', function () { if (s.asleep) { note = say('Asleep. Turn the lights on first.'); return; } s.hunger = clamp(s.hunger + 35, 0, 100); s.energy = clamp(s.energy + 5, 0, 100); does('meat', ''); });
+  ui.btn('Play', function () { if (s.asleep) { note = say('Asleep. Turn the lights on first.'); return; } s.happy = clamp(s.happy + 25, 0, 100); s.energy = clamp(s.energy - 8, 0, 100); does('heart', ''); });
   ui.btn('Clean', function () { s.poops = 0; s.clean = 100; does('star', ''); });
-  ui.btn('Medicine', function () { if (!s.sick) { note = 'Not sick, no medicine needed.'; return; } s.sick = false; s.zero = 0; if (s.poops > 2) s.poops = 0; ['hunger', 'happy', 'clean'].forEach(function (k) { s[k] = Math.max(s[k], 25); }); does('pill', ''); });
+  ui.btn('Medicine', function () { if (!s.sick) { note = say('Not sick, no medicine needed.'); return; } s.sick = false; s.zero = 0; if (s.poops > 2) s.poops = 0; ['hunger', 'happy', 'clean'].forEach(function (k) { s[k] = Math.max(s[k], 25); }); does('pill', ''); });
   var lights = ui.btn('Lights off', function () { s.asleep = !s.asleep; note = ''; });
   /* the board forgets the time when it has no power, and lives through what it missed one minute at a time once it's back */
   ui.hold('Hold to unplug', 8, function (n) {
     off = true; act = null; for (var i = 0; n && i < 60; i++) step(60);
-    note = n ? 'Unplugged for ' + n + (n > 1 ? ' hours.' : ' hour.') : 'Unplugged.';
-  }, function (n) { off = false; stir(2); note = n ? 'Back after ' + n + (n > 1 ? ' hours. ' : ' hour. ') : 'Keep it held down. Each square is an hour without power.'; });
+    note = n ? many(n, 'Unplugged for {n} hour.', 'Unplugged for {n} hours.') : say('Unplugged.');
+  }, function (n) { off = false; stir(2); note = n ? many(n, 'Back after {n} hour.', 'Back after {n} hours.') + ' ' : say('Keep it held down. Each square is an hour without power.'); });     // with a space at the end, how the dragon is comes after it
   /* the liquid heads for how happy the dragon is, a little past it and back */
   function pour(dt) {
     var to = s.happy / 100, gap = to - level; rush += (gap * 60 - rush * 9) * dt; level += rush * dt; slosh *= Math.exp(-2.4 * dt);
@@ -82,8 +82,8 @@ Models.add('pet', { label: 'A pixel dragon on a small green screen, walking arou
       c.fillStyle = s.asleep ? '#6f7b62' : '#b4c3a0'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(37,48,33,.07)';
       for (var b = 0; b < rows; b++) for (var a = 0; a < cols; a++) if (!grid[a + ',' + b]) c.fillRect(a * p, b * p, p - g, p - g);
       c.fillStyle = '#253021'; Object.keys(grid).forEach(function (k) { c.fillRect(grid[k][0] * p, grid[k][1] * p, p - g, p - g); });
-      var word = s.asleep ? 'Lights on' : 'Lights off'; if (lights.textContent !== word) lights.textContent = word;
-      m.say((note || (s.sick ? 'Sick. It needs medicine. ' : '')) + (note.slice(-1) === '.' ? '' : 'Full ' + Math.round(s.hunger) + ', happy ' + Math.round(s.happy) + ', energy ' + Math.round(s.energy) + ', clean ' + Math.round(s.clean) + '.'));
+      var word = say(s.asleep ? 'Lights on' : 'Lights off'); if (lights.textContent !== word) lights.textContent = word;
+      m.say((note || (s.sick ? say('Sick. It needs medicine.') + ' ' : '')) + (note.slice(-1) === '.' ? '' : say('Full {full}, happy {happy}, energy {energy}, clean {clean}.', { full: Math.round(s.hunger), happy: Math.round(s.happy), energy: Math.round(s.energy), clean: Math.round(s.clean) })));
     }
   };
 } });

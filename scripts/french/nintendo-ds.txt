@@ -1,0 +1,90 @@
+Nintendo DS Business Card · Zaid Ahmad
+=> Carte professionnelle Nintendo DS · Zaid Ahmad
+
+A business card that runs on a real Nintendo DS. The top screen sorts coloured bars and the bottom one shows my card. Written in C.
+=> Une carte professionnelle qui fonctionne sur une vraie Nintendo DS. L'écran du haut trie des barres colorées et celui du bas montre ma carte. Écrite en C.
+
+Nintendo DS Business Card. Coloured bars on the top screen and Zaid Ahmad’s card on the bottom one
+=> Carte professionnelle Nintendo DS. Des barres colorées sur l'écran du haut et la carte de Zaid Ahmad sur celui du bas
+
+A business card that runs on a real Nintendo DS.
+=> Une carte professionnelle qui fonctionne sur une vraie Nintendo DS.
+
+The top screen sorts 64 coloured bars while you watch. The bottom screen shows my name and this site.
+=> L'écran du haut trie 64 barres colorées sous vos yeux. L'écran du bas montre mon nom et ce site.
+
+A DS has no [operating system] to draw the screens for you, so the program has to do it itself.
+=> Une DS n'a pas de [système d'exploitation] pour dessiner les écrans à votre place, donc le programme doit s'en charger.
+
+The program that runs a computer and starts all the others, such as Windows or Android.
+=> Le programme qui fait fonctionner un ordinateur et lance tous les autres, comme Windows ou Android.
+
+I wrote it in C with no [game engine]. It puts every pixel straight into the memory the screens read from.
+=> Je l'ai écrite en C, sans [moteur de jeu]. Elle met chaque pixel directement dans la mémoire que lisent les écrans.
+
+Ready-made software that handles the drawing and moving in a game.
+=> Un logiciel tout prêt qui s'occupe des images et des mouvements dans un jeu.
+
+It runs in an [emulator] and on a real Nintendo 3DS XL.
+=> Elle fonctionne dans un [émulateur] et sur une vraie Nintendo 3DS XL.
+
+A program that pretends to be another machine, here a Nintendo DS.
+=> Un programme qui fait semblant d'être une autre machine, ici une Nintendo DS.
+
+Just me, October 2025.
+=> En solo, octobre 2025.
+
+It turns code written in C into a program that a DS can run.
+=> Il transforme du code écrit en C en un programme qu'une DS peut faire fonctionner.
+
+Ready-made code for using the screens and buttons of a DS.
+=> Du code tout prêt pour utiliser les écrans et les boutons d'une DS.
+
+It turns pictures into the format that a DS can show.
+=> Il transforme des images dans le format qu'une DS peut afficher.
+
+A program that pretends to be a Nintendo DS, so I could test without the real one.
+=> Un programme qui fait semblant d'être une Nintendo DS, pour que je puisse tester sans la vraie.
+
+Below is <a>how it works</a>. <span><span>Point at</span><span>Tap</span> a dotted word to see what it means.</span>
+=> Plus bas, il y a <a>le fonctionnement</a>. <span><span>Survolez</span><span>Touchez</span> un mot souligné en pointillé pour voir ce qu'il veut dire.</span>
+
+The same 64 bars, sorted the same way as on the DS, above the picture it shows on the bottom screen.
+=> Les mêmes 64 barres, triées de la même façon que sur la DS, au-dessus de l'image qu'elle montre sur l'écran du bas.
+
+<b>Built with</b>C, devkitARM, libnds, grit, melonDS
+=> <b>Outils</b>C, devkitARM, libnds, grit, melonDS
+
+Running on real hardware
+=> Sur une vraie console
+
+A Nintendo 3DS running the business card: colourful bars on the top screen, Zaid Ahmad, Computer Science Student on the bottom
+=> Une Nintendo 3DS qui affiche la carte professionnelle, avec des barres colorées en haut et « Zaid Ahmad, Computer Science Student » en bas
+
+The card on a real Nintendo 3DS XL.
+=> La carte sur une vraie Nintendo 3DS XL.
+
+It’s written in C and built with devkitARM and libnds. It runs on the DS’s main processor with no game engine and no operating system under it, and it writes [pixels] straight into [video memory].
+=> Elle est écrite en C et compilée avec devkitARM et libnds. Elle fonctionne sur le processeur principal de la DS, sans moteur de jeu ni système d'exploitation en dessous, et elle écrit les [pixels] directement dans la [mémoire vidéo].
+
+The tiny dots that a picture on a screen is made of.
+=> Les points minuscules qui forment l'image sur un écran.
+
+The memory that the screens take their picture from.
+=> La mémoire où les écrans prennent leur image.
+
+The top screen starts with 64 bars of random heights and colours. A [counting sort] puts them in order, and it stops after every bar to redraw the screen, so you can watch it happen. Then it shuffles them and starts over.
+=> L'écran du haut commence avec 64 barres de hauteurs et de couleurs prises au hasard. Un [tri par comptage] les met en ordre, et il s'arrête après chaque barre pour redessiner l'écran, donc on peut le regarder faire. Ensuite, il les mélange et recommence.
+
+A way of sorting that counts how many of each value there are, instead of comparing them one by one.
+=> Une façon de trier qui compte combien il y a de chaque valeur, au lieu de les comparer une à une.
+
+The bottom screen is the card itself. When the program is built, a tool called grit turns the picture into the format the screen uses, and it’s copied into the lower screen’s memory once at the start.
+=> L'écran du bas est la carte elle-même. À la compilation, un outil appelé grit transforme l'image dans le format de l'écran, et elle est copiée une seule fois, au départ, dans la mémoire de l'écran du bas.
+
+Everything ends up in one <code>.nds</code> file. I tested it in the melonDS [emulator] and on a real Nintendo 3DS XL.
+=> Tout se retrouve dans un seul fichier <code>.nds</code>. Je l'ai testé dans l'[émulateur] melonDS et sur une vraie Nintendo 3DS XL.
+
+A C program where hunters search a haunted house
+=> Un programme en C où des chasseurs fouillent une maison hantée
+

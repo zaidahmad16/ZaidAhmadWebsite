@@ -29,6 +29,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
 }
+html:lang(fr) { --label: 7.5em; }                                          /* « Ce que j'ai fait » stays on one line */
 body { overflow-x: clip; }
 @media (hover: hover) { .by-touch { display: none; } }
 @media (hover: none) { .by-mouse { display: none; } }
@@ -158,6 +159,7 @@ button { font: inherit; color: inherit; }
 .bar-link svg { transition: transform var(--press); }
 .bar-link[aria-expanded="true"] { color: var(--color-ink); }
 .bar-link[aria-expanded="true"] svg { transform: rotate(180deg); }
+.bar-lang span + span { display: none; }                                   /* FR or EN, for a phone */
 .bar-tools { display: flex; margin-right: -9px; }
 .bar-tool { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; color: var(--color-ink-2); background: none; border: 0; border-radius: 6px; cursor: pointer; transition: color var(--press), background-color var(--press); }
 .bar-tool:active { background: var(--color-paper-3); }
@@ -193,6 +195,9 @@ button { font: inherit; color: inherit; }
   .bar { gap: 14px; }
   .bar nav { gap: 14px; }
   .js .bar-menu { display: inline-flex; }
+  .bar-lang { position: relative; justify-content: center; min-width: 34px; }
+  .bar-lang span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }        /* a screen reader still reads the whole word */
+  .bar-lang span + span { display: inline; position: static; width: auto; height: auto; clip-path: none; }
   .js .bar .bar-tool:not(.theme-toggle) { display: none; }
   .bar-link, .bar-tool { height: 44px; }
   .bar-tool { width: 44px; }

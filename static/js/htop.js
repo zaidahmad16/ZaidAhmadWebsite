@@ -4,7 +4,7 @@
 (function () {
 'use strict';
 
-var VERSION = '3.3.0';
+var VERSION = '3.3.0', say = Site.say;
 
 // What each project runs as. A project without a line here is just ./its-name.
 var COMMANDS = {
@@ -54,11 +54,12 @@ function rnd(seed) { return function () { seed = (seed * 1664525 + 1013904223) >
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function padL(s, n) { s = String(s); return s.length >= n ? s.slice(-n) : ' '.repeat(n - s.length) + s; }
 function padR(s, n) { s = String(s); return s.length >= n ? s.slice(0, n) : s + ' '.repeat(n - s.length); }
+function dec(v, digits) { var s = v.toFixed(digits); return Site.french ? s.replace('.', ',') : s; }
 
 function fmtMem(kb) {
   if (kb < 100000) return String(Math.round(kb));
   if (kb < 10 * 1048576) return Math.round(kb / 1024) + 'M';
-  return (kb / 1048576).toFixed(1) + 'G';
+  return dec(kb / 1048576, 1) + 'G';
 }
 function fmtTime(sec) {
   var cs = Math.floor(sec * 100) % 100, s = Math.floor(sec) % 60, m = Math.floor(sec / 60), h = Math.floor(m / 60);
@@ -157,28 +158,28 @@ function drawHeader() {
   var cols = scr.cols, y = 0;
   var memUsed = procs.reduce(function (a, p) { return a + p.res; }, 0) + 2400000;
   var used = memUsed / MEM_TOTAL;
-  var memText = (memUsed / 1048576).toFixed(2) + 'G/' + (MEM_TOTAL / 1048576).toFixed(1) + 'G';
+  var memText = dec(memUsed / 1048576, 2) + 'G/' + dec(MEM_TOTAL / 1048576, 1) + 'G';
   var cpuSeg = function (v) { return [[v / 100 * 0.08, 'hp-b'], [v / 100 * 0.72, 'hp-g'], [v / 100 * 0.2, 'hp-r']]; };
   var running = procs.filter(function (p) { return p.state === 'R'; }).length;
   var tasks = procs.length + 131;
   var info = [
-    [['Tasks: ', 'hp-lab'], [tasks + ', ' + (tasks * 5 + 107) + ' thr; ', 'hp-strong'], [running + ' running', 'hp-run']],
-    [['Load average: ', 'hp-lab'], [load.map(function (l) { return l.toFixed(2); }).join(' '), 'hp-strong']],
-    [['Uptime: ', 'hp-lab'], [fmtUptime(UPTIME0 + (Date.now() - T0) / 1000), 'hp-strong']],
+    [[say('Tasks:') + ' ', 'hp-lab'], [say('{tasks}, {threads} thr;', { tasks: tasks, threads: tasks * 5 + 107 }) + ' ', 'hp-strong'], [say('{n} running', { n: running }), 'hp-run']],
+    [[say('Load average:') + ' ', 'hp-lab'], [load.map(function (l) { return dec(l, 2); }).join(' '), 'hp-strong']],
+    [[say('Uptime:') + ' ', 'hp-lab'], [fmtUptime(UPTIME0 + (Date.now() - T0) / 1000), 'hp-strong']],
   ];
   function infoLine(x, yy, parts) { parts.forEach(function (p) { scr.put(x, yy, p[0], p[1]); x += p[0].length; }); }
 
   if (wide) {
     var half = Math.floor(cols / 2), w = half - 2, n = cpus.length, left = Math.ceil(n / 2);
-    for (var i = 0; i < left; i++) meter(1, i, w, String(i), cpuSeg(cpus[i]), cpus[i].toFixed(1) + '%');
+    for (var i = 0; i < left; i++) meter(1, i, w, String(i), cpuSeg(cpus[i]), dec(cpus[i], 1) + '%');
     meter(1, left, w, 'Mem', [[used * 0.78, 'hp-g'], [used * 0.06, 'hp-b'], [used * 0.16, 'hp-y']], memText);
-    meter(1, left + 1, w, 'Swp', [], '0K/2.00G');
-    for (var j = left; j < n; j++) meter(half + 1, j - left, w, String(j), cpuSeg(cpus[j]), cpus[j].toFixed(1) + '%');
+    meter(1, left + 1, w, 'Swp', [], '0K/' + dec(2, 2) + 'G');
+    for (var j = left; j < n; j++) meter(half + 1, j - left, w, String(j), cpuSeg(cpus[j]), dec(cpus[j], 1) + '%');
     info.forEach(function (parts, k) { infoLine(half + 2, n - left + k, parts); });
     y = Math.max(left + 2, n - left + 3);
   } else {
     var ww = cols - 2;
-    cpus.forEach(function (c, i) { meter(1, i, ww, String(i), cpuSeg(c), c.toFixed(1) + '%'); });
+    cpus.forEach(function (c, i) { meter(1, i, ww, String(i), cpuSeg(c), dec(c, 1) + '%'); });
     meter(1, cpus.length, ww, 'Mem', [[used * 0.78, 'hp-g'], [used * 0.06, 'hp-b'], [used * 0.16, 'hp-y']], memText);
     info.forEach(function (parts, k) { infoLine(2, cpus.length + 1 + k, parts); });
     y = cpus.length + 4;
@@ -190,7 +191,7 @@ function columns() {
   var c = [
     ['pid', 'PID', 7, 'r'], ['user', 'USER', 9, 'l'], ['pri', 'PRI', 3, 'r'], ['ni', 'NI', 3, 'r'],
     ['virt', 'VIRT', 5, 'r'], ['res', 'RES', 5, 'r'], ['shr', 'SHR', 5, 'r'], ['state', 'S', 1, 'l'],
-    ['cpu', 'CPU%', 5, 'r'], ['mem', 'MEM%', 4, 'r'], ['time', 'TIME+', 9, 'r'], ['cmd', 'Command', 0, 'l'],
+    ['cpu', 'CPU%', 5, 'r'], ['mem', 'MEM%', 4, 'r'], ['time', 'TIME+', 9, 'r'], ['cmd', say('Command'), 0, 'l'],
   ];
   if (!wide) c = c.filter(function (x) { return ['pri', 'ni', 'virt', 'shr'].indexOf(x[0]) === -1; });
   // phones: keep just enough to see what's running
@@ -211,8 +212,8 @@ function cell(p, key) {
     case 'res': return fmtMem(p.res);
     case 'shr': return fmtMem(p.shr);
     case 'state': return p.state;
-    case 'cpu': return p.cpu.toFixed(1);
-    case 'mem': return (p.res / MEM_TOTAL * 100).toFixed(1);
+    case 'cpu': return dec(p.cpu, 1);
+    case 'mem': return dec(p.res / MEM_TOTAL * 100, 1);
     case 'time': return fmtTime(p.time);
     case 'cmd': return p.cmd;
   }
@@ -271,7 +272,7 @@ function drawTable() {
 function cellClass(p, key, v) {
   if (key === 'user') return p.user === 'root' ? 'hp-dim' : '';
   if (key === 'state') return p.state === 'R' ? 'hp-run' : p.state === 'Z' ? 'hp-zombie' : p.state === 'T' ? 'hp-r' : 'hp-dim';
-  if (key === 'cpu' || key === 'mem') return parseFloat(v) === 0 ? 'hp-dim' : '';
+  if (key === 'cpu' || key === 'mem') return parseFloat(v.replace(',', '.')) === 0 ? 'hp-dim' : '';
   if (key === 'virt' || key === 'res' || key === 'shr') return /[MG]$/.test(v) ? 'hp-big' : '';
   if (key === 'pri' || key === 'ni') return 'hp-dim';
   return '';
@@ -292,21 +293,22 @@ function drawFooter() {
   scr.fillRow(y, '');
   var keys;
   if (search !== null) {
-    keys = [['F3', 'Next  ', 'search-next'], ['Esc', 'Cancel', 'search-cancel']];
+    keys = [['F3', 'Next', 'search-next'], ['Esc', 'Cancel', 'search-cancel']];
   } else if (view === 'signal' || view === 'sort') {
-    keys = [['Enter', view === 'signal' ? 'Send  ' : 'Sort  ', 'panel-ok'], ['Esc', 'Cancel', 'panel-cancel']];
+    keys = [[say('Enter'), view === 'signal' ? 'Send' : 'Sort', 'panel-ok'], ['Esc', 'Cancel', 'panel-cancel']];
   } else if (view === 'help') {
-    keys = [['Esc', 'Done  ', 'help-close']];
+    keys = [['Esc', 'Done', 'help-close']];
   } else {
-    keys = [['F1', 'Help  ', 'f1'], ['F2', 'Setup ', 'f2'], ['F3', 'Search', 'f3'], ['F4', 'Filter', 'f4'], ['F5', 'Tree  ', 'f5'],
-            ['F6', 'SortBy', 'f6'], ['F7', 'Nice -', 'f7'], ['F8', 'Nice +', 'f8'], ['F9', 'Kill  ', 'f9'], ['F10', 'Quit  ', 'f10']];
+    keys = [['F1', 'Help', 'f1'], ['F2', 'Setup', 'f2'], ['F3', 'Search', 'f3'], ['F4', 'Filter', 'f4'], ['F5', 'Tree', 'f5'],
+            ['F6', 'SortBy', 'f6'], ['F7', 'Nice -', 'f7'], ['F8', 'Nice +', 'f8'], ['F9', 'Kill', 'f9'], ['F10', 'Quit', 'f10']];
   }
   keys.forEach(function (k) {
     if (x >= scr.cols) return;
+    var label = say(k[1]); label = padR(label, Math.max(6, label.length));
     scr.put(x, y, k[0], 'hp-fkey', k[2]); x += k[0].length;
-    scr.put(x, y, k[1], 'hp-flabel', k[2]); x += k[1].length;
+    scr.put(x, y, label, 'hp-flabel', k[2]); x += label.length;
   });
-  if (search !== null) { scr.put(x + 1, y, 'Search: ', 'hp-strong'); scr.put(x + 9, y, search + '█', search && !findMatch(0) ? 'hp-r' : ''); }
+  if (search !== null) { var ask = say('Search:') + ' '; scr.put(x + 1, y, ask, 'hp-strong'); scr.put(x + 1 + ask.length, y, search + '█', search && !findMatch(0) ? 'hp-r' : ''); }
   // status message line just above the footer
   if (msg) {
     var m = ' ' + msg.text + ' ';
@@ -328,27 +330,27 @@ function drawPanel(title, items, current) {
 }
 
 function drawHelp() {
-  var y = 0, put = scr.put;
+  var y = 0, put = scr.put, cpu = say('CPU usage bar:'), mem = say('Memory bar:'), wide = Math.max(cpu.length, mem.length) + 1, is = Site.french ? '\u00a0: ' : ': ';
   for (var r = 0; r < scr.rows - 1; r++) scr.fillRow(r, '');
   var L = [
     [['htop ' + VERSION + ' - (C) 2004-2019 Hisham Muhammad. (C) 2020-2024 htop dev team.', 'hp-strong']],
-    [['Released under the GNU GPLv2+. This copy was hand-built for zaid\'s portfolio.', 'hp-dim']],
+    [[say('Released under the GNU GPLv2+. This copy was hand-built for zaid\'s portfolio.'), 'hp-dim']],
     [],
-    [['CPU usage bar: ', 'hp-strong'], ['[', 'hp-br'], ['low-priority', 'hp-b'], ['/', ''], ['normal', 'hp-g'], ['/', ''], ['kernel', 'hp-r'], ['      used%', 'hp-mtext'], [']', 'hp-br']],
-    [['Memory bar:    ', 'hp-strong'], ['[', 'hp-br'], ['used', 'hp-g'], ['/', ''], ['buffers', 'hp-b'], ['/', ''], ['cache', 'hp-y'], ['   used/total', 'hp-mtext'], [']', 'hp-br']],
-    [['Status: R: running; S: sleeping; T: stopped; Z: zombie (retired projects end up here)', 'hp-dim']],
+    [[padR(cpu, wide), 'hp-strong'], ['[', 'hp-br'], [say('low-priority'), 'hp-b'], ['/', ''], [say('normal'), 'hp-g'], ['/', ''], [say('kernel'), 'hp-r'], ['      ' + say('used%'), 'hp-mtext'], [']', 'hp-br']],
+    [[padR(mem, wide), 'hp-strong'], ['[', 'hp-br'], [say('used'), 'hp-g'], ['/', ''], [say('buffers'), 'hp-b'], ['/', ''], [say('cache'), 'hp-y'], ['   ' + say('used/total'), 'hp-mtext'], [']', 'hp-br']],
+    [[say('Status: R: running; S: sleeping; T: stopped; Z: zombie (retired projects end up here)'), 'hp-dim']],
     [],
-    [['     Arrows: ', 'hp-strong'], ['scroll process list', '']],
-    [['      Enter: ', 'hp-strong'], ['attach to a project (opens its page)', '']],
-    [['   F3 /    : ', 'hp-strong'], ['incremental name search', '']],
-    [['   F6 >    : ', 'hp-strong'], ['select sort column   ', ''], ['P M T', 'hp-strong'], [': sort by CPU / MEM / TIME   ', ''], ['I', 'hp-strong'], [': invert', '']],
-    [['   F9 k    : ', 'hp-strong'], ['kill process / send signal (projects are hard to kill)', '']],
-    [['   F1 h    : ', 'hp-strong'], ['show this help screen', '']],
-    [['  F10 q    : ', 'hp-strong'], ['quit', '']],
+    [[padL(say('Arrows') + is, 13), 'hp-strong'], [say('scroll process list'), '']],
+    [[padL(say('Enter') + is, 13), 'hp-strong'], [say('attach to a project (opens its page)'), '']],
+    [['   F3 /    : ', 'hp-strong'], [say('incremental name search'), '']],
+    [['   F6 >    : ', 'hp-strong'], [say('select sort column') + '   ', ''], ['P M T', 'hp-strong'], [is + say('sort by CPU / MEM / TIME') + '   ', ''], ['I', 'hp-strong'], [is + say('invert'), '']],
+    [['   F9 k    : ', 'hp-strong'], [say('kill process / send signal (projects are hard to kill)'), '']],
+    [['   F1 h    : ', 'hp-strong'], [say('show this help screen'), '']],
+    [['  F10 q    : ', 'hp-strong'], [say('quit'), '']],
     [],
-    [['Mouse: click a row to select it, double-click (or tap it again) to attach.', 'hp-dim']],
+    [[say('Mouse: click a row to select it, double-click (or tap it again) to attach.'), 'hp-dim']],
     [],
-    [['Press any key to return.', 'hp-strong']],
+    [[say('Press any key to return.'), 'hp-strong']],
   ];
   L.forEach(function (parts, i) {
     var x = 1;
@@ -363,15 +365,15 @@ function render() {
   if (view === 'help') { drawHelp(); drawFooter(); scr.flush(); return; }
   headerH = drawHeader();
   drawTable();
-  if (view === 'signal') drawPanel('Send signal:', SIGNALS.map(function (s) { return padL(s[0], 2) + ' ' + s[1]; }));
-  if (view === 'sort') drawPanel('Sort by', SORTS.map(function (s) { return s[1]; }), SORTS.findIndex(function (s) { return s[0] === sortKey; }));
+  if (view === 'signal') drawPanel(say('Send signal:'), SIGNALS.map(function (s) { return padL(s[0], 2) + ' ' + say(s[1]); }));
+  if (view === 'sort') drawPanel(say('Sort by'), SORTS.map(function (s) { return say(s[1]); }), SORTS.findIndex(function (s) { return s[0] === sortKey; }));
   drawFooter();
   scr.flush();
 }
 
 // ── Actions ──────────────────────────────────────────────────────────────
-function say(text, ms) {
-  msg = { text: text };
+function tell(text, put, ms) {
+  msg = { text: say(text, put) };
   if (msgTimer) clearTimeout(msgTimer);
   msgTimer = setTimeout(function () { msg = null; render(); }, ms || 2600);
   render();
@@ -387,10 +389,9 @@ function moveSel(d) {
 function attach() {
   var p = selected();
   if (!p) return;
-  if (p.self) return say('htop: attaching to yourself is a philosophical question');
-  if (!p.project) return say('strace: attach: ptrace(PTRACE_SEIZE, ' + p.pid + '): Operation not permitted');
-  if (p.zombie) say('attaching to ' + p.cmd.split(' ')[0] + ' (pid ' + p.pid + ', zombie)… reading its last words');
-  else say('attaching to ' + p.cmd.split(' ')[0] + ' (pid ' + p.pid + ')…');
+  if (p.self) return tell('htop: attaching to yourself is a philosophical question');
+  if (!p.project) return tell('strace: attach: ptrace(PTRACE_SEIZE, {pid}): Operation not permitted', { pid: p.pid });
+  tell(p.zombie ? 'attaching to {name} (pid {pid}, zombie)… reading its last words' : 'attaching to {name} (pid {pid})…', { name: p.cmd.split(' ')[0], pid: p.pid });
   var href = p.project.href;
   setTimeout(function () { if (state !== 'off') { var nav = opts && opts.navigate; exit(); if (nav) nav(href); } }, 750);
 }
@@ -400,25 +401,25 @@ function sendSignal(num) {
   view = 'table';
   if (!p || num === 0) return render();
   var name = p.cmd.split(' ')[0].replace(/^.*\//, '');
-  if (p.self) { if (num === 9 || num === 15 || num === 2) return exit(); return say('htop: ignoring ' + sigName(num)); }
+  if (p.self) { if (num === 9 || num === 15 || num === 2) return exit(); return tell('htop: ignoring {signal}', { signal: sigName(num) }); }
   if (!p.project) {
-    if (p.user === 'root' || p.user !== 'zaid') return say('kill: (' + p.pid + ') - Operation not permitted');
-    return say(name + ': not killing your own desktop — that\'s how you lose this terminal');
+    if (p.user === 'root' || p.user !== 'zaid') return tell('kill: ({pid}) - Operation not permitted', { pid: p.pid });
+    return tell('{name}: not killing your own desktop — that\'s how you lose this terminal', { name: name });
   }
-  if (p.zombie) return say(name + ' is already dead (zombie — the project is retired). Nothing to kill.');
-  if (num === 19 || num === 20) { p.state = 'T'; p.cpu = 0; return say(name + ': stopped (send SIGCONT to resume)'); }
-  if (num === 18) { p.state = 'S'; return say(name + ': continued'); }
+  if (p.zombie) return tell('{name} is already dead (zombie — the project is retired). Nothing to kill.', { name: name });
+  if (num === 19 || num === 20) { p.state = 'T'; p.cpu = 0; return tell('{name}: stopped (send SIGCONT to resume)', { name: name }); }
+  if (num === 18) { p.state = 'S'; return tell('{name}: continued', { name: name }); }
   if (num === 9) {
     var oldPid = p.pid;
     p.pid = 3000 + Math.floor(Math.random() * 6000); p.time = 0; p.cpu = 18; p.state = 'R';
     selPid = p.pid;
-    return say(name + ' (pid ' + oldPid + ') killed — Restart=always, respawned as pid ' + p.pid, 3600);
+    return tell('{name} (pid {old}) killed — Restart=always, respawned as pid {pid}', { name: name, old: oldPid, pid: p.pid }, 3600);
   }
-  if (num === 15) return say(TERM_JOKES[p.project.dir] || (name + ': SIGTERM ignored — still shipping'), 3600);
-  if (num === 1) return say(name + ': SIGHUP — reloaded config');
-  return say(name + ': ' + sigName(num) + ' handled, carrying on');
+  if (num === 15) return tell(TERM_JOKES[p.project.dir] || '{name}: SIGTERM ignored — still shipping', { name: name }, 3600);
+  if (num === 1) return tell('{name}: SIGHUP — reloaded config', { name: name });
+  return tell('{name}: {signal} handled, carrying on', { name: name, signal: sigName(num) });
 }
-function sigName(n) { var s = SIGNALS.filter(function (x) { return x[0] === n; })[0]; return s ? s[1] : 'signal ' + n; }
+function sigName(n) { var s = SIGNALS.filter(function (x) { return x[0] === n; })[0]; return s ? s[1] : say('signal {n}', { n: n }); }
 
 function openPanel(kind) {
   view = kind;
@@ -482,7 +483,7 @@ function act(a) {
     case 'search-next': return searchNext(1);
     case 'search-cancel': search = null; return render();
   }
-  if (NOT_HERE[a]) say(NOT_HERE[a]);
+  if (NOT_HERE[a]) tell(NOT_HERE[a]);
 }
 
 // ── Input ────────────────────────────────────────────────────────────────
@@ -561,7 +562,7 @@ function onResize() { if (scr) { scr.measure(); render(); } }
 function start(o) {
   if (state !== 'off') return;
   opts = o;
-  scr = TermScreen.create({ body: o.body, className: 'hp-root', label: 'htop process viewer. Arrow keys to move, Enter to open a project, F10 to quit.' });
+  scr = TermScreen.create({ body: o.body, className: 'hp-root', label: say('htop process viewer. Arrow keys to move, Enter to open a project, F10 to quit.') });
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   var n = clamp(navigator.hardwareConcurrency || 4, 2, 8);
   cpus = []; for (var i = 0; i < n; i++) cpus.push(3 + Math.random() * 15);

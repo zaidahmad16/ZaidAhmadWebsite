@@ -48,8 +48,8 @@ function start(by) {
     if (video.src === (clip && clip.url)) { lost = true; return; }
     fetchClip().then(function (url) { if (!url) lost = true; else if (video) { video.src = url; sound(); } });
   });
-  tools = make(win, 'div', 'viewer-tools'); var mute = make(tools, 'button', '', video.muted ? 'Unmute' : 'Mute'), skip = make(tools, 'button', '', 'Skip to the resume'); mute.type = skip.type = 'button';
-  mute.addEventListener('click', function () { video.muted = !video.muted; mute.textContent = video.muted ? 'Unmute' : 'Mute'; kept(always, 'mute', video.muted ? '1' : '0'); });
+  tools = make(win, 'div', 'viewer-tools'); var mute = make(tools, 'button', '', Site.say(video.muted ? 'Unmute' : 'Mute')), skip = make(tools, 'button', '', Site.say('Skip to the resume')); mute.type = skip.type = 'button';
+  mute.addEventListener('click', function () { video.muted = !video.muted; mute.textContent = Site.say(video.muted ? 'Unmute' : 'Mute'); kept(always, 'mute', video.muted ? '1' : '0'); });
   skip.addEventListener('click', leave);
   var r = by && by.getBoundingClientRect(), from = r && r.width ? [r.left + r.width / 2, r.top + r.height / 2] : [innerWidth / 2, innerHeight / 2];
   if (!win.open) viewer.open();
@@ -93,7 +93,7 @@ function opened() {
   if (!win.querySelector('.viewer-again')) again();
 }
 function again() {
-  var b = make(win.querySelector('.viewer-bar'), 'button', 'btn btn--plain viewer-again', 'Play the scene'); b.type = 'button'; win.querySelector('.viewer-tab').before(b);
+  var b = make(win.querySelector('.viewer-bar'), 'button', 'btn btn--plain viewer-again', Site.say('Play the scene')); b.type = 'button'; win.querySelector('.viewer-tab').before(b);
   b.addEventListener('click', function () { if (at === 'open') start(b); });
 }
 
@@ -135,7 +135,7 @@ function land(page) {
 function closed() { at = 'off'; viewer = null; stop(); }
 window.openResume = function (by) {
   if (viewer) return;
-  viewer = new Viewer({ url: PDF, title: 'Resume', closed: closed }); win = viewer.win;
+  viewer = new Viewer({ url: PDF, title: Site.say('Resume'), closed: closed }); win = viewer.win;
   win.addEventListener('keydown', function (e) {
     if (at !== 'sky' && at !== 'clip') return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); leave(); }

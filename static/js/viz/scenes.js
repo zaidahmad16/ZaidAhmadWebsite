@@ -16,12 +16,11 @@
 (function () {
 'use strict';
 
-var calm = matchMedia('(prefers-reduced-motion: reduce)');
+var calm = matchMedia('(prefers-reduced-motion: reduce)'), say = Site.say, num = Site.num, pct = Site.pct;
 var SANS = 'Inter, system-ui, sans-serif';
 var idle = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 2000 }); } : function (f) { setTimeout(f, 60); };
 
 function add(parent, tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; parent.appendChild(e); return e; }
-function num(v) { return v.toLocaleString('en'); }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 function css(rgb, alpha) { return 'rgba(' + rgb + ',' + (alpha === undefined ? 1 : alpha) + ')'; }
 /* a random looking number that is always the same for the same square */
@@ -69,7 +68,7 @@ function size() {
   [under, over].forEach(function (c) { c.canvas.width = Math.round(W * U); c.canvas.height = Math.round(H * U); });
 }
 function label(html, x, y, cls) {
-  var e = add(labels, 'div', 'lab ' + (cls || '')); e.innerHTML = html; e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px';
+  var e = add(labels, 'div', 'lab ' + (cls || '')); e.innerHTML = say(html); e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px';
   return e;
 }
 function hide(i) { F.put(i, F.x[i] - F.s[i] / 2, F.y[i] - F.s[i] / 2, 1, col.ink3, 0); }
@@ -196,7 +195,7 @@ scene.verdicts = function () {
     if (spare >= 0) { gap += Math.min(22, spare / 4); break; }
   }
   FATE.forEach(function (f) {
-    var list = kinds[f[0]], real = !f[0]; label('<b>' + num(list.length) + '</b> ' + f[1], b.x, y); y += title;
+    var list = kinds[f[0]], real = !f[0]; label('<b>' + num(list.length) + '</b> ' + say(f[1]), b.x, y); y += title;
     list.forEach(function (i, n) { F.put(i, b.x + (n % across) * p, y + Math.floor(n / across) * p, p > 3 ? p - 1 : p - 1 / D, real ? col.accent : col.ink3, real ? 1 : col.quiet); });
     y += Math.ceil(list.length / across) * p + gap;
   });
@@ -315,7 +314,7 @@ scene.loans = function () {
   var b = area(), rows = 25, p = Math.floor(Math.min(b.h / (rows + 2), (b.w - 40) / 40)), s = p - Math.max(1, Math.round(p * 0.15)), count = [0, 0];
   var y = b.y + (b.h - rows * p) / 2 + 8, x = [b.x, b.x + 28 * p + (wide ? 40 : 12)]; only(LOANS, COURSES);
   for (var i = 0; i < L.n; i++) { var k = L.bad[i], n = count[k]++; loan(i, x[k] + Math.floor(n / rows) * p, y + (n % rows) * p, s); }
-  label('<b>' + count[0] + '</b> were paid back', x[0], y - 30); label('<b>' + count[1] + '</b> went bad', x[1], y - 30);
+  label(say('<b>{n}</b> were paid back', { n: count[0] }), x[0], y - 30); label(say('<b>{n}</b> went bad', { n: count[1] }), x[1], y - 30);
 };
 scene.answers = function () {                                             // the model's 20 answers, over the loans each one covers
   var b = area(), side = wide ? 132 : 0, w = (b.w - side) / 5, h = (b.h - 28) / 4, box = {}, p, per, i; only(LOANS, COURSES);
@@ -328,7 +327,7 @@ scene.answers = function () {                                             // the
     var y = b.y + 24 + r * h; under.fillStyle = css(col.rule); under.fillRect(b.x, Math.round(y), b.w, 1);
     label(name, b.x, y + (wide ? 11 : 2), wide ? '' : 'faint');
     LENGTH.forEach(function (_, c) {
-      var x = b.x + side + c * w; label('<b>' + Math.round(L.answers[r][c] * 100) + '%</b>', x + 1, y + (wide ? 8 : 18), wide ? 'big' : '');
+      var x = b.x + side + c * w; label('<b>' + pct(Math.round(L.answers[r][c] * 100)) + '</b>', x + 1, y + (wide ? 8 : 18), wide ? 'big' : '');
       (box[r + '-' + c] || []).sort(badFirst).forEach(function (i, n) { loan(i, x + (n % per) * p, y + (wide ? 38 : 37) + Math.floor(n / per) * p, p - seam(p)); });
     });
   });
@@ -348,13 +347,13 @@ function bars(gap) {
   var x = function (k) { return b.x + k * w + (k >= cut ? gap * 2 : 0); };
   byRisk.forEach(function (l, k) { l.slice().sort(badFirst).forEach(function (i, n) { loan(i, x(k) + (n % across) * p, floor - (Math.floor(n / across) + 1) * p, p > 4 ? p - 2 : p - 1); }); });
   under.fillStyle = css(col.line); under.fillRect(b.x, floor + 3, b.w, 1);
-  [0, 4, 8, 12, 16].forEach(function (k) { label(k * 5 + '%' + (o.plain && !k ? ' risk' : ''), x(k), floor + 11, 'faint'); });
+  var end = -1; [0, 4, 8, 12, 16].forEach(function (k) { if (x(k) > end) end = x(k) + label(o.plain && !k ? '0% risk' : pct(k * 5), x(k), floor + 11, 'faint').offsetWidth + 8; });
   return { b: b, x: x, w: w, floor: floor, gap: gap };
 }
 scene.risk = function () { var r = bars(0); label('Chance of default according to the model', r.b.x, r.floor + 34, 'faint'); };
 /* The line to drag, with its tag and the two words beside it, goes after the step it was moved to on a spring. The faster it
    goes, the further the tag leans back. On the keyboard, and when the chart has only just been drawn, it's there at once. */
-var sides = ['Approve', 'Turn down'].map(function (t, k) { var e = add(grip, 'span', k ? 'lab' : 'lab end'); e.textContent = t; e.style.left = (k ? 34 : -34) + 'px'; return e; });
+var sides = ['Approve', 'Turn down'].map(function (t, k) { var e = add(grip, 'span', k ? 'lab' : 'lab end'); e.textContent = say(t); e.style.left = (k ? 34 : -34) + 'px'; return e; });
 var line = { x: 0, y: 0, to: 0, speed: 0, last: 0, frame: 0 };
 function pull(x, y) {
   line.to = x; line.y = y; if (fresh || !Site.moves()) { line.x = x; line.speed = 0; }
@@ -371,7 +370,7 @@ function swing(t) {
 var cutAt = null;
 scene.cutoff = function () {
   var r = bars(wide ? 10 : 5), x = Math.round(r.x(cut) - r.gap), h = wide ? 58 : 30, top = r.floor + (wide ? 58 : 34), best = cut === cheapest;
-  grip.hidden = false; tag.textContent = cut * 5 + '%'; sides[0].hidden = sides[1].hidden = !wide;
+  grip.hidden = false; tag.textContent = pct(cut * 5); sides[0].hidden = sides[1].hidden = !wide;
   grip.style.setProperty('--tall', Math.round(r.floor - r.b.y) + 'px'); pull(x, Math.round(r.b.y - 6));
   cutAt = function (px) { return Math.max(1, Math.min(STEPS - 1, Math.round((px - r.b.x - r.gap) / r.w))); };
   if (o.plain) { emit('cutoff', outcomes[cut]); return; }
@@ -381,7 +380,7 @@ scene.cutoff = function () {
   for (var k = 1; k < STEPS; k++) under[k > 1 ? 'lineTo' : 'moveTo'](cx(k), cy(k));
   under.stroke();
   [[7, col.paper], [5, best ? col.accent : col.ink]].forEach(function (d) { under.beginPath(); under.arc(cx(cut), cy(cut), d[0], 0, 7); under.fillStyle = css(d[1]); under.fill(); });
-  var text = label('Cost to the bank <b>' + num(outcomes[cut].cost) + '</b>' + (best ? ', the lowest there is' : ''), cx(cut) + 12, cy(cut) + 10);
+  var text = label(say(best ? 'Cost to the bank <b>{n}</b>, the lowest there is' : 'Cost to the bank <b>{n}</b>', { n: num(outcomes[cut].cost) }), cx(cut) + 12, cy(cut) + 10);
   if (text.offsetLeft + text.offsetWidth > W - 12) { text.style.left = W - 12 - text.offsetWidth + 'px'; }
   emit('cutoff', outcomes[cut]);
 };
@@ -392,19 +391,19 @@ var said = [];
 for (i = 0; i < L.n; i++) { var tenth = Math.min(6, Math.floor(L.risk[i] * 10 + 1e-9)), g = said[tenth] = said[tenth] || { list: [], sum: 0, bad: 0 }; g.list.push(i); g.sum += L.risk[i]; g.bad += L.bad[i]; }
 scene.honest = function () {
   var b = area(), left = b.x + (wide ? 52 : 34), floor = b.y + b.h - (wide ? 62 : 50), w = b.x + b.w - left - (wide ? 0 : 10), h = floor - b.y, top = 0.82, p = wide ? 5 : 3; only(LOANS, COURSES);
-  var x = function (v) { return left + v / top * w; }, y = function (v) { return floor - v / top * h; };
+  var x = function (v) { return left + v / top * w; }, y = function (v) { return floor - v / top * h; }, told = function (a, b) { return say('Said {a}%, was {b}%', { a: a, b: b }); };
   under.fillStyle = css(col.rule);
   [0, 0.2, 0.4, 0.6, 0.8].forEach(function (v) {
-    under.fillRect(left, Math.round(y(v)), w, 1); label(Math.round(v * 100) + '%', left - 9, y(v) - 9, 'end faint'); label(Math.round(v * 100) + '%', x(v), floor + 9, 'faint');
+    under.fillRect(left, Math.round(y(v)), w, 1); label(pct(Math.round(v * 100)), left - 9, y(v) - 9, 'end faint'); label(pct(Math.round(v * 100)), x(v), floor + 9, 'faint');
   });
   label('What the model said', left, floor + 32); label('How many went bad', left, b.y - 27);
   under.strokeStyle = css(col.ink3); under.lineWidth = 1.25; under.beginPath(); under.moveTo(x(0), y(0)); under.lineTo(x(top), y(top)); under.stroke();
-  meter.font = '500 13px ' + SANS; var half = meter.measureText('Said 00%, was 00%').width / 2 + 7;
+  meter.font = '500 13px ' + SANS; var half = meter.measureText(told('00', '00')).width / 2 + 7;
   var items = said.map(function (g, k) {
     var across = Math.ceil(Math.sqrt(g.list.length)), down = Math.ceil(g.list.length / across), mean = g.sum / g.list.length, share = g.bad / g.list.length, x0 = Math.round(x(mean) - across * p / 2), y0 = Math.round(y(share) - down * p / 2);
     g.list.sort(badFirst).forEach(function (i, n) { loan(i, x0 + (n % across) * p, y0 + (down - 1 - Math.floor(n / across)) * p, p - 1); });
     under.clearRect(x0 - 2, y0 - 2, across * p + 3, down * p + 3);         // the line stays behind them
-    return { text: 'Said ' + Math.round(mean * 100) + '%, was ' + Math.round(share * 100) + '%', at: [[x0 + across * p, y0 + down * p - 8], [x0 + across * p, y0 + 8], [Math.min(x0 + across * p / 2, b.x + b.w + 6 - half), y0 + down * p]], cls: k === 6 ? 'tag hot' : 'tag' };
+    return { text: told(Math.round(mean * 100), Math.round(share * 100)), at: [[x0 + across * p, y0 + down * p - 8], [x0 + across * p, y0 + 8], [Math.min(x0 + across * p / 2, b.x + b.w + 6 - half), y0 + down * p]], cls: k === 6 ? 'tag hot' : 'tag' };
   });
   place(wide ? items : [items[6], items[0], items[3]], { x: left, y: b.y - 6, w: b.x + b.w - left + 8, h: floor - b.y });
 };
@@ -476,7 +475,7 @@ scene.reach = function () {
     var k = q[0], math = C.subjects[C.subject[k]] === 'MATH'; F.put(COURSES + k, q[1], q[2], q[3], math ? col.accent : col.ink3, math ? 1 : col.quiet + 0.1);
     if (q[3] >= 48) label('<b>' + C.code[k].replace(' ', '<br>') + '</b>' + (q[3] >= 62 ? '<br>' + r[k] : ''), q[1] + 6, q[2] + 4, math ? 'on' : 'over');
   });
-  y = b.y + b.h - foot + (wide ? 27 : 23); label('<b>' + num(none) + '</b> lead nowhere else', b.x, y - (wide ? 22 : 20));
+  y = b.y + b.h - foot + (wide ? 27 : 23); label(say('<b>{n}</b> lead nowhere else', { n: num(none) }), b.x, y - (wide ? 22 : 20));
   for (var n = 0, c = 0; c < C.n; c++) if (!r[c]) { F.put(COURSES + c, b.x + (n % across) * step, y + Math.floor(n / across) * step, tiny, col.ink3, col.quiet); n++; }
 };
 
@@ -490,7 +489,7 @@ scene.pick = function () {
   if (!lit || !lit.length) return;
   for (; p > 1; p--) { per = Math.floor(b.w / p); if (Math.ceil(lit.length / per) * p <= b.h - low - (b.h < 400 ? 66 : 90)) break; }
   lit.forEach(function (i, k) { F.put(i, b.x + (k % per) * p, b.y + 28 + Math.floor(k / per) * p, p > 2 ? p - Math.max(1, Math.round(p * 0.14)) : p, col.accent, 1); });
-  label('<b>' + num(lit.length) + '</b> ' + litSay, b.x, b.y);
+  label('<b>' + num(lit.length) + '</b> ' + say(litSay), b.x, b.y);
 };
 
 /* ═══ Every record in one block, with words written in it. write() gives the words and sizes the host. ═══ */
@@ -575,7 +574,7 @@ function prepare(name) {
 var covered = -1; function covers(k) { if (k !== covered) emit('covers', covered = k); }       // which box has the words lying over its end labels
 function point(i, clear) {
   if (i < 0) { tip.hidden = ring.hidden = true; covers(-1); return; }
-  var t = R.tell(i), z = Math.max(9, F.s[i] + 6), title, w, h, x, y, b, best, kind = i < LOANS ? 0 : i < COURSES ? 1 : 2; if (now === 'reach') t[1] = (reach[i - COURSES] || 'No') + (reach[i - COURSES] === 1 ? ' other course leads' : ' other courses lead') + ' back to it.';
+  var t = R.tell(i), z = Math.max(9, F.s[i] + 6), title, w, h, x, y, b, best, kind = i < LOANS ? 0 : i < COURSES ? 1 : 2; if (now === 'reach') t[1] = reach[i - COURSES] ? Site.many(reach[i - COURSES], '{n} other course leads back to it.', '{n} other courses lead back to it.') : say('No other courses lead back to it.');
   tip.textContent = ''; title = add(tip, 'b'); title.textContent = t[0]; if (t[2]) add(title, 'i').textContent = ' ' + t[2]; add(tip, 'span').textContent = t[1];
   tip.style.visibility = 'hidden'; tip.hidden = ring.hidden = false;
   ring.style.cssText = 'width:' + z + 'px;height:' + z + 'px;transform:translate(' + (F.x[i] - z / 2) + 'px,' + (F.y[i] - z / 2) + 'px)';
@@ -643,7 +642,7 @@ var stage = {
   },
   /* loose, and back into place */
   showing: function () { var r = host.getBoundingClientRect(); return !!now && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7; },
-  light: function (ids, say) { lit = ids && ids.filter(function (i) { return i >= 0 && i < N; }); litSay = say || 'selected'; if (now === 'pick') show('pick'); },
+  light: function (ids, what) { lit = ids && ids.filter(function (i) { return i >= 0 && i < N; }); litSay = what || 'selected'; if (now === 'pick') show('pick'); },
   on: function (name, f) { (heard[name] = heard[name] || []).push(f); return stage; }
 };
 stages.push(stage);

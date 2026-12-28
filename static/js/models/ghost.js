@@ -8,11 +8,13 @@
 (function () {
 'use strict';
 
-var rnd = Models.rnd, pick = Models.pick, clamp = Models.clamp, calm = Models.calm;
+var rnd = Models.rnd, pick = Models.pick, clamp = Models.clamp, calm = Models.calm, say = Site.say;
 var LIMIT = 15;                                                           // too scared, or too bored, in defs.h
 var NAMES = ['Ari', 'Bo', 'Cy', 'Dee'];
 var CLUES = ['an electric field', 'floating orbs', 'a radio voice', 'a cold spot', 'handprints', 'writing', 'an infrared shape'];
 var TOOLS = ['EMF reader', 'orb camera', 'radio', 'thermometer', 'UV light', 'notebook', 'infrared camera'];
+/* the rooms in the middle of a sentence, in the order they have in house.js */
+var THE = ['the van', 'the hallway', 'the master bedroom', 'the boy\u2019s bedroom', 'the bathroom', 'the basement', 'the basement hallway', 'the right storage room', 'the left storage room', 'the kitchen', 'the living room', 'the garage', 'the utility room'];
 var KINDS = { Poltergeist: [4, 3, 5], Mimic: [4, 3, 2], Hantu: [4, 3, 1], Jinn: [4, 3, 0], Phantom: [4, 6, 2], Banshee: [4, 6, 1], Goryo: [4, 6, 0], Bully: [4, 5, 2], Myling: [4, 5, 0], Obake: [4, 1, 0], Yurei: [3, 6, 1], Oni: [3, 6, 0],
   Moroi: [3, 5, 2], Revenant: [3, 5, 1], Shade: [3, 5, 0], Onryo: [3, 2, 1], Twin: [3, 2, 0], Deogen: [6, 5, 2], Thaye: [6, 5, 1], Yokai: [6, 2, 1], Wraith: [6, 2, 0], Raiju: [6, 1, 0], Mare: [5, 2, 1], Spirit: [5, 2, 0] };
 
@@ -103,7 +105,7 @@ Models.add('ghost', { label: 'A house at night, seen from above. Four hunters wi
     held.forEach(function (r) { var next = !rooms[r].by && rooms[r].queue.shift(); if (next) take(next[0], r, next[1]); });
   }
   function look() {                                                       // is somebody waiting for somebody who waits for them?
-    all.forEach(function (t) { var chain = [t], o = t; while (o && o.wants >= 0 && chain.length < 7) { o = rooms[o.wants].by; if (o === t) { stuck = stuck || { t: T, text: chain.map(function (t) { return (t.ghost ? 'The ghost' : t.name) + ' holds the ' + full(t.holds[0]) + ' and waits for the ' + full(t.wants) + '.'; }).join(' ') }; return; } if (chain.indexOf(o) >= 0) return; chain.push(o); } });
+    all.forEach(function (t) { var chain = [t], o = t; while (o && o.wants >= 0 && chain.length < 7) { o = rooms[o.wants].by; if (o === t) { stuck = stuck || { t: T, text: chain.map(function (t) { return say('{who} holds {room} and waits for {other}.', { who: t.ghost ? say('The ghost') : t.name, room: say(THE[t.holds[0]]), other: say(THE[t.wants]) }); }).join(' ') }; return; } if (chain.indexOf(o) >= 0) return; chain.push(o); } });
   }
   function move(t, to, done) {
     var from = t.at, d = door(from, to), mine = d[0] === from ? d[2] : d[3], theirs = d[0] === from ? d[3] : d[2];
@@ -161,14 +163,14 @@ Models.add('ghost', { label: 'A house at night, seen from above. Four hunters wi
   }
   /* their thread ends here. What follows is only the walk back to the van. */
   function quit(h, why) {
-    h.out = why; if (why === 'solved') return end(false, 'They worked out that you\u2019re ' + an(kind) + '.', 'Three clues were enough. Keep them away from what you leave behind.');
+    h.out = why; if (why === 'solved') return end(false, say('They worked out that you\u2019re {kind}.', { kind: an(kind) }), 'Three clues were enough. Keep them away from what you leave behind.');
     h.speed = why === 'scared' ? 84 : 30; var path = [], r = h.at, p = [h.x, h.y];
     while (r !== 0) { var n = house.toward(r, 0), d = door(r, n), a = d[0] === r ? d[2] : d[3], b = d[0] === r ? d[3] : d[2]; path = path.concat(house.route(r, p, a), [d[4], b]); p = b; r = n; }
-    go(h, path.concat([[37, 95]]), function () { h.gone = true; if (hunters.every(function (o) { return o.gone; })) end(true, 'They all gave up. The house is yours.', count('scared') + ' ran away scared and ' + count('bored') + ' got bored.'); });
+    go(h, path.concat([[37, 95]]), function () { h.gone = true; if (hunters.every(function (o) { return o.gone; })) end(true, 'They all gave up. The house is yours.', say('{scared} ran away scared and {bored} got bored.', { scared: count('scared'), bored: count('bored') })); });
   }
-  function count(why) { var n = hunters.filter(function (h) { return h.out === why; }).length; return ['None', 'One', 'Two', 'Three', 'All four'][n]; }
-  function an(k) { return (/^[AEIOU]/.test(k) ? 'an ' : 'a ') + k; }
-  function end(win, title, text) { over = { win: win, title: title, text: text, t: T }; van.leaving = win; }
+  function count(why) { return hunters.filter(function (h) { return h.out === why; }).length; }
+  function an(k) { return Site.french ? say(k) : (/^[AEIOU]/.test(k) ? 'an ' : 'a ') + k; }       // the French ones come with their article
+  function end(win, title, text) { over = { win: win, title: say(title), text: say(text), t: T }; van.leaving = win; }
   function puff(x, y) { puffs.push({ x: x, y: y, t: T }); }
 
   function update(dt) {
@@ -326,7 +328,7 @@ Models.add('ghost', { label: 'A house at night, seen from above. Four hunters wi
   /* the name of the room you point at. It sits on the top edge, and moves along the edges when somebody's head is there */
   var tag = { room: -1, at: 0 }, SPOTS = [[0.5, 0], [0.5, 1], [0, 0], [1, 0], [0, 1], [1, 1]];
   function nameTag(c, W, H) {
-    var name = house.rooms[hover][0], q = house.rooms[hover][1], k = S / D, left = ((hover ? q[0] : 0) + ox) * k, room = (q[2] + ox) * k - left, w, now, p;
+    var name = say(house.rooms[hover][0]), q = house.rooms[hover][1], k = S / D, left = ((hover ? q[0] : 0) + ox) * k, room = (q[2] + ox) * k - left, w, now, p;
     m.font({ size: 13, weight: 600 }); w = c.measureText(name).width + 14;
     function place(i) { return [clamp(room > w ? left + w / 2 + (room - w) * SPOTS[i][0] : left + room / 2, w / 2 + 4, W - w / 2 - 4), clamp(((SPOTS[i][1] ? q[3] + 6 : q[1] - 5) + oy) * k, 13, H - 13)]; }
     function covers(i) {                                                  // 0 nobody, 1 a hunter, 2 the ghost
@@ -342,44 +344,45 @@ Models.add('ghost', { label: 'A house at night, seen from above. Four hunters wi
   function small(c, art, x, y, s, cols) { art.forEach(function (row, j) { for (var i = 0; i < row.length; i++) if (cols[row[i]]) { c.fillStyle = 'rgb(' + cols[row[i]] + ')'; c.fillRect(x + i * s, y + j * s, s, s); } }); }
   function doing(h) {
     if (h.out) return { scared: 'Ran away scared', bored: 'Got bored and left', solved: 'Back with the answer' }[h.out];
-    if (locks) return h.wants >= 0 ? 'Waits for ' + short(h.wants) : h.holds.length ? 'Holds ' + h.holds.map(short).join(' and ') : h.path.length ? 'Walking' : 'Asleep';
-    return h.back ? 'Back to the van' : h.at ? 'Has the ' + TOOLS[h.tool] : 'In the van';
+    if (locks) return h.wants >= 0 ? say('Waits for {room}', { room: short(h.wants) }) : h.holds.length ? say(h.holds.length > 1 ? 'Holds {room} and {other}' : 'Holds {room}', { room: short(h.holds[0]), other: h.holds.length > 1 ? short(h.holds[1]) : '' }) : h.path.length ? 'Walking' : 'Asleep';
+    return h.back ? 'Back to the van' : h.at ? say('Has the {tool}', { tool: say(TOOLS[h.tool]) }) : 'In the van';
   }
-  function short(r) { return house.rooms[r][0].replace(' Bedroom', '').replace(' Room', '').replace('Basement Hallway', 'Lower hall').replace('Right Storage', 'Right store').replace('Left Storage', 'Left store'); }
+  function short(r) { return Site.french ? say(THE[r]) : house.rooms[r][0].replace(' Bedroom', '').replace(' Room', '').replace('Basement Hallway', 'Lower hall').replace('Right Storage', 'Right store').replace('Left Storage', 'Left store'); }
   function beside(c, W, H) {
     var room = ox * S / D, x = 22, y = Math.max(34, H / 2 - 210), right = W - room + 18; if (room < 172) return;
     m.text(locks ? 'Five threads' : 'The hunters', x, y, { size: 15, weight: 600, color: LIGHT });
     (locks ? all : hunters).forEach(function (h, i) {
       var t = y + 36 + i * (locks ? 72 : 92), off = h.out || h.gone; c.globalAlpha = off ? 0.5 : 1;
       if (h.ghost) small(c, rows(GHOST.calm), x, t - 10, 2, { W: [226, 236, 255], w: [150, 182, 250], k: [20, 26, 58] }); else small(c, rows(BODY.down[0]).slice(0, 7), x, t - 9, 3, coats[h.id]);
-      m.text(h.ghost ? 'You' : h.name, x + 34, t - 2, { size: 14, weight: 600, color: LIGHT }); if (!h.ghost || locks) wrap(doing(h), room - x - 42, 13).forEach(function (l, k) { m.text(l, x + 34, t + 16 + k * 17, { size: 13, color: h.wants >= 0 ? LIGHT : DIM }); });
+      m.text(h.ghost ? 'You' : h.name, x + 34, t - 2, { size: 14, weight: 600, color: LIGHT }); if (!h.ghost || locks) wrap(say(doing(h)), room - x - 42, 13).forEach(function (l, k) { m.text(l, x + 34, t + 16 + k * 17, { size: 13, color: h.wants >= 0 ? LIGHT : DIM }); });
       if (!locks) { m.text('Fear', x, t + 38, { size: 12, color: DIM }); pips(c, x + 42, t + 35, h.fear, ACCENT); m.text('Bored', x, t + 53, { size: 12, color: DIM }); pips(c, x + 42, t + 50, h.bored, '#8d94a8'); }
       c.globalAlpha = 1;
     });
-    if (locks) { m.text(taken.toLocaleString('en'), right, y, { size: 15, weight: 600, color: LIGHT }); m.text('locks taken', right, y + 20, { color: DIM }); m.text(String(waits), right, y + 54, { size: 15, weight: 600, color: LIGHT }); m.text('times somebody waited', right, y + 74, { color: DIM }); m.text(stuck ? '1' : '0', right, y + 108, { size: 15, weight: 600, color: stuck ? ACCENT : LIGHT }); m.text(stuck ? 'deadlock' : 'deadlocks', right, y + 128, { color: DIM }); return; }
-    m.text('You\u2019re ' + an(kind), right, y, { size: 15, weight: 600, color: LIGHT }); m.text('You leave behind', right, y + 24, { color: DIM });
-    KINDS[kind].forEach(function (k, i) { small(c, ICONS[k], right, y + 42 + i * 26, 2, { '#': BLUE }); m.text(CLUES[k].replace(/^an? /, ''), right + 24, y + 49 + i * 26, { size: 13.5, color: LIGHT }); });
+    if (locks) { m.text(Site.num(taken), right, y, { size: 15, weight: 600, color: LIGHT }); m.text('locks taken', right, y + 20, { color: DIM }); m.text(String(waits), right, y + 54, { size: 15, weight: 600, color: LIGHT }); m.text('times somebody waited', right, y + 74, { color: DIM }); m.text(stuck ? '1' : '0', right, y + 108, { size: 15, weight: 600, color: stuck ? ACCENT : LIGHT }); m.text(stuck ? 'deadlock' : 'deadlocks', right, y + 128, { color: DIM }); return; }
+    wrap(say('You\u2019re {kind}', { kind: an(kind) }), room - 26, 15, 600).forEach(function (l, k, all) { m.text(l, right, y - (all.length - 1 - k) * 19, { size: 15, weight: 600, color: LIGHT }); }); m.text('You leave behind', right, y + 24, { color: DIM });
+    KINDS[kind].forEach(function (k, i) { small(c, ICONS[k], right, y + 42 + i * 26, 2, { '#': BLUE }); m.text(clueName(k), right + 24, y + 49 + i * 26, { size: 13.5, color: LIGHT }); });
     m.text('Bored', right, y + 134, { size: 12, color: DIM }); pips(c, right, y + 146, ghost.bored, '#8d94a8');
     m.text('What they know', right, y + 194, { size: 15, weight: 600, color: LIGHT });
-    for (var i = 0; i < 3; i++) { var k = file[i], b = y + 216 + i * 28; if (k === undefined) { c.fillStyle = 'rgb(255 255 255 / 0.13)'; c.fillRect(right, b, 14, 14); } else small(c, ICONS[k], right, b, 2, { '#': WHITE }); m.text(k === undefined ? 'nothing yet' : CLUES[k].replace(/^an? /, ''), right + 24, b + 7, { size: 13.5, color: k === undefined ? DIM : LIGHT }); }
+    for (var i = 0; i < 3; i++) { var k = file[i], b = y + 216 + i * 28; if (k === undefined) { c.fillStyle = 'rgb(255 255 255 / 0.13)'; c.fillRect(right, b, 14, 14); } else small(c, ICONS[k], right, b, 2, { '#': WHITE }); m.text(k === undefined ? 'nothing yet' : clueName(k), right + 24, b + 7, { size: 13.5, color: k === undefined ? DIM : LIGHT }); }
     var fit = Object.keys(KINDS).filter(function (g) { return file.every(function (f) { return KINDS[g].indexOf(f) >= 0; }); }).length;
-    m.text(fit === 1 ? 'Only one ghost fits' : fit + ' of 24 ghosts fit', right, y + 314, { size: 13, color: DIM });
+    m.text(fit === 1 ? 'Only one ghost fits' : say('{n} of 24 ghosts fit', { n: fit }), right, y + 314, { size: 13, color: DIM });
   }
+  function clueName(k) { return say(CLUES[k].replace(/^an? /, '')); }
   function banner(c, W, H) {
-    if (!over && !stuck) return; var s = stuck ? 'Deadlock' : over.title, t = stuck ? circle() + ' Neither can go on, and soon nobody can.' : over.text, age = T - (stuck || over).t, y, wide = Math.min(W, 560), size = m.small ? 16 : 20;
+    if (!over && !stuck) return; var s = stuck ? 'Deadlock' : over.title, t = stuck ? circle() + ' ' + say('Neither can go on, and soon nobody can.') : over.text, age = T - (stuck || over).t, y, wide = Math.min(W, 560), size = m.small ? 16 : 20;
     if (age < 0.4) return; c.globalAlpha = Math.min(1, (age - 0.4) * 5); c.fillStyle = 'rgb(9 10 16 / 0.92)';
     var lines = wrap(t, wide - 40, 14), high = 50 + lines.length * 20; y = H - high / 2 - (W > wide ? 18 : 0); c.fillRect((W - wide) / 2, y - high / 2, wide, high); m.text(s, W / 2, y - high / 2 + 24, { size: size, weight: 600, align: 'center', color: '#fff' });
     lines.forEach(function (l, i) { m.text(l, W / 2, y - high / 2 + 50 + i * 20, { size: 14, align: 'center', color: '#c3c8d8' }); }); c.globalAlpha = 1;
   }
-  function full(r) { return house.rooms[r][0].replace(/^Boy.s Bedroom$/, 'boy\u2019s bedroom').toLowerCase(); }
   function circle() { return stuck.text; }
-  function wrap(s, w, size) { var out = [], line = ''; m.font({ size: size }); s.split(' ').forEach(function (k) { if (m.c.measureText(line + k).width > w && line) { out.push(line.trim()); line = ''; } line += k + ' '; }); out.push(line.trim()); return out; }
+  function wrap(s, w, size, weight) { var out = [], line = ''; m.font({ size: size, weight: weight }); s.split(' ').forEach(function (k) { if (m.c.measureText(line + k).width > w && line) { out.push(line.trim()); line = ''; } line += k + ' '; }); out.push(line.trim()); return out; }
   function status() {
     var left = hunters.filter(function (h) { return !h.out; }).length;
     if (locks) return m.say(stuck ? circle() : ordered ? 'Whoever goes through a door holds both rooms. Everyone takes the lower numbered room first, so nobody can block each other for good.' : 'Now everyone takes the room they are in first. Wait for two of them to meet at a door.');
     if (over) return m.say(over.title + ' ' + over.text);
-    if (!playing) return m.say('You\u2019re the ghost. ' + (matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' a room to go there.');
-    m.say(ghost.bored >= 9 ? 'You\u2019re getting bored. Find somebody.' : solved ? 'They have all three clues. Stop them before they reach the van.' : (file.length ? 'They have ' + file.length + ' of the 3 clues they need, and ' + ['nobody', 'one hunter', 'two hunters', 'three hunters', 'all four hunters'][left] + (left === 1 ? ' is' : ' are') + ' still inside.' : 'Stay close to a hunter to scare them off.'));
+    if (!playing) return m.say(matchMedia('(hover: none)').matches ? 'You\u2019re the ghost. Tap a room to go there.' : 'You\u2019re the ghost. Click a room to go there.');
+    m.say(ghost.bored >= 9 ? 'You\u2019re getting bored. Find somebody.' : solved ? 'They have all three clues. Stop them before they reach the van.' : file.length ? 'They have {n} of the 3 clues they need, and {left}.' : 'Stay close to a hunter to scare them off.',
+      { n: file.length, left: say(['nobody is still inside', 'one hunter is still inside', 'two hunters are still inside', 'three hunters are still inside', 'all four hunters are still inside'][left]) });
   }
 
   function find(x, y) {
@@ -399,7 +402,7 @@ Models.add('ghost', { label: 'A house at night, seen from above. Four hunters wi
     var press = function () { same.setAttribute('aria-pressed', ordered); own.setAttribute('aria-pressed', !ordered); }; press();
   } else {
     ui.btn('New game', function () { if (house) { playing = true; again(); } });
-    var lamp = ui.btn('Lights on', function () { bright = !bright; lamp.textContent = bright ? 'Lights off' : 'Lights on'; if (calm.matches) lights = bright ? 1 : 0; });
+    var lamp = ui.btn('Lights on', function () { bright = !bright; lamp.textContent = say(bright ? 'Lights off' : 'Lights on'); if (calm.matches) lights = bright ? 1 : 0; });
   }
   if (calm.matches) ui.btn('Next turn', function () { if (house) { if (over && T - over.t > 1) again(); skip(0.8); } });
 
