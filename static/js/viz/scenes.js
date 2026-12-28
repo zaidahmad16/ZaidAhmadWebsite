@@ -471,7 +471,7 @@ scene.pick = function () {
   function base() { r = skyline({ x: b.x, y: b.y + b.h - low - 26, w: b.w, h: low }, !!lit); }
   base(); if (r.p < 2 && wide && b.h >= 400) { low = Math.round(b.h * 0.7); base(); }     // a short window gives the chart more of its height
   baseline(r, b);
-  ['courses', 'loans', 'signs'].forEach(function (t, k) { label('<code>' + t + '</code>', r.x[k], r.floor + 10, 'faint'); });
+  var free = 0; ['courses', 'loans', 'signs'].forEach(function (t, k) { var e = label('<code>' + t + '</code>', Math.max(r.x[k], free), r.floor + 10, 'faint'); free = e.offsetLeft + e.offsetWidth + 10; });
   if (!lit || !lit.length) return;
   for (; p > 1; p--) { per = Math.floor(b.w / p); if (Math.ceil(lit.length / per) * p <= b.h - low - (b.h < 400 ? 66 : 90)) break; }
   lit.forEach(function (i, k) { F.put(i, b.x + (k % per) * p, b.y + 28 + Math.floor(k / per) * p, p > 2 ? p - Math.max(1, Math.round(p * 0.14)) : p, col.accent, 1); });

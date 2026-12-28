@@ -189,4 +189,5 @@ html:not(.charts) .row { grid-template-columns: minmax(0, 1fr); max-width: 44rem
   .row-show .finder .field { display: block; }
   .row-show .finder .field > span { margin-bottom: 5px; }
   .skills dl div { grid-template-columns: minmax(0, 8.6em) minmax(0, 1fr); }
+  .rows .n { width: 4.9em; }
 }
