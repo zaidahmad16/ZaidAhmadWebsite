@@ -71,6 +71,46 @@ $$('.theme-toggle').forEach(function (b) {
 });
 paintChrome();
 
+/* ── What may move ──
+   Something that opens comes out of what was pressed. On the keyboard it's just there, because the tenth time an animation is
+   only a wait, and the same for somebody who asked for less motion. */
+var keys = false, OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+document.addEventListener('keydown', function () { keys = true; }, true);
+document.addEventListener('pointerdown', function () { keys = false; }, true);
+function moves() { return !keys && !calm.matches; }
+/* a window grows from the middle of `a`, the link or button that was pressed. Its stylesheet has the animation. */
+function grows(win, a) {
+  var r = a && a.spot; win.classList.toggle('at-once', !moves());
+  if (r && r.width) win.style.setProperty('--from', r.left + r.width / 2 - win.offsetLeft + 'px ' + (r.top + r.height / 2 - win.offsetTop) + 'px'); else win.style.removeProperty('--from');
+}
+
+/* One mark for a list of choices, which slides to the new one. Its front edge goes first and its back edge follows, so on
+   the way it covers both. The mark lies over the whole list and is cut down to one choice. `place` turns a choice's box
+   into the mark's [left, top, width, height] inside it. With `words` the mark has its own copy of them, and then they
+   change colour right at its edge. Returns go(choice), and go(null) takes the mark away. */
+function glide(list, place, round, words) {
+  var mark = document.createElement('i'), TIME = 280, on = null, from, to, last, began = -TIME, run = null;
+  mark.className = 'glide'; mark.setAttribute('aria-hidden', 'true'); list.appendChild(mark);
+  (words || []).forEach(function (t) { var s = document.createElement('span'); s.textContent = t; mark.appendChild(s); });
+  function whole(v, from) { var d = window.devicePixelRatio || 1; return Math.round((v + from) * d) / d - from; }     // on a real pixel, where the browser puts the button too
+  function box(e) { var a = e.getBoundingClientRect(), b = mark.getBoundingClientRect(), p = place(a), x = a.left - b.left + p[0], y = a.top - b.top + p[1]; return [whole(x, b.left), whole(y, b.top), whole(x + p[2], b.left), whole(y + p[3], b.top)]; }
+  function out(t) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 4); }
+  function at(t) { return to.map(function (v, k) { return from[k] + (v - from[k]) * out((v < from[k]) === (k < 2) ? t * 1.6 : t * 1.4 - 0.4); }); }
+  function cut(r) { return 'inset(' + [r[1], mark.offsetWidth - r[2], mark.offsetHeight - r[3], r[0]].map(function (v) { return v.toFixed(2) + 'px'; }).join(' ') + (round ? ' round ' + round + 'px' : '') + ')'; }
+  function go(choice, still) {
+    if (choice === on && !still) return;
+    var t = (performance.now() - began) / TIME, was = !on ? null : t < 1 ? at(t) : box(on), steps = [], k;
+    on = choice; began = -TIME; if (run) run.cancel(); run = null;
+    if (!on) { mark.style.clipPath = ''; return; }
+    to = box(on); mark.style.clipPath = last = cut(to); if (still || !was || !moves()) return;
+    from = was; began = performance.now(); for (k = 0; k <= 14; k++) steps.push({ clipPath: cut(at(k / 14)) });
+    run = mark.animate(steps, TIME);
+  }
+  function again() { if (on && cut(box(on)) !== last) go(on, true); }           // the list has a new shape
+  new ResizeObserver(again).observe(list); if (document.fonts) document.fonts.ready.then(again);
+  return go;
+}
+
 /* Hold the page still under whatever covers it, without it moving by the width of the scrollbar. Everybody has their own
    lock, because one panel often opens while another is still closing. */
 var locks = {};
@@ -85,7 +125,7 @@ function projectUrl(p) { return ROOT + 'projects/' + p.id + '.html'; }
 function chapterUrl(p) { return (HOME ? '' : ROOT) + '#' + (p.at === 'smaller' ? p.id : p.at); }
 
 /* ── The bar, and the menu under it ── */
-var bar = $('.bar'), menu, opener = null;
+var bar = $('.bar'), menu, opener = null, rolling = null;
 function scrolled() { bar.classList.toggle('is-down', window.scrollY > 8); }
 addEventListener('scroll', scrolled, { passive: true }); scrolled();
 
@@ -98,15 +138,22 @@ function buildMenu() {
     '<li><button type="button" data-open="search">Search</button></li><li><button type="button" data-open="terminal">Terminal</button></li></ul>';
   bar.after(menu);
 }
+/* it opens out of the word that was pressed, and closes back into it */
+function roll(by, opens) {
+  var r = by.getBoundingClientRect(), ends = ['inset(0 ' + (menu.offsetWidth - r.right - 12) + 'px 100% ' + (r.left - 12) + 'px)', 'inset(0 0 0 0)'];
+  if (rolling) rolling.cancel();
+  rolling = moves() ? menu.animate({ clipPath: opens ? ends : ends.reverse() }, { duration: opens ? 220 : 130, easing: OUT }) : null;
+  if (rolling && !opens) rolling.onfinish = function () { if (!opener) menu.hidden = true; }; else menu.hidden = !opens;
+}
 function closeMenu(back) {
   if (!opener) return;
-  var was = opener; opener = null; menu.hidden = true; menu.classList.remove('is-in'); root.classList.remove('menu-open');
+  var was = opener; opener = null; roll(was, false); root.classList.remove('menu-open');
   $$('[data-menu]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
   if (back) was.focus();
 }
 function openMenu(by) {
   if (!menu) buildMenu();
-  opener = by; menu.hidden = false; menu.classList.add('is-in'); root.classList.add('menu-open'); by.setAttribute('aria-expanded', 'true');
+  opener = by; menu.hidden = false; roll(by, true); root.classList.add('menu-open'); by.setAttribute('aria-expanded', 'true');
 }
 $$('[data-menu]').forEach(function (b) {                                  // a plain link until this script runs
   b.setAttribute('role', 'button'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'menu');
@@ -131,8 +178,9 @@ document.addEventListener('focusin', function (e) { if (opener && !e.target.clos
 function openers(e) { return e.target.closest('[data-open], a[href$="ZaidAhmadResume.pdf"]:not([download]):not([target]), a.pdf-view-link'); }
 function nameOf(a) { return a.dataset.open || (/ZaidAhmadResume\.pdf$/.test(a.getAttribute('href')) ? 'resume' : 'pdf'); }
 document.addEventListener('click', function (e) {
+  var a = openers(e); if (a) a.spot = a.getBoundingClientRect();            // before the menu closes over it
   if (opener && e.target.closest('.menu a, .menu button')) closeMenu();
-  var a = openers(e); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
   e.preventDefault();
   open(nameOf(a), a).catch(function () { if (a.href) location.href = a.href; });
 });
@@ -144,7 +192,7 @@ document.addEventListener('keydown', function (e) {
   if (k === 'l' && e.shiftKey && !window.openPortfolioTerm) { e.preventDefault(); open('terminal'); }
 });
 
-Site.root = ROOT; Site.home = HOME; Site.calm = calm; Site.load = load; Site.open = open; Site.lock = lock; Site.toggleTheme = toggleTheme; Site.theme = theme;
+Site.root = ROOT; Site.home = HOME; Site.calm = calm; Site.moves = moves; Site.grows = grows; Site.glide = glide; Site.OUT = OUT; Site.load = load; Site.open = open; Site.lock = lock; Site.toggleTheme = toggleTheme; Site.theme = theme;
 Site.projectUrl = projectUrl; Site.chapterUrl = chapterUrl;
 Site.skillId = function (name) { return 'skill-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'); };
 

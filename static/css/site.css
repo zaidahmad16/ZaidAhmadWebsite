@@ -122,10 +122,13 @@ button { font: inherit; color: inherit; }
 .finder li[aria-selected="true"] { background: var(--sel); color: var(--color-ink); }
 .finder li.none { cursor: default; color: var(--color-ink-3); }
 
+/* the one mark in a list of choices, which slides to the new one (Site.glide) */
+.glide { position: absolute; inset: 0; z-index: 1; background: var(--color-accent); clip-path: inset(50%); pointer-events: none; }
+
 /* a row of choices, one of them on */
-.tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.tabs button { min-height: 38px; padding: 0; font: 500 15px/1.4 var(--font-body); color: var(--color-ink-3); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: color var(--press); }
-.tabs button[aria-pressed="true"] { color: var(--color-ink); border-color: var(--color-accent); }
+.tabs { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.tabs button { min-height: 38px; padding: 0 0 2px; font: 500 15px/1.4 var(--font-body); color: var(--color-ink-3); background: none; border: 0; cursor: pointer; transition: color var(--press); }
+.tabs button[aria-pressed="true"] { color: var(--color-ink); }
 @media (hover: hover) { .tabs button:hover { color: var(--color-ink); } }
 
 /* ── Text with something beside it ── */
@@ -169,8 +172,6 @@ button { font: inherit; color: inherit; }
   position: fixed; inset: var(--bar) 0 auto; z-index: var(--z-menu); max-height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain;
   padding: 26px var(--gutter) 34px; background: var(--color-paper); border-bottom: 1px solid var(--color-line);
 }
-.menu.is-in { animation: menu-in 160ms ease-out; }
-@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
 .menu ul { padding: 0; list-style: none; }
 .menu a, .menu button { display: block; width: 100%; padding: 0; text-align: left; text-decoration: none; color: var(--color-ink); background: none; border: 0; cursor: pointer; }
 .menu-projects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 40px; }
@@ -221,7 +222,12 @@ button { font: inherit; color: inherit; }
 .lab.cap a { display: block; pointer-events: auto; text-decoration: none; }
 .lab.cap b { font-size: 15px; }
 @media (hover: hover) { .lab.cap a:hover b { text-decoration: underline; text-underline-offset: 3px; } }
-.grip { position: absolute; translate: -50% 0; padding: 3px 9px; font: 600 13px/1.4 var(--font-body); font-variant-numeric: tabular-nums; color: var(--color-paper); background: var(--color-ink); border-radius: 5px; pointer-events: none; }
+/* the line to drag. It hangs from its tag, with a word on both sides. */
+.grip { position: absolute; top: 0; left: 0; pointer-events: none; animation: show 340ms 420ms ease-out both; }
+.now + .grip { animation: none; }
+.grip::before { content: ''; position: absolute; top: 12px; left: -1px; width: 2px; height: var(--tall); background: var(--color-ink); }
+.grip b { position: absolute; translate: -50% 0; transform-origin: 50% 100%; padding: 3px 9px; font: 600 13px/1.4 var(--font-body); font-variant-numeric: tabular-nums; color: var(--color-paper); background: var(--color-ink); border-radius: 5px; }
+.grip .lab { top: 2px; animation: none; }
 .ring { position: absolute; top: 0; left: 0; border: 1.5px solid var(--color-ink); pointer-events: none; }
 .tip { position: absolute; top: 0; left: 0; z-index: 3; width: max-content; max-width: min(320px, calc(100% - 24px)); padding: 8px 12px 9px; font-size: 13.5px; line-height: 1.45; color: var(--color-paper); background: var(--color-ink); border-radius: 6px; pointer-events: none; }
 .tip b { display: block; color: inherit; }
@@ -239,6 +245,14 @@ button { font: inherit; color: inherit; }
 .model-btn, .model-field select { min-height: 32px; padding: 0 11px; font: 500 14px/1.4 var(--font-body); color: var(--color-ink); background: none; border: 1px solid var(--color-line); border-radius: 5px; cursor: pointer; transition: transform var(--press), color 70ms linear 95ms, border-color 110ms ease-out 30ms; }
 .model-btn[aria-pressed="true"] { font-weight: 600; border-color: var(--color-ink); cursor: default; }
 .model-btn:active { transform: scale(0.97); }
+/* a button to keep pressed, with a square for every step */
+.model-hold { display: inline-flex; align-items: center; gap: 9px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+.model-hold > span { display: flex; gap: 2px; }
+.model-hold i { position: relative; width: 7px; height: 7px; background: color-mix(in srgb, currentColor 26%, transparent); }
+.model-hold i::after { content: ''; position: absolute; inset: 0; background: currentColor; clip-path: inset(100% 0 0); transition: clip-path 180ms ease-out; }
+.model-hold .is-on::after { clip-path: inset(0); transition: clip-path 220ms linear; }
+/* a button that lies on the picture */
+.model-over { position: absolute; padding: 0; background: none; border: 0; cursor: pointer; }
 .model-field { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--color-ink-2); }
 .model-field select { max-width: 13rem; background: var(--color-paper); }
 .model-field input { width: 7.5rem; min-height: 28px; accent-color: var(--color-ink); }

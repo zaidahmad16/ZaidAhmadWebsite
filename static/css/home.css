@@ -66,6 +66,7 @@ html:not(.charts) .row { grid-template-columns: minmax(0, 1fr); max-width: 44rem
 .four p { margin-top: 5px; font-size: 15.5px; line-height: 1.5; }
 .four .model p { margin: 0; }
 .four .model-view { height: 300px; }
+.four [data-model="pet"] .model-say { min-height: 3em; }            /* room for two lines, or the buttons would move under the finger that holds one */
 .four .links-row { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 36px; }
 
 /* ── Experience. When, whose logo, what I did, then the year as a chart. ── */
@@ -104,12 +105,11 @@ html:not(.charts) .row { grid-template-columns: minmax(0, 1fr); max-width: 44rem
 
 /* ── Questions for the database ── */
 .ask { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 4.6vw, 84px); margin-top: clamp(24px, 3.6vh, 36px); }
-.questions { padding: 0; list-style: none; border-bottom: 1px solid var(--color-rule); }
+.questions { position: relative; isolation: isolate; padding: 0; list-style: none; border-bottom: 1px solid var(--color-rule); }
 .questions li { border-top: 1px solid var(--color-rule); }
 .questions button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0; font: 500 16.5px/1.4 var(--font-body); text-align: left; color: var(--color-ink-2); background: none; border: 0; cursor: pointer; transition: color var(--press); }
 .questions button::before { content: ''; flex: none; width: 9px; height: 9px; background: var(--color-line); transition: background-color var(--press); }
 .questions button[aria-pressed="true"] { color: var(--color-ink); font-weight: 600; }
-.questions button[aria-pressed="true"]::before { background: var(--color-accent); }
 @media (hover: hover) { .questions button:hover { color: var(--color-ink); } .questions button:not([aria-pressed="true"]):hover::before { background: var(--color-ink-3); } }
 .sql { position: relative; margin-top: 20px; }
 .sql .input { height: 216px; padding-bottom: 52px; font: 400 13px/1.6 var(--font-mono); resize: vertical; }
@@ -117,13 +117,21 @@ html:not(.charts) .row { grid-template-columns: minmax(0, 1fr); max-width: 44rem
 .sql-note { margin-top: 8px; }
 .answer { min-height: 2.9em; font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; line-height: 1.36; letter-spacing: -0.016em; color: var(--color-ink); text-wrap: balance; }
 .ask-show .stage { height: 300px; margin-top: 12px; }
-.rows { height: 176px; margin-top: 14px; overflow: auto; overscroll-behavior: contain; }
+.rows { position: relative; height: 176px; margin-top: 14px; overflow: auto; overscroll-behavior: contain; }
 .rows[hidden] { display: block !important; visibility: hidden; }          /* keeps its place, so the page doesn't jump */
 .rows table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
 .rows th { position: sticky; top: 0; text-align: left; font-weight: 500; color: var(--color-ink-3); background: var(--color-paper); }
 .rows th, .rows td { padding: 5px 18px 5px 0; border-bottom: 1px solid var(--color-rule); }
 .rows .n { width: 6.5em; text-align: right; }
-@media (hover: hover) { .rows tbody tr:hover td { color: var(--color-ink); background: var(--color-paper-3); } }
+@media (hover: hover) { .rows table:not(.blank) tbody tr:hover td { color: var(--color-ink); background: var(--color-paper-3); } }
+/* one square for each letter while the database is on its way */
+.blank { position: absolute; inset: 0 0 auto; }
+.blank i {
+  display: inline-block; width: calc(var(--n) * 8px - 2px); height: 6px; vertical-align: middle; background: var(--color-line);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
+}
+@media (prefers-reduced-motion: no-preference) { .blank tr { animation: waits 700ms ease-in-out calc(var(--k) * 110ms) infinite alternate; } .is-over tr { animation-play-state: paused; } }
+@keyframes waits { to { opacity: 0.35; } }
 
 /* ── Contact ── */
 .mail { margin-top: 34px; }
@@ -148,26 +156,15 @@ html:not(.charts) .row { grid-template-columns: minmax(0, 1fr); max-width: 44rem
 @media (max-width: 899px) { .reach { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .two { grid-template-columns: minmax(0, 1fr); } }
 
-/* Sending: the button closes into a progress bar, then opens again with a check mark */
+/* Sending. The button falls into squares and one row of them fills up, then they come back as a check mark (home/contact.js). */
 .send { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .send p { flex: 1 1 14rem; font-size: 15px; line-height: 1.45; color: var(--color-ink); }
 .send p.is-bad { color: var(--color-danger); }
-.send .btn { position: relative; background: none; border-color: transparent; min-width: 138px; }
-.send-bar { position: absolute; inset: -1px; overflow: hidden; background: var(--color-ink); clip-path: inset(0 round 6px); transition: clip-path 260ms cubic-bezier(0.65, 0, 0.35, 1), background-color var(--press); }
-.send-bar span { position: absolute; inset: 0; background: var(--color-ink); transform: scaleX(0); transform-origin: left; }
-.send-text { position: relative; transition: opacity 120ms ease-out; }
-.send svg { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; opacity: 0; }
-.send path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.send .btn { min-width: 138px; }
 .send .btn[data-state] { cursor: default; transform: none; }
-.send .btn[data-state] .send-text { opacity: 0; }
-.send .btn[data-state="sending"] .send-bar { background: var(--color-rule); clip-path: inset(calc(50% - 2px) 0 round 2px); }
-/* nobody reports how far along it is, so it slows down near the end and only finishes on a reply */
-.send .btn[data-state="sending"] .send-bar span { transform: scaleX(0.9); transition: transform 6s cubic-bezier(0.1, 0.7, 0.2, 1) 160ms; }
-.send .btn[data-state="sent"] .send-bar span { transform: scaleX(1); transition: transform 180ms ease-out; }
-.send .btn[data-state="sent"] .send-bar { transition-delay: 160ms; }
-.send .btn[data-state="sent"] svg { opacity: 1; transition: opacity 120ms ease-out 300ms; }
-.send .btn[data-state="sent"] path { stroke-dashoffset: 0; transition: stroke-dashoffset 260ms ease-out 320ms; }
-@media (hover: hover) { .send .btn:hover { background: none; border-color: transparent; } .send .btn:not([data-state]):hover .send-bar { background: var(--color-ink-2); } }
+.send .is-squares { padding: 0 17px; background: none; border-width: 0; }
+.is-squares .fill, .is-squares span { visibility: hidden; }
+.squares { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* ── Narrower screens ── */
 @media (max-width: 1180px) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

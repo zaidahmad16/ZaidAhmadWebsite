@@ -6,7 +6,7 @@
 'use strict';
 
 var box = document.querySelector('.forest');
-if (!box) return;
+if (!box || !document.documentElement.classList.contains('charts')) return;
 var canvas = box.querySelector('canvas'), c = canvas.getContext('2d'), handle = box.querySelector('.forest-point'), tabs = box.querySelector('.tabs'), say = box.querySelector('[data-say]'), again = box.querySelector('[data-again]');
 var TREES = 100, SAMPLE = 64, LAST = 15;                                   // the last pile holds every tree that needed 15 cuts or more
 var PLACES = [['On its own', 0.84, 0.86], ['At the edge', 0.50, 0.66], ['In the crowd', 0.27, 0.24]];
@@ -124,15 +124,24 @@ function cut() {                                                          // one
   draw();
 }
 function restart(wait) { clearTimeout(timer); shown = 0; work(); tell(); draw(); if (Site.calm.matches) cut(); else if (seen) timer = setTimeout(cut, wait === undefined ? 380 : wait); }
-function mark() { Array.prototype.forEach.call(tabs.children, function (b, k) { b.setAttribute('aria-pressed', String(at.x === PLACES[k][1] && at.y === PLACES[k][2])); }); }
+var line = Site.glide(tabs, function (b) { return [0, b.height - 2, b.width, 2]; }), choices = [], going = null;     // going is the choice it's on its way to
+function mark() {
+  var on = going; choices.forEach(function (b, k) { if (!going && at.x === PLACES[k][1] && at.y === PLACES[k][2]) on = b; });
+  choices.forEach(function (b) { b.setAttribute('aria-pressed', String(b === on)); }); line(on);
+}
 function move(x, y, live) { at.x = Math.max(0.015, Math.min(0.985, x)); at.y = Math.max(0.02, Math.min(0.98, y)); mark(); if (live) { clearTimeout(timer); shown = 0; work(); tell(true); draw(); } else restart(); }
-function glide(p) {                                                       // over to one of the three places
+function travel(p, b) {                                                   // over to one of the three places
   var from = { x: at.x, y: at.y }, began = performance.now(); clearTimeout(timer);
   if (Site.calm.matches) { move(p[1], p[2]); return; }
-  (function step(now) { var k = Math.min(1, (now - began) / 420), e = 1 - Math.pow(1 - k, 3); if (dragging) return; if (k < 1) { move(from.x + (p[1] - from.x) * e, from.y + (p[2] - from.y) * e, true); requestAnimationFrame(step); } else move(p[1], p[2]); }(began));
+  going = b;
+  (function step(now) {
+    if (going !== b) return;
+    var k = Math.min(1, (now - began) / 420), e = 1 - Math.pow(1 - k, 3); if (dragging || k === 1) going = null;
+    if (k < 1 && !dragging) { move(from.x + (p[1] - from.x) * e, from.y + (p[2] - from.y) * e, true); requestAnimationFrame(step); } else if (!dragging) move(p[1], p[2]);
+  }(began));
 }
 
-PLACES.forEach(function (p) { var b = document.createElement('button'); b.type = 'button'; b.textContent = p[0]; b.addEventListener('click', function () { played = 9; glide(p); }); tabs.appendChild(b); });
+PLACES.forEach(function (p) { var b = document.createElement('button'); b.type = 'button'; b.textContent = p[0]; b.addEventListener('click', function () { played = 9; travel(p, b); }); choices.push(b); tabs.appendChild(b); });
 again.addEventListener('click', function () { tree = (tree + 7) % TREES; restart(120); });
 function spot(e) { var r = canvas.getBoundingClientRect(); return [(e.clientX - r.left - plot.x) / plot.w, 1 - (e.clientY - r.top - plot.y) / plot.h]; }
 box.querySelector('.forest-view').addEventListener('pointerdown', function (e) {

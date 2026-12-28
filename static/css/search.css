@@ -3,15 +3,17 @@
   position: fixed; inset: min(12dvh, 120px) 0 auto; width: min(640px, calc(100% - 40px)); max-width: none; max-height: min(620px, calc(100dvh - 160px)); margin: 0 auto; padding: 0; overflow: hidden;
   color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 6px;
 }
-.search[open] { display: flex; flex-direction: column; animation: search-in 150ms ease-out; }
-.search.is-closing { animation: search-in 110ms ease-in reverse forwards; }
-.search::backdrop { background: rgb(0 0 0 / 0.32); animation: search-dim 150ms ease-out; }
+.search[open] { display: flex; flex-direction: column; }
+/* pressed in the bar, it opens right there */
+.search.in-bar { inset: 3px calc(var(--gutter) + var(--sb, 0px)) auto auto; width: min(640px, calc(100% - 2 * var(--gutter))); max-height: min(620px, calc(100dvh - 24px)); margin: 0; }
+.search::backdrop { background: rgb(0 0 0 / 0.32); animation: search-dim 180ms ease-out; }
 [data-theme="dark"] .search::backdrop { background: rgb(0 0 0 / 0.62); }
-.search.is-closing::backdrop { animation: search-dim 110ms ease-in reverse forwards; }
-@keyframes search-in { from { opacity: 0; transform: translateY(-6px); } }
+.search.is-closing::backdrop { opacity: 0; animation: none; transition: opacity 150ms ease-out; }
+.search.at-once::backdrop { animation: none; transition: none; }
 @keyframes search-dim { from { opacity: 0; } }
 
-.search-top { flex: none; display: flex; align-items: center; gap: 16px; padding: 0 20px; border-bottom: 1px solid var(--color-rule); }
+.search-top { flex: none; display: flex; align-items: center; gap: 14px; padding: 0 20px; border-bottom: 1px solid var(--color-rule); }
+.search-top svg { flex: none; color: var(--color-ink-3); background: var(--color-paper); outline: 8px solid var(--color-paper); }   /* it covers the words it slides over */
 .search-top input { flex: 1; min-width: 0; height: 58px; padding: 0; font: 400 18px/1.4 var(--font-body); color: inherit; background: none; border: 0; outline: none; caret-color: var(--color-accent); }
 .search-top input::placeholder { color: var(--color-ink-3); opacity: 1; }
 .search-list { flex: 1; min-height: 0; padding: 6px 8px 10px; overflow-y: auto; overscroll-behavior: contain; }

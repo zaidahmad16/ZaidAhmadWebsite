@@ -3,7 +3,7 @@
 (function () {
 'use strict';
 
-var root = document.documentElement, win, input, list, note, items = null, shown = [], at = -1, closing = 0, courses = null;
+var root = document.documentElement, win, input, list, note, top, glass, items = null, shown = [], at = -1, closing = 0, courses = null, by = null;
 var ORDER = ['Projects', 'On this site', 'Do something', 'Experience', 'Skills', 'Courses'], MOST = { Courses: 8, Skills: 6 };
 
 function make(parent, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; }
@@ -97,7 +97,7 @@ function choose(k, away) {
 /* ── The panel ── */
 function start() {
   win = make(document.body, 'dialog', 'search'); win.setAttribute('aria-label', 'Search');
-  var top = make(win, 'div', 'search-top'); input = make(top, 'input'); input.type = 'text'; input.placeholder = 'Search projects, skills and courses'; input.autocomplete = 'off'; input.spellcheck = false; input.enterKeyHint = 'go';
+  top = make(win, 'div', 'search-top'); glass = document.querySelector('.bar [data-open="search"] svg').cloneNode(true); top.appendChild(glass); input = make(top, 'input'); input.type = 'text'; input.placeholder = 'Search projects, skills and courses'; input.autocomplete = 'off'; input.spellcheck = false; input.enterKeyHint = 'go';
   input.setAttribute('aria-label', 'Search the site'); input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-controls', 'search-list'); input.setAttribute('autocapitalize', 'none');
   var shut = make(top, 'button', 'quiet', 'Close'); shut.type = 'button'; shut.addEventListener('click', function () { close(); });
   list = make(win, 'div', 'search-list'); list.id = 'search-list'; list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Results');
@@ -112,23 +112,41 @@ function start() {
   list.addEventListener('pointermove', function (e) { var i = e.target.closest('.search-item'); if (i && e.pointerType === 'mouse') mark(+i.id.slice(7), true); });
   list.addEventListener('click', function (e) { var i = e.target.closest('.search-item'); if (!i) return; if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); choose(+i.id.slice(7)); });
   win.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
-  win.addEventListener('close', function () { Site.lock('search', false); });
+  win.addEventListener('close', function () { if (!win.open) Site.lock('search', false); });      // this comes a moment late, and by then it can be open again
   win.addEventListener('pointerdown', function (e) { var r = win.getBoundingClientRect(); if (e.target === win && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) close(); });
 }
-function open() {
+/* Pressed in the bar, the magnifying glass slides along the bar and leaves the field behind it, and then the list rolls
+   out. It goes back the same way. From the menu on a phone it only rolls down, and Ctrl+K has it there at once. */
+function unfold(shut) {
+  if (!Site.moves()) return 0;
+  var W = win.offsetWidth, H = win.offsetHeight, time = shut ? 170 : 300, whole = 'inset(0px 0px 0px 0px round 6px)', way = ['inset(0px 0px 100% 0px round 6px)', whole], glide;
+  if (by) {
+    var x = by.left + by.width / 2, y = by.top + by.height / 2, g = glass.getBoundingClientRect(), left = x - win.offsetLeft - 19, up = Math.max(0, y - win.offsetTop - 19);
+    way = ['inset(' + up + 'px ' + (W - left - 38) + 'px ' + (H - up - 38) + 'px ' + left + 'px round 6px)', 'inset(0px 0px ' + (H - top.offsetHeight) + 'px 0px round 6px)', whole];
+    glide = ['translate(' + (x - g.left - g.width / 2) + 'px, ' + (y - g.top - g.height / 2) + 'px)', 'none'];
+    glass.animate({ transform: shut ? glide.reverse() : glide }, { duration: time * 0.6, delay: shut ? time * 0.4 : 0, fill: shut ? 'both' : 'none', easing: Site.OUT });
+  }
+  win.animate({ clipPath: shut ? way.reverse() : way, offset: by ? [0, shut ? 0.4 : 0.6, 1] : [0, 1], easing: Site.OUT }, { duration: time, fill: shut ? 'forwards' : 'none' });
+  return time;
+}
+/* `a` is the button that was pressed, when it was one */
+function open(a) {
   if (window.closePortfolioTerm) { var term = document.querySelector('dialog.term[open]'); if (term) { window.closePortfolioTerm(open); return; } }
   if (!win) start();
-  if (closing) { clearTimeout(closing); closing = 0; win.classList.remove('is-closing'); }
-  if (!win.open) { win.showModal(); Site.lock('search', true); }
-  items = build(); input.value = ''; search(); input.focus();
+  if (closing) { clearTimeout(closing); opened(); }
+  var fresh = !win.open; win.classList.toggle('at-once', !Site.moves());
+  if (fresh) { by = a && a.spot && a.closest('.bar') ? a.spot : null; win.classList.toggle('in-bar', !!by); win.showModal(); Site.lock('search', true); }
+  items = build(); input.value = ''; search(); input.focus(); if (fresh) unfold();
 }
+function opened() { closing = 0; win.classList.remove('is-closing'); win.getAnimations({ subtree: true }).forEach(function (m) { m.cancel(); }); }      // whole again
 function close(then) {
   if (!win.open || closing) return;
-  win.classList.add('is-closing');
-  closing = setTimeout(function () { closing = 0; win.classList.remove('is-closing'); win.close(); if (then) then(); }, Site.calm.matches ? 0 : 110);
+  win.classList.toggle('at-once', !Site.moves()); win.classList.add('is-closing');
+  var time = unfold(true); if (time) closing = setTimeout(end, time); else end();
+  function end() { opened(); win.close(); Site.lock('search', false); if (then) then(); }
 }
 document.addEventListener('keydown', function (e) {
-  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); if (win && win.open) close(); else open(); }
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); if (win && win.open && !closing) close(); else open(); }
 });
 window.openSearch = open;
 }());

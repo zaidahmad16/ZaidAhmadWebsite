@@ -34,7 +34,7 @@ function build() {
   line.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value; input.value = ''; run(t); });
   input.addEventListener('keydown', onKey);
   win.addEventListener('cancel', function (e) { e.preventDefault(); if (!playing()) close(); });
-  win.addEventListener('close', function () { Site.lock('terminal', false); });
+  win.addEventListener('close', function () { if (!win.open) Site.lock('terminal', false); });
   win.addEventListener('pointerdown', function (e) { var r = win.getBoundingClientRect(); if (e.target === win && !playing() && (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right)) close(); });
   win.addEventListener('click', function (e) {
     var b = e.target.closest('[data-run]');
@@ -67,11 +67,11 @@ function fit() {
   var v = window.visualViewport, covered = v && v.scale === 1 && document.documentElement.clientHeight - v.height > 120;
   win.style.height = covered ? v.height + 'px' : ''; win.style.top = covered ? v.offsetTop + 'px' : ''; if (covered) body.scrollTop = body.scrollHeight;
 }
-/* `command` is run right away, for search */
+/* `command` is run right away, for search. It's the button instead when one was pressed. */
 function open(command) {
   var fresh = !win; if (fresh) build();
   if (closing) { clearTimeout(closing); closing = 0; win.classList.remove('is-closing'); }
-  if (!win.open) { win.showModal(); Site.lock('terminal', true); }
+  if (!win.open) { win.showModal(); Site.grows(win, command); Site.lock('terminal', true); }
   if (fresh && typeof command !== 'string') hello();
   if (!matchMedia('(pointer: coarse)').matches) input.focus({ preventScroll: true });     // no keyboard over a phone until it's wanted
   if (typeof command === 'string') { if (sub) { sub = null; prompt(); } run(command); }
@@ -79,8 +79,8 @@ function open(command) {
 function close(then) {
   if (!win || !win.open || closing) { if (typeof then === 'function') then(); return; }
   if (playing()) busy.stop();
-  win.classList.add('is-closing');
-  closing = setTimeout(function () { closing = 0; win.classList.remove('is-closing'); win.close(); win.style.height = win.style.top = ''; if (typeof then === 'function') then(); }, Site.calm.matches ? 0 : 130);
+  var moves = Site.moves(); win.classList.toggle('at-once', !moves); win.classList.add('is-closing');
+  closing = setTimeout(function () { closing = 0; win.classList.remove('is-closing'); win.close(); Site.lock('terminal', false); win.style.height = win.style.top = ''; if (typeof then === 'function') then(); }, moves ? 130 : 0);
 }
 
 /* ── Printing ── */

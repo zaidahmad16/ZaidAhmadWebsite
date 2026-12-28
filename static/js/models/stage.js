@@ -4,7 +4,7 @@
    The other files in this folder each add one model with Models.add(name, { label, make }).
      make(m, ui)   returns { tick, draw, click, move, leave, key }
      m             the canvas context, its size, the page's colours, m.say() for the line of text and m.text() to draw words
-     ui            adds buttons, lists and sliders
+     ui            adds buttons, lists and sliders. ui.hold is a button to keep pressed, ui.over one that lies on the picture
    A model is made when it comes near the screen, runs only while it is on it, and with reduced motion nothing moves by
    itself. */
 (function () {
@@ -33,6 +33,31 @@ function Stage(root) {
     btn: function (label, fn) {
       var b = el('button', 'model-btn', label), f = used(fn); b.type = 'button';
       b.addEventListener('click', function () { f(); }); ctl.appendChild(b); return b;
+    },
+    /* One square fills for every step while it's held, and letting go ends it there. step(n) runs after each square and end(n)
+       at the end. Enter and the space bar can be held too. A click that nobody held, from a screen reader, does all of it. */
+    hold: function (label, most, step, end) {
+      var b = el('button', 'model-btn model-hold', label), row = el('span'), n = 0, timer = 0, held = false; b.type = 'button'; row.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < most; i++) row.appendChild(el('i'));
+      b.appendChild(row); ctl.appendChild(b);
+      function show(k) { Array.prototype.forEach.call(row.children, function (s, at) { s.className = at < k ? 'is-on' : ''; }); }
+      function next() { n++; step(n); m.paint(); if (n < most) show(n + 1); else stop(); }
+      function begin() { if (held) return; held = m.touched = true; n = 0; step(0); m.paint(); show(1); timer = setInterval(next, Models.HOUR); }
+      function stop() { if (!held) return; held = false; clearInterval(timer); show(0); end(n); m.paint(); live.textContent = say.textContent; }
+      b.addEventListener('pointerdown', function (e) { if (e.button) return; b.setPointerCapture(e.pointerId); begin(); });
+      ['pointerup', 'pointercancel', 'blur'].forEach(function (name) { b.addEventListener(name, stop); });
+      b.addEventListener('keydown', function (e) { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); if (!e.repeat) begin(); });
+      b.addEventListener('keyup', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(); } });
+      b.addEventListener('contextmenu', function (e) { e.preventDefault(); });               // a long press on a phone
+      b.addEventListener('click', function (e) { if (e.detail || held) return; step(0); for (var k = 1; k <= most; k++) step(k); end(most); m.paint(); live.textContent = say.textContent; });
+      return b;
+    },
+    /* the picture says where it lies, with b.at(x, y, w, h) */
+    over: function (label, fn) {
+      var b = el('button', 'model-over'), f = used(fn), was = ''; b.type = 'button'; b.setAttribute('aria-label', label); b.title = label;
+      b.addEventListener('click', function () { f(); }); view.appendChild(b);
+      b.at = function (x, y, w, h) { var now = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px'; if (now !== was) b.style.cssText = was = now; };
+      return b;
     },
     select: function (label, options, value, fn) {
       var s = el('select'), f = used(fn);
@@ -94,6 +119,7 @@ function Stage(root) {
 
 var near = new IntersectionObserver(function (list) { list.forEach(function (e) { (e.target.model || new Stage(e.target) && e.target.model).set(e.isIntersecting); }); }, { rootMargin: '80px' });
 window.Models = {
+  HOUR: 220,                                                               // how long ui.hold takes for one square, in ms. site.css has it too.
   calm: calm, rnd: rnd, pick: function (a) { return a[rnd(a.length)]; }, clamp: function (v, a, b) { return v < a ? a : v > b ? b : v; },
   box: function (c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); },
   defs: DEFS,

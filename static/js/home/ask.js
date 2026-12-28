@@ -29,9 +29,29 @@ function table(r) {
   var id = r.columns.indexOf('id'), t = document.createElement('table'), head = t.createTHead().insertRow(), body = t.createTBody();
   r.columns.forEach(function (c, k) { if (k === id) return; var th = cell(head, 'th', c.replace(/_/g, ' ')); th.scope = 'col'; if (typeof (r.rows[0] || [])[k] === 'number') th.className = 'n'; });
   r.rows.slice(0, 100).forEach(function (v) { var row = body.insertRow(); v.forEach(function (x, k) { if (k !== id) cell(row, 'td', x); }); if (id >= 0) row.dataset.i = v[id]; });
-  out.textContent = ''; out.hidden = !r.total; if (r.total) { out.appendChild(t); out.scrollTop = 0; }
+  out.hidden = !r.total; out.removeAttribute('aria-busy');
+  if (r.total && blank) { out.insertBefore(t, blank); handOver(t); } else { out.textContent = ''; blank = null; if (r.total) out.appendChild(t); }
+  out.scrollTop = 0;
 }
 function pull(ids, unit) { if (stage) stage.light(ids, unit); }
+
+/* ── Until SQLite is here the table is there already, with one square for each letter. Then the squares turn into the answer,
+   left to right and a little later on every row. ── */
+var LETTERS = [[6, 6, 7, 4], [5, 2, 9, 5], [4, 2, 9, 5], [4, 2, 10, 5], [4, 2, 9, 5]], blank = document.createElement('table');
+LETTERS.forEach(function (row, k) {
+  var tr = blank.insertRow(); tr.style.setProperty('--k', k);
+  row.forEach(function (n, c) { var td = tr.insertCell(), i = document.createElement('i'); if (c !== 2) td.className = 'n'; i.style.setProperty('--n', n); td.appendChild(i); });
+});
+blank.className = 'blank'; blank.setAttribute('aria-hidden', 'true'); out.appendChild(blank); out.hidden = false; out.setAttribute('aria-busy', 'true');
+function handOver(t) {
+  var was = blank, high = t.rows[0].offsetHeight, most = LETTERS.length - 1, seen = [], left = [], k; blank = null;
+  if (!Site.moves()) { was.remove(); return; }
+  function edge(x, side) {
+    return 'polygon(' + side + ' 0, ' + LETTERS.map(function (_, n) { var at = Math.max(0, Math.min(100, x - n * 10)) + '% '; return at + n * high + 'px, ' + at + (n < most ? (n + 1) * high + 'px' : '100%'); }).join(', ') + ', ' + side + ' 100%)';
+  }
+  for (k = 0; k <= 16; k++) { var x = k / 16 * (100 + most * 10); seen.push({ clipPath: edge(x, '0%') }); left.push({ clipPath: edge(x, '100%') }); }
+  t.animate(seen, 480); was.classList.add('is-over'); was.animate(left, 480).onfinish = function () { was.remove(); };
+}
 
 var turn = 0;
 function query(q) {
@@ -48,7 +68,7 @@ function query(q) {
     else pull(null);
   }).catch(function (e) {
     if (mine !== turn) return;
-    out.hidden = true; answer.textContent = 'That didn\u2019t run.'; note.textContent = /^(That took|The database)/.test(e.message) ? e.message : 'SQLite says ' + e.message + '.';
+    out.hidden = true; out.textContent = ''; blank = null; answer.textContent = 'That didn\u2019t run.'; note.textContent = /^(That took|The database)/.test(e.message) ? e.message : 'SQLite says ' + e.message + '.';
   }).then(function () { if (mine === turn) run.disabled = false; });
 }
 
@@ -57,7 +77,8 @@ var buttons = QUESTIONS.map(function (q) {
   b.addEventListener('click', function () { pick(q); }); li.appendChild(b); list.appendChild(li);
   return b;
 });
-function press(k) { buttons.forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === k)); }); }
+var dot = Site.glide(list, function (b) { return [0, (b.height - 9) / 2, 9, 9]; });
+function press(k) { buttons.forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === k)); }); dot(buttons[k] || null); }
 function pick(q) { press(QUESTIONS.indexOf(q)); box.value = q.sql; return query(q); }
 box.value = QUESTIONS[0].sql;
 box.addEventListener('input', function () { press(-1); });

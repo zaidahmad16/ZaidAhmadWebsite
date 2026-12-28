@@ -10,11 +10,12 @@ var length = 4, account = 0, loans = null, most = 0, canvas, risk, verdict, past
 
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 function ask(question, answers, first, pick) {
-  var set = el('fieldset'), row = el('div', 'pills'), all = answers.map(function (a, k) {
+  var set = el('fieldset'), row = el('div', 'pills'), pill, all = answers.map(function (a, k) {
     var b = el('button', '', a); b.type = 'button'; b.setAttribute('aria-pressed', String(k === first)); row.appendChild(b);
-    b.addEventListener('click', function () { all.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); pick(k); tell(); }); return b;
+    b.addEventListener('click', function () { all.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); pill(b); pick(k); tell(); }); return b;
   });
   set.append(el('legend', '', question), row); host.appendChild(set);
+  pill = Site.glide(row, function (b) { return [0, 0, b.width, b.height]; }, 5, answers); pill(all[first]);
 }
 
 function tell() {

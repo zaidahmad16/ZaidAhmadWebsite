@@ -51,9 +51,9 @@ var STEPS = 18;                                                           // ris
 function Stage(host, R, options) {
 var o = options || {}, S = R.signs, L = R.loans, C = R.courses, M = R.map, N = R.n, LOANS = R.firstLoan, COURSES = R.firstCourse;
 var under = add(host, 'canvas').getContext('2d'), marks = add(host, 'canvas', 'marks'), over = add(host, 'canvas').getContext('2d');
-var labels = add(host, 'div', 'labels'), grip = add(host, 'div', 'grip'), ring = add(host, 'div', 'ring'), tip = add(host, 'div', 'tip');
+var labels = add(host, 'div', 'labels'), grip = add(host, 'div', 'grip'), tag = add(grip, 'b'), ring = add(host, 'div', 'ring'), tip = add(host, 'div', 'tip');
 var F = new Field(marks, N), W = 0, H = 0, D = 1, U = 1, wide = true, now = null, col, i;
-var cut = 10, course = C.code.indexOf('COMP 3105'), lit = null, litSay = '', lines = [], heard = {}, scene = {}, dragging = false;
+var cut = 10, course = C.code.indexOf('COMP 3105'), lit = null, litSay = '', lines = [], heard = {}, scene = {}, dragging = false, fresh = true;
 [under.canvas, marks, over.canvas, labels, grip, ring, tip].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); });
 grip.hidden = ring.hidden = tip.hidden = true;
 
@@ -352,12 +352,27 @@ function bars(gap) {
   return { b: b, x: x, w: w, floor: floor, gap: gap };
 }
 scene.risk = function () { var r = bars(0); label('Chance of default according to the model', r.b.x, r.floor + 34, 'faint'); };
+/* The line to drag, with its tag and the two words beside it, goes after the step it was moved to on a spring. The faster it
+   goes, the further the tag leans back. On the keyboard, and when the chart has only just been drawn, it's there at once. */
+var sides = ['Approve', 'Turn down'].map(function (t, k) { var e = add(grip, 'span', k ? 'lab' : 'lab end'); e.textContent = t; e.style.left = (k ? 34 : -34) + 'px'; return e; });
+var line = { x: 0, y: 0, to: 0, speed: 0, last: 0, frame: 0 };
+function pull(x, y) {
+  line.to = x; line.y = y; if (fresh || !Site.moves()) { line.x = x; line.speed = 0; }
+  if (!line.frame) swing(line.last = performance.now());
+}
+function swing(t) {
+  var dt = Math.min(0.05, Math.max(0, t - line.last) / 1000) / 8, there; line.last = t;
+  for (var k = 0; k < 8; k++) { line.speed += ((line.to - line.x) * 620 - line.speed * 36) * dt; line.x += line.speed * dt; }
+  there = Math.abs(line.to - line.x) < 0.2 && Math.abs(line.speed) < 6; if (there) { line.x = line.to; line.speed = 0; }
+  grip.style.transform = 'translate(' + line.x.toFixed(2) + 'px,' + line.y + 'px)';
+  tag.style.transform = there ? '' : 'rotate(' + Math.max(-16, Math.min(16, line.speed * -0.02)).toFixed(2) + 'deg)';
+  line.frame = there ? 0 : requestAnimationFrame(swing);
+}
 var cutAt = null;
 scene.cutoff = function () {
   var r = bars(wide ? 10 : 5), x = Math.round(r.x(cut) - r.gap), h = wide ? 58 : 30, top = r.floor + (wide ? 58 : 34), best = cut === cheapest;
-  under.fillStyle = css(col.ink); under.fillRect(x - 1, r.b.y + 6, 2, r.floor - r.b.y);
-  grip.hidden = false; grip.style.left = x + 'px'; grip.style.top = r.b.y - 6 + 'px'; grip.textContent = cut * 5 + '%';
-  if (wide) { label('Approve', x - 34, r.b.y - 4, 'end'); label('Turn down', x + 34, r.b.y - 4); }
+  grip.hidden = false; tag.textContent = cut * 5 + '%'; sides[0].hidden = sides[1].hidden = !wide;
+  grip.style.setProperty('--tall', Math.round(r.floor - r.b.y) + 'px'); pull(x, Math.round(r.b.y - 6));
   cutAt = function (px) { return Math.max(1, Math.min(STEPS - 1, Math.round((px - r.b.x - r.gap) / r.w))); };
   if (o.plain) { emit('cutoff', outcomes[cut]); return; }
   var least = outcomes[cheapest].cost, most = Math.max(outcomes[1].cost, outcomes[STEPS - 1].cost);
@@ -529,7 +544,7 @@ var WAIT = {
 };
 function show(id, still) {
   var from = now, again = from === id, onMap = id === 'map' || id === 'route'; still = still || calm.matches;
-  now = id; col = readColours(); host.dataset.scene = id; labels.textContent = ''; labels.classList.toggle('now', again || still); 
+  now = id; col = readColours(); host.dataset.scene = id; labels.textContent = ''; labels.classList.toggle('now', again || still); fresh = still || !again;
   tip.hidden = ring.hidden = grip.hidden = true; covers(-1); F.fall.fill(0); F.onframe = F.busy = null;
   [under, over].forEach(function (c) { c.setTransform(U, 0, 0, U, 0, 0); c.clearRect(0, 0, W, H); });
   camFrom = !again && onMap && (from === 'map' || from === 'route') ? camera(from) : null;

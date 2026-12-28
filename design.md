@@ -22,6 +22,7 @@ All of them are in `tokens.css`. No other file picks a colour of its own, apart 
 - Blue is never decoration. If two things on a screen are blue, they mean the same thing.
 - Never make text fainter with opacity.
 - A canvas reads its colours from the tokens each time the theme changes.
+- The logos in Experience keep their owners' colours and shapes. IRCC has plain letters, because Canada's official symbols are only for the government to use.
 
 ## Type
 
@@ -81,6 +82,7 @@ Small versions of what a project does, in `static/js/models/`. They follow the p
 
 - `.btn` is black, for the one thing a visitor most likely wants. `.btn--plain` is outlined, for the rest. `.quiet` is an underlined link.
 - They fill with blue squares from where the pointer is, and give a little when pressed. Nothing lifts, glows or grows.
+- A button stays where it is. One that leans towards the pointer is harder to press.
 - A label says where it goes. Live site, GitHub, Report, Project page.
 
 ## Motion
@@ -89,11 +91,19 @@ Small versions of what a project does, in `static/js/models/`. They follow the p
 |---|---|
 | Squares moving from one chart to the next | So you can see it's the same records |
 | Buttons filling with squares | An answer to the pointer |
+| One mark sliding to the new choice, in the contents list, the steps, the tabs and the loan questions | So you can see where it went |
+| The Projects menu, search, the terminal and the notes on dotted words opening out of what was pressed | So you know where it came from, and where it goes back to |
+| Squares in place of the table in Ask my data a question | It holds the room until the database is ready |
+| The Send button falling into squares that fill a row, then a check mark | It says that it's sending, and then that it's sent |
+| The loan cutoff line catching up with your hand, with its tag leaning back | It feels like a thing you're holding |
+| The dragon's heart and the button you hold to unplug it | They're toys, and they say how the dragon is doing |
 | Contour lines with squares rolling downhill, behind the opening and the contact form | It's how a model learns, and it keeps an empty corner alive |
 | Commits landing on their weeks, squares gathering into an email address | Once, when they come into view |
 | The resume scene | Once a visit, and there's a plain PDF link beside it |
 
-Small answers take 120 to 160ms, `ease-out`. Nothing bounces, apart from the sun and moon button. Reading text never waits for an animation. With less motion asked for, everything is still and still works.
+Small answers take 120 to 160ms, `ease-out`. What opens takes 300ms at most, and closes faster than that. Nothing bounces, apart from the sun and moon button, the tag on the loan line and the dragon's heart. Reading text never waits for an animation.
+
+What's done from the keyboard happens at once, since somebody who uses it does the same thing many times. `Site.moves()` says whether to animate. With less motion asked for, everything is still and still works.
 
 ## Words
 

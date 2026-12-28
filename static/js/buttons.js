@@ -9,10 +9,13 @@ function noise(i) { var x = Math.sin(i * 57.3 + 12.9) * 43758.5453; return x - M
 
 function Fill(b) {
   var cv = document.createElement('canvas'), c = cv.getContext('2d'), W = 0, H = 0, D = 1, cols = 0, rows = 0, when = [], at = 0, to = 0, raf = 0, last = 0;
+  this.go = function () { /* a browser that draws nothing */ }; if (!c) return;
   cv.className = 'fill'; cv.setAttribute('aria-hidden', 'true');
+  function stay() { if (cv.parentNode !== b) b.prepend(cv); }
+  new MutationObserver(stay).observe(b, { childList: true });             // a label that changes takes the canvas with it, so it's put back
 
   function size() {
-    if (!cv.isConnected) b.prepend(cv);                                   // text that was replaced takes the canvas with it
+    stay();
     var w = cv.clientWidth, h = cv.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2); if (w === W && h === H && d === D) return;
     W = w; H = h; D = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); cols = Math.ceil(w / CELL); rows = Math.ceil(h / CELL);
   }
