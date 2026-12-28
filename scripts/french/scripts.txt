@@ -176,10 +176,10 @@ Streets © OpenStreetMap contributors
 => Rues © les contributeurs d'OpenStreetMap
 
 <b>{n}</b> were paid back
-=> <b>{n}</b> ont été remboursés
+=> <b>{n}</b> remboursés
 
 <b>{n}</b> went bad
-=> <b>{n}</b> ne l'ont pas été
+=> <b>{n}</b> impayés
 
 Length of the loan in months
 => Durée du prêt en mois

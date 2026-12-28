@@ -413,7 +413,8 @@ var byDepth = [], spot = [];
 for (i = 0; i < C.n; i++) (byDepth[C.depth[i]] = byDepth[C.depth[i]] || []).push(i);
 byDepth.forEach(function (l) { l.sort(function (a, b) { return C.subject[a] - C.subject[b] || a - b; }); });
 function columns(strength) {
-  var b = area(), first = wide ? 12 : 8, across = wide ? 4 : 3, rows = Math.ceil(byDepth[1].length / first), p = Math.max(1.5, Math.floor(b.h / (rows + 2) * D) / D);
+  var b = area(); if (!o.plain) b.h = Math.min(b.h, H - 54 - b.y);          // two lines of words go under them
+  var first = wide ? 12 : 8, across = wide ? 4 : 3, rows = Math.ceil(byDepth[1].length / first), p = Math.max(1.5, Math.floor(b.h / (rows + 2) * D) / D);
   if (rows * p > b.h) p = Math.floor(b.h / rows * D) / D;
   var s = p > 2 ? p - 1 : p, mid = b.y + b.h / 2, x1 = b.x + first * p, step = (b.w - first * p - across * p) / 13.2; only(COURSES, N);
   byDepth.forEach(function (l, d) {

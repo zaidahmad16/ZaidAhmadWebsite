@@ -590,7 +590,7 @@ The statistics in 19 pages. It explains how I scored each street, how I tested t
 => Les statistiques, en 19 pages. Il explique comment j'ai noté chaque rue, comment j'ai testé la note et à quel point on peut s'y fier.
 
 Read the statistics report
-=> Lire le rapport de statistique
+=> Lire les statistiques
 
 Predicts which loans won’t be paid back, and says why
 => Prédit quels prêts ne seront pas remboursés, et dit pourquoi

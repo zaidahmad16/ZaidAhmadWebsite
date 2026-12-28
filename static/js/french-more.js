@@ -7,7 +7,6 @@ window.FrenchMore = {
 "ask the 17,691 records a question": "poser une question aux 17 691 données",
 "my projects as files": "mes projets sous forme de fichiers",
 "the projects as running processes": "les projets sous forme de processus",
-"everything else": "tout le reste",
 "and {n} more character": "et {n} caractère de plus",
 "and {n} more characters": "et {n} caractères de plus",
 "and {n} more line": "et {n} ligne de plus",

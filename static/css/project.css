@@ -281,4 +281,8 @@ p + .reports { margin-top: 22px; }
   .flow li::before { top: 5px; left: -7px; }
   .flow li.is-in::after { position: static; display: block; margin-top: 4px; }
 }
+@media (max-width: 389px) {
+  .reports > div { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .reports img { width: 132px; }
+}
 @media print { .pp-rail, .pp-next, .pp-show, .pp-steps > .stage, .zoom { display: none !important; } }

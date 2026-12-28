@@ -8,7 +8,7 @@ function room(left, top, right, bottom) { return function (W, H) { return { x: l
 var CHARTS = {
   road: { needs: ['signs', 'map'], scene: 'route', options: { plain: true, wide: 560, area: room(18, 18, 18, 18) } },
   loan: { needs: ['loans'], scene: 'cutoff', options: { plain: true, wide: 560, area: room(24, 34, 24, 6) }, controls: 'cutoff' },
-  course: { needs: ['courses'], scene: 'trace', options: { wide: 1e4, area: room(22, 22, 22, 44) }, controls: 'course' }
+  course: { needs: ['courses'], scene: 'trace', options: { plain: true, wide: 1e4, area: room(22, 22, 22, 44) }, controls: 'course' }
 };
 var made = {};
 

@@ -27,7 +27,7 @@ Models.add('network', { label: 'The learned network. 21 facts joined by 31 arrow
     click: function (x, y) { hover = find(x, y); },
     leave: function () { hover = null; },
     draw: function (c, W, H) {
-      var top = m.small ? 6 : 34, xs = m.small ? [0.02, 0.2, 0.46, 0.76] : [0.005, 0.225, 0.55, 0.82];
+      var top = m.small ? 6 : 34, xs = m.small ? [0.07, 0.22, 0.47, 0.76] : [0.045, 0.245, 0.555, 0.82];
       m.font();
       COLS.forEach(function (list, k) {
         var span = H - top - 8, step = Math.min(span / list.length, 82), y0 = top + (span - step * list.length) / 2;
@@ -39,7 +39,7 @@ Models.add('network', { label: 'The learned network. 21 facts joined by 31 arrow
         c.strokeStyle = on ? m.col.ink : main ? m.col.accent : m.col.line; c.lineWidth = on || main ? 2 : 1;
         if (e[0] === 'checking account' && main) line(c, a[0] + 6, a[1], b[0] - 7, b[1], 8, 0.92, 0.16);
         else if (b[0] - a[0] > 40) line(c, a[0] + 6, a[1], b[0] - 7, b[1], main || on ? 8 : 0);
-        else { var bend = 16 + Math.abs(b[1] - a[1]) * 0.12; c.beginPath(); c.moveTo(a[0] - 5, a[1]); c.bezierCurveTo(a[0] - bend, a[1], b[0] - bend, b[1], b[0] - 5, b[1]); c.stroke(); }
+        else { var bend = Math.min(16 + Math.abs(b[1] - a[1]) * 0.12, (a[0] - 2) / 0.76); c.beginPath(); c.moveTo(a[0] - 5, a[1]); c.bezierCurveTo(a[0] - bend, a[1], b[0] - bend, b[1], b[0] - 5, b[1]); c.stroke(); }
       });
       Object.keys(pos).forEach(function (n) {
         var p = pos[n], z = hot(n) ? 11 : 7, low = m.small && n === 'loan length', w; c.fillStyle = n === hover ? m.col.ink : hot(n) ? m.col.accent : m.col.ink3; c.fillRect(p[0] - z / 2, p[1] - z / 2, z, z);
