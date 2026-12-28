@@ -22,7 +22,7 @@ All of them are in `tokens.css`. No other file picks a colour of its own, apart 
 - Blue is never decoration. If two things on a screen are blue, they mean the same thing.
 - Never make text fainter with opacity.
 - A canvas reads its colours from the tokens each time the theme changes.
-- The logos in Experience keep their owners' colours and shapes. IRCC has plain letters, because Canada's official symbols are only for the government to use.
+- The logos in Experience keep their owners' colours and shapes. IRCC's is the flag from the department's own signature. The name stands beside it as text, because the whole signature is too wide to read in a small square.
 
 ## Type
 
