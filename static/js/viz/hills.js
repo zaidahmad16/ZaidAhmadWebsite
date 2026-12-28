@@ -11,7 +11,7 @@ var STEP = 120, REDRAW = 70;                                              // ms 
 function noise(i) { var x = Math.sin(i * 91.7 + 47.3) * 24634.6345; return x - Math.floor(x); }
 
 function Hills(canvas) {
-  var c = canvas.getContext('2d'), sheet = document.createElement('canvas'), s = sheet.getContext('2d');
+  var c = canvas.getContext('2d'), sheet = document.createElement('canvas'), s = sheet.getContext('2d'); if (!c || !s) return;
   var W = 0, H = 0, D = 1, cols, rows, high, wideC, tallC, rough, half, bumps = [], walkers = [], ink = '', accent = '', raf = 0, seen = false, drawn = -1e9, clock = 0, last = 0;
 
   /* one bump for every 150 by 150 px or so, on a loose grid, so there is always something to roll down */

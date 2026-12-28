@@ -83,9 +83,9 @@
     <h2>How the model finds unusual traffic</h2>
     <p>The model is called an Isolation Forest. Each point is what one device did in one minute, and 100 trees keep splitting the points at random places until the blue one is alone.</p>
     <p>A normal minute has many others like it, so it takes a lot of splits to separate. An unusual one takes only a few.</p>
-    <p class="js-only">Drag the blue point to see how the number of splits changes.</p>
+    <p class="charts-only">Drag the blue point to see how the number of splits changes.</p>
   </div>
-  <figure class="forest js-only">
+  <figure class="forest charts-only">
     <div class="tabs" role="group" aria-label="Where to put the blue point"></div>
     <div class="forest-view"><canvas role="img" aria-label="A cloud of example points being split apart until the blue one is alone, over a row of squares showing how many splits each of the 100 trees needed"></canvas><button class="forest-point" type="button"></button></div>
     <div class="forest-say"><p data-say role="status"></p><button class="btn btn--plain" type="button" data-again>Show another tree</button></div>
