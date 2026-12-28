@@ -163,7 +163,8 @@ for p in projects:
         continue
     check(re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', re.search(r'<h1[^>]*>([\s\S]*?)</h1>', page).group(1)))).strip() == p['name'], '%s has a different name at the top' % path)
     check('<loc>https://zaidahmad.dev/projects/%s</loc>' % p['id'] in sitemap, '%s is missing from sitemap.xml' % path)
-    check('id="%s"' % p['at'] in home, 'projects.js puts %s at #%s, which is not on the home page' % (p['name'], p['at']))
+    place = p['id'] if p['at'] == 'smaller' else p['at']                 # where the menu goes on the home page
+    check('id="%s"' % place in home, 'The menu goes to #%s for %s, which is not on the home page' % (place, p['name']))
     check('href="projects/%s.html"' % p['id'] in home, 'The home page has no link to %s' % path)
     for kind in ('live', 'code'):
         if kind in p:
@@ -222,6 +223,21 @@ for path, page in pages.items():
         check(' width=' in img and ' height=' in img, '%s has a picture without a size: %s' % (path, img[:90]))
 for file, seen in versions.items():
     check(len(seen) == 1, '%s is loaded with different versions: %s' % (file, ', '.join(sorted(seen))))
+
+
+def git(*what):
+    said = subprocess.run(['git', *what], capture_output=True, text=True, errors='replace')
+    return said.stdout if said.returncode == 0 else ''
+
+
+# A stylesheet or script that changed since what's live needs a new number, so nobody is left with the old one
+changed = set(git('diff', '--name-only', 'origin/main', '--', 'static', 'tokens.css').split())
+online = {file: number for path in pages for file, number in re.findall(r'(?:href|src)="(?:\.\./)*([^"?]+\.(?:css|js))\?v=(\w+)"', git('show', 'origin/main:' + path))}
+for file, seen in versions.items():
+    check(file not in changed or online.get(file) not in seen, '%s changed since it went live. Raise its ?v=%s on every page that loads it.' % (file, online.get(file)))
+numbers = [re.search(r'var V = (\d+)', s) for s in (git('show', 'origin/main:static/js/site.js'), read('static/js/site.js'))]
+later = [f for f in changed if "'%s'" % f in read('static/js/site.js') or f.startswith('static/js/pb/')]
+check(not numbers[0] or not later or numbers[0].group(1) != numbers[1].group(1), 'These load later and changed since they went live, so raise V in static/js/site.js: ' + ', '.join(sorted(later)))
 for path in re.findall(r"'(static/[\w./-]+\.(?:js|css))'", read('static/js/site.js')):
     check(os.path.exists(path), 'site.js loads %s, which does not exist' % path)
 

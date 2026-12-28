@@ -33,11 +33,12 @@ Then open http://localhost:8000.
 
 ```
 python3 scripts/check.py
+node scripts/look.cjs projects/nintendo-ds.html
 ```
 
-It works out every number in the copy again from the data, and makes sure nothing links to something that isn't there.
+The first one works out every number in the copy again from the data, and makes sure nothing links to something that isn't there. The second one takes pictures of a page on a laptop and a phone, in light and dark, and says what went wrong while it loaded.
 
-A push to `main` publishes the site on Cloudflare. [`design.md`](design.md) says how it should look and [`AGENTS.md`](AGENTS.md) says how to add or change a project page.
+A push to `main` publishes the site on Cloudflare. [`design.md`](design.md) says how it should look.
 
 ## Thanks to
 

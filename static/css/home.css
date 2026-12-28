@@ -46,6 +46,8 @@ h1 { font-size: clamp(50px, 6.4vw, 92px); line-height: 1; letter-spacing: -0.04e
 .row dl div + div { margin-top: 11px; }
 .row dt { font-weight: 600; color: var(--color-ink); }
 .row-show .stage { height: clamp(330px, 31vw, 560px); border: 1px solid var(--color-rule); border-radius: 6px; }
+.row-show img { display: block; width: 100%; height: auto; border: 1px solid var(--color-rule); border-radius: 6px; }
+[data-theme="dark"] .row-show img { filter: brightness(0.9); }
 .row-show figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; }
 .row-show .tells { display: block; margin-top: 6px; }
 .row-show .tells b { font-variant-numeric: tabular-nums; }

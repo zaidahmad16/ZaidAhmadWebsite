@@ -1,6 +1,6 @@
 # Design
 
-How the site looks and behaves, and why. Read this before changing a page. PRODUCT.md says who it's for, AGENTS.md says how to add or change a project page.
+How the site looks and behaves, and why. Read this before changing a page. PRODUCT.md says who it's for.
 
 ## In one line
 
