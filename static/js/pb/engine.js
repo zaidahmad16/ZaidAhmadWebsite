@@ -1,5 +1,6 @@
-/* pb/engine.js — Gen 5 battle rules. No DOM: every turn returns a list of events that the
-   UI plays back in order, so the rules can be checked in Node (see the scratch test). */
+/* pb/engine.js — the rules of a battle in Pokémon Black and White. It knows nothing about the page. Every turn gives back
+   a list of what happened, and pokemon-battle.js shows it in that order. A message is a phrase with names in it, such as
+   {who} for a side and {move} for a move, so that it can be put into French when it's shown. */
 (function (root) {
 'use strict';
 
@@ -41,7 +42,7 @@ function makeMon(key, level, moveIds, ivs, nature) {
     stages: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, crit: 0 },
     moves: moveIds.map(function (id) { return { id: id, pp: MOVES[id].pp, maxPP: MOVES[id].pp }; }),
     recharge: false, flinch: false,
-    exp: expAt(level),
+    exp: Math.floor(expAt(level) + 0.55 * (expAt(level + 1) - expAt(level))),      // it has fought before
   };
 }
 
@@ -61,13 +62,12 @@ function createBattle(playerKey, oppKey, rng) {
   };
 }
 
-// ── Text ─────────────────────────────────────────────────────────────────
-function who(side, b) { return (side === 'opp' ? "The foe's " : '') + b[side].mon.name; }
-function whoLower(side, b) { return (side === 'opp' ? "the foe's " : '') + b[side].mon.name; }
 function other(side) { return side === 'player' ? 'opp' : 'player'; }
+// `tip` is the name of a line that explains the message to somebody who sees it for the first time
+function msg(text, put, tip) { return { t: 'msg', text: text, put: put || {}, tip: tip }; }
 
 // ── Damage ───────────────────────────────────────────────────────────────
-// Gen 5 order: base → crit ×2 → random 85–100 → STAB ×1.5 → type → burn → screens.
+// In the order of the games: base, critical ×2, random 85 to 100, same type ×1.5, type, wall
 function damage(b, atkSide, move, power, opts) {
   opts = opts || {};
   var a = b[atkSide].mon, dSide = other(atkSide), d = b[dSide].mon;
@@ -85,11 +85,11 @@ function damage(b, atkSide, move, power, opts) {
   if (a.types.indexOf(move.type) !== -1) dmg = pokeRound(dmg * 1.5);
   var eff = typeEff(move.type, d.types);
   dmg = Math.floor(dmg * eff);
-  if (phys && a.status === 'brn') dmg = Math.floor(dmg / 2);
   var screen = b[dSide].screens[phys ? 'reflect' : 'lightscreen'];
-  if (screen > 0 && !crit) dmg = pokeRound(dmg * 0.5);
+  var wall = screen > 0 && !crit;
+  if (wall) dmg = pokeRound(dmg * 0.5);
   if (eff > 0) dmg = Math.max(1, dmg);
-  return { dmg: dmg, eff: eff, crit: crit };
+  return { dmg: dmg, eff: eff, crit: crit, wall: wall ? (phys ? 'reflect' : 'lightscreen') : null };
 }
 
 function effSpeed(mon) {
@@ -104,17 +104,17 @@ function useMove(b, side, slot, turnLog, ev) {
 
   if (me.recharge) {
     me.recharge = false;
-    ev.push({ t: 'msg', text: who(side, b) + ' must recharge!' });
+    ev.push(msg('{who} must recharge!', { who: side }, 'recharge'));
     return;
   }
   if (me.flinch) {
     me.flinch = false;
-    ev.push({ t: 'msg', text: who(side, b) + ' flinched and couldn\'t move!' });
+    ev.push({ t: 'flinch', side: side }, msg('{who} flinched and couldn’t move!', { who: side }, 'flinch'));
     return;
   }
   if (me.status === 'par' && b.rng() < 0.25) {
     ev.push({ t: 'statusAnim', side: side, status: 'par' });
-    ev.push({ t: 'msg', text: who(side, b) + ' is paralyzed! It can\'t move!' });
+    ev.push(msg('{who} is paralysed! It can’t move!', { who: side }));
     return;
   }
 
@@ -122,35 +122,31 @@ function useMove(b, side, slot, turnLog, ev) {
   if (slot === 'struggle') id = 'struggle';
   else { mslot = me.moves[slot]; id = mslot.id; mslot.pp = Math.max(0, mslot.pp - 1); }
   var move = MOVES[id];
-  ev.push({ t: 'msg', text: who(side, b) + ' used ' + move.name + '!' });
+  var boost = move.effect === 'fusion' && turnLog.length > 0 && turnLog[turnLog.length - 1] === move.partner;
+  ev.push(msg('{who} used {move}!', { who: side, move: id, after: move.partner }, boost ? 'boost' : null));
   if (mslot) ev.push({ t: 'pp', side: side, slot: slot, pp: mslot.pp });
 
   // Status moves
   if (move.cat === 'status') {
     var key = move.effect, scr = b[side].screens;
-    if (scr[key] > 0) { ev.push({ t: 'msg', text: 'But it failed!' }); turnLog.push(id); return; }
+    if (scr[key] > 0) { ev.push(msg('But it failed!')); turnLog.push(id); return; }
     scr[key] = 5;
     ev.push({ t: 'move', side: side, move: id });
     ev.push({ t: 'screen', side: side, kind: key, on: true });
-    var stat = key === 'reflect' ? 'Defense' : 'Special Defense';
-    var label = key === 'reflect' ? 'Reflect' : 'Light Screen';
-    ev.push({ t: 'msg', text: side === 'player'
-      ? label + ' raised your team\'s ' + stat + '!'
-      : label + ' raised the opposing team\'s ' + stat + '!' });
+    ev.push(msg(key === 'reflect' ? 'Reflect raised {name}’s Defence!' : 'Light Screen raised {name}’s Special Defence!', { who: side }, key));
     turnLog.push(id);
     return;
   }
 
   // Accuracy (no accuracy or evasion stages exist in this battle)
   if (move.acc && b.rng() * 100 >= move.acc) {
-    ev.push({ t: 'msg', text: who(side, b) + '\'s attack missed!' });
+    ev.push({ t: 'miss', side: foeSide }, msg('{who} missed!', { who: side }));
     turnLog.push(id);
     return;
   }
 
   var power = move.pow;
-  var fusionBoost = move.effect === 'fusion' && turnLog.length && turnLog[turnLog.length - 1] === move.partner;
-  if (fusionBoost) power *= 2;
+  if (boost) power *= 2;
 
   var stage = Math.min(4, me.stages.crit + (move.crit || 0));
   var crit = b.rng() < CRIT_RATE[stage];
@@ -158,12 +154,11 @@ function useMove(b, side, slot, turnLog, ev) {
   var from = foe.hp;
   foe.hp = Math.max(0, foe.hp - r.dmg);
 
-  ev.push({ t: 'move', side: side, move: id, boosted: fusionBoost });
-  ev.push({ t: 'hit', side: foeSide, eff: r.eff, crit: r.crit });
+  ev.push({ t: 'move', side: side, move: id, boost: boost, eff: r.eff, crit: r.crit, wall: r.wall });
   ev.push({ t: 'hp', side: foeSide, from: from, to: foe.hp });
-  if (r.crit) ev.push({ t: 'msg', text: 'A critical hit!' });
-  if (r.eff > 1) ev.push({ t: 'msg', text: 'It\'s super effective!' });
-  else if (r.eff < 1 && r.eff > 0) ev.push({ t: 'msg', text: 'It\'s not very effective...' });
+  if (r.crit) ev.push(msg('A critical hit!', {}, 'crit'));
+  if (r.eff > 1) ev.push(msg('It’s super effective!', {}, 'super'));
+  else if (r.eff < 1 && r.eff > 0) ev.push(msg('It’s not very effective…', { name: foeSide }, move.type));
   turnLog.push(id);
 
   if (move.effect === 'recharge') me.recharge = true;
@@ -171,14 +166,14 @@ function useMove(b, side, slot, turnLog, ev) {
     var recoil = Math.max(1, Math.floor(me.maxHP / 4)), mf = me.hp;
     me.hp = Math.max(0, me.hp - recoil);
     ev.push({ t: 'hp', side: side, from: mf, to: me.hp });
-    ev.push({ t: 'msg', text: who(side, b) + ' is damaged by recoil!' });
+    ev.push(msg('{who} is hurt by the recoil!', { who: side }));
   }
 
   if (foe.hp > 0) {
     if (move.effect === 'para30' && !foe.status && b.rng() < 0.3) {
       foe.status = 'par';
       ev.push({ t: 'status', side: foeSide, status: 'par' });
-      ev.push({ t: 'msg', text: who(foeSide, b) + ' is paralyzed! It may be unable to move!' });
+      ev.push(msg('{who} is paralysed! It may be unable to move!', { who: foeSide }, 'par'));
     }
     var fl = move.effect === 'flinch10' ? 0.1 : move.effect === 'flinch20' ? 0.2 : 0;
     if (fl && b.rng() < fl) foe.flinch = true;
@@ -190,33 +185,24 @@ function useItem(b, id, ev) {
   b.bag[id] = Math.max(0, b.bag[id] - 1);
   if (it.kind === 'ball') {
     ev.push({ t: 'ball' });
-    ev.push({ t: 'msg', text: 'The Trainer blocked the ball!' });
-    ev.push({ t: 'msg', text: 'Don\'t be a thief!' });
+    ev.push(msg('N blocked the Poké Ball!', {}, 'thief'));
     return;
   }
-  ev.push({ t: 'msg', text: D.PLAYER + ' used the ' + it.name + '.' });
+  ev.push(msg('You used {item}!', { item: id }));
   ev.push({ t: 'item', id: id });
   if (it.kind === 'heal') {
     var from = me.hp;
     me.hp = Math.min(me.maxHP, me.hp + it.amount);
     ev.push({ t: 'hp', side: 'player', from: from, to: me.hp, heal: true });
-    ev.push({ t: 'msg', text: me.name + '\'s HP was restored.' });
-    if (it.cure && me.status) {
-      me.status = null;
-      ev.push({ t: 'status', side: 'player', status: null });
-    }
-  } else if (it.kind === 'cure') {
-    me.status = null;
-    ev.push({ t: 'status', side: 'player', status: null });
-    ev.push({ t: 'msg', text: me.name + ' was cured of paralysis.' });
+    ev.push(msg('{name} got its HP back!', { name: 'player' }));
   } else if (it.kind === 'stat') {
     me.stages[it.stat] = Math.min(6, me.stages[it.stat] + 1);
     ev.push({ t: 'stat', side: 'player', stat: it.stat, up: true });
-    ev.push({ t: 'msg', text: me.name + '\'s ' + D.STAT_NAMES[it.stat] + ' rose!' });
+    ev.push(msg({ atk: '{name}’s Attack rose!', spa: '{name}’s Special Attack rose!', spe: '{name}’s Speed rose!' }[it.stat], { name: 'player' }));
   } else if (it.kind === 'crit') {
     me.stages.crit = Math.min(4, me.stages.crit + 2);
     ev.push({ t: 'stat', side: 'player', stat: 'crit', up: true });
-    ev.push({ t: 'msg', text: me.name + ' is getting pumped!' });
+    ev.push(msg('{name} is getting pumped!', { name: 'player' }, 'pumped'));
   }
 }
 
@@ -224,12 +210,10 @@ function useItem(b, id, ev) {
 function itemUsable(b, id) {
   var it = D.ITEMS[id], me = b.player.mon;
   if (!b.bag[id]) return false;
-  if (it.kind === 'heal') return me.hp < me.maxHP || (it.cure && !!me.status);
-  if (it.kind === 'revive') return false;
-  if (it.kind === 'cure') return !!me.status;
+  if (it.kind === 'heal') return me.hp < me.maxHP;
   if (it.kind === 'stat') return me.stages[it.stat] < 6;
   if (it.kind === 'crit') return me.stages.crit < 2;
-  return true; // balls: always "usable" — N blocks them
+  return true;      // a ball can always be thrown. N blocks it
 }
 
 // ── N's AI ───────────────────────────────────────────────────────────────
@@ -297,9 +281,7 @@ function runTurn(b, action) {
     ['reflect', 'lightscreen'].forEach(function (kind) {
       var sc = b[s].screens;
       if (sc[kind] > 0 && --sc[kind] === 0) {
-        var label = kind === 'reflect' ? 'Reflect' : 'Light Screen';
-        ev.push({ t: 'screen', side: s, kind: kind, on: false });
-        ev.push({ t: 'msg', text: (s === 'player' ? 'Your team\'s ' : 'The opposing team\'s ') + label + ' wore off!' });
+        ev.push({ t: 'screen', side: s, kind: kind, on: false }, msg('{move} wore off!', { move: kind === 'reflect' ? 'reflect' : 'light-screen' }));
       }
     });
   });
@@ -310,29 +292,25 @@ function checkFaint(b, ev) {
   var pm = b.player.mon, om = b.opp.mon;
   if (om.hp <= 0) {
     ev.push({ t: 'faint', side: 'opp' });
-    ev.push({ t: 'msg', text: 'The foe\'s ' + om.name + ' fainted!' });
-    var gain = expGain(om, pm);
-    var from = pm.exp, fromLv = pm.level;
+    ev.push(msg('{who} fainted!', { who: 'opp' }));
+    b.over = true; b.result = 'win';
+    if (pm.hp <= 0) { ev.push({ t: 'faint', side: 'player' }); return true; }
+    var gain = expGain(om, pm), from = pm.exp, fromLv = pm.level;
     pm.exp += gain;
     while (pm.level < 100 && pm.exp >= expAt(pm.level + 1)) pm.level++;
-    ev.push({ t: 'msg', text: pm.name + ' gained ' + gain.toLocaleString('en-US') + ' Exp. Points!' });
+    ev.push(msg('{name} gained {n} experience points!', { name: 'player', n: gain }));
     ev.push({ t: 'exp', from: from, to: pm.exp, fromLevel: fromLv, toLevel: pm.level });
-    if (pm.level > fromLv) ev.push({ t: 'msg', text: pm.name + ' grew to Lv. ' + pm.level + '!' });
-    if (pm.hp <= 0) ev.push({ t: 'faint', side: 'player' });
-    ev.push({ t: 'trainerIn' });
-    ev.push({ t: 'msg', text: D.PLAYER + ' defeated ' + D.RIVAL + '!' });
-    b.over = true; b.result = 'win';
-    ev.push({ t: 'end', result: 'win' });
+    if (pm.level > fromLv) {
+      pm.stats = calcStats(pm.species.base, pm.level, pm.ivs, pm.nature);
+      pm.hp += pm.stats.hp - pm.maxHP; pm.maxHP = pm.stats.hp;
+      ev.push(msg('{name} grew to level {n}!', { name: 'player', n: pm.level }));
+    }
     return true;
   }
   if (pm.hp <= 0) {
     ev.push({ t: 'faint', side: 'player' });
-    ev.push({ t: 'msg', text: pm.name + ' fainted!' });
-    ev.push({ t: 'trainerIn' });
-    ev.push({ t: 'msg', text: D.PLAYER + ' lost against ' + D.RIVAL + '!' });
-    ev.push({ t: 'msg', text: D.PLAYER + ' blacked out!' });
+    ev.push(msg('{who} fainted!', { who: 'player' }));
     b.over = true; b.result = 'lose';
-    ev.push({ t: 'end', result: 'lose' });
     return true;
   }
   return false;
@@ -345,11 +323,18 @@ function expGain(fainted, winner) {
   return Math.floor(v) + 1;
 }
 
+// what a move of yours does to N's dragon, in words, and whether a wall takes half of it away
+function halved(b, id) { return b.opp.screens[MOVES[id].cat === 'physical' ? 'reflect' : 'lightscreen'] > 0; }
+function label(b, id) {
+  var e = typeEff(MOVES[id].type, b.opp.mon.types);
+  return e > 1 ? 'Super effective' : e < 1 ? 'Not very effective' : halved(b, id) ? 'Half damage' : 'Normal damage';
+}
+
 function allOutOfPP(mon) { return mon.moves.every(function (m) { return m.pp <= 0; }); }
 
 root.PB.engine = {
   createBattle: createBattle, runTurn: runTurn, itemUsable: itemUsable, allOutOfPP: allOutOfPP,
   calcStats: calcStats, damage: damage, typeEff: typeEff, expAt: expAt, expGain: expGain,
-  who: who, whoLower: whoLower, aiChoose: aiChoose,
+  aiChoose: aiChoose, halved: halved, label: label,
 };
 })(typeof window !== 'undefined' ? window : globalThis);

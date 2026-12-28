@@ -69,3 +69,12 @@ Grafana
 k3s (Kubernetes)
 Français
 FR
+Reshiram
+Zekrom
+Giga Impact
+Hyper Potion
+Poké Ball
+Pokémon
+Brave
+Docile
+PP {n}

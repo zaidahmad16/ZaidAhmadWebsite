@@ -322,7 +322,7 @@ def spoken(s):
 def asked(s):
     """Every phrase a script hands straight to something that looks up its French"""
     out = []
-    for m in re.finditer(r'(?<![.\w])(?:fail|mixed|tell)\(|\b(?:say|many|btn|hold|over|select|range|m\.text)\(', s):
+    for m in re.finditer(r'(?<![.\w])(?:fail|mixed|tell)\(|\b(?:say|many|msg|btn|hold|over|select|range|m\.text)\(', s):
         depth, k = 1, m.end()
         while depth and k < len(s) and not s.startswith('function', k):                      # what is inside a function is found by itself
             c = s[k]
@@ -334,8 +334,14 @@ def asked(s):
                     out.append(spoken(s[k + 1:e]))
                 k = e
             depth += (c in '([{') - (c in ')]}')
+            if c == ',' and depth == 1 and m.group() == 'msg(':                               # the battle's messages have more after the text
+                break
             k += 1
     return out
+
+
+# the names and sentences of the battle are in tables, and its natures are lists that begin with a name
+TABLE = re.compile(r"\b(?:name|short|about|hp|atk|def|spa|spd|spe): '((?:[^'\\]|\\.)*)'|\['([A-Z][a-z]+)'[\],]")
 
 
 def scripts():
@@ -355,7 +361,7 @@ def scripts():
             problems.append('scripts.txt: what goes in between the words differs: %s => %s' % (english, french))
     loaded = ''.join(read(p) for p in PAGES) + files['site.js']
     for f, s in files.items():
-        for english in dict.fromkeys(asked(s) if f in loaded or f.startswith(LATER) else []):
+        for english in dict.fromkeys((asked(s) if f in loaded or f.startswith(LATER) else []) + ([spoken(a or b) for a, b in TABLE.findall(s)] if f == 'pb/data.js' else [])):
             if LETTER.search(english) and english not in book and english not in same:
                 missing.setdefault('static/js/' + f, []).append(english)
     write = lambda what, var, words: '/* Made by scripts/french.py from scripts/french/scripts.txt. %s */\nwindow.%s = %s;\n' % (what, var, json.dumps(words, ensure_ascii=False, indent=0))

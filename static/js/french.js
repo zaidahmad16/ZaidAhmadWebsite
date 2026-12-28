@@ -558,5 +558,10 @@ window.French = {
 "Sort": "Trier",
 "Done": "Fermer",
 "Enter": "Entrée",
-"used": "utilisée"
+"used": "utilisée",
+"Try again": "Réessayer",
+"Skip": "Passer",
+"and": "et",
+"Back": "Retour",
+"Quiet": "Discret"
 };

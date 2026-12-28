@@ -40,7 +40,7 @@ var PARTS = {
   snake: { files: ['static/css/snake.css', 'static/js/snake/garden.js', 'static/js/snake/animals.js', 'static/js/snake/stage.js', 'static/js/snake.js'], open: 'TermSnake' },      // played in the terminal
   resume: { files: ['static/css/viewer.css', 'static/js/viewer.js', 'static/js/viz/field.js', 'static/js/hollow-purple-fx.js', 'static/js/resume.js'], open: 'openResume' },
   pdf: { files: ['static/css/viewer.css', 'static/js/viewer.js'], open: 'openPdf' },
-  pokemon: { files: ['static/css/pokemon-battle.css'].concat(['data', 'engine', 'audio', 'scene', 'fx', 'menu'].map(function (n) { return 'static/js/pb/' + n + '.js'; }), 'static/js/pokemon-battle.js'), open: 'startPokemonBattle' },
+  pokemon: { files: ['static/css/pokemon-battle.css'].concat(['data', 'engine', 'audio', 'art', 'mesh', 'gl', 'flat', 'show', 'moves', 'stage'].map(function (n) { return 'static/js/pb/' + n + '.js'; }), 'static/js/pokemon-battle.js'), open: 'startPokemonBattle' },
   nullion: { files: ['static/js/nullion.js'], open: 'startNullion' }
 };
 if (FR) ['terminal', 'pokemon'].forEach(function (n) { PARTS[n].files.unshift('static/js/french-more.js'); });
