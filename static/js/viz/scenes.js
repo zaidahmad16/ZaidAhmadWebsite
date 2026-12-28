@@ -62,6 +62,7 @@ function area() { return o.area ? o.area(W, H, wide) : { x: 0, y: 0, w: W, h: H 
 /* D is real pixels to one CSS pixel for the squares. Lines are drawn with fewer on a phone, where they would cost the most. */
 function density() { return Math.min(window.devicePixelRatio || 1, host.clientWidth < 700 ? 3 : 2); }
 function whole(v) { return Math.max(1, Math.round(v * D)) / D; }                    // a size that is a whole number of real pixels
+function seam(p) { return p >= 3 ? whole(1) : Math.max(1, Math.round(p * D / 5)) / D; }             // the gap between squares p apart, never so wide that they fade away
 function size() {
   W = host.clientWidth; H = host.clientHeight; D = density(); U = Math.min(D, 2); wide = W >= (o.wide || 760); cams = {};
   F.size(W, H, D);
@@ -117,7 +118,7 @@ function skyline(b, dim) {
     minutes = []; for (i = 0; i < S.n; i++) { var m = Math.min(slots - 1, Math.floor(S.second[i] / longest * slots)); (minutes[m] = minutes[m] || []).push(i); }
     if ([bySubject, byRisk, minutes].every(function (group) { return group.every(low); })) break;
   }
-  var s = p > 1.5 ? p - whole(p >= 3 ? 1 : 0.5) : p;
+  var s = p > 1.5 ? p - seam(p) : p;
   function stack(list, left) {
     (list || []).forEach(function (i, n) {
       F.put(i, left + (n % 2) * p, floor - (Math.floor(n / 2) + 1) * p, s, col.ink3, col.quiet * (dim ? 0.4 : 0.7) + col.quiet * 0.5 * noise(i));
@@ -139,7 +140,7 @@ function heap(b, columns, gap) {                                          // col
   var p, groups, step, across, floor = b.y + b.h;
   function fits(space) { across = Math.floor((step - space) / p + 1e-6); return across > 0 && groups.every(function (l) { return Math.ceil((l || []).length / across) * p <= b.h; }); }
   for (p = whole(12); p >= 1 / D; p -= 1 / D) { groups = columns(p); step = b.w / groups.length; if (fits(gap) || fits(0)) break; }
-  var s = p * D < 2.5 ? p : p - whole(p >= 3 ? 1 : 0.5);
+  var s = p < 2 || p * D < 2.5 ? p : p - seam(p);                         // gaps too fine to see would only wash the colour out
   groups.forEach(function (l, g) {
     (l || []).sort(function (m, n) { return hot(n) - hot(m); }).forEach(function (i, n) {
       var on = hot(i); F.put(i, b.x + g * step + (n % across) * p, floor - (Math.floor(n / across) + 1) * p, s, on ? col.accent : col.ink3, on ? 1 : col.quiet * (0.62 + 0.6 * noise(i)));
@@ -328,7 +329,7 @@ scene.answers = function () {                                             // the
     label(name, b.x, y + (wide ? 11 : 2), wide ? '' : 'faint');
     LENGTH.forEach(function (_, c) {
       var x = b.x + side + c * w; label('<b>' + Math.round(L.answers[r][c] * 100) + '%</b>', x + 1, y + (wide ? 8 : 18), wide ? 'big' : '');
-      (box[r + '-' + c] || []).sort(badFirst).forEach(function (i, n) { loan(i, x + (n % per) * p, y + (wide ? 38 : 37) + Math.floor(n / per) * p, p - 1); });
+      (box[r + '-' + c] || []).sort(badFirst).forEach(function (i, n) { loan(i, x + (n % per) * p, y + (wide ? 38 : 37) + Math.floor(n / per) * p, p - seam(p)); });
     });
   });
 };
@@ -529,7 +530,7 @@ var WAIT = {
 function show(id, still) {
   var from = now, again = from === id, onMap = id === 'map' || id === 'route'; still = still || calm.matches;
   now = id; col = readColours(); host.dataset.scene = id; labels.textContent = ''; labels.classList.toggle('now', again || still); 
-  tip.hidden = ring.hidden = grip.hidden = true; F.fall.fill(0); F.onframe = F.busy = null;
+  tip.hidden = ring.hidden = grip.hidden = true; covers(-1); F.fall.fill(0); F.onframe = F.busy = null;
   [under, over].forEach(function (c) { c.setTransform(U, 0, 0, U, 0, 0); c.clearRect(0, 0, W, H); });
   camFrom = !again && onMap && (from === 'map' || from === 'route') ? camera(from) : null;
   over.canvas.hidden = id !== 'route'; labels.style.setProperty('--late', camFrom ? '1080ms' : '420ms');     // street names wait for the map to stop
@@ -554,14 +555,29 @@ function prepare(name) {
   (function later() { setTimeout(function () { if (cams[name] && cams[name].side) return; if (performance.now() < F.end + 100) later(); else idle(function () { if (now) { col = readColours(); sideStreets(camera(name)); } }); }, 400); }());
 }
 
-/* ── Pointing at a square says what it is ── */
-function point(i) {
-  if (i < 0) { tip.hidden = ring.hidden = true; return; }
-  var t = R.tell(i), z = Math.max(9, F.s[i] + 6); if (now === 'reach') t[1] = (reach[i - COURSES] || 'No') + (reach[i - COURSES] === 1 ? ' other course leads' : ' other courses lead') + ' back to it.'; tip.textContent = ''; add(tip, 'b').textContent = t[0]; add(tip, 'span').textContent = t[1]; tip.style.visibility = 'hidden'; tip.hidden = ring.hidden = false;
+/* ── Pointing at a square says what it is. A mouse gets the words right beside it. When a finger did it, or the page by
+   itself, the words stay off the opening's bars: under them where the page is narrow, else above them with a line down. ── */
+var covered = -1; function covers(k) { if (k !== covered) emit('covers', covered = k); }       // which box has the words lying over its end labels
+function point(i, clear) {
+  if (i < 0) { tip.hidden = ring.hidden = true; covers(-1); return; }
+  var t = R.tell(i), z = Math.max(9, F.s[i] + 6), title, w, h, x, y, b, best, kind = i < LOANS ? 0 : i < COURSES ? 1 : 2; if (now === 'reach') t[1] = (reach[i - COURSES] || 'No') + (reach[i - COURSES] === 1 ? ' other course leads' : ' other courses lead') + ' back to it.';
+  tip.textContent = ''; title = add(tip, 'b'); title.textContent = t[0]; if (t[2]) add(title, 'i').textContent = ' ' + t[2]; add(tip, 'span').textContent = t[1];
+  tip.style.visibility = 'hidden'; tip.hidden = ring.hidden = false;
   ring.style.cssText = 'width:' + z + 'px;height:' + z + 'px;transform:translate(' + (F.x[i] - z / 2) + 'px,' + (F.y[i] - z / 2) + 'px)';
-  var w = tip.offsetWidth, h = tip.offsetHeight, x = Math.max(12, Math.min(W - w - 12, F.x[i] - w / 2)), y = F.y[i] - h - 14;
-  if (y < (o.top || 0) + 6 && !o.loose) y = F.y[i] + 16;
-  tip.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; tip.style.visibility = '';     // measured first, shown once it's in place
+  w = tip.offsetWidth; h = tip.offsetHeight; x = inside(F.x[i] - w / 2); y = F.y[i] - h - 14;
+  function inside(x) { return Math.max(12, Math.min(W - w - 12, x)); }
+  function bars(x) { for (var k = 0, top = F.y[i]; k < N; k++) if (F.x[k] > x - 6 && F.x[k] < x + w + 6 && F.y[k] < top && F.y[k] >= b.y) top = F.y[k]; return top; }
+  if (clear && now === 'heaps') {
+    b = o.boxes()[kind];
+    if (!wide) y = b.y + b.h + 8;
+    else {                                                                // over the square, or to the side of it where the bars are lower
+      best = bars(x); [F.x[i] - 16, F.x[i] - w + 16].map(inside).forEach(function (side) { var top = bars(side); if (top > best + 14) { best = top; x = side; } });
+      y = Math.max(b.y - 6, Math.min(y, best - h - 12));
+    }
+  } else if (y < (o.top || 0) + 6 && !o.loose) y = F.y[i] + 16;
+  covers(clear && !wide && now === 'heaps' ? kind : -1);
+  x = Math.round(x); y = Math.round(y); tip.style.setProperty('--line', Math.max(0, clear && wide ? Math.round(F.y[i] - z / 2) - y - h : 0) + 'px'); tip.style.setProperty('--at', Math.round(F.x[i] - x) + 'px');
+  tip.style.transform = 'translate(' + x + 'px,' + y + 'px)'; tip.style.visibility = '';                       // measured first, shown once it's in place
 }
 function where(e) { var r = host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
 host.addEventListener('pointermove', function (e) {
@@ -572,7 +588,7 @@ host.addEventListener('pointermove', function (e) {
   if (i >= 0) emit('pointed'); point(i);
 });
 host.addEventListener('pointerleave', function () { point(-1); });
-host.addEventListener('click', function (e) { if (!matchMedia('(hover: none)').matches || !now || e.target.closest('a')) return; var p = where(e); emit('pointed'); point(F.near(p[0], p[1], 22)); });
+host.addEventListener('click', function (e) { if (!matchMedia('(hover: none)').matches || !now || e.target.closest('a')) return; var p = where(e); emit('pointed'); point(F.near(p[0], p[1], 22), true); });
 
 /* ── The cutoff, by dragging the line itself ── */
 function setCut(k) { if (k !== cut) { cut = k; if (now === 'cutoff') show('cutoff'); else emit('cutoff', outcomes[cut]); } }

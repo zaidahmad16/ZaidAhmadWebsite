@@ -55,7 +55,7 @@ async function look(open, port, page, device, theme) {
     if (what === 'Log.entryAdded' && /error/.test(p.entry.level)) wrong.add((p.entry.text.slice(0, 170) + ' ' + (p.entry.url || '').replace(/^http:..127[^/]+/, '')).trim());
   });
   await Promise.all(['Page', 'Runtime', 'Log'].map(d => tab.tell(d + '.enable')));
-  await tab.tell('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: phone });
+  await tab.tell('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: phone ? 3 : 1, mobile: phone });
   if (phone) { await tab.tell('Emulation.setTouchEmulationEnabled', { enabled: true }); await tab.tell('Emulation.setEmitTouchEventsForMouse', { enabled: true, configuration: 'mobile' }); }
   await tab.tell('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await tab.tell('Page.addScriptToEvaluateOnNewDocument', { source: `try { localStorage.setItem('theme', '${theme}'); } catch (e) {}` });

@@ -223,9 +223,11 @@ button { font: inherit; color: inherit; }
 @media (hover: hover) { .lab.cap a:hover b { text-decoration: underline; text-underline-offset: 3px; } }
 .grip { position: absolute; translate: -50% 0; padding: 3px 9px; font: 600 13px/1.4 var(--font-body); font-variant-numeric: tabular-nums; color: var(--color-paper); background: var(--color-ink); border-radius: 5px; pointer-events: none; }
 .ring { position: absolute; top: 0; left: 0; border: 1.5px solid var(--color-ink); pointer-events: none; }
-.tip { position: absolute; top: 0; left: 0; z-index: 3; width: max-content; max-width: min(290px, calc(100% - 24px)); padding: 8px 12px 9px; font-size: 13.5px; line-height: 1.45; color: var(--color-paper); background: var(--color-ink); border-radius: 6px; pointer-events: none; }
+.tip { position: absolute; top: 0; left: 0; z-index: 3; width: max-content; max-width: min(320px, calc(100% - 24px)); padding: 8px 12px 9px; font-size: 13.5px; line-height: 1.45; color: var(--color-paper); background: var(--color-ink); border-radius: 6px; pointer-events: none; }
 .tip b { display: block; color: inherit; }
+.tip i { margin-left: 0.35em; font-weight: 400; font-style: normal; opacity: 0.82; }
 .tip span { opacity: 0.82; }
+.tip::after { content: ''; position: absolute; top: 100%; left: var(--at, 0); width: 1.5px; height: var(--line, 0); margin-left: -0.75px; background: inherit; }
 
 /* ── Small working models (js/models) ── */
 .model-view { position: relative; height: 250px; }

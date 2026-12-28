@@ -82,14 +82,14 @@ function pack(files) {
   var S = unpackSigns(files.signs), L = unpackLoans(files.loans), C = unpackCourses(files.courses);
   var R = { signs: S, loans: L, courses: C, map: files.map, firstLoan: S.n, firstCourse: S.n + L.n, n: S.n + L.n + C.n };
   R.kind = function (i) { return i < R.firstLoan ? 'sign' : i < R.firstCourse ? 'loan' : 'course'; };
-  R.tell = function (i) {                                                 // a title and a sentence about one record
+  R.tell = function (i) {                                                 // about one record: a title, a sentence, and a few words that go beside the title
     if (i < R.firstLoan) {
-      var at = Math.floor(S.second[i] / 60) + ':' + String(S.second[i] % 60).padStart(2, '0') + ' into a practice drive. ';
-      return S.why[i] ? ['Read as \u201c' + S.read[S.street[i]] + '\u201d', at + 'Thrown out. ' + WHY[S.why[i]]] : [S.name(i), at + 'A real sign, so I kept it.'];
+      var at = Math.floor(S.second[i] / 60), when = at ? at + (at > 1 ? ' minutes in' : ' minute in') : 'in the first minute';
+      return S.why[i] ? ['Read as \u201c' + S.read[S.street[i]] + '\u201d', 'Thrown out. ' + WHY[S.why[i]], when] : [S.name(i), 'A real sign, so I kept it.', when];
     }
     if (i < R.firstCourse) {
       var n = i - R.firstLoan;
-      return [L.amount[n].toLocaleString('en') + ' marks for ' + L.purposes[L.purpose[n]], 'Over ' + L.months[n] + ' months. My model put the chance of default at ' + Math.round(L.risk[n] * 100) + '%. It ' + (L.bad[n] ? 'went bad.' : 'was paid back.')];
+      return [L.amount[n].toLocaleString('en') + ' marks for ' + L.purposes[L.purpose[n]], 'My model said ' + Math.round(L.risk[n] * 100) + '% risk. It ' + (L.bad[n] ? 'went bad.' : 'was paid back.'), 'over ' + L.months[n] + ' months'];
     }
     var k = i - R.firstCourse, before = C.pre[k].length, after = C.next[k].length;
     return [C.code[k] + ' ' + C.name[k], (before ? 'Its prerequisites mention ' + before + (before > 1 ? ' courses' : ' course') : 'Needs nothing first') + (after ? ', and ' + after + (after > 1 ? ' others mention it.' : ' other mentions it.') : '.')];

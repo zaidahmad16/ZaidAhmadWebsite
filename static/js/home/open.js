@@ -4,7 +4,7 @@
 'use strict';
 
 var root = document.documentElement, row = document.querySelector('.heaps-row'), host = row.querySelector('.stage');
-var boxes = Array.prototype.slice.call(row.querySelectorAll('.heap-box')), links = row.querySelectorAll('h2 a');
+var boxes = Array.prototype.slice.call(row.querySelectorAll('.heap-box')), links = row.querySelectorAll('h2 a'), ends = row.querySelectorAll('.heap-ends');
 
 function within(e) { var r = e.getBoundingClientRect(), h = host.getBoundingClientRect(); return { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height }; }
 
@@ -20,16 +20,18 @@ Site.staged = Records.load().then(function (R) {
     R.firstCourse + C.code.indexOf('COMP 3106'),
     middle(0, S.n, function (i) { return S.why[i] === 1 && S.second[i] > 600; })
   ], turn = 0, timer = 0, pointed = false;
+  function onScreen(i) { var y = host.getBoundingClientRect().top + stage.field.y[i]; return y > 100 && y < innerHeight - (row.clientWidth < 760 ? 76 : 0); }          // a narrow page has the words under it
   function tour(first) {
     clearTimeout(timer); if (pointed) return;
     timer = setTimeout(function () {
-      if (!document.hidden && !root.classList.contains('locked') && window.scrollY < innerHeight / 2) stage.point(examples[turn++ % examples.length]);
+      if (!document.hidden && !root.classList.contains('locked')) for (var k = 0; k < examples.length; k++) { var i = examples[turn++ % examples.length]; if (onScreen(i)) { stage.point(i, true); break; } }
       timer = setTimeout(function () { stage.point(-1); tour(); }, 4200);
     }, first || 2600);
   }
   stage.on('pointed', function () { pointed = true; clearTimeout(timer); });
   stage.on('scene', function () { tour(Site.calm.matches ? 300 : 2300); });
   stage.on('resize', function () { if (!pointed) stage.point(-1); });
+  stage.on('covers', function (k) { ends.forEach(function (e, n) { e.classList.toggle('off', n === k); }); });
 
   /* a click on a chart goes to its project */
   function under(e) { var x = e.clientX; return boxes.findIndex(function (b) { var r = b.getBoundingClientRect(); return x >= r.left - 8 && x <= r.right + 8; }); }
