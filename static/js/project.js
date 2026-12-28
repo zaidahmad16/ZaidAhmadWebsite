@@ -76,6 +76,17 @@ if (toc) {
   links.forEach(function (a) { a.addEventListener('click', function () { if (!wide.matches) toc.open = false; }); });
 }
 
+/* ── A sample too wide for the page scrolls sideways, so the keyboard has to be able to reach it ── */
+var samples = all('.pp-main pre, .pp-table-wrap');
+function reach() {
+  samples.forEach(function (e) {
+    var wide = e.scrollWidth > e.clientWidth + 1; if (wide === (e.tabIndex === 0)) return;
+    if (wide) { e.tabIndex = 0; e.setAttribute('role', 'group'); e.setAttribute('aria-label', (e.tagName === 'PRE' ? 'Sample' : 'Table') + ', scrolls sideways'); }
+    else { e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label'); }
+  });
+}
+reach(); addEventListener('resize', reach); if (document.fonts) document.fonts.ready.then(reach);
+
 /* ── Pictures that are bigger than the page shows them open large ── */
 var large = null;
 function look(img) {

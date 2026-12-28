@@ -243,6 +243,7 @@ html:not(.charts) .pp-views > li > button { color: var(--color-ink); cursor: def
   .pp-steps[data-load] .pp-steps-head { display: contents; }
   .pp-steps > .stage { order: 1; position: sticky; top: calc(var(--bar) + 6px); z-index: 1; width: 100%; height: clamp(300px, 46svh, 460px); margin-top: 22px; background: var(--color-paper); }
   .pp-steps[data-load] .pp-views { order: 2; margin-top: 14px; }
+  .charts .pp-steps[data-load] :is(button, input) { scroll-margin-top: calc(clamp(300px, 46svh, 460px) + 14px); }   /* the chart sticks to the top, so the keyboard stops below it */
   .pp-steps > figure { margin-top: 24px; }
   .lender-past { height: 140px; }
   .forest canvas { height: min(74svh, 520px); }
