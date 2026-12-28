@@ -9,3 +9,7 @@
 .hallmark
 .impeccable
 __pycache__/
+
+# notes for agents
+AGENTS.md
+CLAUDE.md
