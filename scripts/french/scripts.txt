@@ -87,6 +87,39 @@ B.Sc. Computer Science
 Carleton University
 => Université Carleton
 
+data science machine learning statistics computer vision video maps driving
+=> science des données apprentissage automatique statistiques vision par ordinateur vidéo cartes conduite
+
+data science machine learning ai credit risk probability bank finance
+=> science des données apprentissage automatique ia risque de crédit probabilités banque finance
+
+data web app graph prerequisites students university planning
+=> données application web graphe préalables étudiants université planification
+
+data science machine learning anomaly detection security networking raspberry pi
+=> science des données apprentissage automatique détection d'anomalies sécurité réseautique raspberry pi
+
+infrastructure devops self hosting security networking homelab
+=> infrastructure devops auto-hébergement sécurité réseautique serveur maison
+
+hardware embedded microcontroller game pixel art
+=> matériel système embarqué microcontrôleur jeu dessins en pixels
+
+hardware embedded game console sorting pixel art
+=> matériel système embarqué console de jeu tri dessins en pixels
+
+threads concurrency systems programming game
+=> fils d'exécution programmation système jeu
+
+data science ai
+=> science des données ia
+
+devops networking security
+=> devops réseautique sécurité
+
+software web development
+=> logiciel développement web
+
 Data and machine learning
 => Données et apprentissage automatique
 
@@ -737,8 +770,8 @@ Ask the data in SQL
 database query sqlite
 => base de données requête question sqlite
 
-email hire message form
-=> courriel embaucher message formulaire écrire
+email hire internship message form
+=> courriel embaucher stage message formulaire écrire
 
 Smaller projects
 => Petits projets
@@ -815,7 +848,7 @@ my computer science trivia game
 pokemon game
 => pokemon combat
 
-game easter egg
+game easter egg hidden
 => jeu surprise caché
 
 Nothing matches that.

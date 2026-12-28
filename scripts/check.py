@@ -163,6 +163,7 @@ for p in projects:
     path = 'projects/%s.html' % p['id']
     page = pages.get(path)
     check(page, '%s is in projects.js but has no page' % p['name'])
+    check(p.get('topics') and p['topics'] in french.books['scripts'], '%s needs topics in projects.js, and their French in scripts/french/scripts.txt, so that search finds it' % p['name'])
     if not page:
         continue
     check(re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', re.search(r'<h1[^>]*>([\s\S]*?)</h1>', page).group(1)))).strip() == p['name'], '%s has a different name at the top' % path)
