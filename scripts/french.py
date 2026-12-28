@@ -249,7 +249,7 @@ def tag(t, page):
     if name(t) == 'link' and 'rel="canonical"' in t or 'property="og:url"' in t:
         new = new.replace('"%s"' % address(page, False), '"%s"' % address(page, True))
     if 'property="og:image"' in t:
-        new = re.sub(r'static/images/og/([\w-]+\.png)\?v=\w+', r'static/images/og/fr/\1?v=1', new)
+        new = new.replace('static/images/og/', 'static/images/og/fr/')            # cards.py draws both
     if 'property="og:locale' in t:
         new = new.replace('en_CA', 'xx_CA').replace('fr_CA', 'en_CA').replace('xx_CA', 'fr_CA')
     return new + t[len(head):]

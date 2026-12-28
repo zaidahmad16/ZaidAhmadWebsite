@@ -4,7 +4,7 @@
 Each one is a photo of scripts/card.html, which draws the page's own chart with the site's own scripts and data.
 Needs Chrome or Chromium, and Pillow.
 
-    python3 scripts/cards.py             all of them, into static/images/og/
+    python3 scripts/cards.py             all of them, into static/images/og/, and the French ones into static/images/og/fr/
     python3 scripts/cards.py loan ds     only those, by their key in static/js/projects.js
 """
 import http.server
@@ -48,18 +48,20 @@ def main():
         sys.exit(f"No card called {', '.join(unknown)}. There is {', '.join(cards)}")
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Quiet)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    OUT.mkdir(parents=True, exist_ok=True)
-    for key in wanted:
+    (OUT / "fr").mkdir(parents=True, exist_ok=True)
+    both = [(key, french) for key in wanted for french in (False, True) if key != "kernel" or not french]      # the kernel page is only in English
+    for key, french in both:
+        picture = OUT / ("fr" if french else "") / (cards[key] + ".png")
         with tempfile.TemporaryDirectory() as profile:
             subprocess.run(
                 [chrome, "--headless=new", f"--user-data-dir={profile}", "--no-first-run", "--hide-scrollbars", "--mute-audio",
                  "--window-size=1200,630", "--force-device-scale-factor=2", "--force-prefers-reduced-motion",
                  "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--virtual-time-budget=9000",
-                 f"--screenshot={OUT / (cards[key] + '.png')}", f"http://127.0.0.1:{server.server_port}/scripts/card.html?{key}"],
+                 f"--screenshot={picture}", f"http://127.0.0.1:{server.server_port}/scripts/card.html?{key}{'&fr' * french}"],
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
-        picture = OUT / (cards[key] + ".png")          # few colours are in it, and some apps skip a picture that is too heavy
+        # few colours are in it, and some apps skip a picture that is too heavy
         Image.open(picture).convert("RGB").quantize(256, dither=Image.Dither.NONE).save(picture, optimize=True)
-        print(f"{key:8} static/images/og/{picture.name} {picture.stat().st_size // 1024} KB")
+        print(f"{key:8} {picture.relative_to(ROOT)} {picture.stat().st_size // 1024} KB")
     server.shutdown()
 
 

@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <title>Share card</title>
 <!-- The picture that shows when a link to the site is posted somewhere, 1200 by 630. cards.py opens this page as
-     card.html?home, card.html?road and so on, and photographs it. The site's own scripts draw the chart from the site's
-     own data, and the names come from static/js/projects.js, so a card always matches its page. Not part of the site. -->
+     card.html?home, card.html?road and so on, and photographs it. With &fr behind it the words are French. The site's own
+     scripts draw the chart from the site's own data, and the names come from static/js/projects.js, so a card always
+     matches its page. Not part of the site. -->
 <script src="../static/js/theme.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../tokens.css">
@@ -19,7 +20,7 @@
   .words b { margin-top: auto; font-size: 25px; letter-spacing: -0.015em; }
   .home .words { width: 700px; top: 48px; }
   .home h1 { font-size: 104px; letter-spacing: -0.045em; white-space: nowrap; }
-  .home .words p { margin-top: 14px; color: var(--color-ink); }
+  .home .words p { max-width: 620px; margin-top: 14px; color: var(--color-ink); text-wrap: balance; }
   .home .words b { margin-top: 12px; }
   .hills { position: absolute; top: 0; right: 0; width: 720px; height: 370px; -webkit-mask: linear-gradient(90deg, transparent, #000 45%), linear-gradient(#000 55%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
   .heaps { position: absolute; left: 64px; right: 64px; bottom: 44px; display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 40px; }
@@ -38,19 +39,28 @@
 </style>
 </head>
 <body>
+<header class="bar" hidden></header>
 <div class="words"><h1></h1><p></p><b>Zaid Ahmad</b></div>
+<script>if (/&fr$/.test(location.search)) { document.documentElement.lang = 'fr-CA'; document.write('<script src="../static/js/french.js"><\/script>'); }</script>
 <script src="../static/js/projects.js"></script>
+<script src="../static/js/site.js"></script>
 <script>
 (function () {
   'use strict';
-  Site.root = new URL('../', location.href).href; Site.calm = matchMedia('(prefers-reduced-motion: reduce)');      // site.js does this on a page
+  if (Site.french) Object.assign(French, {                                 // what only a card says
+    'Computer science student at Carleton University, focused on data science': 'Études en informatique à l’Université Carleton, axées sur la science des données',
+    'Looking for a data science internship for summer 2027': 'Je cherche un stage en science des données pour l’été 2027',
+    'street names': 'noms de rue', 'Example points': 'Points d’exemple'
+  });
   var turn = 7; Math.random = function () { turn = (turn * 16807) % 2147483647; return turn / 2147483647; };        // chance falls the same way every time a card is drawn
-  var key = location.search.slice(1) || 'home', p = Site.projects.find(function (q) { return q.key === key; });
+  var key = location.search.slice(1).split('&')[0] || 'home', p = Site.projects.find(function (q) { return q.key === key; });
   if (key === 'kernel') p = { name: 'Linux Wireless Kernel Patch', line: 'A Wi-Fi connection stuck at 54 Mbps, traced to the driver' };
   document.body.className = key;
-  document.querySelector('h1').textContent = p ? p.name : 'Zaid Ahmad';
-  document.querySelector('.words p').textContent = p ? p.line : 'Computer science student at Carleton University, focused on data science';
-  if (key === 'home') document.querySelector('.words b').textContent = 'Looking for a data science internship for summer 2027';
+  var h1 = document.querySelector('h1'), box = h1.parentNode, size = 62;
+  h1.textContent = p ? p.name : 'Zaid Ahmad';
+  document.querySelector('.words p').textContent = p ? p.line : Site.say('Computer science student at Carleton University, focused on data science');
+  if (key === 'home') document.querySelector('.words b').textContent = Site.say('Looking for a data science internship for summer 2027');
+  else document.fonts.ready.then(function () { while (h1.scrollWidth > box.clientWidth && size > 40) h1.style.fontSize = (size -= 1) + 'px'; });      // a long word in French
 
   function put(html) { var t = document.createElement('template'); t.innerHTML = html; document.body.append(t.content); }
   function scripts(list, then) {                                          // one after the other, as on the pages
@@ -79,13 +89,13 @@
     scripts(SQUARES.concat('viz/hills'), function () {
       Records.load().then(function (R) {
         var boxes = Array.prototype.slice.call(document.querySelectorAll('.heaps i')), names = document.querySelectorAll('.heaps b');
-        [[R.signs.n, ' street names'], [R.loans.n, ' loans'], [R.courses.n, ' courses']].forEach(function (x, k) { names[k].textContent = x[0].toLocaleString('en') + x[1]; });
+        [[R.signs.n, 'street names'], [R.loans.n, 'loans'], [R.courses.n, 'courses']].forEach(function (x, k) { names[k].textContent = Site.num(x[0]) + '\u00a0' + Site.say(x[1]); });
         new Stage(document.querySelector('.stage'), R, { boxes: function () { return boxes.map(function (b) { var r = b.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }); } }).show('heaps', true);
       });
     });
   }
   if (key === 'packet') {
-    put('<figure class="forest show"><div class="tabs"></div><div class="forest-view"><canvas></canvas><button class="forest-point"></button></div><div class="forest-say"><p data-say></p><button data-again></button></div><figcaption>Example points</figcaption></figure>');
+    put('<figure class="forest show"><div class="tabs"></div><div class="forest-view"><canvas></canvas><button class="forest-point"></button></div><div class="forest-say"><p data-say></p><button data-again></button></div><figcaption>' + Site.say('Example points') + '</figcaption></figure>');
     scripts(['viz/forest']);
   }
   var model = { media: 'gate', pet: 'pet', ds: 'ds', ghost: 'ghost', kernel: 'speed' }[key];

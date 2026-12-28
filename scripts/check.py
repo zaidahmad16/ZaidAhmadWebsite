@@ -6,6 +6,7 @@
   3. Every link, file and #place exists, and every id is used once.
   4. Nothing private or left over is about to be published.
   5. The pages keep the shape and the look that design.md describes.
+  6. Every sentence has its French, and the pages in fr/ are the ones french.py makes of it.
 
 Prints what's wrong and exits with 1, or one line when all is well. Needs Python and Node, nothing else.
 A new number in the copy gets a line in CLAIMS below."""
@@ -13,6 +14,8 @@ import collections, html, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+sys.dont_write_bytecode = True
+import french                                                         # scripts/french.py, which makes the pages in fr/
 wrong, done = [], 0
 
 
@@ -44,7 +47,8 @@ pages = {'index.html': read('index.html')}
 for name in sorted(os.listdir('projects')):
     if name.endswith('.html'):
         pages['projects/' + name] = read('projects/' + name)
-text = {p: words(s) for p, s in pages.items()}
+both = {**pages, **{'fr/' + p: read('fr/' + p) for p in french.PAGES if os.path.exists('fr/' + p)}}      # with the French ones
+text = {p: words(s) for p, s in both.items()}
 
 # ── 1. The records ───────────────────────────────────────────────────────────────────────────────────────────────
 signs, loans, courses = data['signs'], data['loans'], data['courses']
@@ -188,18 +192,24 @@ for p in projects:
     if 'code' in p and str(p['year']) == year:
         check(p['id'] in histories, '%s is missing from the commit chart. Run scripts/data/commits.py with it.' % p['name'])
 
-for path, page in pages.items():
-    here = 'https://zaidahmad.dev/' + ('' if path == HOME else path[:-5])
+for path, page in both.items():
+    here = 'https://zaidahmad.dev/' + (path[:-len(HOME)] if path.endswith(HOME) else path[:-5])
     check('<link rel="canonical" href="%s">' % here in page, '%s has the wrong canonical address' % path)
+    if 'fr/' + path in both or path.startswith('fr/'):                  # each page says where the other language is
+        ours = here.replace('/fr/', '/')
+        for lang, there in (('en', ours), ('fr', ours.replace('.dev/', '.dev/fr/')), ('x-default', ours)):
+            check(page.count('<link rel="alternate" hreflang="%s" href="%s">' % (lang, there)) == 1, '%s should say that its %s address is %s' % (path, lang, there))
+        check(sitemap.count('<loc>%s</loc>' % here) == 1, 'sitemap.xml should have %s once' % here)
+    check('<html lang="%s"' % ('fr-CA' if path.startswith('fr/') else 'en') in page, '%s says it is in another language' % path)
     for tag in ('<title>', 'name="description"', 'property="og:title"', 'property="og:description"', 'property="og:image:alt"'):
         check(page.count(tag) == 1, '%s needs exactly one %s' % (path, tag))
     card = re.search(r'property="og:image" content="https://zaidahmad\.dev/([^"?]+)', page)
     check(card and os.path.exists(card.group(1)), '%s has no share card' % path)
 
 # ── 3. Links, files, places and versions ─────────────────────────────────────────────────────────────────────────
-ids = {p: re.findall(r'\sid="([^"]+)"', s) for p, s in pages.items()}
+ids = {p: re.findall(r'\sid="([^"]+)"', s) for p, s in both.items()}
 versions = collections.defaultdict(set)
-for path, page in pages.items():
+for path, page in both.items():
     twice = [i for i, n in collections.Counter(ids[path]).items() if n > 1]
     check(not twice, '%s uses these ids twice: %s' % (path, ', '.join(twice)))
     folder = os.path.dirname(path)
@@ -232,7 +242,7 @@ def git(*what):
 
 # A stylesheet or script that changed since what's live needs a new number, so nobody is left with the old one
 changed = set(git('diff', '--name-only', 'origin/main', '--', 'static', 'tokens.css').split())
-online = {file: number for path in pages for file, number in re.findall(r'(?:href|src)="(?:\.\./)*([^"?]+\.(?:css|js))\?v=(\w+)"', git('show', 'origin/main:' + path))}
+online = {file: number for path in both for file, number in re.findall(r'(?:href|src)="(?:\.\./)*([^"?]+\.(?:css|js))\?v=(\w+)"', git('show', 'origin/main:' + path))}
 for file, seen in versions.items():
     check(file not in changed or online.get(file) not in seen, '%s changed since it went live. Raise its ?v=%s on every page that loads it.' % (file, online.get(file)))
 numbers = [re.search(r'var V = (\d+)', s) for s in (git('show', 'origin/main:static/js/site.js'), read('static/js/site.js'))]
@@ -246,7 +256,7 @@ ignored = read('.assetsignore').split('\n')
 for name in os.listdir('.'):
     if name.endswith('.md') or name in ('scripts', 'wrangler.jsonc'):
         check(name in ignored or '*' + os.path.splitext(name)[1] in ignored, '%s would be published. Add it to .assetsignore.' % name)
-for path, page in pages.items():
+for path, page in both.items():
     check('\u2014' not in text[path], '%s has a long dash in its text' % path)
     check(not re.search(r'\b(lorem|TODO|FIXME|XXX)\b', page), '%s still has a placeholder in it' % path)
     check(not re.search(r'<script[^>]+src="https?:', page), '%s loads a script from another site' % path)
@@ -307,20 +317,21 @@ NEEDS = [('class="btn', ['buttons']), ('class="means"', ['means']), ('data-plot=
 styles = {f: re.sub(r'/\*[\s\S]*?\*/|mask(?:-image)?:[^;}]*', '', read('static/css/%s.css' % f)) for f in ('site', 'home', 'project')}      # a mask only fades an edge
 scripted = ' '.join(read(os.path.join(d, f)) for d, _, names in os.walk('static/js') for f in names if f.endswith('.js'))
 styled = {f: set(re.findall(r'\.([a-zA-Z][\w-]*)', s)) for f, s in styles.items()}
-for path, page in pages.items():
-    needed = ['theme', 'projects', 'site'] + ([] if path == HOME else ['project']) + [n for mark, names in NEEDS if mark in page for n in names]
+for path, page in both.items():
+    front = path.endswith(HOME)
+    needed = ['theme', 'projects', 'site'] + ([] if front else ['project']) + (['french'] if path.startswith('fr/') else []) + [n for mark, names in NEEDS if mark in page for n in names]
     needed += [n for m in re.findall(r'data-model="(\w+)"', page) for n in ('models/stage', 'models/' + m)]
     for name in dict.fromkeys(needed):
-        check(re.search(r'<script src="(\.\./)?static/js/%s\.js' % name, page), '%s needs static/js/%s.js' % (path, name))
+        check(re.search(r'<script src="(\.\./)*static/js/%s\.js' % name, page), '%s needs static/js/%s.js' % (path, name))
     check(not re.search(r'\sstyle="|<style\b', page), '%s has styles of its own. Use what is in static/css.' % path)
     check(not re.search(r'<[^>]+\son[a-z]+="', page), '%s has a script inside a tag, which the site\'s own rules (_headers) block' % path)
     for drawn in re.findall(r'<figure\b[\s\S]*?</figure>|<section class="pp-steps[\s\S]*?</section>', page):                      # what's black in the light is white in the dark
-        said = re.search(r'\b(black|white)\b', ' '.join([words(drawn)] + re.findall(r'aria-label="([^"]*)"', drawn)), re.I)
+        said = re.search(r'\b(noire?s?|blan(?:c|che)s?)\b' if path.startswith('fr/') else r'\b(black|white)\b', ' '.join([words(drawn)] + re.findall(r'aria-label="([^"]*)"', drawn)), re.I)
         check('<img' in drawn or not said, '%s calls something in a chart %s, which is only true in one theme. Say bold, grey or blue' % (path, said.group(1) if said else ''))
     for says, word in re.findall(r'<abbr class="means" title="([^"]*)">([\s\S]*?)</abbr>', page):
         says = html.unescape(says)
-        check(re.search(r'[\w%\u201d]\.$', says) and not re.search(r'[<:;\u2013\u2014]', says), '%s should explain "%s" in plain sentences: %s' % (path, plain(word), says))
-    known = styled['site'] | styled['home' if path == HOME else 'project']
+        check(re.search(r'[\w%\u201d\u00bb]\.$', says) and not re.search(r'[<:;\u2013\u2014]', says), '%s should explain "%s" in plain sentences: %s' % (path, plain(word), says))
+    known = styled['site'] | styled['home' if front else 'project']
     unknown = sorted({c for names in re.findall(r'\sclass="([^"]*)"', page) for c in names.split() if c not in known and c not in scripted})
     check(not unknown, '%s uses classes that no stylesheet has: %s' % (path, ', '.join(unknown)))
 
@@ -332,6 +343,16 @@ for name, s in styles.items():
     for what, pattern in NOT_OURS:
         found = re.search(pattern, s)
         check(not found, 'static/css/%s.css has %s: %s' % (name, what, s[max(0, found.start() - 30):found.end() + 25].strip() if found else ''))
+
+# ── 6. The French ──────────────────────────────────────────────────────────────────────────────────────────────
+made = french.make()
+check(all('fr/' + p in made for p in french.PAGES) and len(french.PAGES) == len(pages) - 1, 'A page has no French version')              # the kernel page is only in English
+for path, fresh in made.items():
+    check(os.path.exists(path) and read(path) == fresh, '%s is out of date. Run python3 scripts/french.py' % path)
+for path, sentences in french.missing.items():
+    check(not sentences, '%s has %d sentences without French. python3 scripts/french.py --check lists them' % (path, len(sentences)))
+for problem in french.problems:
+    check(False, problem)
 
 for w in wrong:
     print('-', w)
