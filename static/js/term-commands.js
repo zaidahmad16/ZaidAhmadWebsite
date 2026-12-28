@@ -232,7 +232,7 @@ add('grep', 'find a word in every write-up', 'grep <word> [file]', function (arg
 }, function (args) { return args.length > 1 ? files(args) : []; });
 
 /* ── open ── */
-var PLACES = { contact: 'contact', experience: 'experience', skills: 'skills', sql: 'sql', 'road tests': 'road-tests', loans: 'loans', courses: 'courses', 'smaller builds': 'nintendo-ds' };
+var PLACES = { projects: 'work', experience: 'experience', skills: 'skills', sql: 'sql', contact: 'contact', 'road tests': 'road-tests', loans: 'loans', courses: 'courses', 'smaller projects': 'smaller' };
 function skill(words) {
   var w = flat(words), found = null;
   Site.skills.forEach(function (g) { g.list.forEach(function (s) { if (flat(s[0]) === w || (!found && w.length > 2 && flat(s[0]).indexOf(w) >= 0)) found = s[0]; }); });

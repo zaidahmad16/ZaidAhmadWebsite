@@ -34,8 +34,8 @@ var jobs = [
 
 var skills = [
   { group: 'Data and machine learning', list: [
-    ['Python', 'road loan course packet pet'], ['SQL', 'road course'], ['PostgreSQL', 'road course'], ['SQLite', 'road'], ['pandas', 'loan'], ['NumPy', 'loan'],
-    ['scikit-learn', 'loan packet'], ['Statistics', 'road loan'], ['Bayesian networks', 'loan'], ['Clustering', 'road'], ['Cross-validation', 'road loan'], ['Text recognition', 'road'], ['Web scraping', 'road course'], ['Excel', 'ircc']] },
+    ['Python', 'road loan course packet pet'], ['SQL', 'road course'], ['Statistics', 'road loan school'], ['pandas', 'loan'], ['NumPy', 'loan'], ['scikit-learn', 'loan packet'], ['Bayesian networks', 'loan'],
+    ['Clustering', 'road'], ['Cross-validation', 'road loan'], ['PostgreSQL', 'road course'], ['SQLite', 'road'], ['Web scraping', 'road course'], ['Text recognition', 'road'], ['Excel', 'ircc']] },
   { group: 'Infrastructure', list: [
     ['Linux', 'packet media ghost'], ['Docker', 'course media'], ['Kubernetes', 'packet'], ['AWS', 'packet'], ['Prometheus and Grafana', 'packet'], ['WireGuard and firewalls', 'media'],
     ['systemd', 'packet media'], ['Cloudflare', 'road course'], ['Railway', 'road course'], ['GitHub Actions', 'course ccss'], ['Azure DevOps', 'ircc']] },

@@ -14,12 +14,14 @@ function build() {
   var l = [], places = Site.projects.concat(Site.jobs), copy = document.querySelector('[data-copy]');
   function add(group, name, note, also, act, first) { l.push(Object.assign({ group: group, name: name, note: note, also: also, first: first }, typeof act === 'string' ? { href: act } : { run: act })); }
   Site.projects.forEach(function (p) {
-    add('Projects', p.name, p.line, p.short + ' ' + p.year, Site.projectUrl(p), true);
+    var used = Site.skills.reduce(function (w, g) { return w.concat(g.list.filter(function (k) { return k[1].split(' ').indexOf(p.key) >= 0; }).map(function (k) { return k[0]; })); }, []);
+    add('Projects', p.name, p.line, p.short + ' ' + p.year + ' ' + used.join(' '), Site.projectUrl(p), true);
     if (p.live) add('Projects', p.name + ', live site', p.live.replace('https://', ''), p.short, p.live);
     if (p.code) add('Projects', p.name + ', code', 'GitHub', p.short + ' repo source', p.code);
+    if (p.report) add('Projects', p.name + ', report', 'PDF', p.short + ' paper write-up', function () { var a = make(null, 'a'); a.href = Site.root + 'static/docs/' + p.report; a.dataset.pdfTitle = p.name + ', project report'; Site.open('pdf', a); });
   });
-  [['Experience', 'experience', 'jobs work education school commits', true], ['Contact', 'contact', 'email hire message form', true], ['Where I\u2019ve used what', 'skills', 'skills tools stack', true], ['Ask the data in SQL', 'sql', 'database query sqlite', true],
-    ['Road tests', 'road-tests', 'ontario ottawa walkley canotek signs map'], ['Loans', 'loans', 'risk cutoff default'], ['Courses', 'courses', 'prerequisites graph'], ['Smaller builds', 'nintendo-ds', 'dragon ds ghost']
+  [['Projects', 'work', 'work portfolio', true], ['Experience', 'experience', 'jobs work education school commits', true], ['Skills', 'skills', 'tools stack', true], ['Ask the data in SQL', 'sql', 'database query sqlite', true],
+    ['Contact', 'contact', 'email hire message form', true], ['Smaller projects', 'smaller', 'dragon ds ghost server']
   ].forEach(function (s) { add('On this site', s[0], '', s[2], home(s[1]), s[3]); });
   Site.jobs.forEach(function (j) { add('Experience', j.name, j.at, j.short, home(j.id)); });
   Site.skills.forEach(function (g) { g.list.forEach(function (s) {
@@ -27,6 +29,7 @@ function build() {
   }); });
   add('Do something', 'Open the resume', 'PDF', 'cv', function () { Site.open('resume'); }, true);
   add('Do something', 'Open the terminal', 'Ctrl Shift L', 'shell command line bash', function () { Site.open('terminal'); }, true);
+  add('Do something', 'Train a neural network', 'in the terminal, on 1,000 loans', 'machine learning model ai train', function () { Site.open('terminal', 'train'); }, true);
   add('Do something', root.getAttribute('data-theme') === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', '', 'theme dark light', Site.toggleTheme, true);
   if (copy) add('Do something', 'Copy my email address', copy.dataset.copy, 'contact mail', function () { copy.click(); });
   [['snake', 'Play Snake', 'eat the letters of my name'], ['htop', 'Open htop', 'my projects as running processes'], ['pokemon', 'Battle N', 'the last battle of Pok\u00e9mon Black', 'pokemon game'], ['nullion', 'Play Nullion', 'my computer science trivia game', 'segfault']].forEach(function (g) {
@@ -113,7 +116,7 @@ function start() {
   win.addEventListener('pointerdown', function (e) { var r = win.getBoundingClientRect(); if (e.target === win && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) close(); });
 }
 function open() {
-  if (window.closePortfolioTerm) { var term = document.querySelector('.term[open]'); if (term) { window.closePortfolioTerm(open); return; } }
+  if (window.closePortfolioTerm) { var term = document.querySelector('dialog.term[open]'); if (term) { window.closePortfolioTerm(open); return; } }
   if (!win) start();
   if (closing) { clearTimeout(closing); closing = 0; win.classList.remove('is-closing'); }
   if (!win.open) { win.showModal(); Site.lock('search', true); }
