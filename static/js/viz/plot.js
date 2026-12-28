@@ -28,7 +28,7 @@ function step(from, to, most) { var s = [0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10,
 /* Words on more lines when they don't fit on one. The name of the x axis gets lines of about the same length, and `more` is
    the height they add. */
 var pen = document.createElement('canvas').getContext('2d');
-function wide(words, font) { pen.font = font + ' ' + getComputedStyle(document.body).fontFamily; return pen.measureText(words).width; }
+function wide(words, font) { if (!pen) return words.length * 7.5; pen.font = font + ' ' + getComputedStyle(document.body).fontFamily; return pen.measureText(words).width; }      // no canvas, a guess will do
 function fold(words, room, bold) {
   return words.split(' ').reduce(function (l, w) { var t = l.length ? l[l.length - 1] + ' ' + w : w; if (l.length && wide(t, (bold ? '600 ' : '') + '13.5px') <= room) l[l.length - 1] = t; else l.push(w); return l; }, []);
 }
