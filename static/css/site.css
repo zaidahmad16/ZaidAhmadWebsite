@@ -30,6 +30,8 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 body { overflow-x: clip; }
+@media (hover: hover) { .by-touch { display: none; } }
+@media (hover: none) { .by-mouse { display: none; } }
 html:not(.charts) .charts-only, html:not(.js) .js-only, .charts .plain-only { display: none !important; }
 
 /* ── Type ── */
@@ -55,6 +57,9 @@ a { color: inherit; }
 
 /* ── Buttons and quiet links ── */
 button { font: inherit; color: inherit; }
+/* they fill with squares (js/buttons.js), --fill being the colour that comes in */
+.btn, .model-btn { --fill: var(--color-accent); position: relative; isolation: isolate; overflow: hidden; }
+.fill { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 39px; padding: 0 16px;
@@ -62,10 +67,13 @@ button { font: inherit; color: inherit; }
   color: var(--color-paper); background: var(--color-ink);
   border: 1px solid var(--color-ink); border-radius: 6px;
   text-decoration: none; white-space: nowrap; cursor: pointer;
-  transition: transform var(--press), background-color var(--press), border-color var(--press);
+  transition: transform var(--press), color 70ms linear 95ms, border-color 110ms ease-out 30ms;      /* the words change once the squares have reached them */
 }
 .btn:active { transform: scale(0.97); }
-.btn--plain { color: var(--color-ink); background: transparent; border-color: var(--color-line); }
+.btn--plain { color: var(--color-ink); background: var(--color-paper); border-color: var(--color-line); }
+.btn.is-full, .model-btn.is-full { color: var(--color-accent-ink); border-color: var(--color-accent); }
+.btn svg { flex: none; transition: transform 160ms ease-out; }
+.is-full .down { transform: translateY(3px); }
 .quiet {
   padding: 0; background: none; border: 0; cursor: pointer; text-align: left;
   font: 400 14px/1.5 var(--font-body); color: var(--color-ink-2);
@@ -74,8 +82,6 @@ button { font: inherit; color: inherit; }
 }
 .acts { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (hover: hover) {
-  .btn:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
-  .btn--plain:hover { background: var(--color-paper-3); border-color: var(--color-line); }
   .quiet:hover { color: var(--color-ink); text-decoration-color: currentColor; }
 }
 
@@ -227,13 +233,13 @@ button { font: inherit; color: inherit; }
 .model-say { flex: 1 1 160px; font-size: 14px; line-height: 1.45; color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
 .model-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .model-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.model-btn, .model-field select { min-height: 32px; padding: 0 11px; font: 500 14px/1.4 var(--font-body); color: var(--color-ink); background: none; border: 1px solid var(--color-line); border-radius: 5px; cursor: pointer; transition: transform var(--press), background-color var(--press); }
+.model-btn, .model-field select { min-height: 32px; padding: 0 11px; font: 500 14px/1.4 var(--font-body); color: var(--color-ink); background: none; border: 1px solid var(--color-line); border-radius: 5px; cursor: pointer; transition: transform var(--press), color 70ms linear 95ms, border-color 110ms ease-out 30ms; }
+.model-btn[aria-pressed="true"] { font-weight: 600; border-color: var(--color-ink); cursor: default; }
 .model-btn:active { transform: scale(0.97); }
 .model-field { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--color-ink-2); }
 .model-field select { max-width: 13rem; background: var(--color-paper); }
 .model-field input { width: 7.5rem; min-height: 28px; accent-color: var(--color-ink); }
 .model-field b { min-width: 1ch; }
-@media (hover: hover) { .model-btn:hover { background: var(--color-paper-3); } }
 @media (pointer: coarse) { .model-btn, .model-field select, .model-field input { min-height: 44px; } }
 
 /* ── Fixed limits against the model ── */
@@ -256,10 +262,6 @@ button { font: inherit; color: inherit; }
 .hit { width: 24px; height: 24px; border: 2px solid var(--color-line); }
 .hit.is-on { background: var(--color-accent); border-color: var(--color-accent); }
 @media (max-width: 520px) { .duel th, .duel td { padding-right: 12px; } .duel tbody th span { font-size: 13px; } .minutes { zoom: 0.66; } }
-
-/* ── Who can reach the media server (viz/gate.js) ── */
-.gate canvas { display: block; width: 100%; height: 330px; margin: 18px 0 10px; }
-.gate figcaption { min-height: 1.6em; font-size: 15px; }
 
 /* ── Footer ── */
 .foot { margin-top: clamp(72px, 11vh, 120px); padding: 22px var(--gutter) 30px; border-top: 1px solid var(--color-rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 40px; }

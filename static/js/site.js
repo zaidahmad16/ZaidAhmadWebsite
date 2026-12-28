@@ -94,7 +94,7 @@ function buildMenu() {
   menu = document.createElement('div'); menu.className = 'menu'; menu.id = 'menu'; menu.hidden = true;
   menu.innerHTML = '<ul class="menu-projects">' + Site.projects.map(function (p) {
     return '<li><a href="' + (HOME ? chapterUrl(p) : projectUrl(p)) + '"><b>' + esc(p.name) + '</b><span>' + esc(p.line) + '</span></a></li>';
-  }).join('') + '</ul><ul class="menu-rest"><li><a href="' + (HOME ? '' : ROOT) + '#experience">Experience</a></li><li><a href="' + (HOME ? '' : ROOT) + '#contact">Contact</a></li><li><a href="' + ROOT + 'static/docs/ZaidAhmadResume.pdf">Resume</a></li>' +
+  }).join('') + '</ul><ul class="menu-rest"><li><a href="' + (HOME ? '' : ROOT) + '#experience">Experience</a></li><li><a href="' + (HOME ? '' : ROOT) + '#skills">Skills</a></li><li><a href="' + (HOME ? '' : ROOT) + '#contact">Contact</a></li><li><a href="' + ROOT + 'static/docs/ZaidAhmadResume.pdf">Resume</a></li>' +
     '<li><button type="button" data-open="search">Search</button></li><li><button type="button" data-open="terminal">Terminal</button></li></ul>';
   bar.after(menu);
 }

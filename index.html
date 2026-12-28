@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zaid Ahmad · Data Science</title>
-  <meta name="description" content="Computer science student at Carleton in the AI and machine learning stream. Road test routes read off dashcam video, a loan model written from scratch and a course graph that more than 4,500 students use, all drawn from the real data.">
+  <meta name="description" content="Computer science student at Carleton University, focused on data science, with a minor in statistics. Looking for a data science internship for summer 2027. Every project here has its problem, its result, its code and the real data behind it.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
   <meta property="og:title" content="Zaid Ahmad · Data Science">
-  <meta property="og:description" content="Computer science student at Carleton in the AI and machine learning stream. Road test routes read off dashcam video, a loan model written from scratch and a course graph that more than 4,500 students use, all drawn from the real data.">
+  <meta property="og:description" content="Computer science student at Carleton University, focused on data science, with a minor in statistics. Looking for a data science internship for summer 2027. Every project here has its problem, its result, its code and the real data behind it.">
   <meta property="og:url" content="https://zaidahmad.dev/">
   <meta property="og:image" content="https://zaidahmad.dev/static/images/og/index.png?v=2">
   <meta property="og:image:width" content="2400">
@@ -34,8 +34,9 @@
 <header class="bar">
   <a class="me" href="#top">Zaid Ahmad</a>
   <nav aria-label="Main">
-    <a class="bar-link" href="#road-tests" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="#work" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
     <a class="bar-link" href="#experience">Experience</a>
+    <a class="bar-link" href="#skills">Skills</a>
     <a class="bar-link" href="#contact">Contact</a>
     <a class="bar-link" href="static/docs/ZaidAhmadResume.pdf">Resume</a>
   </nav>
@@ -49,161 +50,221 @@
 
 <main id="main" data-home>
 
-<!-- ═══ The story. One set of squares behind the text, rearranged by each step (home/story.js). ═══ -->
-<div class="story" id="top">
-  <div class="stage" data-scene="all"></div>
-  <div class="steps">
-
-    <section class="step step--open" id="about" data-step="all"><div class="step-text">
-      <h1>Zaid Ahmad</h1>
-      <p class="lead">Computer science student at Carleton University,<br>AI and machine learning stream.</p>
-      <p><b>Looking for a data science internship for summer 2027.</b></p>
-      <p class="acts"><a class="btn" href="static/docs/ZaidAhmadResume.pdf">View resume</a><a class="btn btn--plain" href="#contact">Get in touch</a></p>
-      <p class="small charts-only">Each square is a real record from my projects.</p>
-    </div></section>
-
-    <section class="step" id="road-tests" data-step="read"><span id="work"></span><div class="step-text">
-      <h2>Ontario doesn&rsquo;t publish its road test routes. I rebuilt 13 of them.</h2>
-      <p>Each lane is a practice drive someone posted online, playing from top to bottom. I ran text recognition on every second of 53 of them. A square is a second where it thought it saw a street name.</p>
-    </div></section>
-    <section class="step" data-step="sift"><div class="step-text">
-      <h3>I threw out 92% of it.</h3>
-      <ul class="counts"><li><b>5,024</b> were from the wrong Winchester, the one in England.</li><li><b>3,433</b> were maps drawn over the video.</li><li><b>2,180</b> were logos that never left the screen.</li><li><b>1,825</b> were streets that don&rsquo;t meet the ones around them.</li></ul>
-      <p>That left <b>1,011</b> real signs.</p>
-      <p class="charts-only"><button class="quiet" type="button" data-query="verdicts">See the query</button></p>
-    </div></section>
-    <section class="step" data-step="map"><div class="step-text">
-      <h3>Every real sign goes to the street it names.</h3>
-      <p>This is the south end of Ottawa around the Walkley test centre, where most of them were read. A thicker pile means cameras read that street more often.</p>
-      <p class="small">Only the street is known, so squares are spread evenly along it.</p>
-      <p class="charts-only"><button class="quiet" type="button" data-query="streets">See the query</button></p>
-    </div></section>
-    <section class="step" data-step="route"><div class="step-text">
-      <h3>A camera can&rsquo;t tell passing a street from turning onto it.</h3>
-      <p>The highlighted squares say Colliston. Its sign hangs over a junction the route drives straight through, so nine different videos read it and the route never turns there.</p>
-      <p>That&rsquo;s why I wrote out every route by hand from real test drives before it went on the map.</p>
-      <p class="acts"><a class="btn" href="projects/ontario-drive-test-map.html">Read how I built it</a><a class="btn btn--plain" href="https://ontariodrivetestmap.fyi" target="_blank" rel="noopener">Open the live map</a></p>
-      <p class="charts-only"><button class="quiet" type="button" data-query="colliston">See the query</button></p>
-    </div></section>
-
-    <section class="step" id="loans" data-step="loans"><div class="step-text">
-      <h2>Predicting which loans go bad.</h2>
-      <p>These are 1,000 real loans from a German bank. 300 of them went bad.</p>
-    </div></section>
-    <section class="step" data-step="answers"><div class="step-text">
-      <h3>I wrote a Bayesian network from scratch. These are all 20 answers it can give.</h3>
-      <p>It was given 20 facts about each borrower and learned that two were enough. How much is in their account, and how long the loan runs.</p>
-      <p>Each percentage is its answer for that box. On loans it had never seen, it did about as well as methods that used all 20.</p>
-    </div></section>
-    <section class="step" data-step="risk"><div class="step-text">
-      <h3>The same loans, sorted by risk.</h3>
-      <p>Every loan here was scored by a version of the model that never saw it. A perfect model would put every blue square on the right.</p>
-      <p class="charts-only"><button class="quiet" type="button" data-query="risk">See the query</button></p>
-    </div></section>
-    <section class="step" data-step="cutoff"><div class="step-text" data-cutoff>
-      <h3>Choosing the cutoff.</h3>
-      <label class="range charts-only"><span>Turn down any loan above <b data-cut>50%</b></span><input type="range" min="1" max="17" value="10"></label>
-      <dl class="tally"><div><dt>Bad loans stopped</dt><dd data-out="stopped">114</dd></div><div><dt>Bad loans that got through</dt><dd data-out="missed">186</dd></div><div><dt>Good customers turned away</dt><dd data-out="refused">111</dd></div></dl>
-      <p>The data comes with a rule. A bad loan costs five times what a lost customer does.<span class="charts-only"> Drag the line and find the cheapest spot.</span></p>
-      <p class="acts"><a class="btn" href="projects/loan-default-bayesian-network.html">Read how the model works</a></p>
-      <p class="charts-only"><button class="quiet" type="button" data-query="cutoff">See the query</button></p>
-    </div></section>
-
-    <section class="step" id="courses" data-step="graph"><div class="step-text">
-      <h2>More than 4,500 students use my course map.</h2>
-      <p>Carleton&rsquo;s undergraduate calendar lists 3,218 courses and buries their prerequisites in sentences. I turned them into a graph. Courses on the left need nothing first. The far right is the end of a chain 14 courses long.</p>
-    </div></section>
-    <section class="step" data-step="trace"><div class="step-text" data-course>
-      <h3>Pick any course.</h3>
-      <div class="finder charts-only"><label class="field"><span>Course</span><input class="input" type="text" autocomplete="off" spellcheck="false" placeholder="A code or a name"></label></div>
-      <p><span class="plain-only">Take Machine Learning, COMP 3105. </span><span data-back>Its prerequisites lead back to <b>39 courses</b>.</span> <span data-on>It leads on to <b>3 more</b>.</span></p>
-      <p class="acts"><a class="btn" href="projects/carleton-course-map.html">Read how I built it</a><a class="btn btn--plain" href="https://carletoncoursemap.ca" target="_blank" rel="noopener">Open the live site</a></p>
-      <p class="charts-only"><button class="quiet" type="button" data-query="chain">See the query</button></p>
-    </div></section>
-
-    <section class="step charts-only" id="sql" data-step="pick"><div class="step-text">
-      <h2>All of it is in a database you can query.</h2>
-      <p>It&rsquo;s SQLite, running in this page.</p>
-      <ul class="examples"></ul>
-      <div class="sql"><textarea class="input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query"></textarea><button class="btn" type="button">Run</button></div>
-      <p class="small sql-note" role="status">The tables are signs, loans, courses and prerequisites.</p>
-      <div class="rows" tabindex="0" role="region" aria-label="Query results" hidden></div>
-    </div></section>
+<!-- ═══ Who this is, and the data behind the three biggest projects (home/open.js) ═══ -->
+<section class="open" id="top"><span id="about"></span>
+  <canvas class="hills charts-only" aria-hidden="true"></canvas>
+  <div class="hello">
+    <h1>Zaid Ahmad</h1>
+    <p class="lead">Computer science student at Carleton University, focused on data science, with a minor in statistics.</p>
+    <p class="look">Looking for a data science internship for summer 2027.</p>
+    <p class="acts"><a class="btn" href="#work">See my projects<svg class="down" width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6.5 1.5v10M2.2 7.4l4.3 4.2 4.3-4.2"/></svg></a><a class="btn btn--plain" href="static/docs/ZaidAhmadResume.pdf">Resume</a></p>
+    <p class="also"><a class="quiet" href="static/docs/ZaidAhmadResume.pdf" target="_blank" rel="noopener">Resume as a PDF</a><a class="quiet" href="https://github.com/zaidahmad16" target="_blank" rel="noopener">GitHub</a><a class="quiet" href="https://linkedin.com/in/zaid-ahmad-ba9b10224" target="_blank" rel="noopener">LinkedIn</a><a class="quiet" href="#contact">Email</a></p>
   </div>
-</div>
-
-<!-- ═══ Machine learning on a Raspberry Pi ═══ -->
-<section class="band split" id="packet-analyzer">
-  <div class="text">
-    <h2>A Raspberry Pi that learned what normal traffic looks like.</h2>
-    <p>It read every packet on its network card with an engine I wrote in C and summed up each device once a minute. An Isolation Forest then decided if that minute looked odd.</p>
-    <p>To test it, I attacked it from my laptop. The slow scan slipped under every fixed limit and the model caught it. The model also missed the big upload by a hair, so the Pi ran both.</p>
-    <p class="acts"><a class="btn" href="projects/rpi-packet-analyzer.html">Read how I built it</a></p>
+  <div class="heaps">
+    <p class="heaps-say">The data behind my three biggest projects. <b>One square is one real record</b><span class="charts-only">, so <span class="by-mouse">point at</span><span class="by-touch">tap</span> any of them</span>.</p>
+    <div class="heaps-row">
+      <div class="stage charts-only"></div>
+      <div class="heap"><h2><a href="#road-tests">Ontario Drive Test Map</a></h2><p>13,473 street names a program read off dashcam videos. The blue ones were real signs.</p><div class="heap-box charts-only"></div><p class="heap-ends charts-only"><span>Start of the drive</span><span>36 minutes in</span></p></div>
+      <div class="heap"><h2><a href="#loans">Loan Default Network</a></h2><p>1,000 loans. The blue ones were never paid back.</p><div class="heap-box charts-only"></div><p class="heap-ends charts-only"><span>Looked safest</span><span>Looked riskiest</span></p></div>
+      <div class="heap"><h2><a href="#courses">Carleton Course Map</a></h2><p>3,218 courses. The blue ones are computer science, math and statistics.</p><div class="heap-box charts-only"></div><p class="heap-ends charts-only"><span>Smallest subject</span><span>Largest</span></p></div>
+    </div>
   </div>
-  <table class="duel">
-    <thead><tr><td></td><th scope="col">Fixed limits</th><th scope="col">My model</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Ordinary traffic<span>91 minutes it had never seen</span></th><td><i class="minutes" aria-hidden="true"><i></i></i>1 false alarm</td><td><i class="minutes" aria-hidden="true"></i>No false alarms</td></tr>
-      <tr><th scope="row">Fast port scan<span>About 500 ports a minute</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
-      <tr><th scope="row">Slow port scan<span>9 ports a minute</span></th><td><i class="hit" aria-hidden="true"></i>Missed</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
-      <tr><th scope="row">Big upload<span>150 MB in two minutes</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit" aria-hidden="true"></i>Missed</td></tr>
-    </tbody>
-  </table>
 </section>
 
-<!-- ═══ Infrastructure ═══ -->
-<section class="band split" id="media-server">
-  <div class="text">
-    <h2>An old laptop that runs a private Netflix for my house.</h2>
-    <p>Someone picks a film on their phone and a little later it&rsquo;s ready on the TV. It&rsquo;s a two core Dell running Arch Linux, with most of it in Docker.</p>
-    <p>From the internet, the only thing you can find is one encrypted door.</p>
-    <p class="acts"><a class="btn" href="projects/home-media-server.html">Read how I built it</a></p>
-  </div>
-  <figure class="gate charts-only">
-    <div class="tabs" role="group" aria-label="Who is asking"></div>
-    <canvas role="img" aria-label="Requests moving towards six services, and a wall that stops the ones that aren&rsquo;t allowed"></canvas>
-    <figcaption role="status"></figcaption>
-  </figure>
+<!-- ═══ Projects. The words are on the left and something live is on the right, every time (home/rows.js). ═══ -->
+<section class="band" id="work">
+  <h2>Projects</h2>
+  <p class="sub">Each one has its own page with the full story and the code.</p>
+
+  <article class="row" id="road-tests">
+    <div class="row-text">
+      <h3><a href="projects/ontario-drive-test-map.html">Ontario Drive Test Map</a></h3>
+      <p class="what">A website that shows the routes used in Ontario road tests, so learners can practise them.</p>
+      <dl>
+        <div><dt>Problem</dt><dd>Ontario doesn&rsquo;t publish the routes. Learners trade guesses on Reddit.</dd></div>
+        <div><dt>What I did</dt><dd>I gathered people&rsquo;s own accounts of their tests and had a program read the street signs in 53 dashcam videos. Then I threw out the 92% of its readings that were wrong.</dd></div>
+        <div><dt>Result</dt><dd>13 routes at 3 test centres, free for anyone. The map shows how sure it is about every part of a route.</dd></div>
+        <div><dt>Made with</dt><dd>Python, text recognition, clustering, PostgreSQL, React</dd></div>
+      </dl>
+      <p class="acts"><a class="btn" href="projects/ontario-drive-test-map.html">Project page</a><a class="btn btn--plain" href="https://ontariodrivetestmap.fyi" target="_blank" rel="noopener">Live site</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/OntarioDriveTestMap" target="_blank" rel="noopener">GitHub</a><a class="btn btn--plain pdf-view-link" href="static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, project report">Report</a></p>
+    </div>
+    <figure class="row-show charts-only">
+      <div class="stage" data-chart="road" role="img" aria-label="A street map of south Ottawa. The driving test routes are black lines, and blue squares along the streets are the signs a program read there."></div>
+      <figcaption>The black lines are the test routes near one centre in Ottawa. Each blue square is a street sign read from a video.</figcaption>
+    </figure>
+  </article>
+
+  <article class="row" id="loans">
+    <div class="row-text">
+      <h3><a href="projects/loan-default-bayesian-network.html">Loan Default Network</a></h3>
+      <p class="what">A program that predicts which loans won&rsquo;t be paid back, and can say why.</p>
+      <dl>
+        <div><dt>Problem</dt><dd>A bank has to explain why it turned somebody down. Many models can&rsquo;t.</dd></div>
+        <div><dt>What I did</dt><dd>I wrote a Bayesian network from scratch. It works out from past loans which facts about a borrower matter, and I tested it on loans it had never seen.</dd></div>
+        <div><dt>Result</dt><dd>It needed only 2 of the 20 facts about each borrower to do about as well as methods that used them all.</dd></div>
+        <div><dt>Made with</dt><dd>Python, pandas, NumPy, scikit-learn</dd></div>
+      </dl>
+      <p class="acts"><a class="btn" href="projects/loan-default-bayesian-network.html">Project page</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/comp3106-loan-default-bayesian-network" target="_blank" rel="noopener">GitHub</a><a class="btn btn--plain pdf-view-link" href="static/docs/loan-default-bayesian-network-report.pdf" target="_blank" rel="noopener" data-pdf-title="Loan Default Network, project report">Report</a></p>
+    </div>
+    <figure class="row-show charts-only">
+      <div class="stage" data-chart="loan" role="img" aria-label="1,000 loans stacked by the risk the model gave them, from 0% on the left to 85% on the right. The ones that were never paid back are blue, and there are more of them on the right."></div>
+      <figcaption>1,000 loans, from safest to riskiest. The blue ones were never paid back.<label class="range"><span>Turn down any loan above <b data-cut>50%</b> risk</span><input type="range" min="1" max="17" value="10"></label><span class="tells">That stops <b data-out="stopped">114</b> bad loans, lets <b data-out="missed">186</b> through and turns away <b data-out="refused">111</b> good customers.</span></figcaption>
+    </figure>
+  </article>
+
+  <article class="row" id="courses">
+    <div class="row-text">
+      <h3><a href="projects/carleton-course-map.html">Carleton Course Map</a></h3>
+      <p class="what">A map of every course at Carleton and what comes before it.</p>
+      <dl>
+        <div><dt>Problem</dt><dd>Prerequisites are buried in sentences across a calendar of 3,218 courses.</dd></div>
+        <div><dt>What I did</dt><dd>I collected every course, turned those sentences into links between courses, and built a site where students can explore their program and plan a degree.</dd></div>
+        <div><dt>Result</dt><dd>More than 4,500 students have used it.</dd></div>
+        <div><dt>Made with</dt><dd>Python, web scraping, PostgreSQL, FastAPI, Next.js</dd></div>
+      </dl>
+      <p class="acts"><a class="btn" href="projects/carleton-course-map.html">Project page</a><a class="btn btn--plain" href="https://carletoncoursemap.ca" target="_blank" rel="noopener">Live site</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/CarletonCourseMap" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+    <figure class="row-show charts-only">
+      <div class="stage" data-chart="course" role="img" aria-label="Every course as a square, with the ones that need nothing first on the left. The chosen course and everything its prerequisites lead back to are blue."></div>
+      <figcaption><div class="finder"><label class="field"><span>Pick any course</span><input class="input" type="text" autocomplete="off" spellcheck="false" placeholder="A code or a name"></label></div><span class="tells"><span data-back>Its prerequisites lead back to <b>39 courses</b>, the blue ones.</span> <span data-on>It leads on to <b>3</b> more.</span></span></figcaption>
+    </figure>
+  </article>
+
+  <article class="row" id="packet-analyzer">
+    <div class="row-text">
+      <h3><a href="projects/rpi-packet-analyzer.html">Packet Analyzer</a></h3>
+      <p class="what">A small computer that watched my home network and learned to spot attacks.</p>
+      <dl>
+        <div><dt>Problem</dt><dd>Simple alarms only notice loud attacks. A slow, quiet one slips past them.</dd></div>
+        <div><dt>What I did</dt><dd>I taught a model what a normal minute of traffic looks like for each device, then attacked it from my own laptop.</dd></div>
+        <div><dt>Result</dt><dd>It caught the slow attack the alarms missed, with no false alarms in 91 normal minutes. The alarms caught a big upload that it missed, so I ran both.</dd></div>
+        <div><dt>Made with</dt><dd>Python, scikit-learn, C, Raspberry Pi, AWS</dd></div>
+      </dl>
+      <p class="acts"><a class="btn" href="projects/rpi-packet-analyzer.html">Project page</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/rpi-packet-analyzer" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+    <figure class="row-show">
+      <table class="duel">
+        <thead><tr><td></td><th scope="col">Simple alarms</th><th scope="col">My model</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Normal traffic<span>91 minutes it had never seen</span></th><td><i class="minutes" aria-hidden="true"><i></i></i>1 false alarm</td><td><i class="minutes" aria-hidden="true"></i>No false alarms</td></tr>
+          <tr><th scope="row">Loud attack<span>About 500 ports tried a minute</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
+          <tr><th scope="row">Quiet attack<span>9 ports tried a minute</span></th><td><i class="hit" aria-hidden="true"></i>Missed</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
+          <tr><th scope="row">Big upload<span>150 MB in two minutes</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit" aria-hidden="true"></i>Missed</td></tr>
+        </tbody>
+      </table>
+      <figcaption>The four tests I ran. A port is like a door into a computer, and trying many of them is how an attacker looks for one that opens.</figcaption>
+    </figure>
+  </article>
 </section>
 
-<!-- ═══ Smaller builds, all running (js/models) ═══ -->
+<!-- ═══ Smaller projects, all running (js/models, viz/gate.js) ═══ -->
 <section class="band" id="smaller">
-  <h2>Smaller builds</h2>
-  <div class="trio">
-    <article id="esp32-tamagotchi"><div class="model charts-only" data-model="pet"></div><h3><a href="projects/esp32-tamagotchi.html">ESP32 Tamagotchi</a></h3><p>A pet dragon living on a bare circuit board. It gets older even while it&rsquo;s unplugged. MicroPython.</p></article>
-    <article id="nintendo-ds"><div class="model charts-only" data-model="ds"></div><h3><a href="projects/nintendo-ds.html">Nintendo DS business card</a></h3><p>A business card that runs on a Nintendo DS. The top screen sorts coloured bars and the bottom one shows my card. C, with no engine.</p></article>
-    <article id="c-simulation"><div class="model charts-only" data-model="ghost"></div><h3><a href="projects/c-simulation.html">Ghost hunting simulation</a></h3><p>The ghost and every hunter are threads sharing the same memory, and a fixed locking order rules out deadlocks. C.</p></article>
+  <h2 class="lesser">Smaller projects</h2>
+  <p class="sub charts-only">All four are running, so try them.</p>
+  <div class="four">
+    <article id="c-simulation"><div class="model charts-only" data-model="ghost"></div><h3><a href="projects/c-simulation.html">Ghost Hunting Simulation</a></h3><p>You&rsquo;re the ghost, and four hunters are looking for proof of you. Everyone moves at the same time without getting in each other&rsquo;s way. Written in C.</p><p class="links-row"><a class="quiet" href="projects/c-simulation.html">Project page</a><a class="quiet" href="https://github.com/zaidahmad16/COMP2401-Final-Project" target="_blank" rel="noopener">GitHub</a></p></article>
+    <article id="esp32-tamagotchi"><div class="model charts-only" data-model="pet"></div><h3><a href="projects/esp32-tamagotchi.html">ESP32 Tamagotchi</a></h3><p>A pet dragon that lives on a bare circuit board and gets older even while it&rsquo;s unplugged. Written in MicroPython.</p><p class="links-row"><a class="quiet" href="projects/esp32-tamagotchi.html">Project page</a><a class="quiet" href="https://github.com/zaidahmad16/esp32-tamagotchi" target="_blank" rel="noopener">GitHub</a></p></article>
+    <article id="nintendo-ds"><div class="model charts-only" data-model="ds"></div><h3><a href="projects/nintendo-ds.html">Nintendo DS Business Card</a></h3><p>A business card that runs on a real Nintendo DS. The top screen sorts coloured bars and the bottom one shows my card. Written in C.</p><p class="links-row"><a class="quiet" href="projects/nintendo-ds.html">Project page</a><a class="quiet" href="https://github.com/zaidahmad16/DS_Business_Card" target="_blank" rel="noopener">GitHub</a></p></article>
+    <article id="media-server"><div class="model charts-only" data-model="gate"></div><h3><a href="projects/home-media-server.html">Home Media Server</a></h3><p>An old laptop that runs a private Netflix for my house. From the internet, the only thing anyone can find is one encrypted door.</p><p class="links-row"><a class="quiet" href="projects/home-media-server.html">Project page</a></p></article>
   </div>
 </section>
 
 <!-- ═══ Experience ═══ -->
 <section class="band" id="experience">
   <h2>Experience</h2>
-  <figure class="year charts-only"></figure>
   <div class="jobs">
-    <article id="ircc"><h3>Business Analyst</h3><p class="at">Immigration, Refugees and Citizenship Canada<br>June to August 2026</p><p>I triaged and documented more than 25 IT requests in Azure DevOps, across four categories. When a team sent a vague impact claim, I went back and got numbers people could check. I also turned the drafting rules that lived in people&rsquo;s heads into one written standard for the team.</p></article>
-    <article id="ccss"><h3>Software Developer</h3><p class="at">Carleton Computer Science Society, volunteer<br>May to August 2026</p><p>I built the search and the core courses filter for the society&rsquo;s course graph explorer, got its tests running in CI, and drew the club&rsquo;s webring as a live force layout.</p></article>
-    <article id="cuhacking"><h3>Logistics Lead</h3><p class="at">cuHacking<br>September 2025 to now</p><p>Two of us run the venue, the equipment and the day itself for a hackathon of more than 500 people.</p></article>
-    <article id="carleton"><h3>B.Sc. Computer Science</h3><p class="at">Carleton University<br>2024 to 2029</p><p>AI and machine learning stream, with a minor in mathematics. I also hold Government of Canada reliability status, issued in 2026.</p><p class="taken">Data Structures, C and C++, Linear Algebra, Discrete Structures II, Web Applications, Artificial Intelligence, Database Management Systems, Programming Paradigms, Design and Analysis of Algorithms.</p></article>
+    <article id="ircc"><p class="when">June to August 2026</p><div><h3>Business Analyst</h3><p class="at">Immigration, Refugees and Citizenship Canada, through the federal student work program</p><p>Sorted and documented more than 25 IT requests in Azure DevOps. When a team&rsquo;s claim was vague, I went back and got numbers people could check. I also turned the writing rules that lived in people&rsquo;s heads into one written standard for the team.</p></div></article>
+    <article id="ccss"><p class="when">May to August 2026</p><div><h3>Software Developer</h3><p class="at">Carleton Computer Science Society, volunteer</p><p>Built the search and the core courses filter for the society&rsquo;s course explorer, and set up its tests to run by themselves on every change. I also drew the club&rsquo;s ring of personal sites as a graph that moves.</p></div></article>
+    <article id="cuhacking"><p class="when">September 2025 to July 2026</p><div><h3>Logistics Lead</h3><p class="at">cuHacking</p><p>Ran the venue, the equipment and the event day with one other person, for a hackathon of more than 500 people.</p></div></article>
+    <article id="carleton"><p class="when">2024 to 2029</p><div><h3>B.Sc. Computer Science</h3><p class="at">Carleton University, AI and machine learning stream, minor in statistics</p><p>Courses so far include Statistical Modeling, Artificial Intelligence, Databases, Design and Analysis of Algorithms, Data Structures, Linear Algebra, Discrete Structures and Web Applications. I also hold Government of Canada reliability status, issued in 2026.</p></div></article>
   </div>
+  <figure class="year charts-only"></figure>
 </section>
 
-<!-- ═══ Skills by where they were used. home/grid.js turns this list into the grid. ═══ -->
+<!-- ═══ Skills. The list is the one in static/js/projects.js, and scripts/check.py makes sure they agree. ═══ -->
 <section class="band" id="skills">
-  <h2>Where I&rsquo;ve used what</h2>
-  <div class="grid">
-    <dl>
-      <dt>Data and machine learning</dt><dd>Python, SQL, PostgreSQL, SQLite, pandas, NumPy, scikit-learn, Bayesian networks, HDBSCAN clustering, cross-validation, OCR on video, web scraping, Excel</dd>
-      <dt>Infrastructure</dt><dd>Linux, Docker, Kubernetes, AWS, Prometheus, Grafana, WireGuard, firewalls, systemd, Cloudflare, Railway, GitHub Actions, Azure DevOps</dd>
-      <dt>Building</dt><dd>FastAPI, React, Next.js, TypeScript, JavaScript, C, Leaflet, React Flow, d3-force, Vitest, requirements writing</dd>
-    </dl>
+  <h2>Skills</h2>
+  <p class="sub">With the places I used each one.</p>
+  <div class="skills">
+    <div>
+      <h3>Data and machine learning</h3>
+      <dl>
+        <div id="skill-python"><dt>Python</dt><dd><a href="#road-tests">Drive test map</a>, <a href="#loans">Loan network</a>, <a href="#courses">Course map</a>, <a href="#packet-analyzer">Packet analyzer</a>, <a href="#esp32-tamagotchi">Tamagotchi</a></dd></div>
+        <div id="skill-sql"><dt>SQL</dt><dd><a href="#road-tests">Drive test map</a>, <a href="#courses">Course map</a></dd></div>
+        <div id="skill-postgresql"><dt>PostgreSQL</dt><dd><a href="#road-tests">Drive test map</a>, <a href="#courses">Course map</a></dd></div>
+        <div id="skill-sqlite"><dt>SQLite</dt><dd><a href="#road-tests">Drive test map</a></dd></div>
+        <div id="skill-pandas"><dt>pandas</dt><dd><a href="#loans">Loan network</a></dd></div>
+        <div id="skill-numpy"><dt>NumPy</dt><dd><a href="#loans">Loan network</a></dd></div>
+        <div id="skill-scikit-learn"><dt>scikit-learn</dt><dd><a href="#loans">Loan network</a>, <a href="#packet-analyzer">Packet analyzer</a></dd></div>
+        <div id="skill-statistics"><dt>Statistics</dt><dd><a href="#road-tests">Drive test map</a>, <a href="#loans">Loan network</a></dd></div>
+        <div id="skill-bayesian-networks"><dt>Bayesian networks</dt><dd><a href="#loans">Loan network</a></dd></div>
+        <div id="skill-clustering"><dt>Clustering</dt><dd><a href="#road-tests">Drive test map</a></dd></div>
+        <div id="skill-cross-validation"><dt>Cross-validation</dt><dd><a href="#road-tests">Drive test map</a>, <a href="#loans">Loan network</a></dd></div>
+        <div id="skill-text-recognition"><dt>Text recognition</dt><dd><a href="#road-tests">Drive test map</a></dd></div>
+        <div id="skill-web-scraping"><dt>Web scraping</dt><dd><a href="#road-tests">Drive test map</a>, <a href="#courses">Course map</a></dd></div>
+        <div id="skill-excel"><dt>Excel</dt><dd><a href="#ircc">IRCC</a></dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Infrastructure</h3>
+      <dl>
+        <div id="skill-linux"><dt>Linux</dt><dd><a href="#packet-analyzer">Packet analyzer</a>, <a href="#media-server">Media server</a>, <a href="#c-simulation">Ghost simulation</a></dd></div>
+        <div id="skill-docker"><dt>Docker</dt><dd><a href="#courses">Course map</a>, <a href="#media-server">Media server</a></dd></div>
+        <div id="skill-kubernetes"><dt>Kubernetes</dt><dd><a href="#packet-analyzer">Packet analyzer</a></dd></div>
+        <div id="skill-aws"><dt>AWS</dt><dd><a href="#packet-analyzer">Packet analyzer</a></dd></div>
+        <div id="skill-prometheus-and-grafana"><dt>Prometheus and Grafana</dt><dd><a href="#packet-analyzer">Packet analyzer</a></dd></div>
+        <div id="skill-wireguard-and-firewalls"><dt>WireGuard and firewalls</dt><dd><a href="#media-server">Media server</a></dd></div>
+        <div id="skill-systemd"><dt>systemd</dt><dd><a href="#packet-analyzer">Packet analyzer</a>, <a href="#media-server">Media server</a></dd></div>
+        <div id="skill-cloudflare"><dt>Cloudflare</dt><dd><a href="#road-tests">Drive test map</a>, <a href="#courses">Course map</a></dd></div>
+        <div id="skill-railway"><dt>Railway</dt><dd><a href="#road-tests">Drive test map</a>, <a href="#courses">Course map</a></dd></div>
+        <div id="skill-github-actions"><dt>GitHub Actions</dt><dd><a href="#courses">Course map</a>, <a href="#ccss">CCSS</a></dd></div>
+        <div id="skill-azure-devops"><dt>Azure DevOps</dt><dd><a href="#ircc">IRCC</a></dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Building</h3>
+      <dl>
+        <div id="skill-fastapi"><dt>FastAPI</dt><dd><a href="#road-tests">Drive test map</a>, <a href="#courses">Course map</a></dd></div>
+        <div id="skill-react"><dt>React</dt><dd><a href="#road-tests">Drive test map</a>, <a href="#courses">Course map</a>, <a href="#ccss">CCSS</a></dd></div>
+        <div id="skill-next-js"><dt>Next.js</dt><dd><a href="#courses">Course map</a></dd></div>
+        <div id="skill-typescript"><dt>TypeScript</dt><dd><a href="#ccss">CCSS</a></dd></div>
+        <div id="skill-javascript"><dt>JavaScript</dt><dd><a href="#road-tests">Drive test map</a>, <a href="#courses">Course map</a>, <a href="#packet-analyzer">Packet analyzer</a>, <a href="#esp32-tamagotchi">Tamagotchi</a></dd></div>
+        <div id="skill-c"><dt>C</dt><dd><a href="#packet-analyzer">Packet analyzer</a>, <a href="#nintendo-ds">DS business card</a>, <a href="#c-simulation">Ghost simulation</a></dd></div>
+        <div id="skill-leaflet"><dt>Leaflet</dt><dd><a href="#road-tests">Drive test map</a></dd></div>
+        <div id="skill-react-flow"><dt>React Flow</dt><dd><a href="#courses">Course map</a>, <a href="#ccss">CCSS</a></dd></div>
+        <div id="skill-d3-force"><dt>d3-force</dt><dd><a href="#ccss">CCSS</a></dd></div>
+        <div id="skill-git-and-github"><dt>Git and GitHub</dt><dd><a href="#road-tests">Drive test map</a>, <a href="#loans">Loan network</a>, <a href="#courses">Course map</a>, <a href="#packet-analyzer">Packet analyzer</a>, <a href="#ccss">CCSS</a></dd></div>
+        <div id="skill-vitest"><dt>Vitest</dt><dd><a href="#ccss">CCSS</a></dd></div>
+        <div id="skill-requirements"><dt>Requirements</dt><dd><a href="#ircc">IRCC</a></dd></div>
+      </dl>
+    </div>
   </div>
-  <p class="also">I&rsquo;ve also used Java, Go, C++, MongoDB, Supabase, Firebase, Node.js, Express, React Native, Vite, Tailwind, Electron, Hugo, Google Cloud, Vercel, Git, Bash and pytest.</p>
+  <p class="more">I&rsquo;ve also used Power BI, Java, Go, C++, MongoDB, Supabase, Firebase, Node.js, Express, React Native, Vite, Tailwind, Electron, Hugo, Google Cloud, Vercel, Bash and pytest.</p>
+</section>
+
+<!-- ═══ A database in the page (home/ask.js) ═══ -->
+<section class="band charts-only" id="sql">
+  <h2>Ask my data a question</h2>
+  <p class="sub">Every record on this page is in a small database that runs in your browser. Pick a question, or write your own in SQL.</p>
+  <div class="ask">
+    <div class="ask-side">
+      <ul class="questions"></ul>
+      <div class="sql"><textarea class="input" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query"></textarea><button class="btn" type="button">Run</button></div>
+      <p class="small sql-note" role="status">The tables are signs, loans, courses and prerequisites.</p>
+    </div>
+    <div class="ask-show">
+      <p class="answer" role="status"></p>
+      <div class="stage" data-chart="ask" aria-hidden="true"></div>
+      <div class="rows" tabindex="0" role="region" aria-label="Query results" hidden></div>
+    </div>
+  </div>
 </section>
 
 <!-- ═══ Contact ═══ -->
 <section class="band" id="contact">
-  <h2>Looking for a data science internship for summer 2027.</h2>
+  <canvas class="hills hills--end charts-only" aria-hidden="true"></canvas>
+  <h2>Contact</h2>
+  <p class="sub">I&rsquo;m in Ottawa and looking for a data science internship for summer 2027. I go back to Carleton that September.</p>
   <div class="mail">
     <div class="stage wall charts-only" aria-hidden="true"></div>
     <p><a href="mailto:zaidahmad8060@gmail.com">zaidahmad8060@gmail.com</a><button class="btn btn--plain js-only" type="button" data-copy="zaidahmad8060@gmail.com">Copy</button></p>
@@ -221,7 +282,7 @@
     <ul class="links">
       <li><a href="https://github.com/zaidahmad16" target="_blank" rel="noopener">GitHub<span>zaidahmad16</span></a></li>
       <li><a href="https://linkedin.com/in/zaid-ahmad-ba9b10224" target="_blank" rel="noopener">LinkedIn<span>Zaid Ahmad</span></a></li>
-      <li><a href="static/docs/ZaidAhmadResume.pdf">Resume<span>PDF</span></a></li>
+      <li><a href="static/docs/ZaidAhmadResume.pdf" target="_blank" rel="noopener">Resume<span>PDF</span></a></li>
     </ul>
   </div>
 </section>
@@ -234,6 +295,8 @@
 
 <script src="static/js/projects.js?v=1"></script>
 <script src="static/js/site.js?v=1"></script>
+<script src="static/js/buttons.js?v=1"></script>
+<script src="static/js/viz/hills.js?v=1"></script>
 <script src="static/js/viz/field.js?v=1"></script>
 <script src="static/js/viz/records.js?v=1"></script>
 <script src="static/js/viz/scenes.js?v=1"></script>
@@ -243,11 +306,11 @@
 <script src="static/js/models/pet.js?v=1"></script>
 <script src="static/js/models/ds.js?v=1"></script>
 <script src="static/js/models/ghost.js?v=1"></script>
-<script src="static/js/home/story.js?v=1"></script>
-<script src="static/js/home/sql.js?v=1"></script>
-<script src="static/js/viz/gate.js?v=1"></script>
+<script src="static/js/models/gate.js?v=1"></script>
+<script src="static/js/home/open.js?v=1"></script>
+<script src="static/js/home/rows.js?v=1"></script>
+<script src="static/js/home/ask.js?v=1"></script>
 <script src="static/js/home/experience.js?v=1"></script>
-<script src="static/js/home/grid.js?v=1"></script>
 <script src="static/js/home/contact.js?v=1"></script>
 </body>
 </html>

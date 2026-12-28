@@ -27,7 +27,7 @@ Models.add('ds', { label: 'Two DS screens. One sorts coloured bars, the other is
       o.fillStyle = '#000'; o.fillRect(0, 0, 256, 192); o.fillStyle = '#181818';
       for (var i = 0; i < 256; i += 8) o.fillRect(i, 0, 1, 192); for (i = 0; i < 192; i += 8) o.fillRect(0, i, 256, 1);
       bars.forEach(function (b, k) { o.fillStyle = b[1]; o.fillRect(k * 4, 192 - b[0], 4, b[0]); });
-      var rim = m.small ? 7 : 16, gap = rim * 2.5, over = H > 400 || H > W * 0.9;       // one over the other like the real thing, or side by side where it's low
+      var rim = m.small ? 7 : 16, gap = rim * 2.5, over = H > 400 || H > W * 0.78;       // one over the other like the real thing, or side by side where it's low
       var s = over ? Math.min((W - rim * 2) / 256, (H - rim * 2 - gap - 2) / 384) : Math.min((W - rim * 6) / 512, (H - rim * 4) / 192), w = 256 * s, h = 192 * s;
       var at = over ? [[(W - w) / 2, rim + 1], [(W - w) / 2, rim + 1 + h + gap]] : [[W / 2 - w - gap / 2, (H - h) / 2], [W / 2 + gap / 2, (H - h) / 2]];
       top = [at[0][0], at[0][1], w, h]; c.imageSmoothingEnabled = c.getTransform().a * s < 2; c.imageSmoothingQuality = 'high';

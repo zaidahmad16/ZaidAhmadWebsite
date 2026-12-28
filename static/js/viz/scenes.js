@@ -2,14 +2,17 @@
 
    Stage(host, records, options) puts its layers inside one element: a canvas under the squares, the squares, a canvas
    over them, and text labels. A scene only says where each square goes and what is drawn around them. field.js moves
-   the squares there from wherever they are. The home page picks scenes by scrolling (home/story.js) and project pages
-   with buttons (project.js). A page may load only some of the records, and then only their scenes work.
+   the squares there from wherever they are. The home page has one for each picture (home/open.js, rows.js, ask.js) and
+   project pages switch between scenes with buttons (project.js). A page may load only some of the records, and then only
+   their scenes work.
 
    options.area(W, H, wide)     the rectangle charts may fill, by default the whole element
-   options.skyline(W, H, wide)  the same for the opening chart
+   options.boxes()              three rectangles for the opening, one for each kind of record
    options.wide                 width from which there is room for labels at the side
    options.top                  room at the top that labels keep out of
-   options.fade                 true to fade the map out to the left, where the home page has its text */
+   options.plain                true for the home page, where nobody has read anything yet: no counts, no odd street, no
+                                cost line
+   options.fade                 true to fade the map out to the left, where a project page has its text */
 (function () {
 'use strict';
 
@@ -50,8 +53,8 @@ var o = options || {}, S = R.signs, L = R.loans, C = R.courses, M = R.map, N = R
 var under = add(host, 'canvas').getContext('2d'), marks = add(host, 'canvas', 'marks'), over = add(host, 'canvas').getContext('2d');
 var labels = add(host, 'div', 'labels'), grip = add(host, 'div', 'grip'), ring = add(host, 'div', 'ring'), tip = add(host, 'div', 'tip');
 var F = new Field(marks, N), W = 0, H = 0, D = 1, U = 1, wide = true, now = null, col, i;
-var cut = 10, course = C.code.indexOf('COMP 3105'), lit = null, lines = [], heard = {}, scene = {}, dragging = false;
-[under.canvas, marks, over.canvas, grip, ring, tip].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); });
+var cut = 10, course = C.code.indexOf('COMP 3105'), lit = null, litSay = '', lines = [], heard = {}, scene = {}, dragging = false;
+[under.canvas, marks, over.canvas, labels, grip, ring, tip].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); });
 grip.hidden = ring.hidden = tip.hidden = true;
 
 function emit(name, data) { (heard[name] || []).forEach(function (f) { f(data); }); }
@@ -104,40 +107,55 @@ var longest = S.videos.reduce(function (m, v) { return Math.max(m, v.frames); },
 var MINE = /^(COMP|MATH|STAT)$/;                                          // the subjects I take
 var hot = function (i) { return i < LOANS ? !S.why[i] : i < COURSES ? L.bad[i - LOANS] : MINE.test(C.subjects[C.subject[i - COURSES]]); };
 
-/* b.clear(x), when given, is how far down something else already reaches at x */
+/* All three kinds in one row, for the answers to a query. Quieter still once some are picked. */
 function skyline(b, dim) {
   var floor = b.y + b.h, p, gap, slots, minutes, x, k, i;
-  function low(list, left) { return floor - Math.ceil((list || []).length / 2) * p >= Math.max(b.y, b.clear ? b.clear(left - 10) : 0); }
+  function low(list) { return Math.ceil((list || []).length / 2) * p <= b.h; }
   for (k = Math.floor(6 * D); k > 0; k--) {                               // the biggest squares that fit
-    p = k / D; gap = Math.max(10, p * 8); x = [b.x, b.x + bySubject.length * 2 * p + gap]; x.push(x[1] + Math.max(STEPS * 2 * p, b.caption || 0) + gap);
+    p = k / D; gap = Math.max(10, p * 8); x = [b.x, b.x + bySubject.length * 2 * p + gap]; x.push(x[1] + STEPS * 2 * p + gap);
     slots = Math.floor((b.x + b.w - x[2]) / p / 2); if (slots < 20) continue;
     minutes = []; for (i = 0; i < S.n; i++) { var m = Math.min(slots - 1, Math.floor(S.second[i] / longest * slots)); (minutes[m] = minutes[m] || []).push(i); }
-    if ([bySubject, byRisk, minutes].every(function (group, g) { return group.every(function (l, n) { return low(l, x[g] + n * 2 * p); }); })) break;
+    if ([bySubject, byRisk, minutes].every(function (group) { return group.every(low); })) break;
   }
   var s = p > 1.5 ? p - whole(p >= 3 ? 1 : 0.5) : p;
   function stack(list, left) {
     (list || []).forEach(function (i, n) {
-      var on = !dim && hot(i);
-      F.put(i, left + (n % 2) * p, floor - (Math.floor(n / 2) + 1) * p, s, on ? col.accent : col.ink3, on ? 1 : col.quiet * (dim ? 0.4 : 0.7) + col.quiet * 0.5 * noise(i));
+      F.put(i, left + (n % 2) * p, floor - (Math.floor(n / 2) + 1) * p, s, col.ink3, col.quiet * (dim ? 0.4 : 0.7) + col.quiet * 0.5 * noise(i));
     });
   }
   bySubject.forEach(function (l, n) { stack(l, x[0] + n * 2 * p); });
   byRisk.forEach(function (l, n) { stack(l.map(function (i) { return LOANS + i; }), x[1] + n * 2 * p); });
   for (k = 0; k < slots; k++) stack(minutes[k], x[2] + k * 2 * p);
-  var peaks = {};
-  bySubject.forEach(function (l, n) { var name = C.subjects[C.subject[l[0] - COURSES]]; if (MINE.test(name)) peaks[name] = [x[0] + (n * 2 + 2) * p, floor - Math.ceil(l.length / 2) * p]; });
-  return { x: x, floor: floor, peaks: peaks, p: p, gap: gap };
+  return { x: x, floor: floor, p: p, gap: gap };
 }
 function baseline(r, b) {
   under.fillStyle = css(col.line);
   r.x.forEach(function (left, k) { under.fillRect(left, r.floor + 3, (k < 2 ? r.x[k + 1] - r.gap : b.x + b.w) - left, 1); });
 }
-scene.all = function () {
-  var b = o.skyline ? o.skyline(W, H, wide) : area(), r = skyline(b), real = S.why.filter(function (w) { return !w; }).length, bad = L.bad.filter(Boolean).length;
-  var names = [['#courses', 'Courses', num(C.n) + ' courses', 'Carleton\u2019s undergraduate calendar'], ['#loans', 'Loans', num(L.n) + ' loans', num(bad) + ' went bad'], ['#road-tests', 'Street signs', num(S.n) + ' street names', 'Read off dashcam video. ' + num(real) + ' were real signs.']];
-  baseline(r, b);
-  names.forEach(function (n, k) { label('<a href="' + n[0] + '"><b>' + (wide ? n[2] : n[1]) + '</b>' + (wide ? '<br>' + n[3] : '') + '</a>', r.x[k], r.floor + (wide ? 14 : 7), 'cap'); });
-  if (wide) Object.keys(r.peaks).forEach(function (k) { label(k, r.peaks[k][0], r.peaks[k][1] - 22, 'end faint'); });
+
+/* ═══ The opening. Each kind of record stands on the floor of its own box, blue ones at the bottom so that their share
+   shows at a glance. Boxes hold very different numbers, so each has its own size of square. ═══ */
+function heap(b, columns, gap) {                                          // columns(p) gives lists of records for squares p apart
+  var p, groups, step, across, floor = b.y + b.h;
+  function fits(space) { across = Math.floor((step - space) / p + 1e-6); return across > 0 && groups.every(function (l) { return Math.ceil((l || []).length / across) * p <= b.h; }); }
+  for (p = whole(12); p >= 1 / D; p -= 1 / D) { groups = columns(p); step = b.w / groups.length; if (fits(gap) || fits(0)) break; }
+  var s = p * D < 2.5 ? p : p - whole(p >= 3 ? 1 : 0.5);
+  groups.forEach(function (l, g) {
+    (l || []).sort(function (m, n) { return hot(n) - hot(m); }).forEach(function (i, n) {
+      var on = hot(i); F.put(i, b.x + g * step + (n % across) * p, floor - (Math.floor(n / across) + 1) * p, s, on ? col.accent : col.ink3, on ? 1 : col.quiet * (0.62 + 0.6 * noise(i)));
+    });
+  });
+  under.fillStyle = css(col.ink3); under.fillRect(b.x, Math.round(floor) + 3, b.w, 1);
+}
+scene.heaps = function () {
+  var b = o.boxes();
+  heap(b[0], function (p) {
+    var n = Math.floor(b[0].w / p / 2), list = []; list.length = n;
+    for (var i = 0; i < S.n; i++) { var m = Math.min(n - 1, Math.floor(S.second[i] / longest * n)); (list[m] = list[m] || []).push(i); }
+    return Array.from(list);
+  }, 0);
+  heap(b[1], function () { return byRisk.map(function (l) { return l.map(function (i) { return LOANS + i; }); }); }, 3);
+  heap(b[2], function () { return bySubject.map(function (l) { return l.slice(); }); }, 1);
 };
 
 /* ═══ Road tests. One lane per video, time runs down, one square for each second with a street name ═══ */
@@ -259,7 +277,7 @@ function pile(cam, pitch, clear) {
     else hide(i);
   }
   Object.keys(streets).forEach(function (k) {
-    var pts = M.streets[k].pts, slots = [], next = pitch / 2, colour = clear && M.streets[k].name === MISSED ? col.ink : col.accent;
+    var pts = M.streets[k].pts, slots = [], next = pitch / 2, colour = clear && !o.plain && M.streets[k].name === MISSED ? col.ink : col.accent;
     for (var j = 2; j < pts.length; j += 2) {
       var ax = X(cam, pts[j - 2]), ay = Y(cam, pts[j - 1]), bx = X(cam, pts[j]), by = Y(cam, pts[j + 1]), d = Math.hypot(bx - ax, by - ay);
       if (!d || Math.hypot(pts[j] - pts[j - 2], pts[j + 1] - pts[j - 1]) > 190) continue;      // a gap in the street
@@ -276,12 +294,12 @@ function pile(cam, pitch, clear) {
   return streets;
 }
 function nameStreets(cam, streets, most, special) {
-  var isSpecial = function (k) { return special && M.streets[k].name === MISSED; };
+  var isSpecial = function (k) { return special && !o.plain && M.streets[k].name === MISSED; };
   var order = Object.keys(streets).sort(function (a, b) { return isSpecial(b) - isSpecial(a) || streets[b].length - streets[a].length; });
   place(order.slice(0, most).map(function (k) {
     var p = M.streets[k].pts, last = p.length / 2 - 1, at = [];
     for (var j = 0; j <= 8; j++) { var m = Math.round(j / 8 * last) * 2; at.push([X(cam, p[m]), Y(cam, p[m + 1])]); }
-    return { text: esc(M.streets[k].name.replace(/ (Road|Drive|Crescent|Avenue|Street|Private|Place|Lane)$/, '')) + ' <i>' + streets[k].length + '</i>', at: at, cls: isSpecial(k) ? 'tag hot' : 'tag' };
+    return { text: esc(M.streets[k].name.replace(/ (Road|Drive|Crescent|Avenue|Street|Private|Place|Lane)$/, '')) + (o.plain ? '' : ' <i>' + streets[k].length + '</i>'), at: at, cls: isSpecial(k) ? 'tag hot' : 'tag' };
   }), { x: area().x - 10, y: (o.top || 0) + 8, w: W - area().x - 6, h: H - (o.top || 0) - 46 });
   label('Streets \u00a9 OpenStreetMap contributors', W - (wide ? 28 : 12), H - 26, 'end faint');
 }
@@ -323,30 +341,31 @@ function outcome(step) {
 var outcomes = []; for (i = 1; i < STEPS; i++) outcomes[i] = L.n ? outcome(i) : null;
 var cheapest = outcomes.reduce(function (m, r, k) { return r && (!m || r.cost < outcomes[m].cost) ? k : m; }, 0);
 function bars(gap) {
-  var b = area(), across = wide ? 4 : 3, w = (b.w - gap * 2) / STEPS, p = Math.max(2, Math.min(Math.floor((w - (wide ? 6 : 2)) / across), 10)), floor = b.y + b.h - (wide ? 132 : 72); only(LOANS, COURSES);
+  var b = area(), across = wide ? 4 : 3, w = (b.w - gap * 2) / STEPS, p = Math.max(2, Math.min(Math.floor((w - (wide ? 6 : 2)) / across), 10)), floor = b.y + b.h - (o.plain ? 40 : wide ? 132 : 72); only(LOANS, COURSES);
   while (Math.ceil(byRisk.reduce(function (m, l) { return Math.max(m, l.length); }, 0) / across) * p > floor - b.y) p--;
   var x = function (k) { return b.x + k * w + (k >= cut ? gap * 2 : 0); };
   byRisk.forEach(function (l, k) { l.slice().sort(badFirst).forEach(function (i, n) { loan(i, x(k) + (n % across) * p, floor - (Math.floor(n / across) + 1) * p, p > 4 ? p - 2 : p - 1); }); });
   under.fillStyle = css(col.line); under.fillRect(b.x, floor + 3, b.w, 1);
-  [0, 4, 8, 12, 16].forEach(function (k) { label(k * 5 + '%', x(k), floor + 11, 'faint'); });
+  [0, 4, 8, 12, 16].forEach(function (k) { label(k * 5 + '%' + (o.plain && !k ? ' risk' : ''), x(k), floor + 11, 'faint'); });
   return { b: b, x: x, w: w, floor: floor, gap: gap };
 }
 scene.risk = function () { var r = bars(0); label('Chance of default according to the model', r.b.x, r.floor + 34, 'faint'); };
 var cutAt = null;
 scene.cutoff = function () {
   var r = bars(wide ? 10 : 5), x = Math.round(r.x(cut) - r.gap), h = wide ? 58 : 30, top = r.floor + (wide ? 58 : 34), best = cut === cheapest;
-  var least = outcomes[cheapest].cost, most = Math.max(outcomes[1].cost, outcomes[STEPS - 1].cost);
-  var cx = function (k) { return r.b.x + k * r.w + r.gap; }, cy = function (k) { return top + h - (outcomes[k].cost - least) / (most - least) * h * 0.92 - 4; };
   under.fillStyle = css(col.ink); under.fillRect(x - 1, r.b.y + 6, 2, r.floor - r.b.y);
   grip.hidden = false; grip.style.left = x + 'px'; grip.style.top = r.b.y - 6 + 'px'; grip.textContent = cut * 5 + '%';
   if (wide) { label('Approve', x - 34, r.b.y - 4, 'end'); label('Turn down', x + 34, r.b.y - 4); }
+  cutAt = function (px) { return Math.max(1, Math.min(STEPS - 1, Math.round((px - r.b.x - r.gap) / r.w))); };
+  if (o.plain) { emit('cutoff', outcomes[cut]); return; }
+  var least = outcomes[cheapest].cost, most = Math.max(outcomes[1].cost, outcomes[STEPS - 1].cost);
+  var cx = function (k) { return r.b.x + k * r.w + r.gap; }, cy = function (k) { return top + h - (outcomes[k].cost - least) / (most - least) * h * 0.92 - 4; };
   under.strokeStyle = css(col.ink3); under.lineWidth = 2; under.lineJoin = 'round'; under.beginPath();
   for (var k = 1; k < STEPS; k++) under[k > 1 ? 'lineTo' : 'moveTo'](cx(k), cy(k));
   under.stroke();
   [[7, col.paper], [5, best ? col.accent : col.ink]].forEach(function (d) { under.beginPath(); under.arc(cx(cut), cy(cut), d[0], 0, 7); under.fillStyle = css(d[1]); under.fill(); });
   var text = label('Cost to the bank <b>' + num(outcomes[cut].cost) + '</b>' + (best ? ', the lowest there is' : ''), cx(cut) + 12, cy(cut) + 10);
   if (text.offsetLeft + text.offsetWidth > W - 12) { text.style.left = W - 12 - text.offsetWidth + 'px'; }
-  cutAt = function (px) { return Math.max(1, Math.min(STEPS - 1, Math.round((px - r.b.x - r.gap) / r.w))); };
   emit('cutoff', outcomes[cut]);
 };
 
@@ -405,6 +424,7 @@ scene.trace = function () {
   on.forEach(function (k) { F.put(COURSES + k, spot[k][0] - 1, spot[k][1] - 1, r.s + 2, col.ink, 1); });
   back.forEach(function (k) { F.put(COURSES + k, spot[k][0] - 2, spot[k][1] - 2, r.s + 4, col.accent, 1); });
   F.put(COURSES + course, spot[course][0] - 5, spot[course][1] - 5, r.s + 10, col.accent, 1);
+  label('Needs nothing first', r.b.x, r.bottom + 12, 'faint'); label(wide ? 'The end of a chain 14 courses long' : 'A chain of 14', r.b.x + r.b.w, r.bottom + 12, 'end faint');
   back.sort(function (a, b) { return C.pre[course].indexOf(b) - C.pre[course].indexOf(a) || C.next[b].length - C.next[a].length; });
   place([course].concat(back).slice(0, wide ? 22 : 7).map(function (k) { return { text: C.code[k], at: [[spot[k][0] + z, spot[k][1] + z]], cls: k === course ? 'tag hot' : 'tag' }; }),
     { x: Math.max(0, r.b.x - 40), y: (o.top || 0) + 8, w: W - Math.max(0, r.b.x - 40) - 12, h: H - (o.top || 0) - 26 });
@@ -445,15 +465,15 @@ scene.reach = function () {
 
 /* ═══ The answer to a query: the opening charts again, with the chosen records pulled out ═══ */
 scene.pick = function () {
-  var b = area(), low = Math.round(b.h * (wide ? 0.56 : 0.5)), p = wide ? 30 : 18, per, r;
+  var b = area(), low = Math.round(b.h * (b.h < 400 ? 0.42 : wide ? 0.56 : 0.5)), p = wide ? 30 : 18, per, r;
   function base() { r = skyline({ x: b.x, y: b.y + b.h - low - 26, w: b.w, h: low }, !!lit); }
-  base(); if (r.p < 2 && wide) { low = Math.round(b.h * 0.7); base(); }     // a short window gives the chart more of its height
+  base(); if (r.p < 2 && wide && b.h >= 400) { low = Math.round(b.h * 0.7); base(); }     // a short window gives the chart more of its height
   baseline(r, b);
   ['courses', 'loans', 'signs'].forEach(function (t, k) { label('<code>' + t + '</code>', r.x[k], r.floor + 10, 'faint'); });
   if (!lit || !lit.length) return;
-  for (; p > 1; p--) { per = Math.floor(b.w / p); if (Math.ceil(lit.length / per) * p <= b.h - low - 90) break; }
+  for (; p > 1; p--) { per = Math.floor(b.w / p); if (Math.ceil(lit.length / per) * p <= b.h - low - (b.h < 400 ? 66 : 90)) break; }
   lit.forEach(function (i, k) { F.put(i, b.x + (k % per) * p, b.y + 28 + Math.floor(k / per) * p, p > 2 ? p - Math.max(1, Math.round(p * 0.14)) : p, col.accent, 1); });
-  label('<b>' + num(lit.length) + '</b> selected', b.x, b.y);
+  label('<b>' + num(lit.length) + '</b> ' + litSay, b.x, b.y);
 };
 
 /* ═══ Every record in one block, with words written in it. write() gives the words and sizes the host. ═══ */
@@ -486,10 +506,10 @@ function fill(colour) {
 }
 
 /* ═══ Going from one scene to another ═══ */
-var TIME = { all: 1200, sift: 950, route: 1300, cutoff: 260, trace: 420, pick: 700, block: 1000, written: 240, lit: 160 };
+var TIME = { heaps: 1100, sift: 950, route: 1300, cutoff: 260, trace: 420, pick: 700, block: 1000, written: 240, lit: 160 };
 var FALLS = [0, 150, 750, 1350, 1950];                                    // when each kind of wrong reading drops
 var WAIT = {
-  all: function (i) { return noise(i) * 700; },
+  heaps: function (i) { return noise(i) * 700; },
   read: function (i) { return i < S.n ? S.second[i] * 0.22 + noise(i) * 160 : 0; },
   sift: function (i) { return i < S.n && S.why[i] ? FALLS[S.why[i]] + noise(i) * 420 : 0; },
   map: function (i) { return noise(i) * 420; },
@@ -507,7 +527,7 @@ var WAIT = {
 };
 function show(id, still) {
   var from = now, again = from === id, onMap = id === 'map' || id === 'route'; still = still || calm.matches;
-  now = id; col = readColours(); host.dataset.scene = id; labels.textContent = ''; labels.classList.toggle('now', again || still); labels.setAttribute('aria-hidden', id !== 'all');
+  now = id; col = readColours(); host.dataset.scene = id; labels.textContent = ''; labels.classList.toggle('now', again || still); 
   tip.hidden = ring.hidden = grip.hidden = true; F.fall.fill(0); F.onframe = F.busy = null;
   [under, over].forEach(function (c) { c.setTransform(U, 0, 0, U, 0, 0); c.clearRect(0, 0, W, H); });
   camFrom = !again && onMap && (from === 'map' || from === 'route') ? camera(from) : null;
@@ -592,7 +612,7 @@ var stage = {
   /* loose, and back into place */
   again: function () { var was = now; if (!was) return; now = null; col = readColours(); scatter(); show(was); },
   showing: function () { var r = host.getBoundingClientRect(); return !!now && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7; },
-  light: function (ids) { lit = ids && ids.filter(function (i) { return i >= 0 && i < N; }); if (now === 'pick') show('pick'); },
+  light: function (ids, say) { lit = ids && ids.filter(function (i) { return i >= 0 && i < N; }); litSay = say || 'selected'; if (now === 'pick') show('pick'); },
   on: function (name, f) { (heard[name] = heard[name] || []).push(f); return stage; }
 };
 stages.push(stage);

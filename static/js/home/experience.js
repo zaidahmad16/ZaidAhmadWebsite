@@ -1,5 +1,4 @@
-/* experience.js — 2026 as a chart. A square is a commit to a project on this site, stacked by week, and the jobs run
-   underneath to the same scale. Jobs that started earlier or are still going run off the edges of the page. */
+/* experience.js — 2026 as a chart, under the jobs. A square is a commit to a project on this site, stacked by week. */
 (function () {
 'use strict';
 
@@ -22,15 +21,15 @@ fetch(Site.root + 'static/data/commits.json?v=1').then(function (r) { if (!r.ok)
   file.forEach(function (p) { p[1].forEach(function (day) { var w = Math.floor((Date.parse(day) - FROM) / WEEK); (weeks[w] = weeks[w] || []).push({ of: p[0], day: day }); total++; }); });
   function rank(c) { var d = DATA.indexOf(c.of); return d < 0 ? 9 : d; }
   weeks.forEach(function (w) { w.sort(function (a, b) { return rank(a) - rank(b) || (a.of < b.of ? -1 : a.of > b.of ? 1 : 0); }); most = Math.max(most, w.length); });
-  caption.textContent = 'Each square is one of the ' + total + ' commits I made to these projects in 2026, stacked by week. Data projects are blue, and the jobs run underneath.';
+  caption.innerHTML = '<b>My code in 2026.</b> One square is one commit, which is one saved change to a project. There were ' + total + ', stacked here by week, and the data projects are blue.';
   tip.className = 'tip'; tip.hidden = true; figure.append(caption, plot); plot.appendChild(tip);
 
   function draw() {
     width = plot.clientWidth; if (!width) return;
     var small = width < 700, x = function (t) { return (t - FROM) / (TO - FROM) * width; }, week = x(FROM + WEEK), z, per;
-    for (z = small ? 4 : 10; z > 2; z--) { per = Math.floor(week / z); if (per && Math.ceil(most / per) * z <= (small ? 200 : 270)) break; }
-    var floor = Math.ceil(most / per) * z + 6, row = small ? 32 : 36, edge = figure.getBoundingClientRect().left, height = floor + 36 + Site.jobs.length * row, old = plot.querySelector('svg');
-    var svg = make('svg', { width: width, height: height, viewBox: '0 0 ' + width + ' ' + height, role: 'group', 'aria-label': 'Commits by week in 2026, above a bar for each job' });
+    for (z = small ? 4 : 10; z > 2; z--) { per = Math.floor(week / z); if (per && Math.ceil(most / per) * z <= (small ? 170 : 210)) break; }
+    var floor = Math.ceil(most / per) * z + 6, height = floor + 28, old = plot.querySelector('svg');
+    var svg = make('svg', { width: width, height: height, viewBox: '0 0 ' + width + ' ' + height, role: 'img', 'aria-label': 'Commits by week in 2026' });
 
     weeks.forEach(function (list, w) {
       list.forEach(function (c, n) {
@@ -58,17 +57,7 @@ fetch(Site.root + 'static/data/commits.json?v=1').then(function (r) { if (!r.ok)
     });
     make('path', { d: 'M0 ' + (floor + 2.5) + 'H' + width, 'class': 'axis' }, svg);
     MONTHS.forEach(function (m, k) { if (!small || k % 3 === 0) make('text', { x: x(Date.UTC(2026, k, 1)), y: floor + 21, 'class': 'month' }, svg, k ? m : m + ' 2026'); });
-
-    Site.jobs.forEach(function (j, k) {
-      var start = Date.parse(j.from), end = j.to ? Date.parse(j.to) + DAY : Infinity, a = start < FROM ? -edge : x(start), b = end > TO ? width + edge : x(end), y = floor + 34 + k * row, inside = Math.max(a, 0) + (start < FROM ? 0 : 11);
-      var link = make('a', { href: '#' + j.id, 'class': 'job', 'data-job': j.id }, svg);
-      make('rect', { x: a, y: y, width: b - a, height: row - 6 }, link);
-      var name = make('text', { x: inside, y: y + (row - 6) / 2 + 4.5 }, link, small ? j.short : j.name + ', ' + j.short);
-      make('text', { x: width, y: y + (row - 6) / 2 + 4.5, 'text-anchor': 'end', 'class': 'when' }, link, start < FROM ? (j.to ? '2024 to 2029' : small ? 'Since 2025' : 'Since September 2025') : '');
-      link.fits = function () { if (start >= FROM && name.getComputedTextLength() > b - a - 20) { name.setAttribute('x', a - 8); name.setAttribute('text-anchor', 'end'); } };
-    });
     if (old) old.replaceWith(svg); else plot.prepend(svg);
-    Array.prototype.forEach.call(svg.querySelectorAll('.job'), function (l) { l.fits(); });
   }
   draw(); document.fonts.ready.then(draw);
   new ResizeObserver(function () { if (Math.abs(plot.clientWidth - width) > 1) draw(); }).observe(plot);
@@ -85,11 +74,5 @@ fetch(Site.root + 'static/data/commits.json?v=1').then(function (r) { if (!r.ok)
     tip.style.transform = 'translate(' + Math.round(Math.max(0, Math.min(box.width - half * 2, e.clientX - box.left - half))) + 'px,' + Math.round(e.clientY - box.top - tip.offsetHeight - 14) + 'px)';
   });
   plot.addEventListener('pointerleave', function () { tip.hidden = true; });
-
-  /* a job's words and its bar point at each other */
-  function pair(id, on) { Array.prototype.forEach.call(document.querySelectorAll('.job[data-job="' + id + '"], .jobs #' + id), function (e) { e.classList.toggle('is-on', on); }); }
-  ['pointerover', 'pointerout', 'focusin', 'focusout'].forEach(function (type) {
-    document.getElementById('experience').addEventListener(type, function (e) { var j = e.target.closest('.job, .jobs article'); if (j) pair(j.dataset.job || j.id, type === 'pointerover' || type === 'focusin'); });
-  });
 }).catch(function () { figure.remove(); });
 }());
