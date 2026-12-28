@@ -52,8 +52,8 @@ Below is <a>how it works</a>. <span><span>Point at</span><span>Tap</span> a dott
 The same 64 bars, sorted the same way as on the DS, above the picture it shows on the bottom screen.
 => Les mêmes 64 barres, triées de la même façon que sur la DS, au-dessus de l'image qu'elle montre sur l'écran du bas.
 
-<b>Built with</b>C, devkitARM, libnds, grit, melonDS
-=> <b>Outils</b>C, devkitARM, libnds, grit, melonDS
+<b>Built with</b>[C], [devkitARM], [libnds], [grit], [melonDS]
+=> <b>Outils</b>[C], [devkitARM], [libnds], [grit], [melonDS]
 
 Running on real hardware
 => Sur une vraie console
@@ -64,11 +64,8 @@ A Nintendo 3DS running the business card: colourful bars on the top screen, Zaid
 The card on a real Nintendo 3DS XL.
 => La carte sur une vraie Nintendo 3DS XL.
 
-It’s written in C and built with devkitARM and libnds. It runs on the DS’s main processor with no game engine and no operating system under it, and it writes [pixels] straight into [video memory].
-=> Elle est écrite en C et compilée avec devkitARM et libnds. Elle fonctionne sur le processeur principal de la DS, sans moteur de jeu ni système d'exploitation en dessous, et elle écrit les [pixels] directement dans la [mémoire vidéo].
-
-The tiny dots that a picture on a screen is made of.
-=> Les points minuscules qui forment l'image sur un écran.
+It’s written in C and built with devkitARM and libnds. It runs on the DS’s main processor with no game engine and no operating system under it, and it writes pixels straight into [video memory].
+=> Elle est écrite en C et compilée avec devkitARM et libnds. Elle fonctionne sur le processeur principal de la DS, sans moteur de jeu ni système d'exploitation en dessous, et elle écrit les pixels directement dans la [mémoire vidéo].
 
 The memory that the screens take their picture from.
 => La mémoire où les écrans prennent leur image.
@@ -82,9 +79,8 @@ A way of sorting that counts how many of each value there are, instead of compar
 The bottom screen is the card itself. When the program is built, a tool called grit turns the picture into the format the screen uses, and it’s copied into the lower screen’s memory once at the start.
 => L'écran du bas est la carte elle-même. À la compilation, un outil appelé grit transforme l'image dans le format de l'écran, et elle est copiée une seule fois, au départ, dans la mémoire de l'écran du bas.
 
-Everything ends up in one <code>.nds</code> file. I tested it in the melonDS [emulator] and on a real Nintendo 3DS XL.
-=> Tout se retrouve dans un seul fichier <code>.nds</code>. Je l'ai testé dans l'[émulateur] melonDS et sur une vraie Nintendo 3DS XL.
+Everything ends up in one <code>.nds</code> file. I tested it in the melonDS emulator and on a real Nintendo 3DS XL.
+=> Tout se retrouve dans un seul fichier <code>.nds</code>. Je l'ai testé dans l'émulateur melonDS et sur une vraie Nintendo 3DS XL.
 
 A C program where hunters search a haunted house
 => Un programme en C où des chasseurs fouillent une maison hantée
-

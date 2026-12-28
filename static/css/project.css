@@ -91,10 +91,11 @@ p + .reports { margin-top: 22px; }
 .reports p { font-size: 15.5px; line-height: 1.55; }
 .reports .acts { margin-top: 14px; }
 
-/* ── The write-up ── */
+/* ── The write-up. Beside it stay the contents and the tools. In a low window only the contents scroll, so the note of a tool isn't cut off ── */
 .pp-story { padding: clamp(84px, 14vh, 150px) var(--gutter) 0; }
 .pp-body { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 0 max(68px, calc(37vw - var(--gutter) - var(--col))); padding: clamp(36px, 6vh, 60px) var(--gutter) 0; }
-.pp-rail { position: sticky; top: calc(var(--bar) + 34px); align-self: start; max-height: calc(100vh - var(--bar) - 60px); overflow-y: auto; font-size: 15px; line-height: 1.45; scrollbar-width: thin; }
+.pp-rail { position: sticky; z-index: var(--z-text); top: calc(var(--bar) + 34px); display: flex; flex-direction: column; align-self: start; max-height: calc(100vh - var(--bar) - 60px); font-size: 15px; line-height: 1.45; }
+.pp-toc { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
 .pp-toc summary { font-weight: 600; color: var(--color-ink); list-style: none; }
 .pp-toc summary::-webkit-details-marker { display: none; }
 .pp-toc ol { position: relative; margin-top: 10px; padding: 0; list-style: none; }
@@ -254,7 +255,7 @@ p + .reports { margin-top: 22px; }
   .pp-main [data-model="packet"] .model-view { height: 300px; }
 
   .pp-body { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 48px; }
-  .pp-rail { position: static; max-height: none; margin-bottom: 48px; }
+  .pp-rail { position: relative; top: auto; max-height: none; margin-bottom: 48px; }
   .pp-toc { border-block: 1px solid var(--color-rule); }
   .pp-toc summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; cursor: pointer; }
   .pp-toc summary::after { content: ''; width: 8px; height: 8px; margin-right: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }

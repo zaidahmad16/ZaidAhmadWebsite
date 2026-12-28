@@ -77,7 +77,7 @@
 <div id="story"></div>
 <div class="pp-body">
   <aside class="pp-rail">
-    <p class="pp-built"><b>Built with</b>C, devkitARM, libnds, grit, melonDS</p>
+    <p class="pp-built"><b>Built with</b><abbr class="means" title="A programming language that’s close to the machine, so its programs are small and fast.">C</abbr>, <abbr class="means" title="It turns code written in C into a program that a DS can run.">devkitARM</abbr>, <abbr class="means" title="Ready-made code for using the screens and buttons of a DS.">libnds</abbr>, <abbr class="means" title="It turns pictures into the format that a DS can show.">grit</abbr>, <abbr class="means" title="A program that pretends to be a Nintendo DS, so I could test without the real one.">melonDS</abbr></p>
   </aside>
   <article class="pp-main">
 <section>
@@ -90,10 +90,10 @@
 
 <section>
   <h2 id="how-it-works">How it works</h2>
-  <p>It’s written in C and built with devkitARM and libnds. It runs on the DS’s main processor with no game engine and no operating system under it, and it writes <abbr class="means" title="The tiny dots that a picture on a screen is made of.">pixels</abbr> straight into <abbr class="means" title="The memory that the screens take their picture from.">video memory</abbr>.</p>
+  <p>It’s written in C and built with devkitARM and libnds. It runs on the DS’s main processor with no game engine and no operating system under it, and it writes pixels straight into <abbr class="means" title="The memory that the screens take their picture from.">video memory</abbr>.</p>
   <p>The top screen starts with 64 bars of random heights and colours. A <abbr class="means" title="A way of sorting that counts how many of each value there are, instead of comparing them one by one.">counting sort</abbr> puts them in order, and it stops after every bar to redraw the screen, so you can watch it happen. Then it shuffles them and starts over.</p>
   <p>The bottom screen is the card itself. When the program is built, a tool called grit turns the picture into the format the screen uses, and it’s copied into the lower screen’s memory once at the start.</p>
-  <p>Everything ends up in one <code>.nds</code> file. I tested it in the melonDS <abbr class="means" title="A program that pretends to be another machine, here a Nintendo DS.">emulator</abbr> and on a real Nintendo 3DS XL.</p>
+  <p>Everything ends up in one <code>.nds</code> file. I tested it in the melonDS emulator and on a real Nintendo 3DS XL.</p>
 </section>
 
   </article>

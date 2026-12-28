@@ -58,8 +58,8 @@ Each one has its own page with the full story and the code.<span> <span>Point at
 Ontario doesn’t publish the routes. Learners trade guesses on Reddit.
 => L'Ontario ne publie pas les itinéraires. Les conducteurs débutants s'échangent des suppositions sur Reddit.
 
-I gathered people’s own accounts of their tests and had a program read the street signs in 53 [dashcam] videos. Then I threw out the 92% of its readings that were wrong.
-=> J'ai rassemblé ce que des gens ont raconté de leur examen et j'ai fait lire par un programme les panneaux de rue de 53 vidéos de [caméra de bord]. Ensuite, j'ai jeté les 92 % de ses lectures qui étaient fausses.
+I gathered people’s own accounts of their tests and had a program read the street signs in 53 dashcam videos. Then I threw out the 92% of its readings that were wrong.
+=> J'ai rassemblé ce que des gens ont raconté de leur examen et j'ai fait lire par un programme les panneaux de rue de 53 vidéos de caméra de bord. Ensuite, j'ai jeté les 92 % de ses lectures qui étaient fausses.
 
 Project page
 => Page du projet
@@ -88,8 +88,8 @@ That stops <b>114</b> bad loans, lets <b>186</b> through and turns away <b>111</
 A map of every course at Carleton and what comes before it.
 => Une carte de tous les cours de Carleton et de ce qui vient avant chacun.
 
-[Prerequisites] are buried in sentences across a [calendar] of 3,218 courses.
-=> Les [préalables] sont enfouis dans les phrases d'un [répertoire] de 3 218 cours.
+Prerequisites are buried in sentences across a catalogue of 3,218 courses.
+=> Les préalables sont enfouis dans les phrases d'un répertoire de 3 218 cours.
 
 I collected every course, turned those sentences into links between courses, and built a site where students can explore their program and plan a degree.
 => J'ai recueilli tous les cours, transformé ces phrases en liens entre les cours, et bâti un site où les étudiants peuvent explorer leur programme et planifier leurs études.
@@ -136,8 +136,8 @@ Business Analyst
 Immigration, Refugees and Citizenship Canada, through the federal student work program
 => Immigration, Réfugiés et Citoyenneté Canada, par le Programme fédéral d'expérience de travail étudiant
 
-Sorted and documented more than 25 IT requests in Azure DevOps. When a team’s claim was vague, I went back and got numbers people could check. I also turned the writing rules that lived in people’s heads into one written standard for the team.
-=> J'ai trié et documenté plus de 25 demandes informatiques dans Azure DevOps. Quand l'affirmation d'une équipe était vague, je retournais chercher des chiffres vérifiables. J'ai aussi transformé les règles d'écriture que chacun avait en tête en une seule norme écrite pour l'équipe.
+Sorted and documented more than 25 IT requests in [Azure DevOps]. When a team’s claim was vague, I went back and got numbers people could check. I also turned the writing rules that lived in people’s heads into one written standard for the team.
+=> J'ai trié et documenté plus de 25 demandes informatiques dans [Azure DevOps]. Quand l'affirmation d'une équipe était vague, je retournais chercher des chiffres vérifiables. J'ai aussi transformé les règles d'écriture que chacun avait en tête en une seule norme écrite pour l'équipe.
 
 May to August 2026
 => Mai à août 2026
@@ -148,8 +148,8 @@ Software Developer
 Carleton Computer Science Society, volunteer
 => Carleton Computer Science Society, bénévolat
 
-Built the search and the core courses filter for the society’s course explorer, and set up its tests to run by themselves on every change. I also drew the club’s ring of personal sites as a graph that moves.
-=> J'ai bâti la recherche et le filtre des cours obligatoires de l'explorateur de cours de l'association, et fait en sorte que ses tests s'exécutent tout seuls à chaque modification. J'ai aussi dessiné l'anneau de sites personnels du club sous forme de graphe animé.
+Built the search and the core courses filter for the society’s course explorer, and set up its tests to run by themselves on every change. I also drew the club’s ring of personal sites as a [graph] that moves.
+=> J'ai bâti la recherche et le filtre des cours obligatoires de l'explorateur de cours de l'association, et fait en sorte que ses tests s'exécutent tout seuls à chaque modification. J'ai aussi dessiné l'anneau de sites personnels du club sous forme de [graphe] animé.
 
 September 2025 to July 2026
 => Septembre 2025 à juillet 2026
@@ -229,8 +229,8 @@ I’ve also used Power BI, Java, Go, C++, MongoDB, Supabase, Firebase, Node.js, 
 Ask my data a question
 => Posez une question à mes données
 
-Every record on this page is in a small database that runs in your browser. Pick a question, or write your own in SQL.
-=> Toutes les données de cette page sont dans une petite base de données qui fonctionne dans votre navigateur. Choisissez une question, ou écrivez la vôtre en SQL.
+Every record on this page is in a small database that runs in your browser. Pick a question, or write your own in [SQL].
+=> Toutes les données de cette page sont dans une petite base de données qui fonctionne dans votre navigateur. Choisissez une question, ou écrivez la vôtre en [SQL].
 
 SQL query
 => Requête SQL
@@ -262,3 +262,11 @@ Resume<span>PDF</span>
 Streets from <a>OpenStreetMap</a> contributors. Loans from the <a>German Credit data</a> by Hans Hofmann, UCI, CC BY 4.0. Courses from Carleton’s undergraduate calendar.
 => Rues des contributeurs d'<a>OpenStreetMap</a>. Prêts tirés des <a>données German Credit</a> de Hans Hofmann, UCI, CC BY 4.0. Cours du répertoire de premier cycle de Carleton.
 
+Microsoft’s tool for keeping track of a software team’s work.
+=> L'outil de Microsoft pour suivre le travail d'une équipe logicielle.
+
+Points joined by lines. Here every point is a member’s site.
+=> Des points reliés par des lignes. Ici, chaque point est le site d'un membre.
+
+The language for asking a database questions.
+=> Le langage pour poser des questions à une base de données.

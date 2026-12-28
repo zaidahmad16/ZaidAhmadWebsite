@@ -19,11 +19,8 @@ The board forgets what time it is whenever it loses power, so it can’t know ho
 It asks the internet for the time when it starts, then lives through everything it missed, one minute at a time.
 => Elle demande l'heure à Internet quand elle démarre, puis elle vit tout ce qu'elle a manqué, une minute à la fois.
 
-It catches up on as much as a week unplugged, in [520 KB] of memory.
-=> Elle peut rattraper jusqu'à une semaine sans courant, avec [520 Ko] de mémoire.
-
-A new phone has more than ten thousand times as much.
-=> Un téléphone neuf en a plus de dix mille fois autant.
+It catches up on as much as a week unplugged, in 520 KB of memory. A new phone has more than ten thousand times as much.
+=> Elle peut rattraper jusqu'à une semaine sans courant, avec 520 Ko de mémoire. Un téléphone neuf en a plus de dix mille fois plus.
 
 Just me, November 2026.
 => En solo, novembre 2026.
@@ -61,20 +58,14 @@ Getting sick
 Saving without wearing out the flash
 => Enregistrer sans user la mémoire flash
 
-<b>Built with</b>MicroPython, ESP32, asyncio, HTTP, NTP, mDNS, Canvas
-=> <b>Outils</b>MicroPython, ESP32, asyncio, HTTP, NTP, mDNS, Canvas
+<b>Built with</b>[MicroPython], [ESP32], [asyncio], [HTTP], [NTP], [mDNS], [Canvas]
+=> <b>Outils</b>[MicroPython], [ESP32], [asyncio], [HTTP], [NTP], [mDNS], [Canvas]
 
-I had an ESP32 [dev board] with nothing attached to it. It has a [dual-core 240 MHz] chip, 520 KB of [RAM], 4 MB of [flash], Wi-Fi, one button and one LED. That’s far too little memory for [Linux], but plenty for something small that lives entirely on the board.
-=> J'avais une [carte de développement] ESP32 avec rien de branché dessus. Elle a une puce [à deux cœurs de 240 MHz], 520 Ko de [mémoire vive], 4 Mo de [mémoire flash], le Wi-Fi, un bouton et une DEL. C'est beaucoup trop peu de mémoire pour [Linux], mais assez pour quelque chose de petit qui vit entièrement sur la carte.
+I had an ESP32 [dev board] with nothing attached to it. It has a 240 MHz chip with two cores, 520 KB of RAM, 4 MB of [flash], Wi-Fi, one button and one LED. That’s far too little memory for [Linux], but plenty for something small that lives entirely on the board.
+=> J'avais une [carte de développement] ESP32 avec rien de branché dessus. Elle a une puce de 240 MHz à deux cœurs, 520 Ko de mémoire vive, 4 Mo de [mémoire flash], le Wi-Fi, un bouton et une DEL. C'est beaucoup trop peu de mémoire pour [Linux], mais assez pour quelque chose de petit qui vit entièrement sur la carte.
 
 A chip on a small board with a USB plug, sold for trying things out.
 => Une puce sur une petite carte avec une prise USB, vendue pour faire des essais.
-
-Two processors that each take up to 240 million steps a second.
-=> Deux processeurs qui font chacun jusqu'à 240 millions de pas par seconde.
-
-The memory a chip works in. It’s empty again when the power goes.
-=> La mémoire dans laquelle une puce travaille. Elle se vide quand le courant est coupé.
 
 Memory that keeps its contents without power, like the storage in a phone.
 => Une mémoire qui garde son contenu sans courant, comme le stockage d'un téléphone.
@@ -124,8 +115,8 @@ Pieces of text in a program.
 Packed to take up less space, like a zip file.
 => Réduite pour prendre moins de place, comme un fichier zip.
 
-The pet’s rules are in a separate file that doesn’t import anything from the hardware. The same <code>pet.py</code> runs on the board, in 11 tests on my laptop, and behind a [mock server] that I used to work on the page without [flashing] the board.
-=> Les règles du dragon sont dans un fichier à part qui n'importe rien du matériel. Le même <code>pet.py</code> fonctionne sur la carte, dans 11 tests sur mon portable, et derrière un [serveur simulé] qui m'a servi à travailler sur la page sans [reprogrammer] la carte.
+The pet’s rules are in a separate file that doesn’t depend on the hardware. The same <code>pet.py</code> runs on the board, in 11 tests on my laptop, and behind a [mock server] that I used to work on the page without [flashing] the board.
+=> Les règles du dragon sont dans un fichier à part qui ne dépend pas du matériel. Le même <code>pet.py</code> fonctionne sur la carte, dans 11 tests sur mon portable, et derrière un [serveur simulé] qui m'a servi à travailler sur la page sans [reprogrammer] la carte.
 
 A program on my laptop that answers like the real board does.
 => Un programme sur mon portable qui répond comme le fait la vraie carte.
@@ -172,12 +163,8 @@ Three LCD screens: the dragon asleep with the lights dimmed, a hungry dragon und
 Asleep with the lights off, hungry with a mess to clean, and sick.
 => Endormi avec les lumières éteintes, affamé avec du ménage à faire, et malade.
 
-[Flash memory] wears out a little with every write, so the board only saves after every action and every five minutes. A power cut can lose up to five minutes of idle time, but the next boot replays from the last saved time anyway. Each save goes into a temporary file that is then renamed over the old one, so if you pull the plug halfway through, the previous save is still intact.
-=> La [mémoire flash] s'use un peu à chaque écriture, donc la carte enregistre seulement après chaque action et toutes les cinq minutes. Une panne de courant peut faire perdre jusqu'à cinq minutes d'inactivité, mais le démarrage suivant reprend de toute façon à partir de la dernière heure enregistrée. Chaque enregistrement va dans un fichier temporaire qui prend ensuite la place de l'ancien, donc si on débranche la carte au milieu, l'enregistrement précédent est encore intact.
-
-The kind that keeps its contents without power, like the storage in a phone.
-=> Une mémoire qui garde son contenu sans courant, comme le stockage d'un téléphone.
+Flash memory wears out a little with every write, so the board only saves after every action and every five minutes. A power cut can lose up to five minutes of idle time, but the next boot replays from the last saved time anyway. Each save goes into a temporary file that is then renamed over the old one, so if you pull the plug halfway through, the previous save is still intact.
+=> La mémoire flash s'use un peu à chaque écriture, donc la carte enregistre seulement après chaque action et toutes les cinq minutes. Une panne de courant peut faire perdre jusqu'à cinq minutes d'inactivité, mais le démarrage suivant reprend de toute façon à partir de la dernière heure enregistrée. Chaque enregistrement va dans un fichier temporaire qui prend ensuite la place de l'ancien, donc si on débranche la carte au milieu, l'enregistrement précédent est encore intact.
 
 A business card that runs on a Nintendo DS
 => Une carte professionnelle qui fonctionne sur une Nintendo DS
-

@@ -88,8 +88,8 @@ Running for weeks
 The tools
 => Les outils
 
-<b>Built with</b>C, Python, Linux raw sockets, scikit-learn, Raspberry Pi 5, Server-Sent Events, Prometheus, Grafana, Kubernetes (k3s), AWS SNS, AWS S3, systemd
-=> <b>Outils</b>C, Python, sockets bruts de Linux, scikit-learn, Raspberry Pi 5, Server-Sent Events, Prometheus, Grafana, Kubernetes (k3s), AWS SNS, AWS S3, systemd
+<b>Built with</b>[C], [Python], Linux [raw sockets], [scikit-learn], [Raspberry Pi 5], [Server-Sent Events], [Prometheus], [Grafana], [Kubernetes] (k3s), [AWS SNS], [AWS S3], [systemd]
+=> <b>Outils</b>[C], [Python], [sockets bruts] de Linux, [scikit-learn], [Raspberry Pi 5], [Server-Sent Events], [Prometheus], [Grafana], [Kubernetes] (k3s), [AWS SNS], [AWS S3], [systemd]
 
 I had a Raspberry Pi 5 at home that wasn’t doing much, and I wanted to know what the devices in my house were sending to each other. Wireshark can show that, but it’s a desktop program and it does all the decoding for you. I wanted something that ran all the time and that I could check from my phone. I also wanted to write the decoding myself, so I would understand what is inside a [packet].
 => J'avais à la maison un Raspberry Pi 5 qui ne faisait pas grand-chose, et je voulais savoir ce que les appareils de ma maison s'envoyaient. Wireshark peut le montrer, mais c'est un programme pour ordinateur et il fait tout le décodage à votre place. Je voulais quelque chose qui fonctionne en tout temps et que je peux consulter sur mon téléphone. Je voulais aussi écrire le décodage moi-même, pour comprendre ce qu'il y a dans un [paquet].
@@ -109,8 +109,8 @@ A classic tool that prints network traffic as lines of text.
 Recordings of network traffic.
 => Des enregistrements du trafic réseau.
 
-Every packet goes through the same steps. A [raw socket] gives the program the [bytes], the decoder reads one [header] at a time, and a filter decides whether to keep the packet. Then the program adds it to the running totals, which are [bandwidth] per second, [protocols], the busiest [hosts], conversations, [DNS lookups] and the devices on the network.
-=> Chaque paquet passe par les mêmes étapes. Un [socket brut] donne les [octets] au programme, le décodeur lit un [en-tête] à la fois, et un filtre décide s'il faut garder le paquet. Ensuite, le programme l'ajoute aux totaux, soit la [bande passante] par seconde, les [protocoles], les [hôtes] les plus actifs, les conversations, les [requêtes DNS] et les appareils du réseau.
+Every packet goes through the same steps. A [raw socket] gives the program the [bytes], the decoder reads one [header] at a time, and a filter decides whether to keep the packet. Then the program adds it to the running totals, which are bandwidth per second, [protocols], the busiest [hosts], conversations, [DNS lookups] and the devices on the network.
+=> Chaque paquet passe par les mêmes étapes. Un [socket brut] donne les [octets] au programme, le décodeur lit un [en-tête] à la fois, et un filtre décide s'il faut garder le paquet. Ensuite, le programme l'ajoute aux totaux, soit la bande passante par seconde, les [protocoles], les [hôtes] les plus actifs, les conversations, les [requêtes DNS] et les appareils du réseau.
 
 A way to get network traffic straight from the operating system, before anything has been sorted or removed.
 => Une façon de recevoir le trafic réseau directement du système d'exploitation, avant que quoi que ce soit ait été trié ou enlevé.
@@ -120,9 +120,6 @@ The numbers that all data is made of. One byte is enough for one letter.
 
 The label on a packet. It says who it’s from, who it’s for and what’s inside.
 => L'étiquette d'un paquet. Elle dit de qui il vient, à qui il va et ce qu'il contient.
-
-How much data goes by.
-=> La quantité de données qui passe.
 
 Agreed ways for computers to talk, such as the one for web pages.
 => Des façons convenues pour les ordinateurs de se parler, comme celle des pages Web.
@@ -139,8 +136,8 @@ The pktan web dashboard: throughput, packet and device counts, a two-minute band
 The browser dashboard after two minutes on my home Wi-Fi. The spike is me loading github.com from the Pi.
 => Le tableau de bord dans le navigateur après deux minutes sur mon Wi-Fi à la maison. La pointe vient de moi, qui ouvrais github.com sur le Pi.
 
-[IP headers] only have addresses in them, so pktan collects names from other places. A DNS answer says which address github.com is at. The first packet of an [HTTPS] connection has the site’s name in plain text, in a field called SNI. Phones and PCs announce their own names over [mDNS], and their [DHCP] requests often include one too. With all of those, the dashboard can say github.com, carleton.ca or “the Windows PC in the other room” instead of showing an address.
-=> Les [en-têtes IP] contiennent seulement des adresses, donc pktan recueille les noms ailleurs. Une réponse DNS dit à quelle adresse se trouve github.com. Le premier paquet d'une connexion [HTTPS] contient le nom du site en texte clair, dans un champ appelé SNI. Les téléphones et les PC annoncent leur propre nom par [mDNS], et leurs demandes [DHCP] en contiennent souvent un aussi. Avec tout ça, le tableau de bord peut dire github.com, carleton.ca ou « le PC Windows de l'autre pièce » au lieu d'afficher une adresse.
+[IP headers] only have addresses in them, so pktan collects names from other places. A DNS answer says which address github.com is at. The first packet of an [HTTPS] connection has the site’s name in [plain text], in a field called SNI. Phones and PCs announce their own names over [mDNS], and their [DHCP] requests often include one too. With all of those, the dashboard can say github.com, carleton.ca or “the Windows PC in the other room” instead of showing an address.
+=> Les [en-têtes IP] contiennent seulement des adresses, donc pktan recueille les noms ailleurs. Une réponse DNS dit à quelle adresse se trouve github.com. Le premier paquet d'une connexion [HTTPS] contient le nom du site en [texte clair], dans un champ appelé SNI. Les téléphones et les PC annoncent leur propre nom par [mDNS], et leurs demandes [DHCP] en contiennent souvent un aussi. Avec tout ça, le tableau de bord peut dire github.com, carleton.ca ou « le PC Windows de l'autre pièce » au lieu d'afficher une adresse.
 
 The part of the label with the addresses of the sender and the receiver.
 => La partie de l'étiquette qui contient les adresses de l'expéditeur et du destinataire.
@@ -157,14 +154,14 @@ How a device asks the router for an address when it joins the network.
 The Devices on the network table listing eight devices with vendors such as Raspberry Pi, AzureWave, Hon Hai and Espressif, two devices with randomised MAC addresses (usually phones), and the IP addresses each one used
 => Le tableau « Devices on the network », qui énumère huit appareils avec des fabricants comme Raspberry Pi, AzureWave, Hon Hai et Espressif, deux appareils avec des adresses MAC aléatoires (habituellement des téléphones) et les adresses IP que chacun a utilisées
 
-Devices on my network, labelled by manufacturer (names appear when a device announces one). I scrubbed the MAC and [IPv6] addresses in these screenshots.
-=> Les appareils de mon réseau, avec leur fabricant (les noms apparaissent quand un appareil en annonce un). J'ai masqué les adresses MAC et [IPv6] dans ces captures d'écran.
+Devices on my network, labelled by manufacturer (names appear when a device announces one). I scrubbed the [MAC] and [IPv6] addresses in these screenshots.
+=> Les appareils de mon réseau, avec leur fabricant (les noms apparaissent quand un appareil en annonce un). J'ai masqué les adresses [MAC] et [IPv6] dans ces captures d'écran.
 
 The newer and longer kind of internet address.
 => La sorte d'adresse Internet la plus récente et la plus longue.
 
-It raises an alert when a new device joins, when an IP address suddenly belongs to a different [MAC address] (a sign of [ARP spoofing] or an [IP conflict]), when one machine tries 25 [ports] in ten seconds, or when anyone opens an unencrypted [Telnet] or [FTP] session.
-=> Il donne l'alerte quand un nouvel appareil arrive, quand une adresse IP appartient soudainement à une autre [adresse MAC] (un signe d'[usurpation ARP] ou de [conflit d'adresses IP]), quand une machine essaie 25 [ports] en dix secondes, ou quand quelqu'un ouvre une session [Telnet] ou [FTP] non chiffrée.
+It raises an alert when a new device joins, when an [IP address] suddenly belongs to a different [MAC address] (a sign of [ARP spoofing] or an [IP conflict]), when one machine tries 25 [ports] in ten seconds, or when anyone opens an unencrypted [Telnet] or [FTP] session.
+=> Il donne l'alerte quand un nouvel appareil arrive, quand une [adresse IP] appartient soudainement à une autre [adresse MAC] (un signe d'[usurpation ARP] ou de [conflit d'adresses IP]), quand une machine essaie 25 [ports] en dix secondes, ou quand quelqu'un ouvre une session [Telnet] ou [FTP] non chiffrée.
 
 The number a network card is given when it’s made. It tells devices in the same house apart.
 => Le numéro qu'une carte réseau reçoit à sa fabrication. Il distingue les appareils d'une même maison.
@@ -271,8 +268,8 @@ Grafana panel 'Anomaly score by device': most devices sit around 0.4; one line r
 The model’s score for each device, with the alert limit as a dashed line. My laptop crosses it during the scans from 14:39 to 14:45, and the Pi crosses it around 14:50, when the uploads started to repeat.
 => Le score du modèle pour chaque appareil, avec la limite d'alerte en tirets. Mon portable la dépasse pendant les balayages de 14 h 39 à 14 h 45, et le Pi la dépasse vers 14 h 50, quand les envois ont commencé à se répéter.
 
-The [Scapy] library could have done most of the decoding in an afternoon. I was building this to learn what is inside a packet, though, and calling <code>packet.show()</code> wouldn’t have taught me that. pktan has its own decoders for 13 protocols. Each one is a small function that reads one header with <code>struct</code>, fills in a few fields and passes the rest of the bytes to the next one. The [Ethernet] header says whether IP comes next, the IP header names the [transport protocol], and the port usually tells you what the application is.
-=> La bibliothèque [Scapy] aurait pu faire la plus grande partie du décodage en un après-midi. Mais je bâtissais ce programme pour apprendre ce qu'il y a dans un paquet, et appeler <code>packet.show()</code> ne me l'aurait pas appris. pktan a ses propres décodeurs pour 13 protocoles. Chacun est une petite fonction qui lit un en-tête avec <code>struct</code>, remplit quelques champs et passe le reste des octets au suivant. L'en-tête [Ethernet] dit si IP vient ensuite, l'en-tête IP nomme le [protocole de transport], et le port dit habituellement de quelle application il s'agit.
+The [Scapy] library could have done most of the decoding in an afternoon. I was building this to learn what is inside a packet, though, and calling <code>packet.show()</code> wouldn’t have taught me that. pktan has its own decoders for 13 protocols. Each one is a small [function] that reads one header, fills in a few fields and passes the rest of the bytes to the next one. The [Ethernet] header says whether IP comes next, the IP header names the [transport protocol], and the port usually tells you what the application is.
+=> La bibliothèque [Scapy] aurait pu faire la plus grande partie du décodage en un après-midi. Mais je bâtissais ce programme pour apprendre ce qu'il y a dans un paquet, et appeler <code>packet.show()</code> ne me l'aurait pas appris. pktan a ses propres décodeurs pour 13 protocoles. Chacun est une petite [fonction] qui lit un en-tête, remplit quelques champs et passe le reste des octets au suivant. L'en-tête [Ethernet] dit si IP vient ensuite, l'en-tête IP nomme le [protocole de transport], et le port dit habituellement de quelle application il s'agit.
 
 An add-on for Python that takes packets apart for you.
 => Une extension de Python qui démonte les paquets à votre place.
@@ -295,11 +292,11 @@ Real traffic is messier than the specifications. DNS shortens names by pointing 
 Extra labels between the address and the contents.
 => Des étiquettes de plus entre l'adresse et le contenu.
 
-The bug that surprised me most was in mDNS. The dashboard showed plenty of mDNS traffic but never learned a single device name. A device announcing itself sends an answer that nobody asked for, and the addresses go in the “additional” section of the message, which my parser skipped. Once it read every section, an Android phone in the house showed up by name.
-=> Le bogue le plus surprenant était dans mDNS. Le tableau de bord montrait beaucoup de trafic mDNS, mais n'apprenait jamais un seul nom d'appareil. Un appareil qui s'annonce envoie une réponse que personne n'a demandée, et les adresses vont dans la section « additional » du message, que mon analyseur sautait. Une fois qu'il a lu toutes les sections, un téléphone Android de la maison est apparu avec son nom.
+The bug that surprised me most was in mDNS. The dashboard showed plenty of mDNS traffic but never learned a single device name. A device announcing itself sends an answer that nobody asked for, and the addresses go in the “additional” section of the message, which my [parser] skipped. Once it read every section, an Android phone in the house showed up by name.
+=> Le bogue le plus surprenant était dans mDNS. Le tableau de bord montrait beaucoup de trafic mDNS, mais n'apprenait jamais un seul nom d'appareil. Un appareil qui s'annonce envoie une réponse que personne n'a demandée, et les adresses vont dans la section « additional » du message, que mon [analyseur] sautait. Une fois qu'il a lu toutes les sections, un téléphone Android de la maison est apparu avec son nom.
 
-I wanted to be able to clone the [repository] onto the Pi and run it, and I wanted it to keep working through system updates. The Pi runs Ubuntu, which no longer lets you <code>pip install</code> into the system Python, so I only used the [standard library]. It already has raw sockets, <code>struct</code> for reading binary data, a web server and threads, and that was everything I needed. The C engine only needs a [compiler], and scikit-learn is only needed for training the model.
-=> Je voulais pouvoir cloner le [dépôt] sur le Pi et le lancer, et je voulais qu'il continue de marcher malgré les mises à jour du système. Le Pi utilise Ubuntu, qui ne permet plus de faire <code>pip install</code> dans le Python du système, alors j'ai utilisé seulement la [bibliothèque standard]. Elle contient déjà les sockets bruts, <code>struct</code> pour lire des données binaires, un serveur Web et les fils d'exécution, et c'était tout ce qu'il me fallait. Le moteur en C a seulement besoin d'un [compilateur], et scikit-learn sert seulement à entraîner le modèle.
+I wanted to be able to copy the [repository] onto the Pi and run it, and I wanted it to keep working through system updates. The Pi runs Ubuntu, a version of Linux that no longer lets you add anything to its own Python, so I only used the [standard library]. It already has raw sockets, <code>struct</code> for reading raw bytes, a web server and [threads], and that was everything I needed. The C engine only needs a [compiler], and scikit-learn is only needed for training the model.
+=> Je voulais pouvoir copier le [dépôt] sur le Pi et le lancer, et je voulais qu'il continue de marcher malgré les mises à jour du système. Le Pi utilise Ubuntu, une version de Linux qui ne permet plus de rien ajouter à son propre Python, alors j'ai utilisé seulement la [bibliothèque standard]. Elle contient déjà les sockets bruts, <code>struct</code> pour lire des octets bruts, un serveur Web et les [fils d'exécution], et c'était tout ce qu'il me fallait. Le moteur en C a seulement besoin d'un [compilateur], et scikit-learn sert seulement à entraîner le modèle.
 
 The folder with a project’s code and its whole history.
 => Le dossier qui contient le code d'un projet et tout son historique.
@@ -310,8 +307,8 @@ The code that comes with Python itself.
 A program that turns code into something a computer can run.
 => Un programme qui transforme du code en quelque chose qu'un ordinateur peut faire fonctionner.
 
-tcpdump and Wireshark capture through a library called libpcap, and using that from Python means installing a [C binding]. Linux can also do it without a library. You open one <code>AF_PACKET</code> socket and the [kernel] gives you a copy of every frame, including the ones the Pi sends. It also says which interface each frame came from and what kind of link that is.
-=> tcpdump et Wireshark captent le trafic avec une bibliothèque appelée libpcap, et s'en servir depuis Python demande d'installer une [liaison avec le C]. Linux peut aussi le faire sans bibliothèque. On ouvre un seul socket <code>AF_PACKET</code> et le [noyau] donne une copie de chaque trame, y compris celles que le Pi envoie. Il dit aussi de quelle interface vient chaque trame et de quel type de lien il s'agit.
+tcpdump and Wireshark capture through a [library] called libpcap, and using that from Python means installing a [C binding]. Linux can also do it without a library. You open one <code>AF_PACKET</code> socket and the [kernel] gives you a copy of every frame, including the ones the Pi sends. It also says which interface each frame came from and what kind of link that is.
+=> tcpdump et Wireshark captent le trafic avec une [bibliothèque] appelée libpcap, et s'en servir depuis Python demande d'installer une [liaison avec le C]. Linux peut aussi le faire sans bibliothèque. On ouvre un seul socket <code>AF_PACKET</code> et le [noyau] donne une copie de chaque trame, y compris celles que le Pi envoie. Il dit aussi de quelle interface vient chaque trame et de quel type de lien il s'agit.
 
 A bridge that lets Python use code written in C.
 => Un pont qui permet à Python d'utiliser du code écrit en C.
@@ -319,8 +316,8 @@ A bridge that lets Python use code written in C.
 The core of the operating system, which talks to the hardware.
 => Le cœur du système d'exploitation, qui parle au matériel.
 
-The kind of link mattered more than I expected. My Pi runs [Tailscale], and frames on its tunnel start straight at the IP header, so reading them as Ethernet gives garbage. pktan checks what the kernel reports for each frame and decodes tunnel traffic as plain IP. The Pi also runs a small [Kubernetes] cluster, which adds a bridge and a virtual interface for each [container], so I couldn’t use the first interface on the list. pktan uses whichever one has the [default route], which it reads from <code>/proc/net/route</code>. On my Pi, that’s the Wi-Fi.
-=> Le type de lien comptait plus que je ne le pensais. Mon Pi utilise [Tailscale], et les trames de son tunnel commencent directement à l'en-tête IP, donc les lire comme de l'Ethernet donne n'importe quoi. pktan vérifie ce que le noyau indique pour chaque trame et décode le trafic du tunnel comme de l'IP simple. Le Pi a aussi une petite grappe [Kubernetes], qui ajoute un pont et une interface virtuelle pour chaque [conteneur], donc je ne pouvais pas prendre la première interface de la liste. pktan utilise celle qui a la [route par défaut], qu'il lit dans <code>/proc/net/route</code>. Sur mon Pi, c'est le Wi-Fi.
+The kind of link mattered more than I expected. My Pi runs [Tailscale], and frames on its tunnel start straight at the IP header, so reading them as Ethernet gives garbage. pktan checks what the kernel reports for each frame and decodes tunnel traffic as plain IP. The Pi also runs a small [Kubernetes], which adds network interfaces of its own, one for each [container] and one that joins them, so I couldn’t use the first interface on the list. pktan uses whichever one has the [default route], which it reads from <code>/proc/net/route</code>. On my Pi, that’s the Wi-Fi.
+=> Le type de lien comptait plus que je ne le pensais. Mon Pi utilise [Tailscale], et les trames de son tunnel commencent directement à l'en-tête IP, donc les lire comme de l'Ethernet donne n'importe quoi. pktan vérifie ce que le noyau indique pour chaque trame et décode le trafic du tunnel comme de l'IP simple. Le Pi a aussi un petit [Kubernetes], qui ajoute ses propres interfaces réseau, une pour chaque [conteneur] et une qui les relie, donc je ne pouvais pas prendre la première interface de la liste. pktan utilise celle qui a la [route par défaut], qu'il lit dans <code>/proc/net/route</code>. Sur mon Pi, c'est le Wi-Fi.
 
 A VPN that joins all my devices into one private network.
 => Un VPN qui réunit tous mes appareils dans un seul réseau privé.
@@ -337,17 +334,17 @@ The way out to the internet.
 The pktan top view in a terminal: a header with packet totals and throughput, a protocol table with bars, a top hosts column, recent DNS lookups, an alert, and a live packet feed coloured by protocol
 => La vue pktan top dans un terminal, avec un en-tête qui donne le total des paquets et le débit, un tableau des protocoles avec des barres, une colonne des hôtes les plus actifs, les requêtes DNS récentes, une alerte et un défilement des paquets en direct, coloré par protocole
 
-<code>pktan top</code> is the same dashboard drawn in the terminal, for when I’m already connected to the Pi over SSH.
-=> <code>pktan top</code> est le même tableau de bord dessiné dans le terminal, pour les moments où j'ai déjà ouvert une session SSH sur le Pi.
+<code>pktan top</code> is the same dashboard drawn in the terminal, for when I’m already connected to the Pi over [SSH].
+=> <code>pktan top</code> est le même tableau de bord dessiné dans le terminal, pour les moments où j'ai déjà ouvert une session [SSH] sur le Pi.
 
-Python decodes far slower than C, and it filters packets after they’ve been captured, while libpcap can do that inside the kernel. It was still fast enough for my home network, but I wanted to see how fast the capture could go, so I wrote that part again in C. <code>pktcap</code> is about 600 lines. It asks [the kernel] for a TPACKET_V3 ring, which is 8 MiB of memory that both of them can read. The kernel fills it in 1 MiB blocks and the program reads them directly, without a [system call] for every packet.
-=> Python décode beaucoup plus lentement que le C, et il filtre les paquets après leur capture, alors que libpcap peut le faire dans le noyau. C'était quand même assez rapide pour mon réseau à la maison, mais je voulais voir à quelle vitesse la capture pouvait aller, alors j'ai réécrit cette partie en C. <code>pktcap</code> fait environ 600 lignes. Il demande au [noyau] un anneau TPACKET_V3, soit 8 Mio de mémoire que les deux peuvent lire. Le noyau le remplit par blocs de 1 Mio et le programme les lit directement, sans faire un [appel système] pour chaque paquet.
+Python decodes far slower than C, and it filters packets after they’ve been captured, while libpcap can do that inside the kernel. It was still fast enough for my home network, but I wanted to see how fast the capture could go, so I wrote that part again in C. <code>pktcap</code> is about 600 lines. It asks the kernel for a TPACKET_V3 ring, which is 8 MiB of memory that both of them can read. The kernel fills it in 1 MiB blocks and the program reads them directly, without a [system call] for every packet.
+=> Python décode beaucoup plus lentement que le C, et il filtre les paquets après leur capture, alors que libpcap peut le faire dans le noyau. C'était quand même assez rapide pour mon réseau à la maison, mais je voulais voir à quelle vitesse la capture pouvait aller, alors j'ai réécrit cette partie en C. <code>pktcap</code> fait environ 600 lignes. Il demande au noyau un anneau TPACKET_V3, soit 8 Mio de mémoire que les deux peuvent lire. Le noyau le remplit par blocs de 1 Mio et le programme les lit directement, sans faire un [appel système] pour chaque paquet.
 
 When a program stops to ask the kernel for something. Each one costs a little time.
 => Quand un programme s'arrête pour demander quelque chose au noyau. Chaque appel coûte un peu de temps.
 
-The C program parses Ethernet, [VLAN tags], IPv4, IPv6, [TCP] and [UDP]. It counts the traffic from each source in an open-addressing [hash table] with a fixed 8,192 slots. When the table is three quarters full, it throws out the half that was seen least recently, so even a scan of a whole [/16] can’t make it grow. Once a second, a [min-heap] picks the busiest sources.
-=> Le programme en C analyse Ethernet, les [étiquettes VLAN], IPv4, IPv6, [TCP] et [UDP]. Il compte le trafic de chaque source dans une [table de hachage] à adressage ouvert, avec un nombre fixe de 8 192 cases. Quand la table est pleine aux trois quarts, il jette la moitié vue le moins récemment, donc même un balayage d'un [/16] entier ne peut pas la faire grossir. Une fois par seconde, un [tas min] choisit les sources les plus actives.
+The C program parses Ethernet, [VLAN tags], [IPv4], IPv6, [TCP] and [UDP]. It counts the traffic from each source in an [open-addressing hash table] with a fixed 8,192 slots. When the table is three quarters full, it throws out the half that was seen least recently, so even a scan of a whole [/16] can’t make it grow. Once a second, a [min-heap] picks the busiest sources.
+=> Le programme en C analyse Ethernet, les [étiquettes VLAN], [IPv4], IPv6, [TCP] et [UDP]. Il compte le trafic de chaque source dans une [table de hachage] à adressage ouvert, avec un nombre fixe de 8 192 cases. Quand la table est pleine aux trois quarts, il jette la moitié vue le moins récemment, donc même un balayage d'un [/16] entier ne peut pas la faire grossir. Une fois par seconde, un [tas min] choisit les sources les plus actives.
 
 Labels that split one network into several.
 => Des étiquettes qui divisent un réseau en plusieurs.
@@ -357,9 +354,6 @@ The careful way to send data. Lost pieces are sent again.
 
 The quick way to send data. Nobody checks that it arrives.
 => La façon rapide d'envoyer des données. Personne ne vérifie qu'elles arrivent.
-
-A table that goes straight to an entry without looking through the others.
-=> Un tableau qui va directement à une entrée sans regarder les autres.
 
 A block of 65,536 addresses.
 => Un bloc de 65 536 adresses.
@@ -388,8 +382,8 @@ A tool that shows where a program spends its time.
 Keeping an answer so that it doesn’t have to be worked out again.
 => Garder une réponse pour ne pas avoir à la recalculer.
 
-Later I found that turning on S3 archiving also switched the C [fast path] off. The service asked for every raw frame and then decoded all of them in Python. Now there’s one flag for saving the raw bytes and a separate one for decoding them. These numbers are from the Pi, on a real capture replayed 100 times.
-=> Plus tard, j'ai découvert qu'activer l'archivage S3 désactivait aussi le [chemin rapide] en C. Le service demandait toutes les trames brutes, puis les décodait toutes en Python. Maintenant, il y a une option pour enregistrer les octets bruts et une autre pour les décoder. Ces chiffres viennent du Pi, sur une vraie capture rejouée 100 fois.
+Later I found that turning on S3 archiving also switched the C [fast path] off. The service asked for every raw frame and then decoded all of them in Python. Now there’s one setting for saving the raw bytes and a separate one for decoding them. These numbers are from the Pi, on a real capture replayed 100 times.
+=> Plus tard, j'ai découvert qu'activer l'archivage S3 désactivait aussi le [chemin rapide] en C. Le service demandait toutes les trames brutes, puis les décodait toutes en Python. Maintenant, il y a un réglage pour enregistrer les octets bruts et un autre pour les décoder. Ces chiffres viennent du Pi, sur une vraie capture rejouée 100 fois.
 
 The quick way through the program, for packets that don’t need a closer look.
 => Le chemin court dans le programme, pour les paquets qu'on n'a pas besoin de regarder de plus près.
@@ -424,8 +418,8 @@ C parsing on its own
 Packets a second on the Pi. The live service used 9 MB of memory for the C half and 39 MB for Python.
 => Paquets par seconde sur le Pi. Le service en direct utilisait 9 Mo de mémoire pour la moitié en C et 39 Mo pour Python.
 
-I wanted to check on the network from my phone without opening an [SSH] session. The data only goes one way, from the Pi to the browser, once a second, and [Server-Sent Events] do that over plain HTTP. Python’s <code>http.server</code> can send them, and the browser’s <code>EventSource</code> reconnects by itself when the Pi restarts. [WebSockets] would have needed a library. The page is one HTML file with plain JavaScript and a chart drawn on a [canvas], and it loads nothing from other sites, so it still works when the internet is down.
-=> Je voulais surveiller le réseau sur mon téléphone sans ouvrir une session [SSH]. Les données vont dans un seul sens, du Pi au navigateur, une fois par seconde, et les [Server-Sent Events] font ça par simple HTTP. Le <code>http.server</code> de Python peut les envoyer, et le <code>EventSource</code> du navigateur se reconnecte tout seul quand le Pi redémarre. Des [WebSockets] auraient demandé une bibliothèque. La page est un seul fichier HTML avec du JavaScript ordinaire et un graphique dessiné sur un [canvas], et elle ne charge rien d'autres sites, donc elle marche même quand Internet est en panne.
+I wanted to check on the network from my phone without opening an SSH session. The data only goes one way, from the Pi to the browser, once a second, and [Server-Sent Events] do that over plain [HTTP]. Python’s <code>http.server</code> can send them, and the browser’s <code>EventSource</code> reconnects by itself when the Pi restarts. [WebSockets] would have needed a library. The page is one [HTML] file with plain [JavaScript] and a chart drawn on a [canvas], and it loads nothing from other sites, so it still works when the internet is down.
+=> Je voulais surveiller le réseau sur mon téléphone sans ouvrir une session SSH. Les données vont dans un seul sens, du Pi au navigateur, une fois par seconde, et les [Server-Sent Events] font ça par simple [HTTP]. Le <code>http.server</code> de Python peut les envoyer, et le <code>EventSource</code> du navigateur se reconnecte tout seul quand le Pi redémarre. Des [WebSockets] auraient demandé une bibliothèque. La page est un seul fichier [HTML] avec du [JavaScript] ordinaire et un graphique dessiné sur un [canvas], et elle ne charge rien d'autres sites, donc elle marche même quand Internet est en panne.
 
 A way for a web page to keep getting news from a server.
 => Une façon pour une page Web de continuer à recevoir des nouvelles d'un serveur.
@@ -433,8 +427,8 @@ A way for a web page to keep getting news from a server.
 A connection between a page and a server that goes both ways.
 => Une connexion entre une page et un serveur qui va dans les deux sens.
 
-The first time I ran pktan over SSH, 24 of the first 25 packets were SSH. It was mostly capturing its own output on the way to my laptop. The web dashboard had the same problem, because every update it sends is traffic too. The web mode now filters out its own port, and for the terminal views the README tells you to add <code>-f "not port 22"</code>.
-=> La première fois que j'ai lancé pktan par SSH, 24 des 25 premiers paquets étaient du SSH. Il captait surtout sa propre sortie en route vers mon portable. Le tableau de bord Web avait le même problème, parce que chaque mise à jour qu'il envoie est aussi du trafic. Le mode Web filtre maintenant son propre port, et pour les vues dans le terminal, le README dit d'ajouter <code>-f "not port 22"</code>.
+The first time I ran pktan over SSH, 24 of the first 25 packets were SSH. It was mostly capturing its own output on the way to my laptop. The web dashboard had the same problem, because every update it sends is traffic too. The web mode now filters out its own port, and for the terminal views the instructions tell you to add <code>-f "not port 22"</code>, which is the port that SSH uses.
+=> La première fois que j'ai lancé pktan par SSH, 24 des 25 premiers paquets étaient du SSH. Il captait surtout sa propre sortie en route vers mon portable. Le tableau de bord Web avait le même problème, parce que chaque mise à jour qu'il envoie est aussi du trafic. Le mode Web filtre maintenant son propre port, et pour les vues dans le terminal, le mode d'emploi dit d'ajouter <code>-f "not port 22"</code>, le port qu'utilise SSH.
 
 The browser dashboard only covers the last two minutes, and it forgets everything when pktan restarts. I wanted to see what the network did overnight, so pktan also has a <code>/metrics</code> page in [Prometheus]’s text format. It lists packets and bytes per protocol, DNS queries, alerts by kind, and how many devices are active. The format is only lines of text, so I wrote that part by hand too. Prometheus reads the page every 15 seconds and keeps 30 days of it, and [Grafana] draws the charts.
 => Le tableau de bord du navigateur couvre seulement les deux dernières minutes, et il oublie tout quand pktan redémarre. Je voulais voir ce que le réseau faisait la nuit, alors pktan a aussi une page <code>/metrics</code> dans le format texte de [Prometheus]. Elle donne les paquets et les octets par protocole, les requêtes DNS, les alertes par type et le nombre d'appareils actifs. Le format est fait de simples lignes de texte, alors j'ai aussi écrit cette partie à la main. Prometheus lit la page toutes les 15 secondes et en garde 30 jours, et [Grafana] dessine les graphiques.
@@ -442,8 +436,8 @@ The browser dashboard only covers the last two minutes, and it forgets everythin
 A program that draws charts from that history.
 => Un programme qui dessine des graphiques à partir de cet historique.
 
-The Pi has no Docker, but it already ran k3s, a small [Kubernetes], so Prometheus and Grafana run there as two [deployments]. Prometheus keeps its data on a 2 GB [volume], and Grafana loads its data source and dashboard from files. pktan stays outside Kubernetes because it needs raw access to the network cards. Prometheus uses the host’s network and reads <code>127.0.0.1:8080</code>, so it keeps working when the router gives the Pi a new IP address.
-=> Le Pi n'a pas Docker, mais il avait déjà k3s, un petit [Kubernetes], donc Prometheus et Grafana y fonctionnent comme deux [déploiements]. Prometheus garde ses données sur un [volume] de 2 Go, et Grafana charge sa source de données et son tableau de bord à partir de fichiers. pktan reste hors de Kubernetes parce qu'il a besoin d'un accès direct aux cartes réseau. Prometheus utilise le réseau de l'hôte et lit <code>127.0.0.1:8080</code>, donc il continue de marcher quand le routeur donne une nouvelle adresse IP au Pi.
+The Pi has no [Docker], but it already ran k3s, a small [Kubernetes], so Prometheus and Grafana run there as two [deployments]. Prometheus keeps its data on a 2 GB [volume], and Grafana loads its data source and dashboard from files. pktan stays outside Kubernetes because it needs raw access to the network cards. Prometheus uses the Pi’s own network and reads <code>127.0.0.1:8080</code>, an address that always means the Pi itself, so it keeps working when the router gives the Pi a new IP address.
+=> Le Pi n'a pas [Docker], mais il avait déjà k3s, un petit [Kubernetes], donc Prometheus et Grafana y fonctionnent comme deux [déploiements]. Prometheus garde ses données sur un [volume] de 2 Go, et Grafana charge sa source de données et son tableau de bord à partir de fichiers. pktan reste hors de Kubernetes parce qu'il a besoin d'un accès direct aux cartes réseau. Prometheus utilise le réseau du Pi et lit <code>127.0.0.1:8080</code>, une adresse qui désigne toujours le Pi lui-même, donc il continue de marcher quand le routeur donne une nouvelle adresse IP au Pi.
 
 What Kubernetes calls a program that it keeps running.
 => Le nom que Kubernetes donne à un programme qu'il garde en marche.
@@ -463,8 +457,8 @@ The pktan Grafana dashboard over two hours: throughput, active devices, LAN host
 Grafana on the Pi over two hours. The big spike near 14:50 is the archiver uploading its own uploads, and most of the 24 “new device” alerts are the false ones in the next section. I blurred the device and address labels.
 => Grafana sur le Pi sur deux heures. La grande pointe vers 14 h 50 est l'archiveur qui envoie ses propres envois, et la plupart des 24 alertes « new device » sont les fausses alertes de la section suivante. J'ai flouté les étiquettes des appareils et des adresses.
 
-A dashboard only helps when I’m looking at it, so pktan publishes its alerts to Amazon SNS, which emails me. It can also save its capture to a file. Every time that file fills up, it’s uploaded to [S3] and deleted from the Pi, so the SD card never fills, and S3 deletes it after 30 days. For a home network all of this costs a few cents a month at most. The Pi’s AWS user can only send to that one topic and upload into that one folder.
-=> Un tableau de bord aide seulement quand je le regarde, alors pktan publie ses alertes sur Amazon SNS, qui m'envoie un courriel. Il peut aussi enregistrer sa capture dans un fichier. Chaque fois que ce fichier est plein, il est envoyé à [S3] et supprimé du Pi, pour que la carte SD ne se remplisse jamais, et S3 le supprime après 30 jours. Pour un réseau à la maison, tout ça coûte au plus quelques cents par mois. L'utilisateur AWS du Pi peut seulement publier sur ce sujet-là et envoyer des fichiers dans ce dossier-là.
+A dashboard only helps when I’m looking at it, so pktan publishes its alerts to Amazon SNS, which emails me. It can also save its capture to a file. Every time that file fills up, it’s uploaded to [S3] and deleted from the Pi, so the SD card never fills, and S3 deletes it after 30 days. For a home network all of this costs a few cents a month at most. The Pi’s AWS user can only send those alerts and upload into that one folder.
+=> Un tableau de bord aide seulement quand je le regarde, alors pktan publie ses alertes sur Amazon SNS, qui m'envoie un courriel. Il peut aussi enregistrer sa capture dans un fichier. Chaque fois que ce fichier est plein, il est envoyé à [S3] et supprimé du Pi, pour que la carte SD ne se remplisse jamais, et S3 le supprime après 30 jours. Pour un réseau à la maison, tout ça coûte au plus quelques cents par mois. L'utilisateur AWS du Pi peut seulement envoyer ces alertes et déposer des fichiers dans ce dossier-là.
 
 I didn’t want to add a library just to talk to AWS, so I wrote the request [signing] myself. AWS Signature Version 4 is a chain of [HMAC-SHA256] steps over a formatted copy of the request, and Python’s <code>hmac</code> and <code>hashlib</code> can do all of it. I tested mine against the examples AWS publishes before using the real service. It matched them exactly, and the first real call worked.
 => Je ne voulais pas ajouter une bibliothèque juste pour parler à AWS, alors j'ai écrit moi-même la [signature] des requêtes. AWS Signature Version 4 est une suite d'étapes [HMAC-SHA256] sur une copie mise en forme de la requête, et les modules <code>hmac</code> et <code>hashlib</code> de Python peuvent tout faire. J'ai comparé la mienne aux exemples qu'AWS publie avant d'utiliser le vrai service. Elle correspondait exactement, et le premier vrai appel a marché.
@@ -493,8 +487,8 @@ pktan starts when the Pi boots and never stops, so nothing in it is allowed to g
 The kind of file that Wireshark opens.
 => Le type de fichier que Wireshark ouvre.
 
-A program that reads bytes from anyone on the network shouldn’t run as [root]. Capturing only needs the <code>CAP_NET_RAW</code> capability, so [systemd] runs pktan as a temporary user with just the two network capabilities. That user can only write to its own state folder, and the program can’t use more than 200 MB of memory.
-=> Un programme qui lit des octets envoyés par n'importe qui sur le réseau ne devrait pas fonctionner en tant que [root]. La capture a seulement besoin de la capacité <code>CAP_NET_RAW</code>, donc [systemd] fait fonctionner pktan sous un utilisateur temporaire qui a seulement les deux capacités réseau. Cet utilisateur peut écrire seulement dans son propre dossier d'état, et le programme ne peut pas utiliser plus de 200 Mo de mémoire.
+A program that reads bytes from anyone on the network shouldn’t run as [root]. Capturing only needs a permission called <code>CAP_NET_RAW</code>, so [systemd] runs pktan as a temporary user with just the two network permissions. That user can only write to its own state folder, and the program can’t use more than 200 MB of memory.
+=> Un programme qui lit des octets envoyés par n'importe qui sur le réseau ne devrait pas fonctionner en tant que [root]. La capture a seulement besoin d'une permission appelée <code>CAP_NET_RAW</code>, donc [systemd] fait fonctionner pktan sous un utilisateur temporaire qui a seulement les deux permissions réseau. Cet utilisateur peut écrire seulement dans son propre dossier d'état, et le programme ne peut pas utiliser plus de 200 Mo de mémoire.
 
 The account that may do anything on a Linux computer.
 => Le compte qui a le droit de tout faire sur un ordinateur Linux.
@@ -562,3 +556,20 @@ starts pktan when the Pi boots, with only the permissions it needs
 An old laptop that runs a private Netflix
 => Un vieux portable qui sert de Netflix privé pour la maison
 
+Amazon’s service for sending messages, such as an email when something happens.
+=> Le service d'Amazon pour envoyer des messages, comme un courriel quand il se passe quelque chose.
+
+The number that says where a device is on a network.
+=> Le numéro qui dit où se trouve un appareil sur un réseau.
+
+The code that reads the data and picks out the useful parts.
+=> Le code qui lit les données et en tire les parties utiles.
+
+The older and shorter kind of internet address.
+=> L'ancien type d'adresse Internet, plus court.
+
+A table that goes straight to an entry without looking through the others. When a spot is taken, it uses the next free one.
+=> Une table qui va droit à une entrée sans parcourir les autres. Quand une place est prise, elle utilise la prochaine qui est libre.
+
+Not encrypted, so anyone on the way can read it.
+=> Sans chiffrement, donc n'importe qui en chemin peut le lire.

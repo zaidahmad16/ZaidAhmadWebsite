@@ -70,20 +70,14 @@ When downloads filled up the Wi-Fi
 What I’d change next
 => Ce que je changerais ensuite
 
-<b>Built with</b>Arch Linux, Docker, Jellyfin, WireGuard, ufw, iptables, fail2ban, systemd
-=> <b>Outils</b>Arch Linux, Docker, Jellyfin, WireGuard, ufw, iptables, fail2ban, systemd
+<b>Built with</b>[Arch Linux], [Docker], [Jellyfin], [WireGuard], [ufw], [iptables], [fail2ban], [systemd]
+=> <b>Outils</b>[Arch Linux], [Docker], [Jellyfin], [WireGuard], [ufw], [iptables], [fail2ban], [systemd]
 
 It’s an ordinary Dell Inspiron 15 with a two-core Intel i5 processor, 8 GB of memory, a 500 GB hard drive, and Wi-Fi that only works on the older, slower 2.4 GHz band. I wiped it, installed Arch Linux, and changed its settings so that closing the lid or tapping the power button does nothing. The only way to turn it off is to hold the power button down, so nobody switches it off by accident.
 => C'est un Dell Inspiron 15 ordinaire avec un processeur Intel i5 à deux cœurs, 8 Go de mémoire, un disque dur de 500 Go et un Wi-Fi qui marche seulement sur la bande de 2,4 GHz, plus ancienne et plus lente. Je l'ai effacé, j'ai installé Arch Linux et j'ai changé ses réglages pour que fermer le couvercle ou appuyer sur le bouton d'alimentation ne fasse rien. La seule façon de l'éteindre est de garder le bouton enfoncé, donc personne ne l'éteint par accident.
 
-Building it taught me Linux administration, Docker networking, [firewalls] and [VPNs]. I learned most of that by [debugging] it when things broke.
-=> En le bâtissant, j'ai appris l'administration de Linux, les réseaux de Docker, les [pare-feu] et les [VPN]. J'en ai appris le plus gros par le [débogage], quand quelque chose brisait.
-
-A firewall is a guard that decides which connections may come in.
-=> Un pare-feu est un gardien qui décide quelles connexions peuvent entrer.
-
-A VPN is an encrypted tunnel between two places on the internet.
-=> Un VPN est un tunnel chiffré entre deux endroits sur Internet.
+Building it taught me Linux administration, Docker networking, firewalls and VPNs. I learned most of that by [debugging] it when things broke.
+=> En le bâtissant, j'ai appris l'administration de Linux, les réseaux de Docker, les pare-feu et les VPN. J'en ai appris le plus gros par le [débogage], quand quelque chose brisait.
 
 Finding out why something doesn’t work.
 => Trouver pourquoi quelque chose ne marche pas.
@@ -211,11 +205,8 @@ Downloads come from Usenet. It started in 1980 as a network of discussion boards
 Someone opens Seerr on their phone, searches for a show and taps Request. Seerr passes the request to Sonarr, or to Radarr if it’s a movie.
 => Quelqu'un ouvre Seerr sur son téléphone, cherche une série et la demande. Seerr passe la demande à Sonarr, ou à Radarr si c'est un film.
 
-Sonarr works out which episodes are missing and asks the indexer for them. The indexer sends back a small file called an NZB, which lists where every piece of the episode is stored. Sonarr picks the best match for the quality I’ve set, like [1080p].
-=> Sonarr détermine quels épisodes manquent et les demande à l'indexeur. L'indexeur renvoie un petit fichier appelé NZB, qui indique où se trouve chaque morceau de l'épisode. Sonarr choisit ce qui correspond le mieux à la qualité que j'ai fixée, comme [1080p].
-
-Full HD, the sharpness of most TVs.
-=> La pleine HD, la netteté de la plupart des télés.
+Sonarr works out which episodes are missing and asks the indexer for them. The indexer sends back a small file called an NZB, which lists where every piece of the episode is stored. Sonarr picks the best match for the quality I’ve set, like 1080p.
+=> Sonarr détermine quels épisodes manquent et les demande à l'indexeur. L'indexeur renvoie un petit fichier appelé NZB, qui indique où se trouve chaque morceau de l'épisode. Sonarr choisit ce qui correspond le mieux à la qualité que j'ai fixée, comme 1080p.
 
 Sonarr hands the NZB to nzbget. nzbget downloads every piece from the Usenet provider through the VPN tunnel, checks that nothing is broken, rebuilds any missing pieces and unpacks the finished file.
 => Sonarr remet le NZB à nzbget. Celui-ci télécharge tous les morceaux du fournisseur Usenet par le tunnel VPN, vérifie que rien n'est brisé, reconstruit les morceaux manquants et décompresse le fichier terminé.
@@ -274,11 +265,8 @@ Inside the house
 The same, plus the command line and remote desktop.
 => La même chose, plus la ligne de commande et le bureau à distance.
 
-My home internet got in the way twice. My internet provider blocks the door number (the port) that WireGuard normally uses, so the [router] uses a different number on the outside and passes that traffic along. The router’s automatic door-opening feature, UPnP, switches itself off every so often, which would close that door. A timer on the laptop asks the router to open it again two minutes after every start-up, and every eight hours after that.
-=> Ma connexion Internet résidentielle m'a compliqué la tâche deux fois. Mon fournisseur Internet bloque le numéro de porte (le port) que WireGuard utilise normalement, alors le [routeur] utilise un autre numéro à l'extérieur et transmet ce trafic. La fonction du routeur qui ouvre des portes automatiquement, UPnP, se désactive de temps en temps, ce qui fermerait cette porte. Une minuterie sur le portable demande au routeur de la rouvrir deux minutes après chaque démarrage, puis toutes les huit heures.
-
-The box that joins a home to the internet.
-=> La boîte qui relie une maison à Internet.
+My home internet got in the way twice. My internet provider blocks the door number (the port) that WireGuard normally uses, so the router uses a different number on the outside and passes that traffic along. The router’s automatic door-opening feature, UPnP, switches itself off every so often, which would close that door. A timer on the laptop asks the router to open it again two minutes after every start-up, and every eight hours after that.
+=> Ma connexion Internet résidentielle m'a compliqué la tâche deux fois. Mon fournisseur Internet bloque le numéro de porte (le port) que WireGuard utilise normalement, alors le routeur utilise un autre numéro à l'extérieur et transmet ce trafic. La fonction du routeur qui ouvre des portes automatiquement, UPnP, se désactive de temps en temps, ce qui fermerait cette porte. Une minuterie sur le portable demande au routeur de la rouvrir deux minutes après chaque démarrage, puis toutes les huit heures.
 
 Downloads can’t skip the VPN
 => Les téléchargements ne peuvent pas contourner le VPN
@@ -307,8 +295,8 @@ These are the rules as they run on the server. The first two let in my home netw
 Who can log in
 => Qui peut se connecter
 
-To change anything, I log in over SSH, a secure [command line]. It only accepts my account, and only with a [digital key] stored on my own computer. Passwords don’t work at all, and root, the all-powerful admin account, can’t log in. SSH and [remote desktop] only answer from inside the house.
-=> Pour changer quoi que ce soit, je me connecte par SSH, une [ligne de commande] sécurisée. Il accepte seulement mon compte, et seulement avec une [clé numérique] gardée sur mon propre ordinateur. Les mots de passe ne marchent pas du tout, et root, le compte administrateur tout-puissant, ne peut pas se connecter. SSH et le [bureau à distance] répondent seulement de l'intérieur de la maison.
+To change anything, I log in over SSH, a secure [command line]. It only accepts my account, and only with a [digital key] stored on my own computer. Passwords don’t work at all, and root, the all-powerful admin account, can’t log in. SSH and remote desktop only answer from inside the house.
+=> Pour changer quoi que ce soit, je me connecte par SSH, une [ligne de commande] sécurisée. Il accepte seulement mon compte, et seulement avec une [clé numérique] gardée sur mon propre ordinateur. Les mots de passe ne marchent pas du tout, et root, le compte administrateur tout-puissant, ne peut pas se connecter. SSH et le bureau à distance répondent seulement de l'intérieur de la maison.
 
 A way to run a computer by typing instead of clicking.
 => Une façon de se servir d'un ordinateur en tapant au lieu de cliquer.
@@ -316,26 +304,17 @@ A way to run a computer by typing instead of clicking.
 A long secret in a file that proves who you are. It’s far harder to guess than a password.
 => Un long secret dans un fichier, qui prouve votre identité. C'est beaucoup plus difficile à deviner qu'un mot de passe.
 
-Seeing and using a computer’s screen from another one.
-=> Voir et utiliser l'écran d'un ordinateur à partir d'un autre.
-
 A program called fail2ban watches the login attempts. A device that fails four times within ten minutes is banned for an hour, for both SSH and remote desktop. Remote desktop also uses its own account, which can’t change system settings, can’t touch Docker and can’t use SSH.
 => Un programme appelé fail2ban surveille les tentatives de connexion. Un appareil qui échoue quatre fois en dix minutes est banni pendant une heure, pour SSH comme pour le bureau à distance. Le bureau à distance a aussi son propre compte, qui ne peut ni changer les réglages du système, ni toucher à Docker, ni utiliser SSH.
 
 Checks and updates
 => Vérifications et mises à jour
 
-I wrote a [script] called <code>security-check.sh</code> that looks over everything at once. It checks that the VPN tunnel is up, that the downloader is coming from the VPN’s address and that all six programs are running. It also confirms that fail2ban and the firewall are on and that SSH still has its safe settings, and it lists everything that’s listening for connections.
-=> J'ai écrit un [script] appelé <code>security-check.sh</code> qui passe tout en revue d'un coup. Il vérifie que le tunnel VPN est actif, que le téléchargeur passe par l'adresse du VPN et que les six programmes fonctionnent. Il confirme aussi que fail2ban et le pare-feu sont actifs et que SSH a encore ses réglages sûrs, et il énumère tout ce qui attend des connexions.
+I wrote a script called <code>security-check.sh</code> that looks over everything at once. It checks that the VPN tunnel is up, that the downloader is coming from the VPN’s address and that all six programs are running. It also confirms that fail2ban and the firewall are on and that SSH still has its safe settings, and it lists everything that’s listening for connections.
+=> J'ai écrit un script appelé <code>security-check.sh</code> qui passe tout en revue d'un coup. Il vérifie que le tunnel VPN est actif, que le téléchargeur passe par l'adresse du VPN et que les six programmes fonctionnent. Il confirme aussi que fail2ban et le pare-feu sont actifs et que SSH a encore ses réglages sûrs, et il énumère tout ce qui attend des connexions.
 
-A small program that does one job.
-=> Un petit programme qui fait une seule tâche.
-
-Once a week the laptop updates itself. Arch Linux posts a notice when an update needs a person to do something by hand, so the laptop looks for those first. If there’s one it hasn’t seen, it skips the upgrade and waits for me to read it. Otherwise it installs everything, keeps the previous version of each [package] in case I need to go back, and makes a note when it needs a restart.
-=> Une fois par semaine, le portable se met à jour tout seul. Arch Linux publie un avis quand une mise à jour exige que quelqu'un fasse quelque chose à la main, alors le portable cherche d'abord ces avis. S'il en trouve un nouveau, il saute la mise à jour et attend que je le lise. Sinon, il installe tout, garde la version précédente de chaque [paquet] au cas où je devrais revenir en arrière, et note quand il a besoin d'un redémarrage.
-
-A program, packed up so that the system can install it.
-=> Un programme, emballé pour que le système puisse l'installer.
+Once a week the laptop updates itself. Arch Linux posts a notice when an update needs a person to do something by hand, so the laptop looks for those first. If there’s one it hasn’t seen, it skips the upgrade and waits for me to read it. Otherwise it installs everything, keeps the previous version of each program in case I need to go back, and makes a note when it needs a restart.
+=> Une fois par semaine, le portable se met à jour tout seul. Arch Linux publie un avis quand une mise à jour exige que quelqu'un fasse quelque chose à la main, alors le portable cherche d'abord ces avis. S'il en trouve un nouveau, il saute la mise à jour et attend que je le lise. Sinon, il installe tout, garde la version précédente de chaque programme au cas où je devrais revenir en arrière, et note quand il a besoin d'un redémarrage.
 
 Inside Docker, every program gets a numbered address, a bit like an apartment number, and those numbers get shuffled when programs restart. Sonarr had saved the downloader’s address as number 5. After one round of restarts, number 5 was Radarr, so Sonarr was sending its downloads to the wrong program.
 => Dans Docker, chaque programme reçoit une adresse numérotée, un peu comme un numéro d'appartement, et ces numéros changent quand les programmes redémarrent. Sonarr avait retenu que l'adresse du téléchargeur était le numéro 5. Après une série de redémarrages, le numéro 5 était Radarr, donc Sonarr envoyait ses téléchargements au mauvais programme.
@@ -343,11 +322,8 @@ Inside Docker, every program gets a numbered address, a bit like an apartment nu
 The usual fix is letting programs find each other by name, but the VPN program’s own firewall blocked that. Now every program sends its requests to the laptop’s own address inside Docker, which never changes. Docker forwards each request to wherever that program is living now, and one extra firewall rule lets it through.
 => La solution habituelle est de laisser les programmes se trouver par leur nom, mais le pare-feu du programme VPN bloquait ça. Maintenant, chaque programme envoie ses demandes à l'adresse du portable dans Docker, qui ne change jamais. Docker transmet chaque demande là où le programme se trouve à ce moment-là, et une règle de plus dans le pare-feu la laisse passer.
 
-The laptop’s Wi-Fi gets about 65 [Mbit/s] to the router. When nzbget downloaded flat out, it used the whole connection, and everything else had to wait in line behind it. Ping, the time it takes a message to reach the router and come back, went up to 660 milliseconds. Searches in Seerr came back empty because they gave up waiting.
-=> Le Wi-Fi du portable atteint environ 65 [Mbit/s] jusqu'au routeur. Quand nzbget téléchargeait à pleine vitesse, il prenait toute la connexion, et tout le reste attendait derrière lui. Le ping, le temps qu'un message met à atteindre le routeur et à revenir, montait à 660 millisecondes. Les recherches dans Seerr revenaient vides parce qu'elles cessaient d'attendre.
-
-Megabits a second. Eight megabits make one megabyte, so this is about 8 MB a second.
-=> Des mégabits par seconde. Huit mégabits font un mégaoctet, donc c'est environ 8 Mo par seconde.
+The laptop’s Wi-Fi gets about 65 Mbit/s to the router. When nzbget downloaded flat out, it used the whole connection, and everything else had to wait in line behind it. Ping, the time it takes a message to reach the router and come back, went up to 660 milliseconds. Searches in Seerr came back empty because they gave up waiting.
+=> Le Wi-Fi du portable atteint environ 65 Mbit/s jusqu'au routeur. Quand nzbget téléchargeait à pleine vitesse, il prenait toute la connexion, et tout le reste attendait derrière lui. Le ping, le temps qu'un message met à atteindre le routeur et à revenir, montait à 660 millisecondes. Les recherches dans Seerr revenaient vides parce qu'elles cessaient d'attendre.
 
 Milliseconds to the router and back
 => Millisecondes pour l'aller-retour jusqu'au routeur
@@ -402,3 +378,6 @@ A pet dragon that lives on a bare circuit board
 
 inside the VPN
 => dans le VPN
+
+A firewall. It decides which devices may connect.
+=> Un pare-feu. Il décide quels appareils peuvent se connecter.

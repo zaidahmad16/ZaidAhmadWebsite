@@ -92,12 +92,12 @@
         <li><a href="#what-id-change-next">Ce que je changerais ensuite</a></li>
       </ol>
     </details>
-    <p class="pp-built"><b>Outils</b>Arch Linux, Docker, Jellyfin, WireGuard, ufw, iptables, fail2ban, systemd</p>
+    <p class="pp-built"><b>Outils</b><abbr class="means" title="Une des nombreuses versions de Linux. On l’assemble soi-même, morceau par morceau.">Arch Linux</abbr>, <abbr class="means" title="Il fait fonctionner chaque programme dans sa propre boîte scellée, pour qu’aucun ne puisse en briser un autre.">Docker</abbr>, <abbr class="means" title="Une application comme Netflix, pour les films et les séries qui sont sur son propre ordinateur.">Jellyfin</abbr>, <abbr class="means" title="Il crée un tunnel chiffré entre mon téléphone et la maison.">WireGuard</abbr>, <abbr class="means" title="Un pare-feu. Il décide quels appareils peuvent se connecter.">ufw</abbr>, <abbr class="means" title="La partie de Linux qui décide quel trafic peut passer.">iptables</abbr>, <abbr class="means" title="Il bloque tout appareil qui échoue sans cesse à se connecter.">fail2ban</abbr>, <abbr class="means" title="La partie de Linux qui lance les programmes et les garde en marche.">systemd</abbr></p>
   </aside>
   <article class="pp-main">
 <section>
   <p>C’est un Dell Inspiron 15 ordinaire avec un processeur Intel i5 à deux cœurs, 8 Go de mémoire, un disque dur de 500 Go et un Wi-Fi qui marche seulement sur la bande de 2,4 GHz, plus ancienne et plus lente. Je l’ai effacé, j’ai installé Arch Linux et j’ai changé ses réglages pour que fermer le couvercle ou appuyer sur le bouton d’alimentation ne fasse rien. La seule façon de l’éteindre est de garder le bouton enfoncé, donc personne ne l’éteint par accident.</p>
-  <p>En le bâtissant, j’ai appris l’administration de Linux, les réseaux de Docker, les <abbr class="means" title="Un pare-feu est un gardien qui décide quelles connexions peuvent entrer.">pare-feu</abbr> et les <abbr class="means" title="Un VPN est un tunnel chiffré entre deux endroits sur Internet.">VPN</abbr>. J’en ai appris le plus gros par le <abbr class="means" title="Trouver pourquoi quelque chose ne marche pas.">débogage</abbr>, quand quelque chose brisait.</p>
+  <p>En le bâtissant, j’ai appris l’administration de Linux, les réseaux de Docker, les pare-feu et les VPN. J’en ai appris le plus gros par le <abbr class="means" title="Trouver pourquoi quelque chose ne marche pas.">débogage</abbr>, quand quelque chose brisait.</p>
 </section>
 
 <section>
@@ -145,7 +145,7 @@
   <p>Les téléchargements viennent d’Usenet. Il a commencé en 1980 comme un réseau de forums de discussion, et il sert aujourd’hui surtout à conserver des fichiers. On paie un fournisseur pour avoir accès à ses serveurs et on utilise un indexeur pour y trouver des choses. Voici ce qui arrive à une demande, du début à la fin.</p>
   <ol>
     <li>Quelqu’un ouvre Seerr sur son téléphone, cherche une série et la demande. Seerr passe la demande à Sonarr, ou à Radarr si c’est un film.</li>
-    <li>Sonarr détermine quels épisodes manquent et les demande à l’indexeur. L’indexeur renvoie un petit fichier appelé NZB, qui indique où se trouve chaque morceau de l’épisode. Sonarr choisit ce qui correspond le mieux à la qualité que j’ai fixée, comme <abbr class="means" title="La pleine HD, la netteté de la plupart des télés.">1080p</abbr>.</li>
+    <li>Sonarr détermine quels épisodes manquent et les demande à l’indexeur. L’indexeur renvoie un petit fichier appelé NZB, qui indique où se trouve chaque morceau de l’épisode. Sonarr choisit ce qui correspond le mieux à la qualité que j’ai fixée, comme 1080p.</li>
     <li>Sonarr remet le NZB à nzbget. Celui-ci télécharge tous les morceaux du fournisseur Usenet par le tunnel VPN, vérifie que rien n’est brisé, reconstruit les morceaux manquants et décompresse le fichier terminé.</li>
     <li>Sonarr donne au fichier un nom propre, avec la série, la saison et le numéro de l’épisode, et le déplace dans le dossier de la médiathèque.</li>
     <li>Jellyfin détecte le nouveau fichier et y ajoute son affiche et sa description, et on peut alors le regarder. Seerr le remarque aussi et marque la demande comme disponible.</li>
@@ -180,7 +180,7 @@
       </tbody>
     </table>
   </div>
-  <p>Ma connexion Internet résidentielle m’a compliqué la tâche deux fois. Mon fournisseur Internet bloque le numéro de porte (le port) que WireGuard utilise normalement, alors le <abbr class="means" title="La boîte qui relie une maison à Internet.">routeur</abbr> utilise un autre numéro à l’extérieur et transmet ce trafic. La fonction du routeur qui ouvre des portes automatiquement, UPnP, se désactive de temps en temps, ce qui fermerait cette porte. Une minuterie sur le portable demande au routeur de la rouvrir deux minutes après chaque démarrage, puis toutes les huit heures.</p>
+  <p>Ma connexion Internet résidentielle m’a compliqué la tâche deux fois. Mon fournisseur Internet bloque le numéro de porte (le port) que WireGuard utilise normalement, alors le routeur utilise un autre numéro à l’extérieur et transmet ce trafic. La fonction du routeur qui ouvre des portes automatiquement, UPnP, se désactive de temps en temps, ce qui fermerait cette porte. Une minuterie sur le portable demande au routeur de la rouvrir deux minutes après chaque démarrage, puis toutes les huit heures.</p>
 
   <h3>Les téléchargements ne peuvent pas contourner le VPN</h3>
   <p>C’est un deuxième VPN, distinct, qui va dans l’autre sens. Pour protéger ma vie privée, chaque téléchargement sort par un tunnel chiffré vers un service VPN payant au lieu de partir directement de ma connexion à la maison. Un programme appelé Gluetun tient le tunnel. Le téléchargeur n’a pas de connexion Internet à lui. Il utilise celle de Gluetun, donc le tunnel est sa seule sortie. Si le tunnel tombe, les téléchargements s’arrêtent au lieu de passer par ma connexion normale.</p>
@@ -198,12 +198,12 @@ ExecStart=iptables -I DOCKER-USER -i wlan0 -m conntrack \
 ExecStart=iptables -A DOCKER-USER -i wlan0 -j DROP</pre>
 
   <h3>Qui peut se connecter</h3>
-  <p>Pour changer quoi que ce soit, je me connecte par SSH, une <abbr class="means" title="Une façon de se servir d’un ordinateur en tapant au lieu de cliquer.">ligne de commande</abbr> sécurisée. Il accepte seulement mon compte, et seulement avec une <abbr class="means" title="Un long secret dans un fichier, qui prouve votre identité. C’est beaucoup plus difficile à deviner qu’un mot de passe.">clé numérique</abbr> gardée sur mon propre ordinateur. Les mots de passe ne marchent pas du tout, et root, le compte administrateur tout-puissant, ne peut pas se connecter. SSH et le <abbr class="means" title="Voir et utiliser l’écran d’un ordinateur à partir d’un autre.">bureau à distance</abbr> répondent seulement de l’intérieur de la maison.</p>
+  <p>Pour changer quoi que ce soit, je me connecte par SSH, une <abbr class="means" title="Une façon de se servir d’un ordinateur en tapant au lieu de cliquer.">ligne de commande</abbr> sécurisée. Il accepte seulement mon compte, et seulement avec une <abbr class="means" title="Un long secret dans un fichier, qui prouve votre identité. C’est beaucoup plus difficile à deviner qu’un mot de passe.">clé numérique</abbr> gardée sur mon propre ordinateur. Les mots de passe ne marchent pas du tout, et root, le compte administrateur tout-puissant, ne peut pas se connecter. SSH et le bureau à distance répondent seulement de l’intérieur de la maison.</p>
   <p>Un programme appelé fail2ban surveille les tentatives de connexion. Un appareil qui échoue quatre fois en dix minutes est banni pendant une heure, pour SSH comme pour le bureau à distance. Le bureau à distance a aussi son propre compte, qui ne peut ni changer les réglages du système, ni toucher à Docker, ni utiliser SSH.</p>
 
   <h3>Vérifications et mises à jour</h3>
-  <p>J’ai écrit un <abbr class="means" title="Un petit programme qui fait une seule tâche.">script</abbr> appelé <code>security-check.sh</code> qui passe tout en revue d’un coup. Il vérifie que le tunnel VPN est actif, que le téléchargeur passe par l’adresse du VPN et que les six programmes fonctionnent. Il confirme aussi que fail2ban et le pare-feu sont actifs et que SSH a encore ses réglages sûrs, et il énumère tout ce qui attend des connexions.</p>
-  <p>Une fois par semaine, le portable se met à jour tout seul. Arch Linux publie un avis quand une mise à jour exige que quelqu’un fasse quelque chose à la main, alors le portable cherche d’abord ces avis. S’il en trouve un nouveau, il saute la mise à jour et attend que je le lise. Sinon, il installe tout, garde la version précédente de chaque <abbr class="means" title="Un programme, emballé pour que le système puisse l’installer.">paquet</abbr> au cas où je devrais revenir en arrière, et note quand il a besoin d’un redémarrage.</p>
+  <p>J’ai écrit un script appelé <code>security-check.sh</code> qui passe tout en revue d’un coup. Il vérifie que le tunnel VPN est actif, que le téléchargeur passe par l’adresse du VPN et que les six programmes fonctionnent. Il confirme aussi que fail2ban et le pare-feu sont actifs et que SSH a encore ses réglages sûrs, et il énumère tout ce qui attend des connexions.</p>
+  <p>Une fois par semaine, le portable se met à jour tout seul. Arch Linux publie un avis quand une mise à jour exige que quelqu’un fasse quelque chose à la main, alors le portable cherche d’abord ces avis. S’il en trouve un nouveau, il saute la mise à jour et attend que je le lise. Sinon, il installe tout, garde la version précédente de chaque programme au cas où je devrais revenir en arrière, et note quand il a besoin d’un redémarrage.</p>
 </section>
 
 <section>
@@ -214,7 +214,7 @@ ExecStart=iptables -A DOCKER-USER -i wlan0 -j DROP</pre>
 
 <section>
   <h2 id="when-downloads-filled-up-the-wi-fi">Quand les téléchargements remplissaient le Wi-Fi</h2>
-  <p>Le Wi-Fi du portable atteint environ 65 <abbr class="means" title="Des mégabits par seconde. Huit mégabits font un mégaoctet, donc c’est environ 8 Mo par seconde.">Mbit/s</abbr> jusqu’au routeur. Quand nzbget téléchargeait à pleine vitesse, il prenait toute la connexion, et tout le reste attendait derrière lui. Le ping, le temps qu’un message met à atteindre le routeur et à revenir, montait à 660 millisecondes. Les recherches dans Seerr revenaient vides parce qu’elles cessaient d’attendre.</p>
+  <p>Le Wi-Fi du portable atteint environ 65 Mbit/s jusqu’au routeur. Quand nzbget téléchargeait à pleine vitesse, il prenait toute la connexion, et tout le reste attendait derrière lui. Le ping, le temps qu’un message met à atteindre le routeur et à revenir, montait à 660 millisecondes. Les recherches dans Seerr revenaient vides parce qu’elles cessaient d’attendre.</p>
   <figure class="plot" data-plot="ranges" data-digits="0" data-min="0" data-max="900" data-x="Millisecondes pour l’aller-retour jusqu’au routeur">
     <div class="pp-table-wrap"><table class="pp-table">
       <thead><tr><th>Vitesse de téléchargement</th><th>Ping moyen, ms</th><th>Le plus rapide</th><th>Le plus lent</th></tr></thead>

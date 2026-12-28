@@ -91,12 +91,12 @@
         <li><a href="#what-id-change-next">What I’d change next</a></li>
       </ol>
     </details>
-    <p class="pp-built"><b>Built with</b>Arch Linux, Docker, Jellyfin, WireGuard, ufw, iptables, fail2ban, systemd</p>
+    <p class="pp-built"><b>Built with</b><abbr class="means" title="One of the many versions of Linux. You put it together yourself, piece by piece.">Arch Linux</abbr>, <abbr class="means" title="It runs each program in its own sealed box, so one can’t break another.">Docker</abbr>, <abbr class="means" title="An app like Netflix, for films and shows that are on your own computer.">Jellyfin</abbr>, <abbr class="means" title="It makes an encrypted tunnel from my phone to the house.">WireGuard</abbr>, <abbr class="means" title="A firewall. It decides which devices may connect.">ufw</abbr>, <abbr class="means" title="The part of Linux that decides which traffic may pass.">iptables</abbr>, <abbr class="means" title="It blocks any device that keeps failing to log in.">fail2ban</abbr>, <abbr class="means" title="The part of Linux that starts programs and keeps them running.">systemd</abbr></p>
   </aside>
   <article class="pp-main">
 <section>
   <p>It’s an ordinary Dell Inspiron 15 with a two-core Intel i5 processor, 8 GB of memory, a 500 GB hard drive, and Wi-Fi that only works on the older, slower 2.4 GHz band. I wiped it, installed Arch Linux, and changed its settings so that closing the lid or tapping the power button does nothing. The only way to turn it off is to hold the power button down, so nobody switches it off by accident.</p>
-  <p>Building it taught me Linux administration, Docker networking, <abbr class="means" title="A firewall is a guard that decides which connections may come in.">firewalls</abbr> and <abbr class="means" title="A VPN is an encrypted tunnel between two places on the internet.">VPNs</abbr>. I learned most of that by <abbr class="means" title="Finding out why something doesn’t work.">debugging</abbr> it when things broke.</p>
+  <p>Building it taught me Linux administration, Docker networking, firewalls and VPNs. I learned most of that by <abbr class="means" title="Finding out why something doesn’t work.">debugging</abbr> it when things broke.</p>
 </section>
 
 <section>
@@ -144,7 +144,7 @@
   <p>Downloads come from Usenet. It started in 1980 as a network of discussion boards, and today it’s mostly used to store files. You pay a provider for access to its servers and use an indexer to find things on them. This is what happens to one request, from start to finish.</p>
   <ol>
     <li>Someone opens Seerr on their phone, searches for a show and taps Request. Seerr passes the request to Sonarr, or to Radarr if it’s a movie.</li>
-    <li>Sonarr works out which episodes are missing and asks the indexer for them. The indexer sends back a small file called an NZB, which lists where every piece of the episode is stored. Sonarr picks the best match for the quality I’ve set, like <abbr class="means" title="Full HD, the sharpness of most TVs.">1080p</abbr>.</li>
+    <li>Sonarr works out which episodes are missing and asks the indexer for them. The indexer sends back a small file called an NZB, which lists where every piece of the episode is stored. Sonarr picks the best match for the quality I’ve set, like 1080p.</li>
     <li>Sonarr hands the NZB to nzbget. nzbget downloads every piece from the Usenet provider through the VPN tunnel, checks that nothing is broken, rebuilds any missing pieces and unpacks the finished file.</li>
     <li>Sonarr gives the file a tidy name with the show, season and episode number, and moves it into the library folder.</li>
     <li>Jellyfin picks up the new file and adds its poster and description, so it’s ready to watch. Seerr notices too and marks the request as available.</li>
@@ -179,7 +179,7 @@
       </tbody>
     </table>
   </div>
-  <p>My home internet got in the way twice. My internet provider blocks the door number (the port) that WireGuard normally uses, so the <abbr class="means" title="The box that joins a home to the internet.">router</abbr> uses a different number on the outside and passes that traffic along. The router’s automatic door-opening feature, UPnP, switches itself off every so often, which would close that door. A timer on the laptop asks the router to open it again two minutes after every start-up, and every eight hours after that.</p>
+  <p>My home internet got in the way twice. My internet provider blocks the door number (the port) that WireGuard normally uses, so the router uses a different number on the outside and passes that traffic along. The router’s automatic door-opening feature, UPnP, switches itself off every so often, which would close that door. A timer on the laptop asks the router to open it again two minutes after every start-up, and every eight hours after that.</p>
 
   <h3>Downloads can’t skip the VPN</h3>
   <p>This is a second, separate VPN that goes the other way. For privacy, every download leaves through an encrypted tunnel to a paid VPN service instead of straight from my home connection. A program called Gluetun holds the tunnel. The downloader has no internet connection of its own. It uses Gluetun’s, so the tunnel is its only way out. If the tunnel ever drops, downloads stop instead of falling back to my normal connection.</p>
@@ -197,12 +197,12 @@ ExecStart=iptables -I DOCKER-USER -i wlan0 -m conntrack \
 ExecStart=iptables -A DOCKER-USER -i wlan0 -j DROP</pre>
 
   <h3>Who can log in</h3>
-  <p>To change anything, I log in over SSH, a secure <abbr class="means" title="A way to run a computer by typing instead of clicking.">command line</abbr>. It only accepts my account, and only with a <abbr class="means" title="A long secret in a file that proves who you are. It’s far harder to guess than a password.">digital key</abbr> stored on my own computer. Passwords don’t work at all, and root, the all-powerful admin account, can’t log in. SSH and <abbr class="means" title="Seeing and using a computer’s screen from another one.">remote desktop</abbr> only answer from inside the house.</p>
+  <p>To change anything, I log in over SSH, a secure <abbr class="means" title="A way to run a computer by typing instead of clicking.">command line</abbr>. It only accepts my account, and only with a <abbr class="means" title="A long secret in a file that proves who you are. It’s far harder to guess than a password.">digital key</abbr> stored on my own computer. Passwords don’t work at all, and root, the all-powerful admin account, can’t log in. SSH and remote desktop only answer from inside the house.</p>
   <p>A program called fail2ban watches the login attempts. A device that fails four times within ten minutes is banned for an hour, for both SSH and remote desktop. Remote desktop also uses its own account, which can’t change system settings, can’t touch Docker and can’t use SSH.</p>
 
   <h3>Checks and updates</h3>
-  <p>I wrote a <abbr class="means" title="A small program that does one job.">script</abbr> called <code>security-check.sh</code> that looks over everything at once. It checks that the VPN tunnel is up, that the downloader is coming from the VPN’s address and that all six programs are running. It also confirms that fail2ban and the firewall are on and that SSH still has its safe settings, and it lists everything that’s listening for connections.</p>
-  <p>Once a week the laptop updates itself. Arch Linux posts a notice when an update needs a person to do something by hand, so the laptop looks for those first. If there’s one it hasn’t seen, it skips the upgrade and waits for me to read it. Otherwise it installs everything, keeps the previous version of each <abbr class="means" title="A program, packed up so that the system can install it.">package</abbr> in case I need to go back, and makes a note when it needs a restart.</p>
+  <p>I wrote a script called <code>security-check.sh</code> that looks over everything at once. It checks that the VPN tunnel is up, that the downloader is coming from the VPN’s address and that all six programs are running. It also confirms that fail2ban and the firewall are on and that SSH still has its safe settings, and it lists everything that’s listening for connections.</p>
+  <p>Once a week the laptop updates itself. Arch Linux posts a notice when an update needs a person to do something by hand, so the laptop looks for those first. If there’s one it hasn’t seen, it skips the upgrade and waits for me to read it. Otherwise it installs everything, keeps the previous version of each program in case I need to go back, and makes a note when it needs a restart.</p>
 </section>
 
 <section>
@@ -213,7 +213,7 @@ ExecStart=iptables -A DOCKER-USER -i wlan0 -j DROP</pre>
 
 <section>
   <h2 id="when-downloads-filled-up-the-wi-fi">When downloads filled up the Wi-Fi</h2>
-  <p>The laptop’s Wi-Fi gets about 65 <abbr class="means" title="Megabits a second. Eight megabits make one megabyte, so this is about 8 MB a second.">Mbit/s</abbr> to the router. When nzbget downloaded flat out, it used the whole connection, and everything else had to wait in line behind it. Ping, the time it takes a message to reach the router and come back, went up to 660 milliseconds. Searches in Seerr came back empty because they gave up waiting.</p>
+  <p>The laptop’s Wi-Fi gets about 65 Mbit/s to the router. When nzbget downloaded flat out, it used the whole connection, and everything else had to wait in line behind it. Ping, the time it takes a message to reach the router and come back, went up to 660 milliseconds. Searches in Seerr came back empty because they gave up waiting.</p>
   <figure class="plot" data-plot="ranges" data-digits="0" data-min="0" data-max="900" data-x="Milliseconds to the router and back">
     <div class="pp-table-wrap"><table class="pp-table">
       <thead><tr><th>Download speed</th><th>Average ping, ms</th><th>Fastest</th><th>Slowest</th></tr></thead>

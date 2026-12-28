@@ -78,7 +78,7 @@
 <div id="story"></div>
 <div class="pp-body">
   <aside class="pp-rail">
-    <p class="pp-built"><b>Outils</b>C, devkitARM, libnds, grit, melonDS</p>
+    <p class="pp-built"><b>Outils</b><abbr class="means" title="Un langage de programmation proche de la machine, ce qui donne des programmes petits et rapides.">C</abbr>, <abbr class="means" title="Il transforme du code écrit en C en un programme qu’une DS peut faire fonctionner.">devkitARM</abbr>, <abbr class="means" title="Du code tout prêt pour utiliser les écrans et les boutons d’une DS.">libnds</abbr>, <abbr class="means" title="Il transforme des images dans le format qu’une DS peut afficher.">grit</abbr>, <abbr class="means" title="Un programme qui fait semblant d’être une Nintendo DS, pour que je puisse tester sans la vraie.">melonDS</abbr></p>
   </aside>
   <article class="pp-main">
 <section>
@@ -91,10 +91,10 @@
 
 <section>
   <h2 id="how-it-works">Comment ça marche</h2>
-  <p>Elle est écrite en C et compilée avec devkitARM et libnds. Elle fonctionne sur le processeur principal de la DS, sans moteur de jeu ni système d’exploitation en dessous, et elle écrit les <abbr class="means" title="Les points minuscules qui forment l’image sur un écran.">pixels</abbr> directement dans la <abbr class="means" title="La mémoire où les écrans prennent leur image.">mémoire vidéo</abbr>.</p>
+  <p>Elle est écrite en C et compilée avec devkitARM et libnds. Elle fonctionne sur le processeur principal de la DS, sans moteur de jeu ni système d’exploitation en dessous, et elle écrit les pixels directement dans la <abbr class="means" title="La mémoire où les écrans prennent leur image.">mémoire vidéo</abbr>.</p>
   <p>L’écran du haut commence avec 64 barres de hauteurs et de couleurs prises au hasard. Un <abbr class="means" title="Une façon de trier qui compte combien il y a de chaque valeur, au lieu de les comparer une à une.">tri par comptage</abbr> les met en ordre, et il s’arrête après chaque barre pour redessiner l’écran, donc on peut le regarder faire. Ensuite, il les mélange et recommence.</p>
   <p>L’écran du bas est la carte elle-même. À la compilation, un outil appelé grit transforme l’image dans le format de l’écran, et elle est copiée une seule fois, au départ, dans la mémoire de l’écran du bas.</p>
-  <p>Tout se retrouve dans un seul fichier <code>.nds</code>. Je l’ai testé dans l’<abbr class="means" title="Un programme qui fait semblant d’être une autre machine, ici une Nintendo DS.">émulateur</abbr> melonDS et sur une vraie Nintendo 3DS XL.</p>
+  <p>Tout se retrouve dans un seul fichier <code>.nds</code>. Je l’ai testé dans l’émulateur melonDS et sur une vraie Nintendo 3DS XL.</p>
 </section>
 
   </article>

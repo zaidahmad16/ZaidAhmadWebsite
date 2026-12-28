@@ -49,9 +49,6 @@ Problem
 What I did
 => Ce que j'ai fait
 
-A camera on a car’s dashboard that films the road.
-=> Une caméra posée sur le tableau de bord d'une voiture, qui filme la route.
-
 Result
 => Résultat
 
@@ -111,12 +108,6 @@ Loan Default Network, project report
 
 Turn down any loan with <b>50%</b> risk or more
 => Refuser tout prêt dont le risque est de <b>50 %</b> ou plus
-
-A prerequisite is a course you have to pass before you can take another one.
-=> Un préalable est un cours qu'il faut réussir avant de pouvoir en suivre un autre.
-
-The university’s official list of everything it teaches.
-=> La liste officielle de tout ce que l'université enseigne.
 
 Having a program read web pages and collect what’s on them.
 => Faire lire des pages Web par un programme qui recueille ce qui s'y trouve.

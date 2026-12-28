@@ -19,8 +19,8 @@ Statistics report
 Ontario doesn’t publish the routes. Learners trade guesses on Reddit, and none of the main route sites I checked had real ones.
 => L'Ontario ne publie pas les itinéraires. Les conducteurs débutants s'échangent des suppositions sur Reddit, et aucun des principaux sites d'itinéraires que j'ai vérifiés n'en avait de vrais.
 
-I gathered people’s own accounts of their tests and had a program read the street signs in 53 [dashcam] videos. 92% of what it read was wrong or no use, so most of the work was deciding what to trust.
-=> J'ai rassemblé ce que des gens ont raconté de leur examen et j'ai fait lire par un programme les panneaux de rue de 53 vidéos de [caméra de bord]. De ce qu'il a lu, 92 % était faux ou inutile, donc le plus gros du travail a été de décider à quoi me fier.
+I gathered people’s own accounts of their tests and had a program read the street signs in 53 dashcam videos. 92% of what it read was wrong or no use, so most of the work was deciding what to trust.
+=> J'ai rassemblé ce que des gens ont raconté de leur examen et j'ai fait lire par un programme les panneaux de rue de 53 vidéos de caméra de bord. De ce qu'il a lu, 92 % était faux ou inutile, donc le plus gros du travail a été de décider à quoi me fier.
 
 Just me, in four weeks. August and September 2026.
 => En solo, en quatre semaines. Août et septembre 2026.
@@ -106,8 +106,8 @@ What’s on the site now
 The full reports
 => Les rapports complets
 
-<b>Built with</b>Python, PaddleOCR, OpenStreetMap, OSRM, HDBSCAN, FastAPI, PostgreSQL, React, Leaflet, Railway
-=> <b>Outils</b>Python, PaddleOCR, OpenStreetMap, OSRM, HDBSCAN, FastAPI, PostgreSQL, React, Leaflet, Railway
+<b>Built with</b>[Python], [PaddleOCR], [OpenStreetMap], [OSRM], [HDBSCAN], [FastAPI], [PostgreSQL], [React], [Leaflet], [Railway]
+=> <b>Outils</b>[Python], [PaddleOCR], [OpenStreetMap], [OSRM], [HDBSCAN], [FastAPI], [PostgreSQL], [React], [Leaflet], [Railway]
 
 If you’ve taken a road test in Ontario, you probably looked for the route first. A handful of sites claim to show it, and some charge per centre. I went through the main ones and none of them had real route data. The best-known paid site says in its own disclaimer that its free sample route isn’t an actual test route. Another calls its map a schematic that isn’t to scale.
 => Si vous avez passé un examen routier en Ontario, vous avez probablement cherché l'itinéraire d'abord. Quelques sites prétendent le montrer, et certains font payer par centre. J'ai parcouru les principaux, et aucun n'avait de vraies données sur les itinéraires. Le site payant le plus connu dit dans son propre avertissement que son exemple gratuit n'est pas un vrai itinéraire d'examen. Un autre dit que sa carte est un schéma qui n'est pas à l'échelle.
@@ -136,7 +136,7 @@ I started with four centres. Walkley and Canotek in Ottawa have lots of public m
 A real 8.8 km test route from Canotek. The squares are the 17 public accounts of it, and the filled ones name that street.
 => Un vrai itinéraire d'examen de 8,8 km à Canotek. Les carrés sont les 17 récits publics qu'on en a, et les carrés pleins nomment cette rue.
 
-The plan on day one was [Nominatim] for [geocoding], self-hosted [OSRM] in [Docker], [Postgres] with [PostGIS], [Next.js] with [MapLibre], and Google Street View. I ended up replacing almost all of it. This is what runs now.
+The plan on day one was [Nominatim] for [geocoding], [OSRM] on my own server in [Docker], [Postgres] with [PostGIS], [Next.js] with [MapLibre], and Google Street View. I ended up replacing almost all of it. This is what runs now.
 => Le plan du premier jour était [Nominatim] pour le [géocodage], [OSRM] sur mon propre serveur dans [Docker], [Postgres] avec [PostGIS], [Next.js] avec [MapLibre], et Google Street View. J'ai fini par presque tout remplacer. Voici ce qui fonctionne maintenant.
 
 A free service that looks up places in OpenStreetMap.
@@ -169,8 +169,8 @@ YouTube’s Data [API] to find videos, and Reddit threads saved by hand
 A way for one program to ask another for something.
 => Un moyen pour un programme de demander quelque chose à un autre.
 
-PaddleOCR on a free [Google Colab] [GPU] to read street signs off [dashcam frames]
-=> PaddleOCR sur un [2:processeur graphique] gratuit de [1:Google Colab] pour lire les panneaux de rue dans des [3:images de caméra de bord]
+[PaddleOCR] on a free [Google Colab] [GPU] to read street signs off dashcam frames
+=> [PaddleOCR] sur un [3:processeur graphique] gratuit de [2:Google Colab] pour lire les panneaux de rue dans des images de caméra de bord
 
 A Google service that runs your code on its own computers.
 => Un service de Google qui exécute votre code sur ses propres ordinateurs.
@@ -178,11 +178,8 @@ A Google service that runs your code on its own computers.
 A chip made for graphics. It also runs this kind of program much faster.
 => Une puce conçue pour les images. Elle fait aussi tourner ce genre de programme beaucoup plus vite.
 
-Single pictures taken out of a video.
-=> Des images isolées tirées d'une vidéo.
-
-A local intersection [index] built from [OpenStreetMap] with pyosmium and stored in [SQLite], instead of any geocoder
-=> Un [index] local des intersections, bâti à partir d'[OpenStreetMap] avec pyosmium et gardé dans [SQLite], au lieu d'un géocodeur
+A local intersection [index] built from [OpenStreetMap] with [pyosmium] and stored in [SQLite], instead of any geocoder
+=> Un [index] local des intersections, bâti à partir d'[OpenStreetMap] avec [pyosmium] et gardé dans [SQLite], au lieu d'un géocodeur
 
 A list that’s sorted so anything can be found right away, like the one at the back of a book.
 => Une liste triée pour que tout s'y trouve tout de suite, comme celle à la fin d'un livre.
@@ -193,8 +190,8 @@ A free map of the world that anyone can edit, a bit like Wikipedia.
 A small database that’s kept in a single file.
 => Une petite base de données gardée dans un seul fichier.
 
-The public [OSRM] server to draw routes along real roads
-=> Le serveur public d'[OSRM] pour dessiner les itinéraires le long de vraies rues
+The public OSRM server to draw routes along real roads
+=> Le serveur public d'OSRM pour dessiner les itinéraires le long de vraies rues
 
 [HDBSCAN] to group accounts into routes
 => [HDBSCAN] pour regrouper les récits en itinéraires
@@ -223,14 +220,8 @@ A company that stands between websites and their visitors.
 The phone book of the internet. It turns a name like github.com into an address.
 => L'annuaire téléphonique d'Internet. Il transforme un nom comme github.com en adresse.
 
-I had a laptop with 7 GB of [RAM] and a budget of about $10 a month, and I didn’t want ads, so everything had to fit within that.
-=> J'avais un portable avec 7 Go de [mémoire vive] et un budget d'environ 10 $ par mois, et je ne voulais pas de publicité, donc tout devait tenir là-dedans.
-
-The memory a computer works in.
-=> La mémoire dans laquelle un ordinateur travaille.
-
-The best change was dropping the geocoder. I needed to turn “Walkley and Cedarwood” into a point on a map, and Nominatim doesn’t understand intersections. It got two out of three right, and only by coincidence. An intersection is a point shared by two named roads, though, and that is already in the map data. I went through a 47 MB file of Ottawa once and got every junction and every street name, and now I can look them up instantly without an internet connection. That same afternoon Nominatim half worked, [Overpass] timed out and a mirror returned [HTTP 500], so I stopped using free public services for the main part of the pipeline.
-=> Le meilleur changement a été d'abandonner le géocodeur. Il fallait transformer « Walkley et Cedarwood » en un point sur une carte, et Nominatim ne comprend pas les intersections. Il en trouvait deux sur trois, et seulement par coïncidence. Pourtant, une intersection est un point que partagent deux rues nommées, et ça, c'est déjà dans les données de la carte. J'ai parcouru une seule fois un fichier de 47 Mo d'Ottawa et j'en ai tiré toutes les intersections et tous les noms de rue, et je peux maintenant les trouver instantanément, sans connexion Internet. Ce même après-midi, Nominatim marchait à moitié, [Overpass] ne répondait plus et un miroir renvoyait une erreur [HTTP 500], alors j'ai cessé d'utiliser des services publics gratuits pour la partie principale de la chaîne.
+The best change was dropping the geocoder. I needed to turn “Walkley and Cedarwood” into a point on a map, and Nominatim doesn’t understand intersections. It got two out of three right, and only by coincidence. An intersection is a point shared by two named roads, though, and that is already in the map data. I went through a 47 MB file of Ottawa once and got every junction and every street name, and now I can look them up instantly without an internet connection. That same afternoon Nominatim half worked, [Overpass] timed out and a [mirror] returned [HTTP 500], so I stopped using free public services for the main part of the pipeline.
+=> Le meilleur changement a été d'abandonner le géocodeur. Il fallait transformer « Walkley et Cedarwood » en un point sur une carte, et Nominatim ne comprend pas les intersections. Il en trouvait deux sur trois, et seulement par coïncidence. Pourtant, une intersection est un point que partagent deux rues nommées, et ça, c'est déjà dans les données de la carte. J'ai parcouru une seule fois un fichier de 47 Mo d'Ottawa et j'en ai tiré toutes les intersections et tous les noms de rue, et je peux maintenant les trouver instantanément, sans connexion Internet. Ce même après-midi, Nominatim marchait à moitié, [Overpass] ne répondait plus et un [miroir] renvoyait une erreur [HTTP 500], alors j'ai cessé d'utiliser des services publics gratuits pour la partie principale de la chaîne.
 
 A free service that answers questions about OpenStreetMap.
 => Un service gratuit qui répond à des questions sur OpenStreetMap.
@@ -238,8 +229,8 @@ A free service that answers questions about OpenStreetMap.
 The code a server sends when something broke on its side.
 => Le code qu'un serveur envoie quand quelque chose a brisé de son côté.
 
-I started with Reddit, and it failed three times in two days. The public [JSON] search [endpoints] [returned 403]. Then I tried to create an API app. The form returned [HTTP 200] with <code>"success": true</code>, but no app appeared. I guessed three times at form validation and ad blockers before I read the [response body], which said that new apps now need approval. My request for approval was rejected overnight. I ended up saving the threads by hand and [parsing] them offline. That worked better anyway, because the saved pages had the full text of comments that an earlier export had cut short.
-=> J'ai commencé par Reddit, et ça a échoué trois fois en deux jours. Les [2:adresses] de recherche publiques en [1:JSON] [3:renvoyaient 403]. Ensuite, j'ai essayé de créer une application pour l'API. Le formulaire renvoyait [4:HTTP 200] avec <code>"success": true</code>, mais aucune application n'apparaissait. J'ai soupçonné trois fois la validation du formulaire et les bloqueurs de publicité avant de lire le [5:corps de la réponse], qui disait que les nouvelles applications doivent maintenant être approuvées. Ma demande d'approbation a été refusée pendant la nuit. J'ai fini par enregistrer les fils à la main et par les [6:analyser] hors ligne. Ça a mieux marché de toute façon, parce que les pages enregistrées avaient le texte complet de commentaires qu'une exportation précédente avait tronqués.
+I started with Reddit, and it failed three times in two days. The public [JSON] search [endpoints] [returned 403]. Then I tried to create an API app. The form returned [HTTP 200] with <code>"success": true</code>, but no app appeared. I guessed three times at [form validation] and ad blockers before I read the [response body], which said that new apps now need approval. My request for approval was rejected overnight. I ended up saving the threads by hand and [parsing] them offline. That worked better anyway, because the saved pages had the full text of comments that an earlier export had cut short.
+=> J'ai commencé par Reddit, et ça a échoué trois fois en deux jours. Les [2:adresses] de recherche publiques en [1:JSON] [3:renvoyaient 403]. Ensuite, j'ai essayé de créer une application pour l'API. Le formulaire renvoyait [4:HTTP 200] avec <code>"success": true</code>, mais aucune application n'apparaissait. J'ai soupçonné trois fois la [5:validation du formulaire] et les bloqueurs de publicité avant de lire le [6:corps de la réponse], qui disait que les nouvelles applications doivent maintenant être approuvées. Ma demande d'approbation a été refusée pendant la nuit. J'ai fini par enregistrer les fils à la main et par les [7:analyser] hors ligne. Ça a mieux marché de toute façon, parce que les pages enregistrées avaient le texte complet de commentaires qu'une exportation précédente avait tronqués.
 
 A plain way of writing data that programs can read.
 => Une façon simple d'écrire des données que les programmes peuvent lire.
@@ -259,35 +250,20 @@ The message that came along with that code.
 Having a program pick out the useful parts.
 => Faire trouver les parties utiles par un programme.
 
-On YouTube, all 112 Walkley videos came back with “no [transcript]”, and at first I believed it. The real cause was a library update that had changed its interface, and an [error handler] of mine that hid the error and returned “none”. Once transcripts worked, they still didn’t help with routes, because drivers say “turn left here” and never “turn left onto Heron Road”.
-=> Sur YouTube, les 112 vidéos de Walkley revenaient toutes avec « pas de [transcription] », et au début, j'y ai cru. La vraie cause était une mise à jour de la bibliothèque qui avait changé son interface, et un [gestionnaire d'erreurs] à moi qui cachait l'erreur et renvoyait « aucune ». Une fois les transcriptions réparées, elles n'aidaient toujours pas à trouver les itinéraires, parce que les conducteurs disent « tourne à gauche ici » et jamais « tourne à gauche sur Heron Road ».
-
-Everything that’s said in a video, written out.
-=> Tout ce qui se dit dans une vidéo, mis par écrit.
+On YouTube, all 112 Walkley videos came back with “no transcript”, and at first I believed it. The real cause was an update to a [library] that changed how my code had to call it, and an [error handler] of mine that hid the error and returned “none”. Once transcripts worked, they still didn’t help with routes, because drivers say “turn left here” and never “turn left onto Heron Road”.
+=> Sur YouTube, les 112 vidéos de Walkley revenaient toutes avec « pas de transcription », et au début, j'y ai cru. La vraie cause était une mise à jour d'une [bibliothèque], qui avait changé la façon dont mon code devait l'appeler, et un [gestionnaire d'erreurs] à moi qui cachait l'erreur et renvoyait « aucune ». Une fois les transcriptions réparées, elles n'aidaient toujours pas à trouver les itinéraires, parce que les conducteurs disent « tourne à gauche ici » et jamais « tourne à gauche sur Heron Road ».
 
 Code that decides what to do when something goes wrong.
 => Du code qui décide quoi faire quand quelque chose tourne mal.
 
-That left reading the street signs in the video itself. Colab could only download [144p], because YouTube gives lower quality video to [datacenter] [IP addresses]. A normal home connection gets full 1080p, so I downloaded the videos and extracted the frames at home, then uploaded the frames and ran only the [OCR] on Colab’s GPU.
-=> Il restait à lire les panneaux de rue dans la vidéo elle-même. Colab pouvait seulement télécharger du [144p], parce que YouTube donne une vidéo de moindre qualité aux [3:adresses IP] des [2:centres de données]. Une connexion résidentielle ordinaire reçoit du 1080p complet, alors j'ai téléchargé les vidéos et extrait les images à la maison, puis j'ai téléversé les images et fait seulement la [4:ROC] sur le processeur graphique de Colab.
-
-A tiny, blurry picture. The number says how many rows of dots it has, so 1080p has 1,080.
-=> Une image minuscule et floue. Le nombre dit combien de rangées de points elle a, donc le 1080p en a 1 080.
-
-A building full of computers that companies rent.
-=> Un bâtiment plein d'ordinateurs que des entreprises louent.
-
-An IP address says where a computer is on the internet.
-=> Une adresse IP dit où se trouve un ordinateur sur Internet.
+That left reading the street signs in the video itself. Colab could only download 144p, because YouTube gives lower quality video to computers in data centres. A normal home connection gets full 1080p, so I downloaded the videos and extracted the frames at home, then uploaded the frames and ran only the [OCR] on Colab’s GPU.
+=> Il restait à lire les panneaux de rue dans la vidéo elle-même. Colab pouvait seulement télécharger du 144p, parce que YouTube donne une vidéo de moindre qualité aux ordinateurs des centres de données. Une connexion résidentielle ordinaire reçoit du 1080p complet, alors j'ai téléchargé les vidéos et extrait les images à la maison, puis j'ai téléversé les images et fait seulement la [ROC] sur le processeur graphique de Colab.
 
 Optical character recognition. Software that reads the text in a picture.
 => Reconnaissance optique de caractères. Un logiciel qui lit le texte dans une image.
 
-The first full OCR run said it had processed 1,095 frames and found no text in any of them. If that were true, signs couldn’t be read from dashcam footage and the whole idea wouldn’t work. Three things were broken at once. The OCR library crashed on every frame, and a [bare] <code>except: continue</code> in my code hid all 1,095 crashes. I was also shrinking the frames, which destroyed the small text on street signs, and cropping to the top of the picture, which cut off signs that sit lower than I assumed. After I fixed all three, the same video went from 2 street readings to 114.
-=> Le premier passage complet de la ROC disait avoir traité 1 095 images sans trouver de texte dans aucune. Si c'était vrai, on ne pourrait pas lire les panneaux dans des vidéos de caméra de bord, et toute l'idée tomberait à l'eau. Trois choses étaient brisées en même temps. La bibliothèque de ROC plantait à chaque image, et un <code>except: continue</code> [sans condition] dans mon code cachait les 1 095 plantages. Je réduisais aussi les images, ce qui détruisait le petit texte des panneaux, et je ne gardais que le haut de l'image, ce qui coupait les panneaux placés plus bas que je ne le pensais. Une fois les trois réparées, la même vidéo est passée de 2 lectures de rue à 114.
-
-This line skips every error without telling anybody.
-=> Cette ligne saute toutes les erreurs sans en avertir personne.
+The first full OCR run said it had processed 1,095 frames and found no text in any of them. If that were true, signs couldn’t be read from dashcam footage and the whole idea wouldn’t work. Three things were broken at once. The OCR library crashed on every frame, and a line in my code, <code>except: continue</code>, skipped every error without telling me, so all 1,095 crashes stayed hidden. I was also shrinking the frames, which destroyed the small text on street signs, and cropping to the top of the picture, which cut off signs that sit lower than I assumed. After I fixed all three, the same video went from 2 street readings to 114.
+=> Le premier passage complet de la ROC disait avoir traité 1 095 images sans trouver de texte dans aucune. Si c'était vrai, on ne pourrait pas lire les panneaux dans des vidéos de caméra de bord, et toute l'idée tomberait à l'eau. Trois choses étaient brisées en même temps. La bibliothèque de ROC plantait à chaque image, et une ligne de mon code, <code>except: continue</code>, sautait chaque erreur sans me le dire, donc les 1 095 plantages sont restés cachés. Je réduisais aussi les images, ce qui détruisait le petit texte des panneaux, et je ne gardais que le haut de l'image, ce qui coupait les panneaux placés plus bas que je ne le pensais. Une fois les trois réparées, la même vidéo est passée de 2 lectures de rue à 114.
 
 I should have noticed sooner. Dashcam footage always has some text in it, so finding none in 1,095 frames was impossible. Since then I check for a bug first whenever a number looks too clean.
 => J'aurais dû m'en apercevoir plus tôt. Une vidéo de caméra de bord contient toujours un peu de texte, donc n'en trouver aucun dans 1 095 images était impossible. Depuis, je cherche d'abord un bogue chaque fois qu'un chiffre a l'air trop propre.
@@ -301,29 +277,17 @@ Dashcam frame from a Smiths Falls G2 test drive with an on-screen caption readin
 Dashcam frame from a Smiths Falls G2 test drive with an on-screen caption reading "Three-point turn on Lavinia St"
 => Image d'une caméra de bord pendant un trajet d'examen G2 à Smiths Falls, avec à l'écran le texte « Three-point turn on Lavinia St »
 
-The instructions on screen in a recording of a Smiths Falls [G2 test]. The OCR turned them into a full route.
-=> Les consignes à l'écran dans l'enregistrement d'un [examen G2] à Smiths Falls. La ROC en a fait un itinéraire complet.
-
-The first of Ontario’s two road tests. The second one is called G and adds highway driving.
-=> Le premier des deux examens routiers de l'Ontario. Le deuxième s'appelle G et ajoute la conduite sur autoroute.
+The instructions on screen in a recording of a Smiths Falls G2 test. The OCR turned them into a full route.
+=> Les consignes à l'écran dans l'enregistrement d'un examen G2 à Smiths Falls. La ROC en a fait un itinéraire complet.
 
 The first route I drew was missing a whole street. Every automated check passed. It had found 10 of 10 junctions, the length was plausible and there were no warnings. I only caught it because I know that neighbourhood, and when I looked at the map, Fairlea Crescent wasn’t on it.
 => Il manquait une rue entière au premier itinéraire que j'ai dessiné. Toutes les vérifications automatiques passaient. Il avait trouvé 10 intersections sur 10, la longueur était plausible et il n'y avait aucun avertissement. Je l'ai vu seulement parce que je connais ce quartier, et quand j'ai regardé la carte, Fairlea Crescent n'y était pas.
 
-It took five rounds to fix. Walkley Road is a [divided road], so I had a rule that picked the nearest matching junction. A crescent meets the same road at both ends, and the rule turned both ends into one point. My fix for that applied to every turn, and the next one picked the wrong midpoint. Then a routing setting I’d added without thinking allowed a U-turn at every [waypoint], which a road test never asks for.
-=> Il a fallu cinq tentatives pour le corriger. Walkley Road est une [route à chaussées séparées], donc j'avais une règle qui prenait l'intersection correspondante la plus proche. Un croissant rejoint la même rue à ses deux bouts, et la règle fondait les deux bouts en un seul point. Ma correction s'appliquait à tous les virages, et la suivante prenait le mauvais point milieu. Ensuite, un réglage ajouté sans y penser permettait un demi-tour à chaque [point de passage], ce qu'un examen routier ne demande jamais.
+It took five rounds to fix. Walkley Road is a divided road, so I had a rule that picked the nearest matching junction. A crescent meets the same road at both ends, and the rule turned both ends into one point. My fix for that applied to every turn, and the next one picked the wrong midpoint. Then a routing setting I’d added without thinking allowed a U-turn at every waypoint, which a road test never asks for.
+=> Il a fallu cinq tentatives pour le corriger. Walkley Road est une route à chaussées séparées, donc j'avais une règle qui prenait l'intersection correspondante la plus proche. Un croissant rejoint la même rue à ses deux bouts, et la règle fondait les deux bouts en un seul point. Ma correction s'appliquait à tous les virages, et la suivante prenait le mauvais point milieu. Ensuite, un réglage ajouté sans y penser permettait un demi-tour à chaque point de passage, ce qu'un examen routier ne demande jamais.
 
-A road with a barrier or a strip of grass down the middle.
-=> Une route avec une barrière ou une bande de gazon au milieu.
-
-A point that the route has to pass through.
-=> Un point par lequel l'itinéraire doit passer.
-
-I found more bugs by looking at the map. The [router] joined two separate routes into one believable 15 km loop that went back to the test centre twice. Airport Parkway only had two junctions in the whole index, because highway ramps usually have no name and one of my rules only counted named roads.
-=> J'ai trouvé d'autres bogues en regardant la carte. Le [calculateur d'itinéraires] a joint deux itinéraires distincts en une boucle crédible de 15 km qui revenait deux fois au centre d'examen. Airport Parkway n'avait que deux intersections dans tout l'index, parce que les bretelles d'autoroute n'ont habituellement pas de nom et qu'une de mes règles ne comptait que les rues nommées.
-
-Here it’s the program that finds a way along the roads, and not the box that gives you Wi-Fi.
-=> Le programme qui trouve un chemin le long des rues.
+I found more bugs by looking at the map. The routing program joined two separate routes into one believable 15 km loop that went back to the test centre twice. Airport Parkway only had two junctions in the whole index, because highway ramps usually have no name and one of my rules only counted named roads.
+=> J'ai trouvé d'autres bogues en regardant la carte. Le calculateur d'itinéraires a joint deux itinéraires distincts en une boucle crédible de 15 km qui revenait deux fois au centre d'examen. Airport Parkway n'avait que deux intersections dans tout l'index, parce que les bretelles d'autoroute n'ont habituellement pas de nom et qu'une de mes règles ne comptait que les rues nommées.
 
 Adding Canotek, the second centre, turned up four bugs in one day that Walkley couldn’t have shown. OpenStreetMap spells it Montréal Road while everyone types Montreal. My code ignored the word “East”, which broke East Acres Road. A [lookup table] with only one row kept falling back to Walkley, so every Canotek route ended up 12 km away. A rule I had tuned on a 200 m crescent also sent routes kilometres off course on long main roads.
 => L'ajout de Canotek, le deuxième centre, a révélé en une journée quatre bogues que Walkley n'aurait pas pu montrer. OpenStreetMap écrit Montréal Road alors que tout le monde tape Montreal. Mon code ignorait le mot « East », ce qui brisait East Acres Road. Une [table de correspondance] d'une seule ligne retombait toujours sur Walkley, donc tous les itinéraires de Canotek se retrouvaient à 12 km de là. Une règle que j'avais ajustée sur un croissant de 200 m envoyait aussi des itinéraires à des kilomètres de leur chemin sur les longues artères.
@@ -334,11 +298,8 @@ A list where a program finds one thing by another, here a centre by its name.
 Smiths Falls had a problem before I collected any data for it. My plan said all four centres were inside one map file. When I checked, there wasn’t a single junction anywhere near Smiths Falls, and the program wouldn’t have reported an error. Every account would have failed without a message, and I would have thought there wasn’t enough data for a rural centre.
 => Smiths Falls avait un problème avant même que je recueille des données. Mon plan disait que les quatre centres étaient dans le même fichier de carte. Quand j'ai vérifié, il n'y avait pas une seule intersection près de Smiths Falls, et le programme n'aurait signalé aucune erreur. Chaque récit aurait échoué sans message, et j'aurais cru qu'il n'y avait pas assez de données pour un centre rural.
 
-I had code for cleaning up street names in five [scripts], under five different [function] names, and the same bug turned up in each of them. Removing “Parkway” from the end turned Airport Parkway into “airport”, which is a different road inside the airport grounds. I fixed it separately each time. The fifth time, one script decided that “airport” and “airport parkway” were two different streets at the same junction. I finally moved the code into one shared [module] that everything imports. I should have done that the second time I saw the bug.
-=> J'avais du code pour nettoyer les noms de rue dans cinq [scripts], sous cinq noms de [fonction] différents, et le même bogue est apparu dans chacun. Enlever « Parkway » à la fin transformait Airport Parkway en « airport », qui est une autre rue sur le terrain de l'aéroport. Je l'ai corrigé séparément chaque fois. La cinquième fois, un script a décidé que « airport » et « airport parkway » étaient deux rues différentes à la même intersection. J'ai enfin déplacé le code dans un seul [module] partagé que tout le reste importe. J'aurais dû le faire la deuxième fois que j'ai vu le bogue.
-
-A script is a small program that does one job.
-=> Un script est un petit programme qui fait une seule tâche.
+I had code for cleaning up street names in five scripts, under five different [function] names, and the same bug turned up in each of them. Removing “Parkway” from the end turned Airport Parkway into “airport”, which is a different road inside the airport grounds. I fixed it separately each time. The fifth time, one script decided that “airport” and “airport parkway” were two different streets at the same junction. I finally moved the code into one shared [module] that every script uses. I should have done that the second time I saw the bug.
+=> J'avais du code pour nettoyer les noms de rue dans cinq scripts, sous cinq noms de [fonction] différents, et le même bogue est apparu dans chacun. Enlever « Parkway » à la fin transformait Airport Parkway en « airport », qui est une autre rue sur le terrain de l'aéroport. Je l'ai corrigé séparément chaque fois. La cinquième fois, un script a décidé que « airport » et « airport parkway » étaient deux rues différentes à la même intersection. J'ai enfin déplacé le code dans un seul [module] partagé que tous les scripts utilisent. J'aurais dû le faire la deuxième fois que j'ai vu le bogue.
 
 A piece of code with a name, so that it can be used again.
 => Un morceau de code qui porte un nom, pour qu'on puisse le réutiliser.
@@ -427,14 +388,11 @@ The score at each centre as a street needs more evidence, where 1 is perfect. Th
 My weighting against simple counting
 => Ma pondération contre un simple compte
 
-I had built a scoring system that counts each person once, trusts video more than text and gives old posts less weight. At Walkley it scored 0.79, the same as if I had counted how often each street is mentioned. At Canotek it did worse, with 0.56 against 0.77, because most Canotek posts are from 2021 and 2022 and my age penalty was too harsh on them. Relaxing the penalty (a 5-year [half-life] instead of 3) and adding more real posts brought it to 0.78 against 0.79. The two methods now differ by five [street segments], all from one older post that my system doesn’t fully trust. The weighting makes a difference, but a small one.
-=> J'avais bâti un système de points qui compte chaque personne une seule fois, se fie davantage à la vidéo qu'au texte et donne moins de poids aux vieux messages. À Walkley, il obtenait 0,79, comme si j'avais compté combien de fois chaque rue est mentionnée. À Canotek, il faisait moins bien, avec 0,56 contre 0,77, parce que la plupart des messages datent de 2021 et de 2022 et que ma pénalité d'âge était trop sévère. Adoucir la pénalité (une [demi-vie] de 5 ans au lieu de 3) et ajouter d'autres vrais messages l'a amené à 0,78 contre 0,79. Les deux méthodes diffèrent maintenant de cinq [tronçons de rue], tous tirés d'un même message plus ancien auquel mon système ne se fie pas entièrement. La pondération fait une différence, mais une petite.
+I had built a scoring system that counts each person once, trusts video more than text and gives old posts less weight. At Walkley it scored 0.79, the same as if I had counted how often each street is mentioned. At Canotek it did worse, with 0.56 against 0.77, because most Canotek posts are from 2021 and 2022 and my age penalty was too harsh on them. Relaxing the penalty (a 5-year [half-life] instead of 3) and adding more real posts brought it to 0.78 against 0.79. The two methods now differ by five turns, all from one older post that my system doesn’t fully trust. The weighting makes a difference, but a small one.
+=> J'avais bâti un système de points qui compte chaque personne une seule fois, se fie davantage à la vidéo qu'au texte et donne moins de poids aux vieux messages. À Walkley, il obtenait 0,79, comme si j'avais compté combien de fois chaque rue est mentionnée. À Canotek, il faisait moins bien, avec 0,56 contre 0,77, parce que la plupart des messages datent de 2021 et de 2022 et que ma pénalité d'âge était trop sévère. Adoucir la pénalité (une [demi-vie] de 5 ans au lieu de 3) et ajouter d'autres vrais messages l'a amené à 0,78 contre 0,79. Les deux méthodes diffèrent maintenant de cinq virages, tous tirés d'un même message plus ancien auquel mon système ne se fie pas entièrement. La pondération fait une différence, mais une petite.
 
 How long it takes for a post to count half as much as a new one.
 => Le temps qu'il faut pour qu'un message compte deux fois moins qu'un nouveau.
-
-Two streets that meet and follow each other on a route, so one turn.
-=> Deux rues qui se croisent et se suivent sur un itinéraire, donc un virage.
 
 What it still gets wrong
 => Ce qui reste faux
@@ -451,8 +409,8 @@ A test centre has several routes, and averaging them together predicts the less 
 How far off the scores could be
 => À quel point les scores pourraient être faux
 
-Walkley’s evaluation covers 171 street segments, but they come from only 13 people, and one person’s posts tend to agree with each other. If every segment were [independent], the 0.79 would be accurate to about plus or minus 0.05. If each person only counts once, it could be anywhere from 0.54 to 0.91. The true range is somewhere in between. More posts from the same people wouldn’t narrow it. I’d need more people who wrote their route down.
-=> L'évaluation de Walkley couvre 171 tronçons de rue, mais ils viennent de seulement 13 personnes, et les messages d'une même personne ont tendance à concorder. Si chaque tronçon était [indépendant], le 0,79 serait exact à environ plus ou moins 0,05. Si chaque personne compte une seule fois, il pourrait se situer n'importe où entre 0,54 et 0,91. La vraie plage est quelque part entre les deux. Plus de messages des mêmes personnes ne la réduiraient pas. Il me faudrait plus de gens qui ont écrit leur itinéraire.
+Walkley’s evaluation covers 171 turns, but they come from only 13 people, and one person’s posts tend to agree with each other. If every turn were [independent], the 0.79 would be accurate to about plus or minus 0.05. If each person only counts once, it could be anywhere from 0.54 to 0.91. The true range is somewhere in between. More posts from the same people wouldn’t narrow it. I’d need more people who wrote their route down.
+=> L'évaluation de Walkley couvre 171 virages, mais ils viennent de seulement 13 personnes, et les messages d'une même personne ont tendance à concorder. Si chaque virage était [indépendant], le 0,79 serait exact à environ plus ou moins 0,05. Si chaque personne compte une seule fois, il pourrait se situer n'importe où entre 0,54 et 0,91. La vraie plage est quelque part entre les deux. Plus de messages des mêmes personnes ne la réduiraient pas. Il me faudrait plus de gens qui ont écrit leur itinéraire.
 
 When knowing one tells you nothing about the others, like separate coin tosses.
 => Quand en connaître un n'apprend rien sur les autres, comme des tirages à pile ou face séparés.
@@ -493,8 +451,8 @@ A line that shows how far off a number could be.
 All of these scores measure how well the sources agree with each other, and they can agree on something wrong. If every camera reads the same sign that the car drives past, they’re all wrong together. That’s why the routes on the site today come from video that I checked by hand, and the crowd evidence only backs them up.
 => Tous ces scores mesurent à quel point les sources concordent entre elles, et elles peuvent concorder sur quelque chose de faux. Si toutes les caméras lisent le même panneau que la voiture dépasse, elles se trompent toutes ensemble. C'est pourquoi les itinéraires actuels du site viennent de vidéos que j'ai vérifiées à la main, et les preuves du public ne font que les appuyer.
 
-The first working version of the app was plain HTML with a list of centres and a map of blue dots.
-=> La première version fonctionnelle de l'application était du simple HTML avec une liste de centres et une carte de points bleus.
+The first working version of the app was plain [HTML] with a list of centres and a map of blue dots.
+=> La première version fonctionnelle de l'application était du simple [HTML] avec une liste de centres et une carte de points bleus.
 
 The first version of the app: plain HTML with a list of centres and a map of Smiths Falls covered in blue dots
 => La première version de l'application, du simple HTML avec une liste de centres et une carte de Smiths Falls couverte de points bleus
@@ -532,11 +490,8 @@ Confirmed Canotek route segments drawn in solid red along Montreal Road and thro
 The confirmed parts of the routes, in one solid colour.
 => Les parties confirmées des itinéraires, en une seule couleur pleine.
 
-I also tried putting [G and G2] side by side. The dots don’t say which test they belong to, so both maps showed the same ones and it looked like a mistake. I went back to one map with a switch.
-=> J'ai aussi essayé de mettre [G et G2] côte à côte. Les points ne disent pas à quel examen ils appartiennent, donc les deux cartes montraient les mêmes et ça avait l'air d'une erreur. J'ai repris une seule carte avec un bouton pour passer de l'un à l'autre.
-
-Ontario has two road tests. G2 is the first, and G adds highway driving.
-=> L'Ontario a deux examens routiers. Le G2 est le premier, et le G ajoute la conduite sur autoroute.
+I also tried putting G and G2 side by side. The dots don’t say which test they belong to, so both maps showed the same ones and it looked like a mistake. I went back to one map with a switch.
+=> J'ai aussi essayé de mettre G et G2 côte à côte. Les points ne disent pas à quel examen ils appartiennent, donc les deux cartes montraient les mêmes et ça avait l'air d'une erreur. J'ai repris une seule carte avec un bouton pour passer de l'un à l'autre.
 
 Two map panels labelled G route and G2 route showing nearly identical dots around the Canotek test centre
 => Deux cartes intitulées G route et G2 route qui montrent des points presque identiques autour du centre d'examen Canotek
@@ -544,8 +499,8 @@ Two map panels labelled G route and G2 route showing nearly identical dots aroun
 The side by side layout that I didn’t keep.
 => La disposition côte à côte que je n'ai pas gardée.
 
-I built the first turn-by-turn table straight from the router’s steps. It said “Arrive at destination” every few rows, because the router treats every waypoint as a destination.
-=> J'ai bâti le premier tableau virage par virage directement à partir des étapes du calculateur. Il disait « Arrive at destination » toutes les quelques lignes, parce que le calculateur traite chaque point de passage comme une destination.
+I built the first turn-by-turn table straight from the routing program’s steps. It said “Arrive at destination” every few rows, because the program treats every waypoint as a destination.
+=> J'ai bâti le premier tableau virage par virage directement à partir des étapes du calculateur d'itinéraires. Il disait « Arrive at destination » toutes les quelques lignes, parce que celui-ci traite chaque point de passage comme une destination.
 
 A turn-by-turn table with repeated "Arrive at destination" rows and purple "(predicted)" tags
 => Un tableau virage par virage avec des lignes « Arrive at destination » répétées et des étiquettes mauves « (predicted) »
@@ -562,8 +517,8 @@ The competitor table I used as a layout reference.
 In the end, automatic [clustering] couldn’t tell three short routes from one long route seen in pieces, so I transcribed real test videos by hand, street by street. I had assumed Walkley had one G route and it has three. Canotek has two G routes and three G2. The 13 routes on the site come from those transcriptions, drawn along real roads, with the crowd evidence backing them up. Stop signs, traffic lights and speed limits come from OpenStreetMap. Each speed limit is looked up by location, because Walkley Road is 50 near the centre and 80 toward the airport.
 => En fin de compte, le [regroupement] automatique ne pouvait pas distinguer trois courts itinéraires d'un long vu par morceaux, alors j'ai transcrit à la main de vraies vidéos d'examen, rue par rue. Je pensais que Walkley avait un seul itinéraire G, et il en a trois. Canotek a deux itinéraires G et trois G2. Les 13 itinéraires du site viennent de ces transcriptions, dessinées le long de vraies rues, et les preuves du public les appuient. Les panneaux d'arrêt, les feux de circulation et les limites de vitesse viennent d'OpenStreetMap. Chaque limite de vitesse est cherchée par endroit, parce que Walkley Road est à 50 près du centre et à 80 vers l'aéroport.
 
-The first [backend] [deploy] crashed three times in a row. There was no Python 3.13 build of the Postgres [driver], the [auth library] needed a package that was only on my laptop by accident, and the service had no [environment variables] at all.
-=> Le premier [2:déploiement] de la [1:partie serveur] a planté trois fois de suite. Il n'existait pas de version du [3:pilote] Postgres pour Python 3.13, la [bibliothèque d'authentification] avait besoin d'un paquet qui était sur mon portable seulement par accident, et le service n'avait aucune [variable d'environnement].
+The first [backend] [deploy] crashed three times in a row. The Postgres [driver] had no ready-made version for Python 3.13, the [auth library] needed a [package] that was only on my laptop by accident, and the service had no [environment variables] at all.
+=> Le premier [2:déploiement] de la [1:partie serveur] a planté trois fois de suite. Il n'existait pas de version du [3:pilote] Postgres pour Python 3.13, la [bibliothèque d'authentification] avait besoin d'un [paquet] qui était sur mon portable seulement par accident, et le service n'avait aucune [variable d'environnement].
 
 Putting a new version online.
 => Mettre une nouvelle version en ligne.
@@ -577,8 +532,8 @@ Ready-made code for signing people in.
 Settings that a program gets from outside its own code, such as passwords.
 => Des réglages qu'un programme reçoit de l'extérieur de son propre code, comme des mots de passe.
 
-After that, the backend tried to import files from outside its own folder, including an 18.6 MB database that I had never [committed], and Railway only builds that folder. The frontend showed the home page at every address because of one [flag] on the static server. When the site moved to its real domain, every user looked logged out after every click. The browser was blocking the [session cookie] on [cross-site] requests, and it had only worked on my laptop because two [localhost] ports count as the same site. I moved the API to <code>api.ontariodrivetestmap.fyi</code>, which is the same site as the frontend, so I didn’t have to loosen the cookie.
-=> Après ça, la partie serveur essayait d'importer des fichiers hors de son propre dossier, y compris une base de données de 18,6 Mo que je n'avais jamais [ajoutée à l'historique], et Railway ne compile que ce dossier. L'interface montrait la page d'accueil à toutes les adresses à cause d'une [option] du serveur statique. Quand le site est passé à son vrai domaine, tous les utilisateurs avaient l'air déconnectés après chaque clic. Le navigateur bloquait le [témoin de session] dans les requêtes [intersites], et ça avait marché sur mon portable seulement parce que deux ports de [localhost] comptent comme le même site. J'ai déplacé l'API à <code>api.ontariodrivetestmap.fyi</code>, qui est le même site que l'interface, donc je n'ai pas eu à assouplir le témoin.
+After that, the backend tried to load files from outside its own folder, including an 18.6 MB database that I had never [committed], and Railway only puts that folder online. The frontend showed the home page at every address because of one [flag] on the [static server]. When the site moved to its real domain, every user looked logged out after every click. The browser was blocking the [session cookie] on [cross-site] requests, and it had only worked on my laptop because two [localhost] [ports] count as the same site. I moved the API to <code>api.ontariodrivetestmap.fyi</code>, which is the same site as the frontend, so I didn’t have to loosen the cookie.
+=> Après ça, la partie serveur essayait de charger des fichiers hors de son propre dossier, y compris une base de données de 18,6 Mo que je n'avais jamais [ajoutée à l'historique], et Railway ne met en ligne que ce dossier. L'interface montrait la page d'accueil à toutes les adresses à cause d'une [option] du [serveur statique]. Quand le site est passé à son vrai domaine, tous les utilisateurs avaient l'air déconnectés après chaque clic. Le navigateur bloquait le [témoin de session] dans les requêtes [intersites], et ça avait marché sur mon portable seulement parce que deux [7:ports] de [6:localhost] comptent comme le même site. J'ai déplacé l'API à <code>api.ontariodrivetestmap.fyi</code>, qui est le même site que l'interface, donc je n'ai pas eu à assouplir le témoin.
 
 Saved into the project’s history, which is what goes online.
 => Enregistrée dans l'historique du projet, qui est ce qui va en ligne.
@@ -595,11 +550,8 @@ From one website to another.
 The name a computer uses for itself.
 => Le nom qu'un ordinateur se donne à lui-même.
 
-A security audit found one real problem. A public [analytics] endpoint accepted a page path that ended up [unescaped] in an email to me, so anyone could have [injected HTML] into my inbox. I fixed that, and added [rate limiting] across the API and length limits on every text field.
-=> Un audit de sécurité a trouvé un vrai problème. Une adresse publique de [statistiques de visite] acceptait un chemin de page qui se retrouvait [non neutralisé] dans un courriel que je recevais, donc n'importe qui aurait pu [injecter du HTML] dans ma boîte de réception. J'ai corrigé ça, et ajouté une [limite de fréquence] dans toute l'API et une longueur maximale à chaque champ de texte.
-
-Counting how many people visit a page.
-=> Compter combien de personnes visitent une page.
+A security audit found one real problem. The public [endpoint] that counts visits accepted a page address that ended up [unescaped] in an email to me, so anyone could have [injected HTML] into my inbox. I fixed that, and added [rate limiting] across the API and length limits on every text field.
+=> Un audit de sécurité a trouvé un vrai problème. L'[adresse publique] qui compte les visites acceptait un nom de page qui se retrouvait [non neutralisé] dans un courriel que je recevais, donc n'importe qui aurait pu [injecter du HTML] dans ma boîte de réception. J'ai corrigé ça, et ajouté une [limite de fréquence] dans toute l'API et une longueur maximale à chaque champ de texte.
 
 Still able to run as code, instead of being shown as plain text.
 => Encore capable de s'exécuter comme du code, au lieu d'être affiché comme du texte ordinaire.
@@ -613,11 +565,8 @@ A limit on how often one visitor can ask for something.
 The site has three centres and 13 routes, with turn-by-turn directions, real stop signs and speed limits, and numbered turns on the map. You can play a route back, or use a practice mode on your phone that follows your GPS in the car. People can submit their own routes, which are checked against the real road network as they type, and there’s a discussion board. It’s in English and French. It’s free, there are no ads, and you don’t need an account to read anything.
 => Le site a trois centres et 13 itinéraires, avec des directions virage par virage, de vrais panneaux d'arrêt et de vraies limites de vitesse, et des virages numérotés sur la carte. On peut faire rejouer un itinéraire, ou utiliser sur son téléphone un mode d'entraînement qui suit le GPS dans la voiture. Les gens peuvent soumettre leurs propres itinéraires, qui sont comparés au vrai réseau routier à mesure qu'ils tapent, et il y a un forum de discussion. Il est en français et en anglais. Il est gratuit, sans publicité, et on peut tout lire sans compte.
 
-Next I want to add spoken directions to the practice drive, once every turn has a verified position on the map. I also want more centres, starting with a second try at Winchester that only searches in Ontario. I’m waiting on a [freedom-of-information request] to the Ministry for current pass rates and the reasons people fail. Nothing on the map comes from the Ministry today.
-=> Ensuite, je veux ajouter des directions vocales au mode d'entraînement, une fois que chaque virage aura une position vérifiée sur la carte. Je veux aussi plus de centres, à commencer par un deuxième essai à Winchester qui cherche seulement en Ontario. J'attends la réponse à une [demande d'accès à l'information] au Ministère pour les taux de réussite actuels et les raisons des échecs. Aujourd'hui, rien sur la carte ne vient du Ministère.
-
-A request for records that the government has to answer by law.
-=> Une demande de documents à laquelle le gouvernement doit répondre selon la loi.
+Next I want to add spoken directions to the practice drive, once every turn has a verified position on the map. I also want more centres, starting with a second try at Winchester that only searches in Ontario. I’m waiting on a freedom-of-information request to the Ministry for current pass rates and the reasons people fail. Nothing on the map comes from the Ministry today.
+=> Ensuite, je veux ajouter des directions vocales au mode d'entraînement, une fois que chaque virage aura une position vérifiée sur la carte. Je veux aussi plus de centres, à commencer par un deuxième essai à Winchester qui cherche seulement en Ontario. J'attends la réponse à une demande d'accès à l'information au Ministère pour les taux de réussite actuels et les raisons des échecs. Aujourd'hui, rien sur la carte ne vient du Ministère.
 
 The worst bugs in this project never crashed. They returned zero, or “none”, or a route that looked right, so I learned to check my tools before believing a result. Automated checks also only measure what they were written to measure, so somebody who knows the area still has to look at the map.
 => Les pires bogues de ce projet n'ont jamais fait planter quoi que ce soit. Ils renvoyaient zéro, ou « aucune », ou un itinéraire qui avait l'air bon, alors j'ai appris à vérifier mes outils avant de croire un résultat. Les vérifications automatiques mesurent aussi seulement ce qu'elles ont été écrites pour mesurer, donc quelqu'un qui connaît le coin doit quand même regarder la carte.
@@ -649,3 +598,23 @@ Predicts which loans won’t be paid back, and says why
 Streets from <a>OpenStreetMap</a> contributors.
 => Rues des contributeurs d'<a>OpenStreetMap</a>.
 
+A free program that finds and reads the text in a picture.
+=> Un programme gratuit qui trouve et lit le texte dans une image.
+
+An add-on for Python that reads the raw files of OpenStreetMap.
+=> Une extension de Python qui lit les fichiers bruts d'OpenStreetMap.
+
+A copy of a service that runs somewhere else, for when the main one is busy.
+=> Une copie d'un service qui fonctionne ailleurs, pour quand le service principal est occupé.
+
+The checks a web page runs on what you typed, before it sends anything.
+=> Les vérifications qu'une page Web fait sur ce qu'on a tapé, avant d'envoyer quoi que ce soit.
+
+Ready-made code that has to be installed before a program can use it.
+=> Du code tout prêt qu'il faut installer avant qu'un programme puisse s'en servir.
+
+A program that only hands out finished files.
+=> Un programme qui ne fait que distribuer des fichiers tout prêts.
+
+An address where a program can ask for something.
+=> Une adresse où un programme peut demander quelque chose.

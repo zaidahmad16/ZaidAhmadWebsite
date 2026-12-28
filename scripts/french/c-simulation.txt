@@ -55,14 +55,11 @@ What the program prints
 The game on this page
 => Le jeu de cette page
 
-<b>Built with</b>C, POSIX threads, semaphores, Linux
-=> <b>Outils</b>C, fils d'exécution POSIX, sémaphores, Linux
+<b>Built with</b>[C], [POSIX threads], [semaphores], [Linux]
+=> <b>Outils</b>[C], [fils d'exécution POSIX], [sémaphores], [Linux]
 
-A team of hunters explores Willow House, a building with 13 rooms, while a ghost moves around and leaves evidence. Each hunter carries one piece of equipment (an [EMF reader], a thermometer, a radio and so on) and collects the evidence it can detect. The program uses [bitwise operations] to match what they found against the types of ghost.
-=> Une équipe de chasseurs explore Willow House, un bâtiment de 13 pièces, pendant qu'un fantôme s'y déplace et laisse des preuves. Chaque chasseur porte un seul appareil (un [détecteur EMF], un thermomètre, une radio et ainsi de suite) et recueille les preuves que cet appareil peut détecter. Le programme utilise des [opérations bit à bit] pour comparer leurs trouvailles aux types de fantômes.
-
-A gadget that ghost hunters use to pick up electric and magnetic fields.
-=> Un gadget dont les chasseurs de fantômes se servent pour capter des champs électriques et magnétiques.
+A team of hunters explores Willow House, a building with 13 rooms, while a ghost moves around and leaves evidence. Each hunter carries one piece of equipment (an EMF reader, a thermometer, a radio and so on) and collects the evidence it can detect. The program uses [bitwise operations] to match what they found against the types of ghost.
+=> Une équipe de chasseurs explore Willow House, un bâtiment de 13 pièces, pendant qu'un fantôme s'y déplace et laisse des preuves. Chaque chasseur porte un seul appareil (un détecteur EMF, un thermomètre, une radio et ainsi de suite) et recueille les preuves que cet appareil peut détecter. Le programme utilise des [opérations bit à bit] pour comparer leurs trouvailles aux types de fantômes.
 
 Comparing two numbers one bit at a time, which is very quick.
 => Comparer deux nombres un bit à la fois, ce qui est très rapide.
@@ -82,14 +79,11 @@ Hunters remember their path with a breadcrumb [stack]. They add each room to it 
 A pile where you only add to the top and only take from the top.
 => Un tas où on ajoute seulement sur le dessus et où on prend seulement sur le dessus.
 
-A deadlock is when two threads each hold a room and wait forever for the other one’s. To prevent it, a thread that needs more than one room sorts them by [memory address] and locks them in that order. Every thread follows the same order, so they can never end up waiting for each other in a circle. The program doesn’t have to retry or [back off].
-=> Il y a interblocage quand deux fils tiennent chacun une pièce et attendent pour toujours celle de l'autre. Pour l'empêcher, un fil qui a besoin de plus d'une pièce les trie par [adresse mémoire] et les verrouille dans cet ordre. Tous les fils suivent le même ordre, donc ils ne peuvent jamais finir par s'attendre en cercle. Le programme n'a pas besoin de réessayer ni de [reculer].
+A deadlock is when two threads each hold a room and wait forever for the other one’s. To prevent it, a thread that needs more than one room sorts them by [memory address] and locks them in that order. Every thread follows the same order, so they can never end up waiting for each other in a circle. The program never has to let go and try again.
+=> Il y a interblocage quand deux fils tiennent chacun une pièce et attendent pour toujours celle de l'autre. Pour l'empêcher, un fil qui a besoin de plus d'une pièce les trie par [adresse mémoire] et les verrouille dans cet ordre. Tous les fils suivent le même ordre, donc ils ne peuvent jamais finir par s'attendre en cercle. Le programme n'a jamais à tout lâcher pour réessayer.
 
 The number of the place where something is kept in the computer’s memory.
 => Le numéro de l'endroit où quelque chose est gardé dans la mémoire de l'ordinateur.
-
-Let go of everything, wait a moment and try again.
-=> Tout lâcher, attendre un moment et réessayer.
 
 The same visual, with the locks showing. A padlock means somebody is holding that room. Everyone starts out locking rooms in the same order. If they take their own room first instead, two of them get stuck for good within a minute or so.
 => Le même visuel, avec les verrous affichés. Un cadenas veut dire que quelqu'un tient cette pièce. Au départ, tout le monde verrouille les pièces dans le même ordre. S'ils prennent plutôt leur propre pièce d'abord, deux d'entre eux restent coincés pour de bon après une minute environ.
@@ -126,4 +120,3 @@ The game and the pixel art aren’t in the C program. They were made for this we
 
 The routes used in Ontario road tests
 => Les itinéraires utilisés aux examens routiers de l'Ontario
-

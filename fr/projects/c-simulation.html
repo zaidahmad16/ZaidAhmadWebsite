@@ -86,21 +86,21 @@
         <li><a href="#the-game-on-this-page">Le jeu de cette page</a></li>
       </ol>
     </details>
-    <p class="pp-built"><b>Outils</b>C, fils d’exécution POSIX, sémaphores, Linux</p>
+    <p class="pp-built"><b>Outils</b><abbr class="means" title="Un langage de programmation proche de la machine, ce qui donne des programmes petits et rapides.">C</abbr>, <abbr class="means" title="La façon habituelle, sous Linux, de faire fonctionner des parties d’un programme en même temps.">fils d’exécution POSIX</abbr>, <abbr class="means" title="Des verrous qui font attendre une partie d’un programme jusqu’à ce qu’une autre ait fini.">sémaphores</abbr>, <abbr class="means" title="Le système d’exploitation de la plupart des serveurs.">Linux</abbr></p>
   </aside>
   <article class="pp-main">
 
 
 <section>
   <h2 id="how-it-works">Comment ça marche</h2>
-  <p>Une équipe de chasseurs explore Willow House, un bâtiment de 13 pièces, pendant qu’un fantôme s’y déplace et laisse des preuves. Chaque chasseur porte un seul appareil (un <abbr class="means" title="Un gadget dont les chasseurs de fantômes se servent pour capter des champs électriques et magnétiques.">détecteur EMF</abbr>, un thermomètre, une radio et ainsi de suite) et recueille les preuves que cet appareil peut détecter. Le programme utilise des <abbr class="means" title="Comparer deux nombres un bit à la fois, ce qui est très rapide.">opérations bit à bit</abbr> pour comparer leurs trouvailles aux types de fantômes.</p>
+  <p>Une équipe de chasseurs explore Willow House, un bâtiment de 13 pièces, pendant qu’un fantôme s’y déplace et laisse des preuves. Chaque chasseur porte un seul appareil (un détecteur EMF, un thermomètre, une radio et ainsi de suite) et recueille les preuves que cet appareil peut détecter. Le programme utilise des <abbr class="means" title="Comparer deux nombres un bit à la fois, ce qui est très rapide.">opérations bit à bit</abbr> pour comparer leurs trouvailles aux types de fantômes.</p>
   <p>Le fantôme et chaque chasseur ont leur propre <abbr class="means" title="Une partie d’un programme qui fonctionne en même temps que les autres.">fil d’exécution POSIX</abbr>, donc une partie avec quatre chasseurs a cinq fils. Chaque pièce a un <abbr class="means" title="Un verrou qu’un fil prend avant de continuer, et qu’il rend quand il a fini.">sémaphore</abbr> qu’un fil doit prendre avant d’y entrer. Le fichier de preuves partagé et la saisie au clavier ont aussi leurs propres sémaphores.</p>
   <p>Les chasseurs se souviennent de leur chemin grâce à une <abbr class="means" title="Un tas où on ajoute seulement sur le dessus et où on prend seulement sur le dessus.">pile</abbr>, comme avec des miettes de pain. Ils y ajoutent chaque pièce en avançant, et ils en retirent quand ils doivent revenir à la fourgonnette. Le fantôme reste dans une pièce tant qu’un chasseur s’y trouve, et il laisse une preuve ou ne fait rien. Il se déplace seulement quand il est seul. Un chasseur part quand sa peur ou son ennui atteint 15, et le fantôme part aussi quand il s’ennuie.</p>
 </section>
 
 <section>
   <h2 id="avoiding-deadlock">Éviter l’interblocage</h2>
-  <p>Il y a interblocage quand deux fils tiennent chacun une pièce et attendent pour toujours celle de l’autre. Pour l’empêcher, un fil qui a besoin de plus d’une pièce les trie par <abbr class="means" title="Le numéro de l’endroit où quelque chose est gardé dans la mémoire de l’ordinateur.">adresse mémoire</abbr> et les verrouille dans cet ordre. Tous les fils suivent le même ordre, donc ils ne peuvent jamais finir par s’attendre en cercle. Le programme n’a pas besoin de réessayer ni de <abbr class="means" title="Tout lâcher, attendre un moment et réessayer.">reculer</abbr>.</p>
+  <p>Il y a interblocage quand deux fils tiennent chacun une pièce et attendent pour toujours celle de l’autre. Pour l’empêcher, un fil qui a besoin de plus d’une pièce les trie par <abbr class="means" title="Le numéro de l’endroit où quelque chose est gardé dans la mémoire de l’ordinateur.">adresse mémoire</abbr> et les verrouille dans cet ordre. Tous les fils suivent le même ordre, donc ils ne peuvent jamais finir par s’attendre en cercle. Le programme n’a jamais à tout lâcher pour réessayer.</p>
   <figure class="charts-only">
     <div class="model" data-model="ghost" data-locks></div>
     <figcaption>Le même visuel, avec les verrous affichés. Un cadenas veut dire que quelqu’un tient cette pièce. Au départ, tout le monde verrouille les pièces dans le même ordre. S’ils prennent plutôt leur propre pièce d’abord, deux d’entre eux restent coincés pour de bon après une minute environ.</figcaption>

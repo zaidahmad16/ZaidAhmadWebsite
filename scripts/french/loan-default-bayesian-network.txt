@@ -100,17 +100,14 @@ What I’d do differently
 The report
 => Le rapport
 
-<b>Built with</b>Python, pandas, NumPy, scikit-learn, Bayesian networks, hill climbing search, cross-validation
-=> <b>Outils</b>Python, pandas, NumPy, scikit-learn, réseaux bayésiens, recherche par escalade, validation croisée
+<b>Built with</b>[Python], [pandas], [NumPy], [scikit-learn], [Bayesian networks], [hill climbing search], [cross-validation]
+=> <b>Outils</b>[Python], [pandas], [NumPy], [scikit-learn], [réseaux bayésiens], [recherche par escalade], [validation croisée]
 
 This was my individual project for COMP 3106 (Introduction to Artificial Intelligence) at Carleton University in Fall 2026. It was graded on a proposal with a set accuracy target, and I wrote every line of it myself.
 => C'était mon projet individuel pour COMP 3106 (Introduction to Artificial Intelligence) à l'Université Carleton, à l'automne 2026. La note dépendait d'une proposition avec une cible d'exactitude fixée d'avance, et j'en ai écrit chaque ligne moi-même.
 
-When a bank decides on a loan, it wants a good guess of whether the borrower will [default], and a reason it can give for that guess. A [Bayesian network] can give both. It’s a [graph] whose arrows show which facts about the borrower depend on which others, with a [conditional probability table] for each one. Together they give you the full [joint distribution], so you can ask questions like “what’s the chance of default given a shorter loan?”
-=> Quand une banque décide d'un prêt, elle veut une bonne estimation du risque de [défaut de paiement], et une raison qu'elle peut donner pour cette estimation. Un [réseau bayésien] peut fournir les deux. C'est un [graphe] dont les flèches montrent quels faits sur l'emprunteur dépendent de quels autres, avec une [table de probabilités conditionnelles] pour chacun. Ensemble, ces tables donnent la [loi conjointe] complète, donc on peut poser des questions comme « quelle est la probabilité de défaut si le prêt est plus court? »
-
-When somebody stops paying a loan back.
-=> Quand quelqu'un cesse de rembourser un prêt.
+When a bank decides on a loan, it wants a good guess of whether the borrower will stop paying, which is called a default, and a reason it can give for that guess. A [Bayesian network] can give both. It’s a [graph] whose arrows show which facts about the borrower depend on which others, with a [conditional probability table] for each one. Together they give you the full [joint distribution], so you can ask questions like “what’s the chance of default given a shorter loan?”
+=> Quand une banque décide d'un prêt, elle veut une bonne estimation du risque que l'emprunteur cesse de payer, ce qu'on appelle un défaut de paiement, et une raison qu'elle peut donner pour cette estimation. Un [réseau bayésien] peut fournir les deux. C'est un [graphe] dont les flèches montrent quels faits sur l'emprunteur dépendent de quels autres, avec une [table de probabilités conditionnelles] pour chacun. Ensemble, ces tables donnent la [loi conjointe] complète, donc on peut poser des questions comme « quelle est la probabilité de défaut si le prêt est plus court? »
 
 In computer science this is a set of points joined by lines or arrows.
 => En informatique, c'est un ensemble de points reliés par des lignes ou des flèches.
@@ -211,14 +208,14 @@ One point of the network. It stands for one fact.
 The facts whose arrows point at this one.
 => Les faits dont les flèches pointent vers celui-ci.
 
-The score trades off [fit] against complexity, as <code>score = fit − w × penalty</code>. The penalty grows with the number of table entries, so the search doesn’t build a network with more parents than a few hundred rows can support. Each table entry is filled in by counting training rows with Laplace smoothing, which adds 1 to every count so that no probability ends up at exactly zero.
-=> Le score met en balance l'[ajustement] et la complexité, selon la formule <code>score = ajustement − w × pénalité</code>. La pénalité grandit avec le nombre de cases dans les tables, donc la recherche ne bâtit pas un réseau avec plus de parents que quelques centaines de lignes peuvent en soutenir. Chaque case est remplie en comptant les lignes d'entraînement avec un lissage de Laplace, qui ajoute 1 à chaque compte pour qu'aucune probabilité ne tombe à exactement zéro.
+The score trades off [fit] against complexity, as <code>score = fit − w × penalty</code>. The penalty grows with the number of table entries, so the search doesn’t build a network with more parents than a few hundred rows can support. Each table entry is filled in by counting [training rows] with Laplace smoothing, which adds 1 to every count so that no probability ends up at exactly zero.
+=> Le score met en balance l'[ajustement] et la complexité, selon la formule <code>score = ajustement − w × pénalité</code>. La pénalité grandit avec le nombre de cases dans les tables, donc la recherche ne bâtit pas un réseau avec plus de parents que quelques centaines de lignes peuvent en soutenir. Chaque case est remplie en comptant les [lignes d'entraînement] avec un lissage de Laplace, qui ajoute 1 à chaque compte pour qu'aucune probabilité ne tombe à exactement zéro.
 
 How closely the network matches the loans it learned from.
 => À quel point le réseau colle aux prêts qui ont servi à l'entraîner.
 
-To make a prediction, the program works out [P(default = 1 | evidence)] exactly. It multiplies default’s own table with the tables of its children and [normalizes] the result. It doesn’t need a separate [variable-elimination] routine, because default’s children are always [observed]. A what-if check changes one piece of evidence and asks again. Only the features in default’s [Markov blanket] (its parents, its children and its children’s other parents) can move the answer, because default is [conditionally independent] of everything else.
-=> Pour faire une prédiction, le programme calcule exactement [P(défaut = 1 | faits)]. Il multiplie la table du défaut par celles de ses enfants et [normalise] le résultat. Il n'a pas besoin d'une routine d'[élimination de variables] à part, parce que les enfants du défaut sont toujours [observés]. Une vérification du genre « et si » change un seul fait et repose la question. Seules les caractéristiques de la [couverture de Markov] du défaut (ses parents, ses enfants et les autres parents de ses enfants) peuvent changer la réponse, parce que le défaut est [conditionnellement indépendant] de tout le reste.
+To make a prediction, the program works out [P(default = 1 | evidence)] exactly. It multiplies default’s own table with the tables of its [children] and [normalizes] the result. It doesn’t need a separate [variable-elimination] routine, because default’s children are always [observed]. A what-if check changes one piece of evidence and asks again. Only the features in default’s [Markov blanket] (its parents, its children and its children’s other parents) can move the answer, because default is [conditionally independent] of everything else.
+=> Pour faire une prédiction, le programme calcule exactement [P(défaut = 1 | faits)]. Il multiplie la table du défaut par celles de ses [enfants] et [normalise] le résultat. Il n'a pas besoin d'une routine d'[élimination de variables] à part, parce que les enfants du défaut sont toujours [observés]. Une vérification du genre « et si » change un seul fait et repose la question. Seules les caractéristiques de la [couverture de Markov] du défaut (ses parents, ses enfants et les autres parents de ses enfants) peuvent changer la réponse, parce que le défaut est [conditionnellement indépendant] de tout le reste.
 
 The chance of default, given everything that’s known about the borrower.
 => La probabilité de défaut, compte tenu de tout ce qu'on sait sur l'emprunteur.
@@ -253,8 +250,8 @@ Of the loans that went bad, the share the model flagged.
 One score that is only high when precision and recall both are.
 => Un score qui est élevé seulement quand la précision et le rappel le sont tous les deux.
 
-For each dataset I set aside 20% of the rows as a [test set] at the start and didn’t touch it until the very end. I used the other 80% for [5-fold cross-validation], repeated 5 times, to choose every [hyperparameter]. Those were the number of bins, the penalty weight w, the tree depth, k for nearest neighbour, and the decision [cutoff] (lowest cost on German Credit, highest F1 on Give Me Some Credit). Then I [refit] every model on the full training set and scored it once on the test rows.
-=> Pour chaque jeu de données, j'ai mis de côté au départ 20 % des lignes comme [ensemble de test] et je n'y ai pas touché avant la toute fin. Les autres 80 % ont servi à une [validation croisée à 5 plis], répétée 5 fois, pour choisir chaque [hyperparamètre]. Il s'agissait du nombre de tranches, du poids w de la pénalité, de la profondeur de l'arbre, du k des plus proches voisins et du [seuil] de décision (le coût le plus bas sur German Credit, le F1 le plus haut sur Give Me Some Credit). Ensuite, j'ai [réentraîné] chaque modèle sur tout l'ensemble d'entraînement et je l'ai évalué une seule fois sur les lignes de test.
+For each dataset I set aside 20% of the rows as a [test set] at the start and didn’t touch it until the very end. I used the other 80% for [5-fold cross-validation], repeated 5 times, to choose every [hyperparameter]. Those were the number of bins, the penalty weight w, the depth of the tree, the number of neighbours to look at, and the decision [cutoff] (lowest cost on German Credit, highest F1 on Give Me Some Credit). Then I [refit] every model on the full training set and scored it once on the test rows.
+=> Pour chaque jeu de données, j'ai mis de côté au départ 20 % des lignes comme [ensemble de test] et je n'y ai pas touché avant la toute fin. Les autres 80 % ont servi à une [validation croisée à 5 plis], répétée 5 fois, pour choisir chaque [hyperparamètre]. Il s'agissait du nombre de tranches, du poids w de la pénalité, de la profondeur de l'arbre, du nombre de voisins à regarder et du [seuil] de décision (le coût le plus bas sur German Credit, le F1 le plus haut sur Give Me Some Credit). Ensuite, j'ai [réentraîné] chaque modèle sur tout l'ensemble d'entraînement et je l'ai évalué une seule fois sur les lignes de test.
 
 Loans the model never sees while it learns. They show how it does on new ones.
 => Des prêts que le modèle ne voit jamais pendant qu'il apprend. Ils montrent comment il se débrouille avec de nouveaux prêts.
@@ -271,11 +268,8 @@ The chance of default from which the model says no.
 Trained it again from the start.
 => Entraîné de nouveau depuis le début.
 
-<code>demo.py</code> only asks for the features in default’s [Markov blanket]. It prints the predicted chance of default and the decision at the chosen cutoff, and ranks each feature by how far it moves the answer. I ran it on two German Credit borrowers. A 36-month loan with an overdrawn account gets [flagged] at a 0.737 chance of default, and a 12-month loan with no checking account at all gets approved at 0.079.
-=> <code>demo.py</code> demande seulement les caractéristiques de la [couverture de Markov] du défaut. Il affiche la probabilité de défaut prédite et la décision au seuil choisi, et il classe chaque caractéristique selon l'ampleur de son effet sur la réponse. Je l'ai essayé avec deux emprunteurs de German Credit. Un prêt de 36 mois avec un compte à découvert est [signalé], avec une probabilité de défaut de 0,737, et un prêt de 12 mois sans aucun compte chèques est approuvé, à 0,079.
-
-Marked as a loan that the bank should turn down.
-=> Marqué comme un prêt que la banque devrait refuser.
+<code>demo.py</code> only asks for the features in default’s [Markov blanket]. It prints the predicted chance of default and the decision at the chosen cutoff, and ranks each feature by how far it moves the answer. I ran it on two German Credit borrowers. A 36-month loan with an overdrawn account gets turned down at a 0.737 chance of default, and a 12-month loan with no checking account at all gets approved at 0.079.
+=> <code>demo.py</code> demande seulement les caractéristiques de la [couverture de Markov] du défaut. Il affiche la probabilité de défaut prédite et la décision au seuil choisi, et il classe chaque caractéristique selon l'ampleur de son effet sur la réponse. Je l'ai essayé avec deux emprunteurs de German Credit. Un prêt de 36 mois avec un compte à découvert est refusé, avec une probabilité de défaut de 0,737, et un prêt de 12 mois sans aucun compte chèques est approuvé, à 0,079.
 
 The same table shows a weakness, because the chance doesn’t rise steadily with the length of the loan. For overdrawn accounts it’s 0.375 up to 12 months, 0.267 for 13 to 15, 0.523 for 16 to 24, 0.357 for 25 to 30 and 0.737 after that. This comes from how the months were cut into bins and has nothing to do with the rule. The two answers that dip were learned from only 13 and 12 loans.
 => La même table montre une faiblesse, parce que la probabilité ne monte pas régulièrement avec la durée du prêt. Pour les comptes à découvert, elle est de 0,375 jusqu'à 12 mois, de 0,267 de 13 à 15, de 0,523 de 16 à 24, de 0,357 de 25 à 30 et de 0,737 après. Ça vient de la façon dont les mois ont été découpés en tranches et n'a rien à voir avec la règle. Les deux réponses en creux ont été apprises à partir de seulement 13 et 12 prêts.
@@ -328,7 +322,7 @@ Learned, no rules (mine)
 Learned, with rules (mine)
 => Appris, avec règle (le mien)
 
-Each model’s score on loans it had never seen. The bars on German Credit are [95% intervals] from [resampling]. The table also has the cross-validation scores, as mean ± [s.d.] over 5×5 repeats.
+Each model’s score on loans it had never seen. The bars on German Credit are [95% intervals] from [resampling]. The table also has the cross-validation (CV) scores, as mean ± [s.d.] over 5×5 repeats.
 => Le score de chaque modèle sur des prêts qu'il n'avait jamais vus. Les barres de German Credit sont des [intervalles à 95 %] obtenus par [rééchantillonnage]. Le tableau contient aussi les scores de validation croisée (VC), en moyenne ± [écart type] sur 5×5 répétitions.
 
 The range where the true score very likely is. The wider it is, the less sure the score.
@@ -352,8 +346,8 @@ Approving everyone
 What each model’s mistakes cost on the 200 German test loans, where a bad loan counts 5 and a refused good one counts 1.
 => Ce que les erreurs de chaque modèle coûtent sur les 200 prêts de test allemands, où un mauvais prêt compte pour 5 et un bon refusé compte pour 1.
 
-I ran three checks to see whether the rule makes a network easier to trust, or only smaller. I [resampled] the training data to see how often each arrow comes back. I raised a feature by one bin to see whether the predicted risk moves the way you’d expect. I also compared the network’s blanket of default with the features that a decision tree splits on.
-=> J'ai fait trois vérifications pour voir si la règle rend un réseau plus digne de confiance, ou seulement plus petit. J'ai [rééchantillonné] les données d'entraînement pour voir à quelle fréquence chaque flèche revient. J'ai monté une caractéristique d'une tranche pour voir si le risque prédit bouge dans le sens attendu. J'ai aussi comparé la couverture du défaut dans le réseau aux caractéristiques sur lesquelles un arbre de décision se divise.
+I ran three checks to see whether the rule makes a network easier to trust, or only smaller. I [resampled] the training data to see how often each arrow comes back. I raised a feature by one bin to see whether the predicted risk moves the way you’d expect. I also compared the network’s blanket of default with the features that a decision tree asks about.
+=> J'ai fait trois vérifications pour voir si la règle rend un réseau plus digne de confiance, ou seulement plus petit. J'ai [rééchantillonné] les données d'entraînement pour voir à quelle fréquence chaque flèche revient. J'ai monté une caractéristique d'une tranche pour voir si le risque prédit bouge dans le sens attendu. J'ai aussi comparé la couverture du défaut dans le réseau aux caractéristiques sur lesquelles un arbre de décision pose ses questions.
 
 Drew new data sets from the same rows at random.
 => Tiré au hasard de nouveaux jeux de données parmi les mêmes lignes.
@@ -403,3 +397,8 @@ Every course at Carleton and what comes before it
 Loans from the <a>German Credit data</a> by Hans Hofmann, UCI, CC BY 4.0.
 => Prêts tirés des <a>données German Credit</a> de Hans Hofmann, UCI, CC BY 4.0.
 
+The past loans that the model learns from.
+=> Les anciens prêts à partir desquels le modèle apprend.
+
+The facts that this one’s arrows point at.
+=> Les faits vers lesquels pointent ses flèches.

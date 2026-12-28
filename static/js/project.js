@@ -52,6 +52,8 @@ if (toc) {
     heads.forEach(function (h, k) { if (h.getBoundingClientRect().top < innerHeight * 0.36) now = k; });
     if (innerHeight + scrollY >= root.scrollHeight - 4) now = heads.length - 1;
     links.forEach(function (a, k) { if (k === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); here(links[now] || null);
+    if (now < 0 || toc.scrollHeight <= toc.clientHeight + 1) return;                                     // in a low window the list keeps up with the reading
+    var r = links[now].getBoundingClientRect(), box = toc.getBoundingClientRect(); toc.scrollTop += Math.min(0, r.top - box.top - 40) + Math.max(0, r.bottom - box.bottom + 40);
   };
   addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(mark); } }, { passive: true }); mark();
   links.forEach(function (a) { a.addEventListener('click', function () { if (!wide.matches) toc.open = false; }); });

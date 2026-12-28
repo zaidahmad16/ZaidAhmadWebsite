@@ -85,21 +85,21 @@
         <li><a href="#the-game-on-this-page">The game on this page</a></li>
       </ol>
     </details>
-    <p class="pp-built"><b>Built with</b>C, POSIX threads, semaphores, Linux</p>
+    <p class="pp-built"><b>Built with</b><abbr class="means" title="A programming language that’s close to the machine, so its programs are small and fast.">C</abbr>, <abbr class="means" title="The standard way on Linux to have parts of a program run at the same time.">POSIX threads</abbr>, <abbr class="means" title="Locks that make one part of a program wait until another is done.">semaphores</abbr>, <abbr class="means" title="The operating system that runs most servers.">Linux</abbr></p>
   </aside>
   <article class="pp-main">
 
 
 <section>
   <h2 id="how-it-works">How it works</h2>
-  <p>A team of hunters explores Willow House, a building with 13 rooms, while a ghost moves around and leaves evidence. Each hunter carries one piece of equipment (an <abbr class="means" title="A gadget that ghost hunters use to pick up electric and magnetic fields.">EMF reader</abbr>, a thermometer, a radio and so on) and collects the evidence it can detect. The program uses <abbr class="means" title="Comparing two numbers one bit at a time, which is very quick.">bitwise operations</abbr> to match what they found against the types of ghost.</p>
+  <p>A team of hunters explores Willow House, a building with 13 rooms, while a ghost moves around and leaves evidence. Each hunter carries one piece of equipment (an EMF reader, a thermometer, a radio and so on) and collects the evidence it can detect. The program uses <abbr class="means" title="Comparing two numbers one bit at a time, which is very quick.">bitwise operations</abbr> to match what they found against the types of ghost.</p>
   <p>The ghost and each hunter run on their own <abbr class="means" title="A part of a program that runs at the same time as the others.">POSIX thread</abbr>, so a game with four hunters has five threads. Every room has a <abbr class="means" title="A lock that a thread takes before it goes on, and gives back when it&rsquo;s done.">semaphore</abbr> that a thread has to take before it enters. The shared evidence file and the keyboard input have their own semaphores too.</p>
   <p>Hunters remember their path with a breadcrumb <abbr class="means" title="A pile where you only add to the top and only take from the top.">stack</abbr>. They add each room to it as they go, and take rooms off it when they need to return to the van. The ghost stays in a room while a hunter is there, and either leaves evidence or does nothing. It only moves when it’s alone. A hunter leaves once their fear or boredom reaches 15, and the ghost leaves when it gets bored too.</p>
 </section>
 
 <section>
   <h2 id="avoiding-deadlock">Avoiding deadlock</h2>
-  <p>A deadlock is when two threads each hold a room and wait forever for the other one’s. To prevent it, a thread that needs more than one room sorts them by <abbr class="means" title="The number of the place where something is kept in the computer’s memory.">memory address</abbr> and locks them in that order. Every thread follows the same order, so they can never end up waiting for each other in a circle. The program doesn’t have to retry or <abbr class="means" title="Let go of everything, wait a moment and try again.">back off</abbr>.</p>
+  <p>A deadlock is when two threads each hold a room and wait forever for the other one’s. To prevent it, a thread that needs more than one room sorts them by <abbr class="means" title="The number of the place where something is kept in the computer’s memory.">memory address</abbr> and locks them in that order. Every thread follows the same order, so they can never end up waiting for each other in a circle. The program never has to let go and try again.</p>
   <figure class="charts-only">
     <div class="model" data-model="ghost" data-locks></div>
     <figcaption>The same visual, with the locks showing. A padlock means somebody is holding that room. Everyone starts out locking rooms in the same order. If they take their own room first instead, two of them get stuck for good within a minute or so.</figcaption>
