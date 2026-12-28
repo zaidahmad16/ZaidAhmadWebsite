@@ -323,6 +323,17 @@ Models.add('ghost', { label: 'A house at night, seen from above. Four hunters wi
     for (y = 0; y < 9; y++) for (x = 0; x < 9; x++) dot(q[2] - 9 + x, q[1] + 1 + y, INK, 1, 1, 1, 0.8); stamp(LOCK, q[2] - 8, q[1] + 2, { '#': col });
   }
 
+  /* the name of the room you point at, on its top edge, or on the bottom one while somebody's head is there */
+  var tag = { room: -1, low: false };
+  function nameTag(c, W, H) {
+    var name = house.rooms[hover][0], q = house.rooms[hover][1], k = S / D, w, x, y;
+    m.font({ size: 13, weight: 600 }); w = c.measureText(name).width + 14; x = clamp((((hover ? q[0] : 0) + q[2]) / 2 + ox) * k, w / 2 + 4, W - w / 2 - 4);
+    function at(low) { return clamp(((low ? q[3] + 6 : q[1] - 5) + oy) * k, 13, H - 13); }
+    function covers(low) { var y = at(low); return all.some(function (t) { return !t.gone && !t.hidden && Math.abs((t.x + ox) * k - x) < w / 2 + 6 * k && (t.y + 1 + oy) * k > y - 10 && (t.y - (t.ghost ? 16 : 28) + oy) * k < y + 10; }); }
+    if (tag.room !== hover) tag = { room: hover, low: false }; if (covers(tag.low) && !covers(!tag.low)) tag.low = !tag.low;
+    y = at(tag.low); c.fillStyle = 'rgb(9 10 16 / 0.82)'; c.fillRect(x - w / 2, y - 10, w, 20); m.text(name, x, y + 0.5, { size: 13, weight: 600, align: 'center', color: '#fff' });
+  }
+
   /* ── The words beside the house, where there's room ── */
   var LIGHT = '#eceef6', DIM = '#a4abc0', ACCENT = '#7aa5ff';
   function pips(c, x, y, n, col) { for (var i = 0; i < LIMIT; i++) { c.fillStyle = i < n ? col : 'rgb(255 255 255 / 0.13)'; c.fillRect(x + i * 8, y, 6, 6); } }
@@ -408,7 +419,7 @@ Models.add('ghost', { label: 'A house at night, seen from above. Four hunters wi
       if (!house) { c.fillStyle = '#0d0f18'; c.fillRect(0, 0, W, H); return; }
       build(W, H); paintHouse(); c.imageSmoothingEnabled = false; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(world.cv, 0, 0, world.w * S, world.h * S); c.setTransform(m.d, 0, 0, m.d, 0, 0); c.imageSmoothingEnabled = true;
       beside(c, W, H);
-      if (hover >= 0 && !over) { var q = house.rooms[hover][1], x = ((hover ? q[0] : 0) + q[2]) / 2, lx, w; m.font({ size: 13, weight: 600 }); w = c.measureText(house.rooms[hover][0]).width + 14; lx = clamp((x + ox) * S / D, w / 2 + 4, W - w / 2 - 4); var ly = Math.max(13, (q[1] - 5 + oy) * S / D); c.fillStyle = 'rgb(9 10 16 / 0.82)'; c.fillRect(lx - w / 2, ly - 10, w, 20); m.text(house.rooms[hover][0], lx, ly + 0.5, { size: 13, weight: 600, align: 'center', color: '#fff' }); }
+      if (hover >= 0 && !over) nameTag(c, W, H);
       banner(c, W, H); status();
     }
   };
