@@ -67,6 +67,7 @@ Headings are heavy (650 to 700) and tight. Sentence case everywhere. No small ca
 - One square is one record, and the page says so.
 - One blue, the rest grey. Blue is the thing the sentence beside it talks about.
 - Every chart has a title or a sentence, its ends or axes named, and a caption. A chart that needs explaining out loud isn't finished.
+- What's black in the light is white in the dark, so a caption says bold, grey or blue, never black or white.
 - Made up points say so on the figure. A prediction never looks like something confirmed.
 - Two charts instead of two scales on one.
 - Pointing at a mark says what it is. Whatever the mouse can do, a real button, slider or box can do too.

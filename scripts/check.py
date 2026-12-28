@@ -313,6 +313,9 @@ for path, page in pages.items():
         check(re.search(r'<script src="(\.\./)?static/js/%s\.js' % name, page), '%s needs static/js/%s.js' % (path, name))
     check(not re.search(r'\sstyle="|<style\b', page), '%s has styles of its own. Use what is in static/css.' % path)
     check(not re.search(r'<[^>]+\son[a-z]+="', page), '%s has a script inside a tag, which the site\'s own rules (_headers) block' % path)
+    for drawn in re.findall(r'<figure\b[\s\S]*?</figure>|<section class="pp-steps[\s\S]*?</section>', page):                      # what's black in the light is white in the dark
+        said = re.search(r'\b(black|white)\b', ' '.join([words(drawn)] + re.findall(r'aria-label="([^"]*)"', drawn)), re.I)
+        check('<img' in drawn or not said, '%s calls something in a chart %s, which is only true in one theme. Say bold, grey or blue' % (path, said.group(1) if said else ''))
     known = styled['site'] | styled['home' if path == HOME else 'project']
     unknown = sorted({c for names in re.findall(r'\sclass="([^"]*)"', page) for c in names.split() if c not in known and c not in scripted})
     check(not unknown, '%s uses classes that no stylesheet has: %s' % (path, ', '.join(unknown)))
