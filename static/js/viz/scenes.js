@@ -2,7 +2,7 @@
 
    Stage(host, records, options) puts its layers inside one element: a canvas under the squares, the squares, a canvas
    over them, and text labels. A scene only says where each square goes and what is drawn around them. field.js moves
-   the squares there from wherever they are. The home page has one for each picture (home/open.js, rows.js, ask.js) and
+   the squares there from wherever they are. The home page has one for each picture (home/open.js, viz/pictures.js, home/ask.js) and
    project pages switch between scenes with buttons (project.js). A page may load only some of the records, and then only
    their scenes work.
 
@@ -160,7 +160,8 @@ scene.heaps = function () {
 
 /* ═══ Road tests. One lane per video, time runs down, one square for each second with a street name ═══ */
 function lanes() {
-  var b = area(), V = S.videos, gap = wide ? 20 : 6, width = (b.w - gap * 3) / V.length, p = 0, across = 0, x = [], at = b.x, q;
+  var b = area(), room = wide ? Math.max(0, 58 - b.x) : 0; b.x += room; b.w -= room;            // for the minutes down the side
+  var V = S.videos, gap = wide ? 20 : 6, width = (b.w - gap * 3) / V.length, p = 0, across = 0, x = [], at = b.x, q;
   for (q = whole(4); q >= 1.5 && !p; q -= 1 / D) if (Math.floor((width - 2) / q) >= 3 && longest / Math.floor((width - 2) / q) * q <= b.h) { p = q; across = Math.max(3, Math.ceil(longest * q / b.h)); }
   if (!p) { p = whole(width > 9 ? 2 : 1); across = Math.max(2, Math.floor((width - 1.5) / p)); }
   var row = Math.max(across, longest * p / b.h);                          // seconds in one row of a lane
@@ -185,7 +186,7 @@ scene.sift = function () {
 };
 
 /* The same readings again, sorted by what became of them */
-var FATE = [[1, 'from the wrong Winchester, the one in England'], [2, 'from maps drawn over the video'], [3, 'from logos that never left the screen'], [4, 'on streets that don\u2019t meet the ones around them'], [0, 'real signs']];
+var FATE = [[1, 'from the wrong Winchester, the one in England'], [2, 'from maps drawn over the video'], [3, 'from logos that never left the screen'], [4, 'on streets that don\u2019t connect'], [0, 'real signs']];
 scene.verdicts = function () {
   var b = area(), title = wide ? 23 : 19, gap = wide ? 20 : 11, kinds = [[], [], [], [], []], y = b.y, p, across, i; only(0, S.n);
   for (i = 0; i < S.n; i++) kinds[S.why[i]].push(i);

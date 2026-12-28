@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ESP32 Tamagotchi · Zaid Ahmad</title>
-  <meta name="description" content="A virtual pet dragon that lives on a bare ESP32 board. It serves its own screen as a web page, saves itself to flash, and catches up on the time it spent unplugged.">
+  <meta name="description" content="A pet dragon that lives on a bare circuit board and gets older even while it&rsquo;s unplugged. Written in MicroPython for an ESP32.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
   <meta property="og:title" content="ESP32 Tamagotchi · Zaid Ahmad">
-  <meta property="og:description" content="A virtual pet dragon that lives on a bare ESP32 board. It serves its own screen as a web page, saves itself to flash, and catches up on the time it spent unplugged.">
+  <meta property="og:description" content="A pet dragon that lives on a bare circuit board and gets older even while it&rsquo;s unplugged. Written in MicroPython for an ESP32.">
   <meta property="og:url" content="https://zaidahmad.dev/projects/esp32-tamagotchi">
   <meta property="og:image" content="https://zaidahmad.dev/static/images/og/esp32-tamagotchi.png?v=2">
   <meta property="og:image:width" content="2400">
@@ -34,8 +34,9 @@
 <header class="bar">
   <a class="me" href="../index.html">Zaid Ahmad</a>
   <nav aria-label="Main">
-    <a class="bar-link" href="../index.html#road-tests" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="../index.html#work" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
     <a class="bar-link" href="../index.html#experience">Experience</a>
+    <a class="bar-link" href="../index.html#skills">Skills</a>
     <a class="bar-link" href="../index.html#contact">Contact</a>
     <a class="bar-link" href="../static/docs/ZaidAhmadResume.pdf">Resume</a>
   </nav>
@@ -48,21 +49,33 @@
 </header>
 
 <main id="main">
-<section class="pp-open split">
+<section class="pp-top">
   <div class="pp-words">
-    <div class="pp-head">
-      <h1>ESP32 Tamagotchi</h1>
-      <p class="pp-lead">A virtual pet dragon that lives on a bare ESP32 dev board. The board keeps it alive, saves it to flash, and serves its LCD screen as a web page on my home Wi-Fi. No extra parts, and it picks up where it left off after being unplugged.</p>
-      <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/esp32-tamagotchi" target="_blank" rel="noopener">See the code</a></p>
-    </div>
+    <p class="pp-back"><a class="quiet" href="../index.html#work">All projects</a></p>
+    <h1>ESP32 Tamagotchi</h1>
+    <p class="pp-lead">A pet dragon that lives on a bare circuit board and gets older even while it&rsquo;s unplugged.</p>
+    <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/esp32-tamagotchi" target="_blank" rel="noopener">GitHub</a></p>
+    <dl class="pp-facts">
+      <div><dt>What it does</dt><dd>The dragon hatches, grows up and gets hungry on a board with no screen. The board sends its screen to any phone or laptop on my Wi-Fi.</dd></div>
+      <div><dt>Problem</dt><dd>The board forgets what time it is whenever it loses power, so it can&rsquo;t know how long the pet was left alone.</dd></div>
+      <div><dt>What I did</dt><dd>It asks the internet for the time when it starts, then lives through everything it missed, one minute at a time.</dd></div>
+      <div><dt>Result</dt><dd>It catches up on as much as a week unplugged, in 520 KB of memory.</dd></div>
+      <div><dt>Who and when</dt><dd>Just me, November 2026.</dd></div>
+      <div><dt>Made with</dt><dd>MicroPython, ESP32, asyncio, HTTP, Canvas</dd></div>
+    </dl>
+    <p class="pp-more">Below is <a class="quiet" href="#story">the full story</a>.</p>
   </div>
-  <figure class="pp-show charts-only"><div class="model" data-model="pet"></div><figcaption>The same dragon, sprites and rules as on the board, living thirty times faster.</figcaption></figure>
+  <figure class="pp-show charts-only"><div class="model" data-model="pet"></div><figcaption>The same dragon, drawings and rules as on the board, living thirty times faster. Feed it, play with it and clean up after it.</figcaption></figure>
 </section>
 
+<section class="pp-story" id="story">
+  <h2>The full story</h2>
+  <p>How one small chip runs all of it, and the bug that only showed up on the real board. It takes about 3 minutes to read. <span class="js-only"><span class="by-mouse">Point at</span><span class="by-touch">Tap</span> a dotted word to see what it means.</span></p>
+</section>
 <div class="pp-body">
   <aside class="pp-rail">
     <details class="pp-toc" open>
-      <summary>On this page</summary>
+      <summary>Contents</summary>
       <ol>
         <li><a href="#the-result">The result</a></li>
         <li><a href="#one-loop-six-jobs">One loop, six jobs</a></li>
@@ -90,7 +103,7 @@
 
 <section>
   <h2 id="one-loop-six-jobs">One loop, six jobs</h2>
-  <p>The board runs MicroPython, which starts <code>main.py</code> on every power-up. There are no threads to lean on, so everything shares one asyncio loop: the web server, a Wi-Fi reconnect loop, the internet clock, a once-a-second simulation tick, the LED blink pattern and the BOOT button. Each task yields often enough that a page request never waits on the others.</p>
+  <p>The board runs MicroPython, which starts <code>main.py</code> on every power-up. There are no threads to lean on, so everything shares one <abbr class="term" title="A way to run several jobs on one processor by switching between them whenever one is waiting.">asyncio loop</abbr>: the web server, a Wi-Fi reconnect loop, the internet clock, a once-a-second simulation tick, the LED blink pattern and the BOOT button. Each task yields often enough that a page request never waits on the others.</p>
   <p>The page is a single HTML file with its CSS and JavaScript inline. The dragon is drawn on a canvas from bitmaps written as strings, one per growth stage, mirrored when it turns around. Gzipped, the whole page is 5.9 KB, and the board streams it in 1 KB chunks so it never holds the file in RAM.</p>
   <p>The pet’s rules live in a separate file with no hardware imports. The same <code>pet.py</code> runs on the board, in 11 desktop tests, and behind a mock server I used to work on the page without flashing anything.</p>
   <figure>
@@ -101,7 +114,7 @@
 
 <section>
   <h2 id="time-while-its-unplugged">Time while it’s unplugged</h2>
-  <p>The ESP32 has no clock battery. Pull the plug and it forgets what time it is, so on its own it can’t know whether it was off for a minute or a week. Every save records the time, and on boot the board gets the real time from the internet over NTP. It works out when it booted (now minus its uptime), takes the gap since the last save, and replays that gap through the simulation in one-minute steps, capped at seven days.</p>
+  <p>The ESP32 has no clock battery. Pull the plug and it forgets what time it is, so on its own it can’t know whether it was off for a minute or a week. Every save records the time, and on boot the board gets the real time from the internet over <abbr class="term" title="How computers get the exact time over the internet.">NTP</abbr>. It works out when it booted (now minus its uptime), takes the gap since the last save, and replays that gap through the simulation in one-minute steps, capped at seven days.</p>
   <p>My first version got this wrong in a way that only showed up on real hardware. Before the clock syncs, the pet still runs on the chip’s internal timer, and those seconds were meant to be subtracted from the gap so they wouldn’t count twice. But it subtracted the seconds from the current boot, which aren’t part of the gap at all. After a hard reset the board reported being unplugged for &minus;27 seconds. The fix was to subtract only what the previous run had simulated without a clock.</p>
   <p>To test it without waiting hours, I rewound the saved timestamp by three hours and hard-reset the board:</p>
   <pre>BoardPet starting: Patrick egg
@@ -124,7 +137,7 @@ after: age 3.05h  stage hatchling  hunger 43</pre>
 
 <section>
   <h2 id="saving-without-wearing-out-the-flash">Saving without wearing out the flash</h2>
-  <p>Flash memory wears out with writes, so the board doesn’t save every second. It saves after every action and every five minutes. Losing up to five minutes of idle time on a power cut costs nothing, because the next boot replays from the last saved timestamp anyway. Each save writes to a temporary file and renames it over the old one, so pulling the plug halfway through a write leaves the previous save intact instead of a corrupt one.</p>
+  <p><abbr class="term" title="The kind that keeps its contents without power, like the storage in a phone.">Flash memory</abbr> wears out with writes, so the board doesn’t save every second. It saves after every action and every five minutes. Losing up to five minutes of idle time on a power cut costs nothing, because the next boot replays from the last saved timestamp anyway. Each save writes to a temporary file and renames it over the old one, so pulling the plug halfway through a write leaves the previous save intact instead of a corrupt one.</p>
 </section>
 
   </article>
@@ -139,6 +152,7 @@ after: age 3.05h  stage hatchling  hunger 43</pre>
 
 <script src="../static/js/projects.js?v=1"></script>
 <script src="../static/js/site.js?v=1"></script>
+<script src="../static/js/buttons.js?v=1"></script>
 <script src="../static/js/models/stage.js?v=1"></script>
 <script src="../static/js/models/pet.js?v=1"></script>
 <script src="../static/js/project.js?v=1"></script>

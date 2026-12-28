@@ -1,35 +1,65 @@
-/* project.js — a project's own page: the chart at the top and its views, the list of sections, and pictures that open
-   large. The other figures bring their own scripts (viz/plot.js, viz/forest.js, viz/gate.js and models/). */
+/* project.js — a project's own page: the chart that goes step by step, words that explain themselves, the list of
+   sections, and pictures that open large. The other figures bring their own scripts (viz/pictures.js, viz/plot.js,
+   viz/lender.js, viz/forest.js and models/). */
 (function () {
 'use strict';
 
 var root = document.documentElement;
 function all(s, from) { return Array.prototype.slice.call((from || document).querySelectorAll(s)); }
 
-/* ── The chart. Each view of it is a button with a few words under it, and sometimes something to change. ── */
-var opening = document.querySelector('.pp-open[data-load]');
-if (opening) {
-  var host = opening.querySelector('.stage'), views = all('[data-view]', opening);
-  Site.staged = Records.load(opening.dataset.load.split(' ')).then(function (R) {
-    var stage = new Stage(host, R, {
-      wide: 900, fade: true, get top() { return innerWidth >= 900 ? 64 : 0; },             // the bar is over it only on a wide screen
-      area: function (W, H, wide) { return wide ? Stage.beside(W, H) : { x: 20, y: 38, w: W - 40, h: H - 94 }; }
-    });
-    function show(v) {
-      views.forEach(function (o) { o.setAttribute('aria-pressed', String(o === v)); });
-      if (stage.scene() !== v.dataset.view) stage.show(v.dataset.view);
-    }
-    views.forEach(function (v) {
-      var more = v.nextElementSibling; v.addEventListener('click', function () { show(v); });
-      if (more.querySelector('input[type="range"]')) Controls.cutoff(more, stage);
-      if (more.querySelector('.finder')) Controls.course(more, stage);
-    });
-    Site.stage = stage;
-    show(views[0]); root.dataset.ready = '';
-    return stage;
+/* ── Step by step. Every step is a button with a few words under it, and the same squares move for each one. ── */
+var steps = document.querySelector('.pp-steps[data-load]');
+if (steps) {
+  var host = steps.querySelector('.stage'), views = all('[data-view]', steps), begun = null, chosen = false, narrow = matchMedia('(max-width: 899px)');
+  var begin = function () {
+    return begun || (begun = Records.load(steps.dataset.load.split(' ')).then(function (R) {
+      var stage = new Stage(host, R, { wide: 560, fade: true, area: function (W, H, wide) { return wide ? { x: 26, y: 48, w: W - 52, h: H - 82 } : { x: 14, y: 36, w: W - 28, h: H - 66 }; } });
+      function show(v) {
+        chosen = true; views.forEach(function (o) { o.setAttribute('aria-pressed', String(o === v)); });
+        if (stage.scene() !== v.dataset.view) stage.show(v.dataset.view);
+        if (!narrow.matches) return;                                      // the chart stays put on a phone, so what was tapped has to end up under it
+        var under = host.getBoundingClientRect().bottom + 6, at = v.getBoundingClientRect().top; if (at < under || at > innerHeight - 160) scrollBy({ top: at - under, behavior: Site.calm.matches ? 'auto' : 'smooth' });
+      }
+      views.forEach(function (v, k) {
+        var more = v.nextElementSibling, next = views[k + 1]; v.addEventListener('click', function () { show(v); });
+        if (more.querySelector('input[type="range"]')) Controls.cutoff(more, stage);
+        if (more.querySelector('.finder')) Controls.course(more, stage);
+        if (!next) return;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--plain btn--small'; b.textContent = 'Next step'; more.appendChild(b);
+        b.addEventListener('click', function () { show(next); next.focus({ preventScroll: true }); });
+      });
+      Site.stage = stage; stage.start = function () { if (!chosen) stage.show(views[0].dataset.view); };
+      return stage;
+    }));
+  };
+  Site.staged = new Promise(function (done, fail) {
+    new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); begin().then(done, fail); } }, { rootMargin: '900px 0px' }).observe(steps);
   });
-  Site.staged.catch(function (e) { console.warn(e); root.classList.remove('charts'); });      // the words are still all here
-} else root.dataset.ready = '';
+  new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); begin().then(function (s) { s.start(); }, function () { /* told below */ }); } }, { threshold: 0.25 }).observe(host);
+  Site.staged.catch(function (e) { console.warn(e); steps.classList.add('no-chart'); root.classList.remove('charts'); });      // the words are still all here
+}
+root.dataset.ready = '';
+
+/* ── Words that explain themselves. <abbr class="term" title="what it means"> becomes a button that opens a small note. ── */
+var note = null, asked = null;
+function shut() { if (!asked) return; asked.setAttribute('aria-expanded', 'false'); note.remove(); asked = null; }
+function explain(b) {
+  if (asked === b) return; shut(); asked = b;
+  if (!note) { note = document.createElement('span'); note.className = 'term-card'; note.id = 'term-card'; note.setAttribute('role', 'note'); }
+  note.textContent = b.dataset.means; b.setAttribute('aria-expanded', 'true'); b.after(note);
+  note.style.left = note.style.top = '0'; var at = b.getClientRects()[0], base = note.offsetParent.getBoundingClientRect(), w = note.offsetWidth, h = note.offsetHeight;
+  var x = Math.max(16, Math.min(document.documentElement.clientWidth - w - 16, at.left)), below = at.bottom + 8 + h < innerHeight;
+  note.style.left = x - base.left - note.offsetParent.clientLeft + 'px'; note.style.top = (below ? at.bottom + 8 : at.top - h - 8) - base.top + 'px';
+}
+all('abbr.term').forEach(function (a) {
+  var b = document.createElement('button'), over = 0; b.type = 'button'; b.className = 'term'; b.dataset.means = a.title; b.textContent = a.textContent; b.setAttribute('aria-expanded', 'false'); a.replaceWith(b);
+  b.addEventListener('click', function () { if (asked === b && !b.matches(':hover')) shut(); else explain(b); });
+  b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') over = setTimeout(explain, 90, b); });
+  b.addEventListener('pointerleave', function (e) { clearTimeout(over); if (e.pointerType === 'mouse') shut(); });
+  b.addEventListener('blur', shut);
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+document.addEventListener('pointerdown', function (e) { if (asked && !asked.contains(e.target) && !note.contains(e.target)) shut(); });
 
 /* ── The list of sections marks the one being read. On a narrow screen it starts folded. ── */
 var toc = document.querySelector('.pp-toc');
@@ -62,5 +92,5 @@ function offer(img) {
   var b = document.createElement('button'); b.type = 'button'; b.className = 'zoom'; b.setAttribute('aria-label', 'Open this picture large'); img.before(b); b.appendChild(img);
   b.addEventListener('click', function () { look(img); });
 }
-all('.pp-main figure img').forEach(function (img) { if (img.complete && img.naturalWidth) offer(img); else img.addEventListener('load', function () { offer(img); }); });
+all('.pp-main figure img, .pp-show img').forEach(function (img) { if (img.complete && img.naturalWidth) offer(img); else img.addEventListener('load', function () { offer(img); }); });
 }());

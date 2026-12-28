@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home Media Server · Zaid Ahmad</title>
-  <meta name="description" content="An old Dell laptop turned into a home media server on Arch Linux and Docker. How a request turns into something on the TV, and how the internet only gets to see one encrypted door.">
+  <meta name="description" content="An old laptop that runs a private Netflix for my house. From the internet, the only thing anyone can find is one encrypted door.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
   <meta property="og:title" content="Home Media Server · Zaid Ahmad">
-  <meta property="og:description" content="An old Dell laptop turned into a home media server on Arch Linux and Docker. How a request turns into something on the TV, and how the internet only gets to see one encrypted door.">
+  <meta property="og:description" content="An old laptop that runs a private Netflix for my house. From the internet, the only thing anyone can find is one encrypted door.">
   <meta property="og:url" content="https://zaidahmad.dev/projects/home-media-server">
   <meta property="og:image" content="https://zaidahmad.dev/static/images/og/home-media-server.png?v=2">
   <meta property="og:image:width" content="2400">
@@ -34,8 +34,9 @@
 <header class="bar">
   <a class="me" href="../index.html">Zaid Ahmad</a>
   <nav aria-label="Main">
-    <a class="bar-link" href="../index.html#road-tests" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="../index.html#work" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
     <a class="bar-link" href="../index.html#experience">Experience</a>
+    <a class="bar-link" href="../index.html#skills">Skills</a>
     <a class="bar-link" href="../index.html#contact">Contact</a>
     <a class="bar-link" href="../static/docs/ZaidAhmadResume.pdf">Resume</a>
   </nav>
@@ -48,24 +49,32 @@
 </header>
 
 <main id="main">
-<section class="pp-open split">
+<section class="pp-top">
   <div class="pp-words">
-    <div class="pp-head">
-      <h1>Home Media Server</h1>
-      <p class="pp-lead">I turned an old Dell laptop into a home media server that runs day and night. It works like a private Netflix for my house. Someone picks something to watch on their phone, and a little later it’s ready on the TV.</p>
-    </div>
+    <p class="pp-back"><a class="quiet" href="../index.html#work">All projects</a></p>
+    <h1>Home Media Server</h1>
+    <p class="pp-lead">An old laptop that runs a private Netflix for my house.</p>
+    <dl class="pp-facts">
+      <div><dt>What it does</dt><dd>Someone picks something to watch on their phone, and a little later it&rsquo;s ready on the TV.</dd></div>
+      <div><dt>Problem</dt><dd>A computer that&rsquo;s always on and always online is a target.</dd></div>
+      <div><dt>What I did</dt><dd>I put Linux on the laptop, set up about ten programs that hand each request along, and locked it down in layers, so if one fails the next still holds.</dd></div>
+      <div><dt>Result</dt><dd>From the internet, the only thing anyone can find is one encrypted door. It costs about CA$14 a month to run.</dd></div>
+      <div><dt>Who and when</dt><dd>Just me. It&rsquo;s been running since 2026.</dd></div>
+      <div><dt>Made with</dt><dd>Arch Linux, Docker, Jellyfin, WireGuard, iptables, fail2ban</dd></div>
+    </dl>
+    <p class="pp-more">Below is <a class="quiet" href="#story">the full story</a>. There&rsquo;s no code to link to, since it&rsquo;s other people&rsquo;s programs and my settings.</p>
   </div>
-  <figure class="pp-show gate charts-only">
-    <div class="tabs" role="group" aria-label="Who is asking"></div>
-    <canvas role="img" aria-label="Requests moving towards six services, and a wall that stops the ones that aren’t allowed"></canvas>
-    <figcaption role="status"></figcaption>
-  </figure>
+  <figure class="pp-show charts-only"><div class="model" data-model="gate"></div><figcaption>Every square is a request to the server. Pick who&rsquo;s asking and see what gets through.</figcaption></figure>
 </section>
 
+<section class="pp-story" id="story">
+  <h2>The full story</h2>
+  <p>What it&rsquo;s built from, how it&rsquo;s locked down, and what went wrong. It takes about 8 minutes to read.</p>
+</section>
 <div class="pp-body">
   <aside class="pp-rail">
     <details class="pp-toc" open>
-      <summary>On this page</summary>
+      <summary>Contents</summary>
       <ol>
         <li><a href="#what-its-built-from">What it’s built from</a></li>
         <li><a href="#how-it-works">How it works</a></li>
@@ -235,7 +244,7 @@ ExecStart=iptables -A DOCKER-USER -i wlan0 -j DROP</pre>
   </article>
 </div>
 
-<a class="pp-next" href="esp32-tamagotchi.html"><span>Next project</span><div><b>ESP32 Tamagotchi</b><span>A pet dragon on a bare circuit board</span></div></a>
+<a class="pp-next" href="esp32-tamagotchi.html"><span>Next project</span><div><b>ESP32 Tamagotchi</b><span>A pet dragon that lives on a bare circuit board</span></div></a>
 </main>
 
 <footer class="foot">
@@ -244,7 +253,9 @@ ExecStart=iptables -A DOCKER-USER -i wlan0 -j DROP</pre>
 
 <script src="../static/js/projects.js?v=1"></script>
 <script src="../static/js/site.js?v=1"></script>
-<script src="../static/js/viz/gate.js?v=1"></script>
+<script src="../static/js/buttons.js?v=1"></script>
+<script src="../static/js/models/stage.js?v=1"></script>
+<script src="../static/js/models/gate.js?v=1"></script>
 <script src="../static/js/viz/plot.js?v=1"></script>
 <script src="../static/js/project.js?v=1"></script>
 </body>

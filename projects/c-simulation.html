@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ghost Hunting Simulation · Zaid Ahmad</title>
-  <meta name="description" content="A ghost hunting simulation in C. The ghost and every hunter are POSIX threads on shared memory, and a fixed locking order rules out deadlocks.">
+  <meta name="description" content="A haunted house where four hunters look for proof of a ghost, and everyone moves at the same time. Written in C, and playable in the browser as the ghost.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
   <meta property="og:title" content="Ghost Hunting Simulation · Zaid Ahmad">
-  <meta property="og:description" content="A ghost hunting simulation in C. The ghost and every hunter are POSIX threads on shared memory, and a fixed locking order rules out deadlocks.">
+  <meta property="og:description" content="A haunted house where four hunters look for proof of a ghost, and everyone moves at the same time. Written in C, and playable in the browser as the ghost.">
   <meta property="og:url" content="https://zaidahmad.dev/projects/c-simulation">
   <meta property="og:image" content="https://zaidahmad.dev/static/images/og/c-simulation.png?v=2">
   <meta property="og:image:width" content="2400">
@@ -34,8 +34,9 @@
 <header class="bar">
   <a class="me" href="../index.html">Zaid Ahmad</a>
   <nav aria-label="Main">
-    <a class="bar-link" href="../index.html#road-tests" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="../index.html#work" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
     <a class="bar-link" href="../index.html#experience">Experience</a>
+    <a class="bar-link" href="../index.html#skills">Skills</a>
     <a class="bar-link" href="../index.html#contact">Contact</a>
     <a class="bar-link" href="../static/docs/ZaidAhmadResume.pdf">Resume</a>
   </nav>
@@ -48,25 +49,34 @@
 </header>
 
 <main id="main">
-<section class="pp-open split">
+<section class="pp-top pp-top--wide">
   <div class="pp-words">
-    <div class="pp-head">
-      <h1>Ghost Hunting Simulation</h1>
-      <p class="pp-lead">A ghost hunting simulation in C. Every actor is its own POSIX thread on shared memory. It has run for more than 1,000 ticks without a deadlock, and Valgrind finds no memory leaks.</p>
-      <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/COMP2401-Final-Project" target="_blank" rel="noopener">See the code</a></p>
-    </div>
+    <p class="pp-back"><a class="quiet" href="../index.html#work">All projects</a></p>
+    <h1>Ghost Hunting Simulation</h1>
+    <p class="pp-lead">Four hunters search a dark house for proof of a ghost, and everyone moves at the same time. In the version below, you&rsquo;re the ghost.</p>
+    <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/COMP2401-Final-Project" target="_blank" rel="noopener">GitHub</a></p>
   </div>
-  <figure class="pp-show charts-only"><div class="model" data-model="ghost"></div><figcaption>A smaller version of it, running in your browser. The house, its doors and the 24 kinds of ghost are the real ones. Click a room to lure the ghost there.</figcaption></figure>
+    <dl class="pp-facts">
+      <div><dt>Problem</dt><dd>When parts of a program run at the same time and share things, two of them can end up waiting for each other forever.</dd></div>
+      <div><dt>What I did</dt><dd>The ghost and every hunter run on their own, and every room has a lock. Anyone who needs two rooms locks them in the same order as everyone else, so nobody can block anybody.</dd></div>
+      <div><dt>Result</dt><dd>It ran for more than 1,000 turns without getting stuck, and gave back all the memory it used.</dd></div>
+      <div><dt>Who and when</dt><dd>My final project for a systems programming course at Carleton (COMP 2401), fall 2025.</dd></div>
+      <div><dt>Made with</dt><dd>C, POSIX threads, semaphores, Valgrind</dd></div>
+    </dl>
+  <p class="pp-more">Under the game is <a class="quiet" href="#story">how the C program works</a>.</p>
+  <figure class="pp-show charts-only"><div class="model" data-model="ghost"></div><figcaption>Click a room, or use the arrow keys, to move the ghost. You leave proof behind wherever you go. Scare the hunters out before three pieces of it give you away.</figcaption></figure>
 </section>
 
+<div id="story"></div>
 <div class="pp-body">
   <aside class="pp-rail">
     <details class="pp-toc" open>
-      <summary>On this page</summary>
+      <summary>Contents</summary>
       <ol>
         <li><a href="#how-it-works">How it works</a></li>
         <li><a href="#deadlock-prevention">Deadlock prevention</a></li>
-        <li><a href="#output">Output</a></li>
+        <li><a href="#the-game-and-the-program">The game and the C program</a></li>
+        <li><a href="#output">What the C program prints</a></li>
       </ol>
     </details>
     <p class="pp-built"><b>Built with</b>C, POSIX threads, semaphores, Linux</p>
@@ -76,18 +86,26 @@
 
 <section>
   <h2 id="how-it-works">How it works</h2>
-  <p>A team of hunters explores Willow House, a 13-room building, while a ghost moves around dropping evidence. Hunters collect it and the program uses bitwise ops to match evidence against ghost types.</p>
-  <p>Each hunter and the ghost run on their own POSIX thread, so a game with four hunters has five. Every room has a semaphore that a thread must acquire before entering. The shared evidence file and stdin have their own semaphores too.</p>
+  <p>A team of hunters explores Willow House, a 13-room building, while a ghost moves around dropping evidence. Hunters collect it and the program uses <abbr class="term" title="Comparing two numbers one bit at a time, which is very quick.">bitwise ops</abbr> to match evidence against ghost types.</p>
+  <p>Each hunter and the ghost run on their own <abbr class="term" title="A part of a program that runs at the same time as the others.">POSIX thread</abbr>, so a game with four hunters has five. Every room has a <abbr class="term" title="A lock that a thread takes before it goes on, and gives back when it&rsquo;s done.">semaphore</abbr> that a thread must acquire before entering. The shared evidence file and stdin have their own semaphores too.</p>
   <p>Hunters navigate with a breadcrumb stack, pushing rooms as they go and popping back when they need to return to the van. The ghost stays put while a hunter is in the room with it, and either leaves evidence or does nothing. It only wanders off when it’s alone. Hunters leave once they’re too scared or too bored, and the ghost leaves when it gets bored too.</p>
 </section>
 
 <section>
   <h2 id="deadlock-prevention">Deadlock prevention</h2>
   <p>When a thread needs to lock multiple rooms, it sorts them by memory address first, then locks in that order. Every thread follows the same sequence, so circular waits can’t form. There’s no retry logic and no backoff, only a consistent locking order that makes deadlocks structurally impossible.</p>
+  <figure class="charts-only">
+    <div class="model" data-model="ghost" data-locks></div>
+    <figcaption>A padlock is a room somebody is holding. Everyone starts out locking rooms in the same order. Let them take their own room first instead, and within a minute or so two of them are stuck for good.</figcaption>
+  </figure>
 </section>
 
 <section>
-  <h2 id="output">Output</h2>
+  <h2 id="the-game-and-the-program">The game and the C program</h2>
+  <p>Nobody plays the C program. Every move in it is random, and it prints what happens as text. The game above keeps its house, its 24 kinds of ghost, its 7 kinds of evidence, the limits on fear and boredom and the order the rooms are locked in. The drawings and the light are new, and it runs slowly enough to follow.</p>
+</section>
+<section>
+  <h2 id="output">What the C program prints</h2>
   <div class="pair">
     <figure>
       <img src="../static/images/c2401.png" width="1190" height="503" loading="lazy" alt="Terminal output. A jinn is detected in the garage, then four hunters are named and given an EMF reader, orbs, a radio and a thermometer">
@@ -111,7 +129,7 @@
   </article>
 </div>
 
-<a class="pp-next" href="ontario-drive-test-map.html"><span>Next project</span><div><b>Ontario Drive Test Map</b><span>13 road test routes, rebuilt from dashcam video</span></div></a>
+<a class="pp-next" href="ontario-drive-test-map.html"><span>Next project</span><div><b>Ontario Drive Test Map</b><span>The real routes used in Ontario road tests</span></div></a>
 </main>
 
 <footer class="foot">
@@ -120,6 +138,7 @@
 
 <script src="../static/js/projects.js?v=1"></script>
 <script src="../static/js/site.js?v=1"></script>
+<script src="../static/js/buttons.js?v=1"></script>
 <script src="../static/js/models/stage.js?v=1"></script>
 <script src="../static/js/models/ghost.js?v=1"></script>
 <script src="../static/js/project.js?v=1"></script>

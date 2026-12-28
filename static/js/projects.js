@@ -11,7 +11,7 @@ var projects = [
     line: 'The real routes used in Ontario road tests', live: 'https://ontariodrivetestmap.fyi', code: 'https://github.com/zaidahmad16/OntarioDriveTestMap', report: 'odtm-project-report.pdf' },
   { key: 'loan', id: 'loan-default-bayesian-network', name: 'Loan Default Network', short: 'Loan network', at: 'loans', year: 2026,
     line: 'Predicts which loans won\u2019t be paid back, and says why', code: 'https://github.com/zaidahmad16/comp3106-loan-default-bayesian-network', report: 'loan-default-bayesian-network-report.pdf' },
-  { key: 'course', id: 'carleton-course-map', name: 'Carleton Course Map', short: 'Course map', at: 'courses', year: 2025,
+  { key: 'course', id: 'carleton-course-map', name: 'Carleton Course Map', short: 'Course map', at: 'courses', year: 2026,
     line: 'Every course at Carleton and what comes before it', live: 'https://carletoncoursemap.ca', code: 'https://github.com/zaidahmad16/CarletonCourseMap' },
   { key: 'packet', id: 'rpi-packet-analyzer', name: 'Packet Analyzer', short: 'Packet analyzer', at: 'packet-analyzer', year: 2026,
     line: 'Watched my home network and learned to spot attacks', code: 'https://github.com/zaidahmad16/rpi-packet-analyzer' },
@@ -21,7 +21,7 @@ var projects = [
     line: 'A pet dragon that lives on a bare circuit board', code: 'https://github.com/zaidahmad16/esp32-tamagotchi' },
   { key: 'ds', id: 'nintendo-ds', name: 'Nintendo DS Business Card', short: 'DS business card', at: 'smaller', year: 2025,
     line: 'A business card that runs on a Nintendo DS', code: 'https://github.com/zaidahmad16/DS_Business_Card' },
-  { key: 'ghost', id: 'c-simulation', name: 'Ghost Hunting Simulation', short: 'Ghost simulation', at: 'smaller', year: 2024,
+  { key: 'ghost', id: 'c-simulation', name: 'Ghost Hunting Simulation', short: 'Ghost simulation', at: 'smaller', year: 2025,
     line: 'Play the ghost and scare four hunters out of a house', code: 'https://github.com/zaidahmad16/COMP2401-Final-Project' }
 ];
 

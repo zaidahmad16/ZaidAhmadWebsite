@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nintendo DS Business Card · Zaid Ahmad</title>
-  <meta name="description" content="A business card that runs on a Nintendo DS. The top screen sorts coloured bars and the bottom one shows the card. Written in C, with no game engine.">
+  <meta name="description" content="A business card that runs on a real Nintendo DS. The top screen sorts coloured bars and the bottom one shows my card. Written in C.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
   <meta property="og:title" content="Nintendo DS Business Card · Zaid Ahmad">
-  <meta property="og:description" content="A business card that runs on a Nintendo DS. The top screen sorts coloured bars and the bottom one shows the card. Written in C, with no game engine.">
+  <meta property="og:description" content="A business card that runs on a real Nintendo DS. The top screen sorts coloured bars and the bottom one shows my card. Written in C.">
   <meta property="og:url" content="https://zaidahmad.dev/projects/nintendo-ds">
   <meta property="og:image" content="https://zaidahmad.dev/static/images/og/nintendo-ds.png?v=2">
   <meta property="og:image:width" content="2400">
@@ -34,8 +34,9 @@
 <header class="bar">
   <a class="me" href="../index.html">Zaid Ahmad</a>
   <nav aria-label="Main">
-    <a class="bar-link" href="../index.html#road-tests" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="../index.html#work" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
     <a class="bar-link" href="../index.html#experience">Experience</a>
+    <a class="bar-link" href="../index.html#skills">Skills</a>
     <a class="bar-link" href="../index.html#contact">Contact</a>
     <a class="bar-link" href="../static/docs/ZaidAhmadResume.pdf">Resume</a>
   </nav>
@@ -48,17 +49,26 @@
 </header>
 
 <main id="main">
-<section class="pp-open split">
+<section class="pp-top">
   <div class="pp-words">
-    <div class="pp-head">
-      <h1>Nintendo DS Business Card</h1>
-      <p class="pp-lead">A business card that runs on a Nintendo DS. The top screen sorts coloured bars, and the bottom one shows my name and this site. It’s written in C, with no game engine and no operating system.</p>
-      <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/DS_Business_Card" target="_blank" rel="noopener">See the code</a></p>
-    </div>
+    <p class="pp-back"><a class="quiet" href="../index.html#work">All projects</a></p>
+    <h1>Nintendo DS Business Card</h1>
+    <p class="pp-lead">A business card that runs on a real Nintendo DS.</p>
+    <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/DS_Business_Card" target="_blank" rel="noopener">GitHub</a></p>
+    <dl class="pp-facts">
+      <div><dt>What it does</dt><dd>The top screen sorts 64 coloured bars while you watch. The bottom screen shows my name and this site.</dd></div>
+      <div><dt>Problem</dt><dd>A DS has no operating system to lean on, so the program has to run the screens itself.</dd></div>
+      <div><dt>What I did</dt><dd>I wrote it in C with no game engine. It puts every pixel straight into the memory the screens read from.</dd></div>
+      <div><dt>Result</dt><dd>It runs in an emulator and on a real Nintendo 3DS XL.</dd></div>
+      <div><dt>Who and when</dt><dd>Just me, October 2025.</dd></div>
+      <div><dt>Made with</dt><dd>C, devkitARM, libnds, grit, melonDS</dd></div>
+    </dl>
+    <p class="pp-more">Below is <a class="quiet" href="#story">how it works</a>.</p>
   </div>
   <figure class="pp-show charts-only"><div class="model" data-model="ds"></div><figcaption>The same 64 bars, sorted the same way as on the DS, above the picture it shows on the bottom screen.</figcaption></figure>
 </section>
 
+<div id="story"></div>
 <div class="pp-body">
   <aside class="pp-rail">
     <p class="pp-built"><b>Built with</b>C, devkitARM, libnds, grit, melonDS</p>
@@ -75,15 +85,15 @@
 <section>
   <h2 id="how-it-works">How it works</h2>
   <p>There’s no game engine and no operating system under it. It’s C, built with devkitARM and libnds, running on the DS’s main processor and writing pixels straight into video memory.</p>
-  <p>The top screen starts with 64 bars of random heights and colours. A counting sort puts them in order, and it stops after every bar to redraw the screen, so you can watch it happen. Then it shuffles them and starts over.</p>
+  <p>The top screen starts with 64 bars of random heights and colours. A <abbr class="term" title="A way of sorting that counts how many of each value there are, instead of comparing them one by one.">counting sort</abbr> puts them in order, and it stops after every bar to redraw the screen, so you can watch it happen. Then it shuffles them and starts over.</p>
   <p>The bottom screen is the card itself. When the program is built, a tool called grit turns the picture into the format the screen uses, and it’s copied into the lower screen’s memory once at the start.</p>
-  <p>It all ends up in one <code>.nds</code> file. I tested it in the melonDS emulator and on a real Nintendo 3DS XL.</p>
+  <p>It all ends up in one <code>.nds</code> file. I tested it in the melonDS <abbr class="term" title="A program that pretends to be another machine, here a Nintendo DS.">emulator</abbr> and on a real Nintendo 3DS XL.</p>
 </section>
 
   </article>
 </div>
 
-<a class="pp-next" href="c-simulation.html"><span>Next project</span><div><b>Ghost Hunting Simulation</b><span>Every ghost and hunter is its own thread</span></div></a>
+<a class="pp-next" href="c-simulation.html"><span>Next project</span><div><b>Ghost Hunting Simulation</b><span>Play the ghost and scare four hunters out of a house</span></div></a>
 </main>
 
 <footer class="foot">
@@ -92,6 +102,7 @@
 
 <script src="../static/js/projects.js?v=1"></script>
 <script src="../static/js/site.js?v=1"></script>
+<script src="../static/js/buttons.js?v=1"></script>
 <script src="../static/js/models/stage.js?v=1"></script>
 <script src="../static/js/models/ds.js?v=1"></script>
 <script src="../static/js/project.js?v=1"></script>

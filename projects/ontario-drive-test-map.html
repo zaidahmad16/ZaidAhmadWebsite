@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ontario Drive Test Map · Zaid Ahmad</title>
-  <meta name="description" content="Ontario’s road test routes, rebuilt from Reddit posts and text recognition on dashcam video, with a confidence level for every segment.">
+  <meta name="description" content="A free website that shows the routes used in Ontario road tests, worked out from learners&rsquo; own accounts and the street signs in 53 dashcam videos.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
   <meta property="og:title" content="Ontario Drive Test Map · Zaid Ahmad">
-  <meta property="og:description" content="Ontario’s road test routes, rebuilt from Reddit posts and text recognition on dashcam video, with a confidence level for every segment.">
+  <meta property="og:description" content="A free website that shows the routes used in Ontario road tests, worked out from learners&rsquo; own accounts and the street signs in 53 dashcam videos.">
   <meta property="og:url" content="https://zaidahmad.dev/projects/ontario-drive-test-map">
   <meta property="og:image" content="https://zaidahmad.dev/static/images/og/ontario-drive-test-map.png?v=2">
   <meta property="og:image:width" content="2400">
@@ -34,8 +34,9 @@
 <header class="bar">
   <a class="me" href="../index.html">Zaid Ahmad</a>
   <nav aria-label="Main">
-    <a class="bar-link" href="../index.html#road-tests" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="../index.html#work" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
     <a class="bar-link" href="../index.html#experience">Experience</a>
+    <a class="bar-link" href="../index.html#skills">Skills</a>
     <a class="bar-link" href="../index.html#contact">Contact</a>
     <a class="bar-link" href="../static/docs/ZaidAhmadResume.pdf">Resume</a>
   </nav>
@@ -48,28 +49,46 @@
 </header>
 
 <main id="main">
-<section class="pp-open" data-load="signs map">
-  <div class="stage charts-only"></div>
+<section class="pp-top">
   <div class="pp-words">
-    <div class="pp-head">
-      <h1>Ontario Drive Test Map</h1>
-      <p class="pp-lead">Four weeks reconstructing Ontario’s road test routes from Reddit posts and dashcam videos, and everything that broke on the way.</p>
-      <p class="acts"><a class="btn" href="https://ontariodrivetestmap.fyi" target="_blank" rel="noopener">Open the live map</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/OntarioDriveTestMap" target="_blank" rel="noopener">GitHub</a></p>
-      <p class="pp-more"><a class="quiet pdf-view-link" href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, project report">Project report</a><a class="quiet pdf-view-link" href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, statistical report">Statistical report</a></p>
-    </div>
-    <ul class="pp-views charts-only">
-      <li><button type="button" data-view="route" aria-pressed="true">The finished routes</button><div><p>The solid lines are the six routes from the Walkley test centre. Each square is one reading of a street sign, set along the street it names. The highlighted squares say Colliston, which nine videos read and no route turns onto.</p></div></li>
-      <li><button type="button" data-view="read" aria-pressed="false">Every reading</button><div><p>53 videos, each playing from top to bottom. A square is a second where text recognition thought it saw a street name.</p></div></li>
-      <li><button type="button" data-view="verdicts" aria-pressed="false">What I threw out</button><div><p>92% of the readings weren’t road signs near a test centre. Each kind needed its own check.</p></div></li>
-      <li><button type="button" data-view="map" aria-pressed="false">Where the real ones were</button><div><p>The readings from Walkley, on their streets. A thicker pile means cameras read that street more often.</p></div></li>
-    </ul>
+    <p class="pp-back"><a class="quiet" href="../index.html#work">All projects</a></p>
+    <h1>Ontario Drive Test Map</h1>
+    <p class="pp-lead">A website that shows the routes used in Ontario road tests, so learners can practise them.</p>
+    <p class="acts"><a class="btn" href="https://ontariodrivetestmap.fyi" target="_blank" rel="noopener">Live site</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/OntarioDriveTestMap" target="_blank" rel="noopener">GitHub</a><a class="btn btn--plain pdf-view-link" href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, project report">Project report</a><a class="btn btn--plain pdf-view-link" href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, statistical report">Statistics report</a></p>
+    <dl class="pp-facts">
+      <div><dt>Problem</dt><dd>Ontario doesn&rsquo;t publish the routes. Learners trade guesses on Reddit, and none of the main route sites I checked had real ones.</dd></div>
+      <div><dt>What I did</dt><dd>I gathered people&rsquo;s own accounts of their tests and had a program read the street signs in 53 dashcam videos. 92% of what it read was no use, so most of the work was deciding what to trust.</dd></div>
+      <div><dt>Result</dt><dd>13 routes at 3 test centres, free for anyone. The map shows how sure it is about every part of a route.</dd></div>
+      <div><dt>Who and when</dt><dd>Just me, in four weeks. August and September 2026.</dd></div>
+      <div><dt>Made with</dt><dd>Python, text recognition, clustering, PostgreSQL, React</dd></div>
+    </dl>
+    <p class="pp-more">Below is <a class="quiet" href="#steps">how the routes were found, in four steps</a>, then <a class="quiet" href="#story">the full story</a>.</p>
   </div>
+  <figure class="pp-show"><img src="../static/images/odtm/live-route.webp?v=1" width="1680" height="1224" fetchpriority="high" alt="The site showing a 3 km G2 road test route in Ottawa as a green loop on a street map, with numbered turns, and the list of turns beside it"><figcaption>The finished site, showing one of the six routes from the Walkley test centre in Ottawa.</figcaption></figure>
 </section>
 
+<section class="pp-steps" id="steps" data-load="signs map">
+  <div class="pp-steps-head">
+    <h2>How the routes were found</h2>
+    <p>One square is one street name that the program thought it read in a video.</p>
+    <ol class="pp-views">
+      <li><button type="button" data-view="read" aria-pressed="true">Read every sign</button><div><p>53 videos of practice drives, side by side, each playing from top to bottom. A square is a second where the program thought it saw a street name. It thought so 13,473 times.</p></div></li>
+      <li><button type="button" data-view="verdicts" aria-pressed="false">Throw out the wrong ones</button><div><p>92% weren&rsquo;t road signs near a test centre. The biggest group came from Winchester in England, because I was after Winchester in Ontario. Every kind of mistake needed its own check.</p></div></li>
+      <li><button type="button" data-view="map" aria-pressed="false">Put the rest on a map</button><div><p>What was left goes on the street it names. The bigger the pile, the more often that sign was read.</p></div></li>
+      <li><button type="button" data-view="route" aria-pressed="false">Find the route</button><div><p>The solid lines are the six routes from the Walkley test centre. The marked squares say Colliston, a street that nine videos drove past and no route turns onto. A camera records what it passes, not where it turns.</p></div></li>
+    </ol>
+  </div>
+  <div class="stage charts-only" role="img" aria-label="Street names read from dashcam videos, one square each. They fall into columns by video, then groups by what was wrong with them, then onto a map of south Ottawa with the test routes drawn on it."></div>
+</section>
+
+<section class="pp-story" id="story">
+  <h2>The full story</h2>
+  <p>How I got the data, everything that broke on the way, and how I checked the result. It takes about 16 minutes to read. <span class="js-only"><span class="by-mouse">Point at</span><span class="by-touch">Tap</span> a dotted word to see what it means.</span></p>
+</section>
 <div class="pp-body">
   <aside class="pp-rail">
     <details class="pp-toc" open>
-      <summary>On this page</summary>
+      <summary>Contents</summary>
       <ol>
         <li><a href="#the-idea">The idea</a></li>
         <li><a href="#the-stack-and-how-far-it-drifted-from-the-plan">The stack, and how far it drifted from the plan</a></li>
@@ -113,15 +132,15 @@
 
 <section>
   <h2 id="the-stack-and-how-far-it-drifted-from-the-plan">The stack, and how far it drifted from the plan</h2>
-  <p>The plan on day one was Nominatim for geocoding, self-hosted OSRM in Docker, Postgres with PostGIS, Next.js with MapLibre, and Google Street View. Almost none of that survived.</p>
+  <p>The plan on day one was Nominatim for <abbr class="term" title="Turning an address or a place name into a point on a map.">geocoding</abbr>, self-hosted OSRM in Docker, Postgres with PostGIS, Next.js with MapLibre, and Google Street View. Almost none of that survived.</p>
   <p>What actually runs:</p>
   <ul>
     <li>Python for the whole data pipeline</li>
     <li>YouTube’s Data API to find videos, and Reddit threads saved by hand</li>
-    <li>PaddleOCR on a free Google Colab GPU to read street signs off dashcam frames</li>
-    <li>A local intersection index built from OpenStreetMap with pyosmium and stored in SQLite, instead of any geocoder</li>
-    <li>The public OSRM server to draw routes along real roads</li>
-    <li>HDBSCAN to group accounts into routes</li>
+    <li>PaddleOCR on a free Google Colab GPU to read street signs off <abbr class="term" title="Single pictures taken out of a video.">dashcam frames</abbr></li>
+    <li>A local intersection index built from <abbr class="term" title="A free map of the world that anyone can edit, a bit like Wikipedia.">OpenStreetMap</abbr> with pyosmium and stored in SQLite, instead of any geocoder</li>
+    <li>The public <abbr class="term" title="A free program that finds the way between points along real roads.">OSRM</abbr> server to draw routes along real roads</li>
+    <li><abbr class="term" title="A method that groups things that are close together and leaves the strays out.">HDBSCAN</abbr> to group accounts into routes</li>
     <li>FastAPI and Postgres on Railway, without PostGIS</li>
     <li>React, Vite and Leaflet on the frontend</li>
     <li>Google sign-in, with Cloudflare for DNS</li>
@@ -132,9 +151,9 @@
 
 <section>
   <h2 id="getting-the-data-at-all">Getting the data at all</h2>
-  <p>Reddit came first, and it failed three times in two days. The public JSON search endpoints returned 403. Then creating an API app failed silently: the form returned HTTP 200 with <code>"success": true</code>, and nothing appeared. I spent three guesses on form validation and ad blockers before reading the actual response body, which said app creation now needs approval. The approval request was rejected overnight. So I saved the threads by hand and parsed them offline. That turned out better anyway, because the saved pages had the full comment text that an earlier export had cut short.</p>
+  <p>Reddit came first, and it failed three times in two days. The public JSON search endpoints <abbr class="term" title="The code a website sends back when it refuses a request.">returned 403</abbr>. Then creating an API app failed silently: the form returned HTTP 200 with <code>"success": true</code>, and nothing appeared. I spent three guesses on form validation and ad blockers before reading the actual response body, which said app creation now needs approval. The approval request was rejected overnight. So I saved the threads by hand and parsed them offline. That turned out better anyway, because the saved pages had the full comment text that an earlier export had cut short.</p>
   <p>YouTube had its own problems. All 112 Walkley videos came back with “no transcript”, which looked like a finding. It was a library update that had changed its interface, plus an error handler that swallowed the error and returned “none”. Even once transcripts worked, they were useless for routes. Drivers say “turn left here”, not “turn left onto Heron Road”.</p>
-  <p>That left reading street signs straight off the video. Colab could only download 144p, because YouTube serves datacenter IP addresses degraded video. So I split the job: download and extract frames at home, where a normal internet connection gets full 1080p, upload the frames, and run only the OCR on Colab’s GPU.</p>
+  <p>That left reading street signs straight off the video. Colab could only download 144p, because YouTube serves datacenter IP addresses degraded video. So I split the job: download and extract frames at home, where a normal internet connection gets full 1080p, upload the frames, and run only the <abbr class="term" title="Optical character recognition. Software that reads the text in a picture.">OCR</abbr> on Colab’s GPU.</p>
 </section>
 
 <section>
@@ -225,7 +244,7 @@
     </table></div>
     <figcaption data-mark="1.5" data-label="My guess">Score at each centre as the bar goes up, where 1 is perfect. The dashed line is where I set it before measuring anything.</figcaption>
   </figure>
-  <p><strong>My clever weighting didn’t beat simple counting.</strong> I’d built a scoring system that counts each person once, trusts video more than text, and discounts old posts. At Walkley it scored exactly the same as just counting how often a street is mentioned: 0.79 each. At Canotek it was worse, 0.56 against 0.77, because most Canotek posts are from 2021 and 2022 and my age penalty was crushing them. Relaxing the penalty (a 5-year half-life instead of 3) and adding more real posts brought it to 0.78 against 0.79. The two methods now differ by exactly five street segments, all from one older post that my system chose not to fully trust. So the weighting does something, but not much.</p>
+  <p><strong>My clever weighting didn’t beat simple counting.</strong> I’d built a scoring system that counts each person once, trusts video more than text, and discounts old posts. At Walkley it scored exactly the same as just counting how often a street is mentioned: 0.79 each. At Canotek it was worse, 0.56 against 0.77, because most Canotek posts are from 2021 and 2022 and my age penalty was crushing them. Relaxing the penalty (a 5-year <abbr class="term" title="How long it takes for a post to count half as much as a new one.">half-life</abbr> instead of 3) and adding more real posts brought it to 0.78 against 0.79. The two methods now differ by exactly five street segments, all from one older post that my system chose not to fully trust. So the weighting does something, but not much.</p>
   <p><strong>About one prediction in five is wrong in a way no setting fixes.</strong> At Walkley, precision (how many predicted streets are right) sat between 0.75 and 0.84 whatever I did. The biggest reason is streets like Colliston: real, correctly read, and never turned onto.</p>
   <p><strong>Splitting by route helped, until it didn’t.</strong> A test centre runs several routes, and mashing them into one average predicts the minority routes badly. Grouping accounts into routes first raised Walkley’s score from 0.79 to 0.88. But when I re-measured after collecting more data, the advantage had gone: both methods scored 0.74. With this few accounts, which route a post belongs to isn’t stable enough to lean on.</p>
   <p><strong>The honest error bars are wide.</strong> Walkley’s evaluation covers 171 street segments, but those come from only 13 people, and one person’s posts tend to agree with each other. If every segment were independent, Walkley’s 0.79 would be accurate to about plus or minus 0.05. If each person counts only once, the plausible range is anywhere from 0.54 to 0.91. The truth is somewhere in between. The real limit on this project isn’t how many posts I can scrape. It’s how many different people bothered to write their route down.</p>
@@ -298,7 +317,7 @@
   <h2 id="shipping-it">Shipping it</h2>
   <p>The first backend deploy crashed three times in a row. There was no Python 3.13 build of the Postgres driver, the auth library needed a package that had only ever been installed by accident on my laptop, and the service had no environment variables at all.</p>
   <p>Then the backend imported files from outside its own folder, including an 18.6 MB database that had never been committed, and Railway builds only that folder. The frontend served every page as the home page because of one flag on the static server. And the moment the site moved to its real domain, every user looked logged out after every click. The session cookie was blocked on cross-site requests, and it had only worked locally because two localhost ports count as the same site. The fix was putting the API on <code>api.ontariodrivetestmap.fyi</code>, the same site as the frontend, rather than loosening the cookie.</p>
-  <p>A security audit found one real problem. A public analytics endpoint accepted a page path that ended up unescaped in an admin email, which meant anyone could inject HTML into my inbox. That’s fixed, along with rate limiting across the API and length limits on every text field.</p>
+  <p>A security audit found one real problem. A public analytics endpoint accepted a page path that ended up unescaped in an admin email, which meant anyone could <abbr class="term" title="Slip their own page code into a message, so it shows whatever they want.">inject HTML</abbr> into my inbox. That’s fixed, along with rate limiting across the API and length limits on every text field.</p>
 </section>
 
 <section>
@@ -319,15 +338,17 @@
 
 <section>
   <h2 id="the-full-reports">The full reports</h2>
-  <p>This post is the short version. Two longer write-ups cover the rest.</p>
-  <p><a href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" class="pdf-view-link" data-pdf-title="Ontario Drive Test Map, project report">Building OntarioDriveTestMap</a><br>The engineering story in 19 pages: planned stack against what was built, the architecture, a week-by-week timeline, and every failure grouped by kind, with what broke and what fixed it.</p>
-  <p><a href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" class="pdf-view-link" data-pdf-title="Ontario Drive Test Map, statistical report">Estimating Road-Test Routes from Partial, Non-Independent Crowd Reports</a><br>The statistics: the per-segment support estimator, leave-one-trace-out validation against frequency and random baselines at three centres, threshold sweeps, intervals under author dependence, the drive-past bias, and threats to validity.</p>
+  <p>This is the short version. Two longer write-ups cover the rest.</p>
+  <div class="reports">
+    <div><a class="pdf-view-link" href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, project report" tabindex="-1" aria-hidden="true"><img src="../static/images/reports/odtm-project.webp?v=1" width="396" height="512" loading="lazy" alt=""></a><div><h3>Building OntarioDriveTestMap</h3><p>The engineering story in 19 pages. What I planned against what I built, week by week, and every failure with what fixed it.</p><p class="acts"><a class="btn btn--plain btn--small pdf-view-link" href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, project report">Read the project report</a></p></div></div>
+    <div><a class="pdf-view-link" href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, statistical report" tabindex="-1" aria-hidden="true"><img src="../static/images/reports/odtm-statistics.webp?v=1" width="396" height="512" loading="lazy" alt=""></a><div><h3>Estimating Road-Test Routes from Partial, Non-Independent Crowd Reports</h3><p>The statistics in 19 pages. How I scored each street, how I tested the score, and how far it can be trusted.</p><p class="acts"><a class="btn btn--plain btn--small pdf-view-link" href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, statistical report">Read the statistics report</a></p></div></div>
+  </div>
 </section>
 
   </article>
 </div>
 
-<a class="pp-next" href="loan-default-bayesian-network.html"><span>Next project</span><div><b>Loan Default Network</b><span>A Bayesian network written from scratch</span></div></a>
+<a class="pp-next" href="loan-default-bayesian-network.html"><span>Next project</span><div><b>Loan Default Network</b><span>Predicts which loans won’t be paid back, and says why</span></div></a>
 </main>
 
 <footer class="foot">
@@ -337,6 +358,7 @@
 
 <script src="../static/js/projects.js?v=1"></script>
 <script src="../static/js/site.js?v=1"></script>
+<script src="../static/js/buttons.js?v=1"></script>
 <script src="../static/js/viz/field.js?v=1"></script>
 <script src="../static/js/viz/records.js?v=1"></script>
 <script src="../static/js/viz/scenes.js?v=1"></script>

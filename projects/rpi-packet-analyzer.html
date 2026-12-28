@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Packet Analyzer · Zaid Ahmad</title>
-  <meta name="description" content="A packet analyzer that ran on my Raspberry Pi 5. A C engine on raw sockets, every header decoded by hand, and an Isolation Forest that learned what normal traffic looks like for each device.">
+  <meta name="description" content="A small computer that watched my home network and learned to spot attacks. It caught a slow port scan that fixed alarms missed, with no false alarms in 91 normal minutes.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
   <meta property="og:title" content="Packet Analyzer · Zaid Ahmad">
-  <meta property="og:description" content="A packet analyzer that ran on my Raspberry Pi 5. A C engine on raw sockets, every header decoded by hand, and an Isolation Forest that learned what normal traffic looks like for each device.">
+  <meta property="og:description" content="A small computer that watched my home network and learned to spot attacks. It caught a slow port scan that fixed alarms missed, with no false alarms in 91 normal minutes.">
   <meta property="og:url" content="https://zaidahmad.dev/projects/rpi-packet-analyzer">
   <meta property="og:image" content="https://zaidahmad.dev/static/images/og/rpi-packet-analyzer.png?v=2">
   <meta property="og:image:width" content="2400">
@@ -34,8 +34,9 @@
 <header class="bar">
   <a class="me" href="../index.html">Zaid Ahmad</a>
   <nav aria-label="Main">
-    <a class="bar-link" href="../index.html#road-tests" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="../index.html#work" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
     <a class="bar-link" href="../index.html#experience">Experience</a>
+    <a class="bar-link" href="../index.html#skills">Skills</a>
     <a class="bar-link" href="../index.html#contact">Contact</a>
     <a class="bar-link" href="../static/docs/ZaidAhmadResume.pdf">Resume</a>
   </nav>
@@ -48,31 +49,58 @@
 </header>
 
 <main id="main">
-<section class="pp-open split">
+<section class="pp-top">
   <div class="pp-words">
-    <div class="pp-head">
-      <h1>Packet Analyzer</h1>
-      <p class="pp-lead">A packet analyzer that ran on my Raspberry Pi 5 until October 2026. A C engine read traffic straight off the network card, every header was decoded by hand, and an Isolation Forest learned what normal looked like for each device. Prometheus and Grafana kept the history, and AWS emailed me when something looked wrong.</p>
-      <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/rpi-packet-analyzer" target="_blank" rel="noopener">See the code</a></p>
-    </div>
-    <div class="pp-note js-only">
-      <h2>How an Isolation Forest decides</h2>
-      <p>It cuts the points at random, again and again, until the blue one is alone. Something ordinary is buried in the crowd and takes many cuts. Something odd sits by itself and only takes a few.</p>
-      <p>Drag the blue point and watch.</p>
-    </div>
+    <p class="pp-back"><a class="quiet" href="../index.html#work">All projects</a></p>
+    <h1>Packet Analyzer</h1>
+    <p class="pp-lead">A small computer that watched my home network and learned to spot attacks.</p>
+    <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/rpi-packet-analyzer" target="_blank" rel="noopener">GitHub</a></p>
+    <dl class="pp-facts">
+      <div><dt>Problem</dt><dd>Simple alarms only notice loud attacks. A slow, quiet one slips past them.</dd></div>
+      <div><dt>What I did</dt><dd>I wrote a program that reads traffic straight off the network card, and taught a model what a normal minute looks like for each device. Then I attacked it from my own laptop.</dd></div>
+      <div><dt>Result</dt><dd>The model caught the quiet attack that the alarms missed, with no false alarms in 91 normal minutes. The alarms caught a big upload that the model missed, so I ran both.</dd></div>
+      <div><dt>Who and when</dt><dd>Just me, July to October 2026. I&rsquo;ve since switched it off.</dd></div>
+      <div><dt>Made with</dt><dd>Python, C, scikit-learn, Raspberry Pi, Prometheus, Grafana, AWS</dd></div>
+    </dl>
+    <p class="pp-more">Below is <a class="quiet" href="#steps">how the model spots something odd</a>, then <a class="quiet" href="#story">the full story</a>.</p>
   </div>
-  <figure class="pp-show forest js-only">
-    <div class="tabs" role="group" aria-label="Where to put the blue point"></div>
-    <div class="forest-view"><canvas role="img" aria-label="A cloud of example points being cut apart until the blue one is alone, over a row of squares showing how many cuts each of the 100 trees needed"></canvas><button class="forest-point" type="button"></button></div>
-    <div class="forest-say"><p data-say role="status"></p><button class="btn btn--plain" type="button" data-again>Cut again</button></div>
-    <figcaption>These points are examples I made up, not real traffic. The real model used ten numbers for every device and minute, and this shows the idea with two. The squares are its 100 trees, sorted by how many cuts each one needed.</figcaption>
+  <figure class="pp-show">
+    <table class="duel">
+      <thead><tr><td></td><th scope="col">Simple alarms</th><th scope="col">My model</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Normal traffic<span>91 minutes it had never seen</span></th><td><i class="minutes" aria-hidden="true"><i></i></i>1 false alarm</td><td><i class="minutes" aria-hidden="true"></i>No false alarms</td></tr>
+        <tr><th scope="row">Loud attack<span>About 500 ports tried a minute</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
+        <tr><th scope="row">Quiet attack<span>9 ports tried a minute</span></th><td><i class="hit" aria-hidden="true"></i>Missed</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
+        <tr><th scope="row">Big upload<span>150 MB in two minutes</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit" aria-hidden="true"></i>Missed</td></tr>
+      </tbody>
+    </table>
+    <figcaption>The four tests I ran. A port is like a door into a computer, and trying many of them is how an attacker looks for one that opens.</figcaption>
   </figure>
 </section>
 
+<section class="pp-steps" id="steps">
+  <div class="pp-steps-head">
+    <h2>How it spots something odd</h2>
+    <p>The model is called an Isolation Forest. It cuts the points at random, again and again, until the blue one is alone.</p>
+    <p>Something ordinary is buried in the crowd and takes many cuts. Something odd sits by itself and only takes a few.</p>
+    <p class="js-only">Drag the blue point and watch.</p>
+  </div>
+  <figure class="forest js-only">
+    <div class="tabs" role="group" aria-label="Where to put the blue point"></div>
+    <div class="forest-view"><canvas role="img" aria-label="A cloud of example points being cut apart until the blue one is alone, over a row of squares showing how many cuts each of the 100 trees needed"></canvas><button class="forest-point" type="button"></button></div>
+    <div class="forest-say"><p data-say role="status"></p><button class="btn btn--plain" type="button" data-again>Cut again</button></div>
+    <figcaption>I made these points up to show the idea with two numbers. The real model used ten numbers for every device and minute. The squares are its 100 trees, sorted by how many cuts each one needed.</figcaption>
+  </figure>
+</section>
+
+<section class="pp-story" id="story">
+  <h2>The full story</h2>
+  <p>What&rsquo;s in it, why I wrote most of it by hand, and what went wrong. It takes about 17 minutes to read. <span class="js-only"><span class="by-mouse">Point at</span><span class="by-touch">Tap</span> a dotted word to see what it means.</span></p>
+</section>
 <div class="pp-body">
   <aside class="pp-rail">
     <details class="pp-toc" open>
-      <summary>On this page</summary>
+      <summary>Contents</summary>
       <ol>
         <li><a href="#the-result">The result</a></li>
         <li><a href="#what-it-does">What it does</a></li>
@@ -108,18 +136,18 @@
 
 <section>
   <h2 id="what-it-does">What it does</h2>
-  <p>Every packet takes the same path. A raw socket hands over the bytes, the decoder peels off one header at a time, a filter decides whether you care about it, and a stats object adds it to the running totals: bandwidth per second, protocol mix, top hosts, conversations, DNS lookups, and the devices on the LAN.</p>
+  <p>Every packet takes the same path. A <abbr class="term" title="A way to get network traffic straight from the operating system, before anything has been sorted or removed.">raw socket</abbr> hands over the bytes, the decoder peels off one header at a time, a filter decides whether you care about it, and a stats object adds it to the running totals: bandwidth per second, protocol mix, top hosts, conversations, <abbr class="term" title="DNS is the phone book of the internet. It turns a name like github.com into an address.">DNS lookups</abbr>, and the devices on the LAN.</p>
   <pre>$ sudo python3 -m pktan sniff -f "dns or https"
 12:42:54.945 DNS       [2001:db8:ab:cd:68de:36f2:8889:7a2b]:43941 -&gt; [2001:db8:ffff::53]:53 len=101 query A github.com
 12:42:54.968 DNS       [2001:db8:ffff::53]:53 -&gt; [2001:db8:ab:cd:68de:36f2:8889:7a2b]:43941 len=117 response A github.com -&gt; 140.82.114.3
 12:42:54.998 HTTPS     10.0.0.249:56012 -&gt; 140.82.112.3:443 len=1490 [A] SNI=github.com
 12:43:27.929 HTTPS     10.0.0.249:42860 -&gt; 134.117.206.206:443 len=1434 [A] SNI=carleton.ca</pre>
-  <p>My favourite part is the names. IP headers don’t contain any, so pktan picks them up wherever they leak out. A DNS answer says which address github.com lives at. The first packet of an HTTPS connection carries the site’s name in plain text, in a field called SNI. Phones and PCs announce their own hostnames over mDNS, and DHCP requests often include one too. Put all of that together and a wall of IP addresses turns into github.com, carleton.ca and “the Windows PC in the other room”.</p>
+  <p>My favourite part is the names. IP headers don’t contain any, so pktan picks them up wherever they leak out. A DNS answer says which address github.com lives at. The first packet of an HTTPS connection carries the site’s name in plain text, in a field called SNI. Phones and PCs announce their own hostnames over <abbr class="term" title="How devices in a house tell each other their names.">mDNS</abbr>, and DHCP requests often include one too. Put all of that together and a wall of IP addresses turns into github.com, carleton.ca and “the Windows PC in the other room”.</p>
   <figure>
       <img src="../static/images/rpi-packet-analyzer/devices-v2.webp?v=2" width="950" height="420" loading="lazy" alt="The Devices on the network table listing eight devices with vendors such as Raspberry Pi, AzureWave, Hon Hai and Espressif, two devices with randomised MAC addresses (usually phones), and the IP addresses each one used">
       <figcaption>Devices on my network, labelled by manufacturer (names appear when a device announces one). I scrubbed the MAC and IPv6 addresses in these screenshots.</figcaption>
     </figure>
-  <p>It also raises an alert when something looks off: a new device joining, an IP address that suddenly belongs to a different MAC (the sign of ARP spoofing or an IP conflict), one machine trying 25 ports in ten seconds, or anyone opening an unencrypted Telnet or FTP session.</p>
+  <p>It also raises an alert when something looks off: a new device joining, an IP address that suddenly belongs to a different MAC (the sign of <abbr class="term" title="When one computer pretends to be another on the same network.">ARP spoofing</abbr> or an IP conflict), one machine trying 25 ports in ten seconds, or anyone opening an unencrypted Telnet or FTP session.</p>
 </section>
 
 <section>
@@ -133,7 +161,7 @@
   <h3>C engine</h3>
   <dl class="pp-stack">
     <div><dt>C, TPACKET_V3 ring</dt><dd>reads packets from memory the kernel fills in 1 MiB blocks, with no system call per packet</dd></div>
-    <div><dt>Hash table + min-heap</dt><dd>per-source traffic in a fixed-size open-addressing table, and the top talkers picked with a size-K heap</dd></div>
+    <div><dt>Hash table + min-heap</dt><dd>per-source traffic in a fixed-size open-addressing table, and the top talkers picked with a size-K <abbr class="term" title="A way to keep track of the few largest things without sorting everything.">heap</abbr></dd></div>
     <div><dt>AddressSanitizer</dt><dd>a fuzz test throws thousands of mangled packets at a sanitizer build</dd></div>
   </dl>
   <h3>Views</h3>
@@ -199,8 +227,8 @@
 
 <section>
   <h2 id="a-c-engine-for-the-fast-path">A C engine for the fast path</h2>
-  <p><b>Why.</b> Python was fine for my home network, but I wanted to see how far the capture side could go, and I wanted to write the part closest to the kernel in the language the kernel speaks. <code>pktcap</code> is about 600 lines of C. Instead of one system call per packet, it asks the kernel for a TPACKET_V3 ring: 8 MiB of memory shared with the kernel, filled in 1 MiB blocks that the program reads directly. It parses Ethernet, VLAN tags, IPv4, IPv6, TCP and UDP itself. It keeps per-source counts in an open-addressing hash table with a fixed 8,192 slots, and when that’s three-quarters full it throws out the least recently seen half, so even a scan of a whole /16 can’t grow it. Once a second, a min-heap picks the top talkers.</p>
-  <p>The C side sends Python a fixed 76-byte summary for every packet. The raw bytes only go along when Python has to look deeper: DNS, DHCP, ARP, TLS hellos, or anything malformed. Everything else becomes a <code>Packet</code> without being parsed twice. A test compares both engines field by field on deliberately awkward packets (stacked VLAN tags, IPv6 extension headers, fragments, truncated frames), and another throws thousands of mangled packets at an AddressSanitizer build.</p>
+  <p><b>Why.</b> Python was fine for my home network, but I wanted to see how far the capture side could go, and I wanted to write the part closest to the kernel in the language the kernel speaks. <code>pktcap</code> is about 600 lines of C. Instead of one system call per packet, it asks <abbr class="term" title="The core of the operating system, which talks to the hardware.">the kernel</abbr> for a TPACKET_V3 ring: 8 MiB of memory shared with the kernel, filled in 1 MiB blocks that the program reads directly. It parses Ethernet, VLAN tags, IPv4, IPv6, TCP and UDP itself. It keeps per-source counts in an open-addressing hash table with a fixed 8,192 slots, and when that’s three-quarters full it throws out the least recently seen half, so even a scan of a whole /16 can’t grow it. Once a second, a min-heap picks the top talkers.</p>
+  <p>The C side sends Python a fixed 76-byte summary for every packet. The raw bytes only go along when Python has to look deeper: DNS, DHCP, ARP, TLS hellos, or anything malformed. Everything else becomes a <code>Packet</code> without being parsed twice. A test compares both engines field by field on deliberately awkward packets (stacked VLAN tags, IPv6 extension headers, fragments, truncated frames), and another throws thousands of mangled packets at an <abbr class="term" title="A tool that stops a C program the moment it touches memory it shouldn&rsquo;t.">AddressSanitizer</abbr> build.</p>
   <p><b>The struggle.</b> My first benchmark was humbling. The C parser was 210 times faster than Python, but the whole pipeline only got 1.2 times faster, because Python’s per-packet bookkeeping was now the slow part. A profiler showed most of that time was spent turning the same IP-address strings back into numbers, over and over, just to ask whether each one was on my LAN.</p>
   <p><b>The fix.</b> Caching those answers made both engines roughly twice as fast. Then I found that turning on S3 archiving quietly switched the C fast path off, because the service asked for every raw frame and then decoded them all in Python anyway. Now the raw bytes for saving and the “needs decoding” flag are separate. These are the honest numbers on the Pi, on a real capture replayed 100 times:</p>
   <figure class="plot" data-plot="bars">
@@ -225,8 +253,8 @@
 
 <section>
   <h2 id="history-in-prometheus-and-grafana">History in Prometheus and Grafana</h2>
-  <p><b>Why.</b> The browser dashboard only knows the last two minutes, and it forgets everything when pktan restarts. I wanted to see what the network did overnight. So pktan serves a <code>/metrics</code> page in Prometheus’s text format: packet and byte counters per protocol, DNS queries, alerts by kind, and how many devices are active. I wrote that format by hand too, since it’s just lines of text. Prometheus pulls it every 15 seconds and stores 30 days of it, and Grafana draws the graphs.</p>
-  <p>The Pi has no Docker, but it already runs k3s, a small Kubernetes. So Prometheus and Grafana run there as two deployments, with Prometheus’s data on a 2 GB volume and Grafana’s data source and dashboard loaded from files. pktan itself stays outside Kubernetes, because it needs raw access to the Pi’s network cards. Prometheus uses the host’s network and scrapes <code>127.0.0.1:8080</code>, so it keeps working when the router hands the Pi a new IP address.</p>
+  <p><b>Why.</b> The browser dashboard only knows the last two minutes, and it forgets everything when pktan restarts. I wanted to see what the network did overnight. So pktan serves a <code>/metrics</code> page in <abbr class="term" title="A program that collects numbers from other programs on a schedule and keeps their history.">Prometheus</abbr>’s text format: packet and byte counters per protocol, DNS queries, alerts by kind, and how many devices are active. I wrote that format by hand too, since it’s just lines of text. Prometheus pulls it every 15 seconds and stores 30 days of it, and <abbr class="term" title="A program that draws charts from that history.">Grafana</abbr> draws the graphs.</p>
+  <p>The Pi has no Docker, but it already runs k3s, a small <abbr class="term" title="A system that starts programs in sealed boxes and restarts them when they stop.">Kubernetes</abbr>. So Prometheus and Grafana run there as two deployments, with Prometheus’s data on a 2 GB volume and Grafana’s data source and dashboard loaded from files. pktan itself stays outside Kubernetes, because it needs raw access to the Pi’s network cards. Prometheus uses the host’s network and scrapes <code>127.0.0.1:8080</code>, so it keeps working when the router hands the Pi a new IP address.</p>
   <p><b>The struggle.</b> My first dashboard lied in small ways. One alert showed up as “1.01”, because Prometheus estimates how much a counter grew over a window instead of counting exactly. A chart of alerts per 10 minutes drew that single alert as a dozen bars, because every window it slid over counted it again. And Grafana’s default colours turned a perfectly normal 486 kb/s red.</p>
   <p><b>The fix.</b> Alert counts are rounded to whole numbers and shown as one total per kind over the last day. Colours only change when there’s something worth looking at, and the protocol list is sorted by size with empty rows left out. I checked every new query against the live Prometheus before shipping it.</p>
   <figure>
@@ -293,7 +321,7 @@ Seen by pktan on raspberrypi (wlan0) at 2026-07-29 13:55:51.</pre>
   </article>
 </div>
 
-<a class="pp-next" href="home-media-server.html"><span>Next project</span><div><b>Home Media Server</b><span>An old laptop behind one encrypted door</span></div></a>
+<a class="pp-next" href="home-media-server.html"><span>Next project</span><div><b>Home Media Server</b><span>An old laptop that runs a private Netflix</span></div></a>
 </main>
 
 <footer class="foot">
@@ -302,6 +330,7 @@ Seen by pktan on raspberrypi (wlan0) at 2026-07-29 13:55:51.</pre>
 
 <script src="../static/js/projects.js?v=1"></script>
 <script src="../static/js/site.js?v=1"></script>
+<script src="../static/js/buttons.js?v=1"></script>
 <script src="../static/js/viz/forest.js?v=1"></script>
 <script src="../static/js/viz/plot.js?v=1"></script>
 <script src="../static/js/models/stage.js?v=1"></script>
