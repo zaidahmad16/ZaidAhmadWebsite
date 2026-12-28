@@ -105,18 +105,18 @@ function draw() {
     (counts[k] || []).forEach(function (of, n) { var mine = of === tree; c.fillStyle = mine ? colour.ink : colour.accent; c.fillRect(Math.round(x + (n % per) * t), floor - (Math.floor(n / per) + 1) * t + 1, t - 1, t - 1); });
     if (!small || k % 2) { c.fillStyle = colour['ink-3']; c.fillText(k + (k === LAST ? '+' : ''), x, floor + 19); }
   }
-  c.fillStyle = colour['ink-3']; c.fillText('Cuts needed, for each of the 100 trees', 0, floor + 40);
+  c.fillStyle = colour['ink-3']; c.fillText('Splits needed by each of the 100 trees', 0, floor + 40);
 }
 
 /* ── What it says ── */
 var said = '';
 function tell(live) {
-  var fewer = others.filter(function (o) { return o < average; }).length, text = 'It took <b>' + average.toFixed(1) + ' cuts</b> on average. ';
-  if (fewer > N / 2) text += (fewer === N ? 'All ' + N : fewer + ' of the ' + N) + ' example points took fewer, so it looks ordinary.';
-  else text += (fewer ? 'Only ' + (fewer === 1 ? 'one' : fewer) : 'None') + ' of the ' + N + ' example points took fewer' + (fewer < N * 0.05 ? ', so it looks odd.' : '.');
+  var fewer = others.filter(function (o) { return o < average; }).length, text = 'It took <b>' + average.toFixed(1) + ' splits</b> on average. ';
+  if (fewer > N / 2) text += (fewer === N ? 'All ' + N : fewer + ' of the ' + N) + ' example points took fewer, so it looks normal.';
+  else text += (fewer ? 'Only ' + (fewer === 1 ? 'one' : fewer) : 'None') + ' of the ' + N + ' example points took fewer' + (fewer < N * 0.05 ? ', so it looks unusual.' : '.');
   if (text !== said) say.innerHTML = said = text;
   handle.style.transform = 'translate(' + (X(at.x) - 22) + 'px,' + (Y(at.y) - 22) + 'px)';
-  handle.setAttribute('aria-label', 'The blue point. Arrow keys move it.' + (live ? '' : ' Alone after ' + cuts.length + ' cuts in this tree, ' + average.toFixed(1) + ' on average.'));
+  handle.setAttribute('aria-label', 'The blue point. Arrow keys move it.' + (live ? '' : ' Alone after ' + cuts.length + ' splits in this tree, ' + average.toFixed(1) + ' on average.'));
 }
 function cut() {                                                          // one more cut, until it's alone
   clearTimeout(timer);

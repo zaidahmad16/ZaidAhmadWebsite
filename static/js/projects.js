@@ -14,7 +14,7 @@ var projects = [
   { key: 'course', id: 'carleton-course-map', name: 'Carleton Course Map', short: 'Course map', at: 'courses', year: 2026,
     line: 'Every course at Carleton and what comes before it', live: 'https://carletoncoursemap.ca', code: 'https://github.com/zaidahmad16/CarletonCourseMap' },
   { key: 'packet', id: 'rpi-packet-analyzer', name: 'Packet Analyzer', short: 'Packet analyzer', at: 'packet-analyzer', year: 2026,
-    line: 'Watched my home network and learned to spot attacks', code: 'https://github.com/zaidahmad16/rpi-packet-analyzer' },
+    line: 'Finds unusual traffic on my home network', code: 'https://github.com/zaidahmad16/rpi-packet-analyzer' },
   { key: 'media', id: 'home-media-server', name: 'Home Media Server', short: 'Media server', at: 'media-server', year: 2026,
     line: 'An old laptop that runs a private Netflix' },
   { key: 'pet', id: 'esp32-tamagotchi', name: 'ESP32 Tamagotchi', short: 'Tamagotchi', at: 'smaller', year: 2026,
@@ -22,7 +22,7 @@ var projects = [
   { key: 'ds', id: 'nintendo-ds', name: 'Nintendo DS Business Card', short: 'DS business card', at: 'smaller', year: 2025,
     line: 'A business card that runs on a Nintendo DS', code: 'https://github.com/zaidahmad16/DS_Business_Card' },
   { key: 'ghost', id: 'c-simulation', name: 'Ghost Hunting Simulation', short: 'Ghost simulation', at: 'smaller', year: 2025,
-    line: 'Play the ghost and scare four hunters out of a house', code: 'https://github.com/zaidahmad16/COMP2401-Final-Project' }
+    line: 'A C program where hunters search a haunted house', code: 'https://github.com/zaidahmad16/COMP2401-Final-Project' }
 ];
 
 var jobs = [

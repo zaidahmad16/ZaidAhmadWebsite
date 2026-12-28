@@ -56,7 +56,7 @@
     <p class="pp-lead">A pet dragon that lives on a bare circuit board and gets older even while it&rsquo;s unplugged.</p>
     <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/esp32-tamagotchi" target="_blank" rel="noopener">GitHub</a></p>
     <dl class="pp-facts">
-      <div><dt>What it does</dt><dd>The dragon hatches, grows up and gets hungry on a board with no screen. The board sends its screen to any phone or laptop on my Wi-Fi.</dd></div>
+      <div><dt>What it does</dt><dd>The dragon hatches, grows up and gets hungry on the board. The board has no screen of its own, so you see the dragon on any phone or laptop on my Wi-Fi.</dd></div>
       <div><dt>Problem</dt><dd>The board forgets what time it is whenever it loses power, so it can&rsquo;t know how long the pet was left alone.</dd></div>
       <div><dt>What I did</dt><dd>It asks the internet for the time when it starts, then lives through everything it missed, one minute at a time.</dd></div>
       <div><dt>Result</dt><dd>It catches up on as much as a week unplugged, in 520 KB of memory.</dd></div>
@@ -77,10 +77,10 @@
     <details class="pp-toc" open>
       <summary>Contents</summary>
       <ol>
-        <li><a href="#the-result">The result</a></li>
-        <li><a href="#one-loop-six-jobs">One loop, six jobs</a></li>
+        <li><a href="#what-it-looks-like">What it looks like</a></li>
+        <li><a href="#how-the-board-runs-it">How the board runs it</a></li>
         <li><a href="#time-while-its-unplugged">Time while it’s unplugged</a></li>
-        <li><a href="#sick-never-dead">Sick, never dead</a></li>
+        <li><a href="#getting-sick">Getting sick</a></li>
         <li><a href="#saving-without-wearing-out-the-flash">Saving without wearing out the flash</a></li>
       </ol>
     </details>
@@ -88,47 +88,46 @@
   </aside>
   <article class="pp-main">
 <section>
-  <p>I had an ESP32 dev board with nothing attached to it: a dual-core 240 MHz chip, 520 KB of RAM, 4 MB of flash, Wi-Fi, one button and one LED. That’s far too little memory for Linux, but plenty for something small that lives entirely on the board.</p>
-  <p>So it runs a pet. Plug the board into any USB charger and a dragon comes back to life. Open <code>boardpet.local</code> on a laptop and you get its screen: feed it, play with it, clean up after it, put it to bed. It hatches from an egg, grows up over a few days, and gets hungry while you’re away, even if the board was unplugged the whole time.</p>
+  <p>I had an ESP32 dev board with nothing attached to it. It has a dual-core 240 MHz chip, 520 KB of RAM, 4 MB of flash, Wi-Fi, one button and one LED. That’s far too little memory for Linux, but plenty for something small that lives entirely on the board.</p>
+  <p>I made it run a pet dragon. When you plug the board into any USB charger the dragon wakes up, and you can open <code>boardpet.local</code> on a laptop to see its screen. You can feed it, play with it, clean up after it and put it to bed. It hatches from an egg, grows up over a few days, and gets hungry while you’re away, even if the board was unplugged the whole time.</p>
 </section>
 
 <section>
-  <h2 id="the-result">The result</h2>
-  <p>It runs in 520 KB of memory with nothing else attached. The whole page is 6 KB gzipped, and the pet catches up on as much as seven days unplugged.</p>
+  <h2 id="what-it-looks-like">What it looks like</h2>
   <figure class="narrow">
       <img src="../static/images/esp32-tamagotchi/page.webp?v=2" width="840" height="1218" loading="lazy" alt="The pet's page: an LCD-style screen showing a pixel dragon hatchling and one poop, with Full, Happy, Energy and Clean meters and Feed, Snack, Play, Clean, Medicine and Lights off buttons">
-      <figcaption>The page the board serves. Clean is outlined because it’s needed.</figcaption>
+      <figcaption>The page that the board sends to a phone or laptop. The Clean button is outlined because the dragon needs it.</figcaption>
     </figure>
 </section>
 
 <section>
-  <h2 id="one-loop-six-jobs">One loop, six jobs</h2>
-  <p>The board runs MicroPython, which starts <code>main.py</code> on every power-up. There are no threads to lean on, so everything shares one <abbr class="means" title="A way to run several jobs on one processor by switching between them whenever one is waiting.">asyncio loop</abbr>: the web server, a Wi-Fi reconnect loop, the internet clock, a once-a-second simulation tick, the LED blink pattern and the BOOT button. Each task yields often enough that a page request never waits on the others.</p>
-  <p>The page is a single HTML file with its CSS and JavaScript inline. The dragon is drawn on a canvas from bitmaps written as strings, one per growth stage, mirrored when it turns around. Gzipped, the whole page is 5.9 KB, and the board streams it in 1 KB chunks so it never holds the file in RAM.</p>
-  <p>The pet’s rules live in a separate file with no hardware imports. The same <code>pet.py</code> runs on the board, in 11 desktop tests, and behind a mock server I used to work on the page without flashing anything.</p>
+  <h2 id="how-the-board-runs-it">How the board runs it</h2>
+  <p>The board runs MicroPython, which starts <code>main.py</code> every time it powers up. I didn’t use threads, so everything shares one <abbr class="means" title="A way to run several jobs on one processor by switching between them whenever one is waiting.">asyncio loop</abbr>. It runs the web server, reconnects the Wi-Fi, keeps the clock, steps the simulation once a second, blinks the LED and watches the BOOT button. Each task yields often enough that a page request never waits on the others.</p>
+  <p>The page is a single HTML file with its CSS and JavaScript inside it. The dragon is drawn on a canvas from bitmaps written as strings. There’s one for each growth stage, and it’s mirrored when the dragon turns around. The whole page is 5.9 KB gzipped, and the board sends it in 1 KB chunks so it never holds the file in RAM.</p>
+  <p>The pet’s rules are in a separate file that doesn’t import anything from the hardware. The same <code>pet.py</code> runs on the board, in 11 tests on my laptop, and behind a mock server that I used to work on the page without flashing the board.</p>
   <figure>
       <img src="../static/images/esp32-tamagotchi/stages.webp?v=2" width="1528" height="1028" loading="lazy" alt="Four LCD screens showing the growth stages: an egg, a small hatchling dragon, a young dragon and an adult dragon with wings">
-      <figcaption>Egg, hatchling, young dragon, adult. The egg hatches after five minutes; adulthood takes three days.</figcaption>
+      <figcaption>The egg, the hatchling, the young dragon and the adult. The egg hatches after five minutes, and it takes three days to become an adult.</figcaption>
     </figure>
 </section>
 
 <section>
   <h2 id="time-while-its-unplugged">Time while it’s unplugged</h2>
-  <p>The ESP32 has no clock battery. Pull the plug and it forgets what time it is, so on its own it can’t know whether it was off for a minute or a week. Every save records the time, and on boot the board gets the real time from the internet over <abbr class="means" title="How computers get the exact time over the internet.">NTP</abbr>. It works out when it booted (now minus its uptime), takes the gap since the last save, and replays that gap through the simulation in one-minute steps, capped at seven days.</p>
-  <p>My first version got this wrong in a way that only showed up on real hardware. Before the clock syncs, the pet still runs on the chip’s internal timer, and those seconds were meant to be subtracted from the gap so they wouldn’t count twice. But it subtracted the seconds from the current boot, which aren’t part of the gap at all. After a hard reset the board reported being unplugged for &minus;27 seconds. The fix was to subtract only what the previous run had simulated without a clock.</p>
-  <p>To test it without waiting hours, I rewound the saved timestamp by three hours and hard-reset the board:</p>
+  <p>The ESP32 has no clock battery, so it forgets what time it is when you unplug it. On its own it can’t know whether it was off for a minute or a week. Every save records the time, and when the board starts it gets the real time from the internet over <abbr class="means" title="How computers get the exact time over the internet.">NTP</abbr>. It works out when it booted (now minus its uptime), takes the gap since the last save, and replays that gap through the simulation in one-minute steps, up to seven days.</p>
+  <p>My first version got this wrong, and the bug only showed up on the real board. Before the clock syncs, the pet still runs on the chip’s internal timer, and those seconds were meant to be subtracted from the gap so they wouldn’t count twice. My code subtracted the seconds from the current boot, which aren’t part of the gap at all. After a hard reset, the board said it had been unplugged for &minus;27 seconds. Now it only subtracts what the previous run had simulated without a clock.</p>
+  <p>To test it without waiting hours, I rewound the saved timestamp by three hours and hard-reset the board. This is what it printed.</p>
   <pre>BoardPet starting: Patrick egg
 wifi up: http://boardpet.local  (10.0.0.214)
 clock set (2026, 11, 19, 19, 45, 11, 3, 323)
 unplugged for 10803.0 s
 
 after: age 3.05h  stage hatchling  hunger 43</pre>
-  <p>The egg had hatched and hunger had dropped from 80 to 43, which matches the rates: hunger empties in about eight hours, and nothing drains while it’s still an egg.</p>
+  <p>The egg had hatched and hunger had dropped from 80 to 43. That matches the rates, because hunger empties in about eight hours and nothing drains while it’s still an egg.</p>
 </section>
 
 <section>
-  <h2 id="sick-never-dead">Sick, never dead</h2>
-  <p>Real Tamagotchis die. This one doesn’t: I wanted unplugging it for a week to feel like coming home to a grumpy pet, not a funeral. The meters stop at zero. If one stays there for an hour, or three poops pile up, the dragon gets sick, the LED on the board blinks fast, and happiness drains twice as quickly until it gets medicine. Asleep, everything drains four times slower while energy refills.</p>
+  <h2 id="getting-sick">Getting sick</h2>
+  <p>A real Tamagotchi dies if you neglect it. I didn’t want to come home to a dead pet after leaving it unplugged for a week, so this one only gets grumpy. Its meters stop at zero. If one stays there for an hour, or three poops pile up, the dragon gets sick, the LED on the board blinks fast, and happiness drains twice as quickly until it gets medicine. While it’s asleep, everything drains four times slower and its energy refills.</p>
   <figure>
       <img src="../static/images/esp32-tamagotchi/moods.webp?v=2" width="2304" height="502" loading="lazy" alt="Three LCD screens: the dragon asleep with the lights dimmed, a hungry dragon under a rain cloud next to two poops, and a sick adult dragon with three poops">
       <figcaption>Asleep with the lights off, hungry with a mess to clean, and sick.</figcaption>
@@ -137,7 +136,7 @@ after: age 3.05h  stage hatchling  hunger 43</pre>
 
 <section>
   <h2 id="saving-without-wearing-out-the-flash">Saving without wearing out the flash</h2>
-  <p><abbr class="means" title="The kind that keeps its contents without power, like the storage in a phone.">Flash memory</abbr> wears out with writes, so the board doesn’t save every second. It saves after every action and every five minutes. Losing up to five minutes of idle time on a power cut costs nothing, because the next boot replays from the last saved timestamp anyway. Each save writes to a temporary file and renames it over the old one, so pulling the plug halfway through a write leaves the previous save intact instead of a corrupt one.</p>
+  <p><abbr class="means" title="The kind that keeps its contents without power, like the storage in a phone.">Flash memory</abbr> wears out a little with every write, so the board only saves after every action and every five minutes. A power cut can lose up to five minutes of idle time, but the next boot replays from the last saved time anyway. Each save goes into a temporary file that is then renamed over the old one, so if you pull the plug halfway through, the previous save is still intact.</p>
 </section>
 
   </article>

@@ -297,7 +297,7 @@ check(len(round_trip) == len(projects), 'Following "Next project" misses: ' + ',
 for row in re.findall(r'<article class="row"[\s\S]*?</article>', home):
     check([plain(x) for x in re.findall(r'<dt>(.*?)</dt>', row)] == ['Problem', 'What I did', 'Result', 'Made with'], 'The home page row "%s" should say Problem, What I did, Result and Made with' % plain(inside(r'<h3>.*?</h3>', row)))
 how_many = dict(zip(('two', 'three', 'four', 'five', 'six', 'seven', 'eight'), range(2, 9)))
-said = re.search(r'All (\w+) are running', text[HOME])
+said = re.search(r'play with all (\w+)', text[HOME])
 check(said and how_many.get(said.group(1)) == len(re.findall(r'<article', inside(r'<div class="four">[\s\S]*?\n  </div>', home))), 'The home page says how many smaller projects there are, and it is not the number shown')
 
 # a figure only works when the page also loads what draws it

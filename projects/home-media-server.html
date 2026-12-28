@@ -90,7 +90,7 @@
   <article class="pp-main">
 <section>
   <p>It’s an ordinary Dell Inspiron 15 with a two-core Intel i5 processor, 8 GB of memory, a 500 GB hard drive, and Wi-Fi that only works on the older, slower 2.4 GHz band. I wiped it, installed Arch Linux, and changed its settings so that closing the lid or tapping the power button does nothing. The only way to turn it off is to hold the power button down, so nobody switches it off by accident.</p>
-  <p>It’s locked down so the internet can only see one encrypted door. Building it taught me Linux administration, Docker networking, firewalls and VPNs, and most of that came from debugging it when things broke.</p>
+  <p>Building it taught me Linux administration, Docker networking, firewalls and VPNs. I learned most of that by debugging it when things broke.</p>
 </section>
 
 <section>
@@ -124,7 +124,7 @@
 
 <section>
   <h2 id="how-it-works">How it works</h2>
-  <p>Five programs pass each request along, like a relay race.</p>
+  <p>Every request goes through five steps.</p>
   <figure>
     <ol class="flow">
       <li><b>Ask</b><span>Seerr</span><p>Pick a movie or show on your phone.</p></li>
@@ -135,7 +135,7 @@
     </ol>
     <figcaption>All five steps run on the one laptop. Only the download goes through the VPN.</figcaption>
   </figure>
-  <p>Downloads come from Usenet. It started in 1980 as a network of discussion boards, and today it’s mostly used to store files. You pay a provider for access to its servers and use an indexer to find things on them. Here’s what happens to one request, from start to finish.</p>
+  <p>Downloads come from Usenet. It started in 1980 as a network of discussion boards, and today it’s mostly used to store files. You pay a provider for access to its servers and use an indexer to find things on them. This is what happens to one request, from start to finish.</p>
   <ol>
     <li>Someone opens Seerr on their phone, searches for a show and taps Request. Seerr passes the request to Sonarr, or to Radarr if it’s a movie.</li>
     <li>Sonarr works out which episodes are missing and asks the indexer for them. The indexer sends back a small file called an NZB, which lists where every piece of the episode is stored. Sonarr picks the best match for the quality I’ve set, like 1080p.</li>
@@ -148,19 +148,19 @@
 
 <section>
   <h2 id="the-result">The result</h2>
-  <p>The library is 165 GB on a 500 GB drive. One port is open to the internet, and it costs about CA$14 a month to run.</p>
+  <p>The library is 165 GB on a 500 GB drive, and only one port is open to the internet.</p>
   <figure>
       <img src="../static/images/home-media-server/fastfetch.webp" width="1440" height="1064" loading="lazy" alt="fastfetch output on archserver, with the Arch Linux logo in ASCII art beside the specs. Arch Linux on a Dell Inspiron 15-3567 with an Intel i5-7200U, Intel HD Graphics 620, 7.61 GiB of memory and a 449 GiB disk">
-      <figcaption>The server describing itself. This is fastfetch running on it, captured over SSH.</figcaption>
+      <figcaption>The server’s specs, listed by a program called fastfetch that I ran over SSH.</figcaption>
     </figure>
 </section>
 
 <section>
   <h2 id="locking-it-down">Locking it down</h2>
-  <p>A computer that’s always on and always online is a target, so this one is protected in layers. If one fails, the next still keeps people out.</p>
+  <p>The server is protected in layers, so if one fails, the next still keeps people out.</p>
 
   <h3>Only one door to the internet</h3>
-  <p>Almost everything on the server can only be reached from inside my house. From the internet, the only thing that answers is WireGuard, a VPN I run on the laptop itself. A VPN is an encrypted tunnel. My phone connects to it from anywhere and then acts as if it were at home. Anything else sent to the server from outside is silently ignored, so a stranger scanning for weak spots finds nothing to knock on.</p>
+  <p>Almost everything on the server can only be reached from inside my house. From the internet, the only thing that answers is WireGuard, a VPN I run on the laptop itself. A VPN is an encrypted tunnel. My phone connects to it from anywhere and then acts as if it were at home. Anything else sent to the server from outside gets no answer, so a stranger scanning it for weak spots finds nothing.</p>
   <div class="pp-table-wrap">
     <table class="pp-table pp-table--stack">
       <thead>
@@ -173,16 +173,16 @@
       </tbody>
     </table>
   </div>
-  <p>Two quirks of my home internet got in the way. My internet provider blocks the door number (the port) that WireGuard normally uses, so the router uses a different number on the outside and passes that traffic along. And the router’s automatic door-opening feature, UPnP, switches itself off every so often, which would close that door. A timer on the laptop asks the router to open it again two minutes after every start-up, and every eight hours after that.</p>
+  <p>My home internet got in the way twice. My internet provider blocks the door number (the port) that WireGuard normally uses, so the router uses a different number on the outside and passes that traffic along. The router’s automatic door-opening feature, UPnP, switches itself off every so often, which would close that door. A timer on the laptop asks the router to open it again two minutes after every start-up, and every eight hours after that.</p>
 
   <h3>Downloads can’t skip the VPN</h3>
-  <p>This is a second, separate VPN that goes the other way. For privacy, every download leaves through an encrypted tunnel to a paid VPN service instead of straight from my home connection. A program called Gluetun holds the tunnel. The downloader doesn’t get its own internet connection at all. It’s plugged into Gluetun’s, so the tunnel is the only way out it has. If the tunnel ever drops, downloads stop instead of falling back to my normal connection.</p>
-  <p>To check, I ask the internet what address the downloader is coming from. The answer is the VPN’s address in Virginia, not mine.</p>
+  <p>This is a second, separate VPN that goes the other way. For privacy, every download leaves through an encrypted tunnel to a paid VPN service instead of straight from my home connection. A program called Gluetun holds the tunnel. The downloader has no internet connection of its own. It uses Gluetun’s, so the tunnel is its only way out. If the tunnel ever drops, downloads stop instead of falling back to my normal connection.</p>
+  <p>To check, I look up which address the downloader is coming from. It’s the VPN’s address in Virginia instead of mine.</p>
 
   <h3>Docker was ignoring the firewall</h3>
   <p>The laptop has a firewall called ufw, which is a list of rules for who’s allowed in. Mine only lets in devices from my house and my WireGuard connections. Then I found out that Docker writes its own rules without asking, and they’re checked before the firewall’s. Every Docker program was open to anyone who could reach the laptop.</p>
-  <p>Docker has a spot for your own rules, and it took three tries to get them right. Each mistake looked like a different problem. First, the rules also cut off the programs’ own internet access. Then the firewall turned out to block all Docker traffic by default. Then the replies coming back from the internet were thrown away, because they weren’t on the guest list.</p>
-  <p>That last fix came back to bite me. It had never been saved into the instructions that rebuild the rules every time the laptop starts. After one restart, the download tunnel could send but couldn’t receive anything, and downloads were down for hours before I found the cause. The fix is in those start-up instructions now, and I re-ran them to make sure it sticks.</p>
+  <p>Docker has a place for your own rules, and it took me three tries to get them right. My first rules also cut off the programs’ own internet access. Then I found out that the firewall blocks all Docker traffic by default. After that, the replies coming back from the internet were thrown away, because no rule let them in.</p>
+  <p>I also forgot to save that last fix into the instructions that rebuild the rules every time the laptop starts. After one restart, the download tunnel could send but couldn’t receive anything, and downloads were down for hours before I found the cause. The fix is in those instructions now, and I ran them again to make sure it stays.</p>
   <p>These are the rules as they run on the server. The first two let in my home network and my WireGuard clients. The third lets replies back in, and the last one drops everything else that arrives over Wi-Fi.</p>
   <pre>ExecStart=iptables -I DOCKER-USER -i wlan0 -s 10.0.0.0/24 -j RETURN
 ExecStart=iptables -I DOCKER-USER -i wlan0 -s 10.8.0.0/24 -j RETURN
@@ -192,11 +192,11 @@ ExecStart=iptables -A DOCKER-USER -i wlan0 -j DROP</pre>
 
   <h3>Who can log in</h3>
   <p>To change anything, I log in over SSH, a secure command line. It only accepts my account, and only with a digital key stored on my own computer. Passwords don’t work at all, and root, the all-powerful admin account, can’t log in. SSH and remote desktop only answer from inside the house.</p>
-  <p>A program called fail2ban watches the login attempts. Four failures within ten minutes and that device is banned for an hour, for both SSH and remote desktop. Remote desktop also uses its own account, which can’t change system settings, can’t touch Docker and can’t use SSH.</p>
+  <p>A program called fail2ban watches the login attempts. A device that fails four times within ten minutes is banned for an hour, for both SSH and remote desktop. Remote desktop also uses its own account, which can’t change system settings, can’t touch Docker and can’t use SSH.</p>
 
   <h3>Checks and updates</h3>
-  <p>One command, <code>security-check.sh</code>, looks over everything at once. It checks that the VPN tunnel is up, that the downloader really is coming from the VPN’s address, and that all six programs are running. It also confirms that fail2ban and the firewall are on, that SSH still has its safe settings, and lists everything that’s listening for connections.</p>
-  <p>Once a week the laptop updates itself, with a safety check first. Arch Linux posts a notice when an update needs a person to do something by hand. If there’s a notice the laptop hasn’t seen, it skips the upgrade and waits for me to read it. Otherwise it installs everything, keeps the previous version of each package in case I need to go back, and makes a note when it needs a restart.</p>
+  <p>I wrote a script called <code>security-check.sh</code> that looks over everything at once. It checks that the VPN tunnel is up, that the downloader is coming from the VPN’s address and that all six programs are running. It also confirms that fail2ban and the firewall are on and that SSH still has its safe settings, and it lists everything that’s listening for connections.</p>
+  <p>Once a week the laptop updates itself. Arch Linux posts a notice when an update needs a person to do something by hand, so the laptop looks for those first. If there’s one it hasn’t seen, it skips the upgrade and waits for me to read it. Otherwise it installs everything, keeps the previous version of each package in case I need to go back, and makes a note when it needs a restart.</p>
 </section>
 
 <section>

@@ -133,26 +133,26 @@
   <article class="row" id="packet-analyzer">
     <div>
       <h3><a href="projects/rpi-packet-analyzer.html">Packet Analyzer</a></h3>
-      <p class="what">A small computer that watched my home network and learned to spot attacks.</p>
+      <p class="what">A program that monitored my home network from a Raspberry Pi and emailed me when a device did something unusual.</p>
       <dl>
-        <div><dt>Problem</dt><dd>Simple alarms only notice loud attacks. A slow, quiet one slips past them.</dd></div>
-        <div><dt>What I did</dt><dd>I taught a model what a normal minute of traffic looks like for each device, then attacked it from my own laptop.</dd></div>
-        <div><dt>Result</dt><dd>It caught the slow attack the alarms missed, with no false alarms in 91 normal minutes. The alarms caught a big upload that it missed, so I ran both.</dd></div>
+        <div><dt>Problem</dt><dd>I couldn&rsquo;t see what the devices in my house were doing on the network, or tell when something was wrong.</dd></div>
+        <div><dt>What I did</dt><dd>I wrote the code that captures and decodes the traffic, and trained a model on normal traffic. Then I tested it by scanning the Pi from my laptop.</dd></div>
+        <div><dt>Result</dt><dd>The model caught a slow port scan that fixed limits missed, with no false alarms in 91 minutes of normal traffic. It missed a large upload that the limits caught, so the program used both.</dd></div>
         <div><dt>Made with</dt><dd>Python, scikit-learn, C, Raspberry Pi, AWS</dd></div>
       </dl>
       <p class="acts"><a class="btn" href="projects/rpi-packet-analyzer.html">Project page</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/rpi-packet-analyzer" target="_blank" rel="noopener">GitHub</a></p>
     </div>
     <figure class="row-show">
       <table class="duel">
-        <thead><tr><td></td><th scope="col">Simple alarms</th><th scope="col">My model</th></tr></thead>
+        <thead><tr><td></td><th scope="col">Fixed limits</th><th scope="col">My model</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Normal traffic<span>91 minutes it had never seen</span></th><td><i class="minutes" aria-hidden="true"><i></i></i>1 false alarm</td><td><i class="minutes" aria-hidden="true"></i>No false alarms</td></tr>
-          <tr><th scope="row">Loud attack<span>About 500 ports tried a minute</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
-          <tr><th scope="row">Quiet attack<span>9 ports tried a minute</span></th><td><i class="hit" aria-hidden="true"></i>Missed</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
-          <tr><th scope="row">Big upload<span>150 MB in two minutes</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit" aria-hidden="true"></i>Missed</td></tr>
+          <tr><th scope="row">Normal traffic<span>91 minutes it wasn&rsquo;t trained on</span></th><td><i class="minutes" aria-hidden="true"><i></i></i>1 false alarm</td><td><i class="minutes" aria-hidden="true"></i>No false alarms</td></tr>
+          <tr><th scope="row">Fast port scan<span>About 500 ports a minute</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
+          <tr><th scope="row">Slow port scan<span>9 ports a minute</span></th><td><i class="hit" aria-hidden="true"></i>Missed</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
+          <tr><th scope="row">Large upload<span>150 MB in two minutes</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit" aria-hidden="true"></i>Missed</td></tr>
         </tbody>
       </table>
-      <figcaption>The four tests I ran. A port is like a door into a computer, and trying many of them is how an attacker looks for one that opens.</figcaption>
+      <figcaption>In a port scan, one computer tries port after port on another to find one that answers. The fixed limits allowed 20 ports a minute, so the slow scan got past them.</figcaption>
     </figure>
   </article>
 </section>
@@ -160,9 +160,9 @@
 <!-- ═══ Smaller projects, all running (js/models) ═══ -->
 <section class="band" id="smaller">
   <h2 class="lesser">Smaller projects</h2>
-  <p class="sub charts-only">All four are running, so try them.</p>
+  <p class="sub charts-only">You can play with all four.</p>
   <div class="four">
-    <article id="c-simulation"><div class="model charts-only" data-model="ghost"></div><h3><a href="projects/c-simulation.html">Ghost Hunting Simulation</a></h3><p>You&rsquo;re the ghost, and four hunters are looking for proof of you. Everyone moves at the same time without getting in each other&rsquo;s way. Written in C.</p><p class="links-row"><a class="quiet" href="projects/c-simulation.html">Project page</a><a class="quiet" href="https://github.com/zaidahmad16/COMP2401-Final-Project" target="_blank" rel="noopener">GitHub</a></p></article>
+    <article id="c-simulation"><div class="model charts-only" data-model="ghost"></div><h3><a href="projects/c-simulation.html">Ghost Hunting Simulation</a></h3><p>A C program where a team of hunters searches a haunted house, and everyone moves at the same time. The pixel art is only a visual I made for this website. The real program prints text.</p><p class="links-row"><a class="quiet" href="projects/c-simulation.html">Project page</a><a class="quiet" href="https://github.com/zaidahmad16/COMP2401-Final-Project" target="_blank" rel="noopener">GitHub</a></p></article>
     <article id="esp32-tamagotchi"><div class="model charts-only" data-model="pet"></div><h3><a href="projects/esp32-tamagotchi.html">ESP32 Tamagotchi</a></h3><p>A pet dragon that lives on a bare circuit board and gets older even while it&rsquo;s unplugged. Written in MicroPython.</p><p class="links-row"><a class="quiet" href="projects/esp32-tamagotchi.html">Project page</a><a class="quiet" href="https://github.com/zaidahmad16/esp32-tamagotchi" target="_blank" rel="noopener">GitHub</a></p></article>
     <article id="nintendo-ds"><div class="model charts-only" data-model="ds"></div><h3><a href="projects/nintendo-ds.html">Nintendo DS Business Card</a></h3><p>A business card that runs on a real Nintendo DS. The top screen sorts coloured bars and the bottom one shows my card. Written in C.</p><p class="links-row"><a class="quiet" href="projects/nintendo-ds.html">Project page</a><a class="quiet" href="https://github.com/zaidahmad16/DS_Business_Card" target="_blank" rel="noopener">GitHub</a></p></article>
     <article id="media-server"><div class="model charts-only" data-model="gate"></div><h3><a href="projects/home-media-server.html">Home Media Server</a></h3><p>An old laptop that runs a private Netflix for my house. From the internet, the only thing anyone can find is one encrypted door.</p><p class="links-row"><a class="quiet" href="projects/home-media-server.html">Project page</a></p></article>

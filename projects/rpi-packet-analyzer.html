@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Packet Analyzer · Zaid Ahmad</title>
-  <meta name="description" content="A small computer that watched my home network and learned to spot attacks. It caught a slow port scan that fixed alarms missed, with no false alarms in 91 normal minutes.">
+  <meta name="description" content="A program that monitored my home network from a Raspberry Pi. Its model caught a slow port scan that fixed limits missed, with no false alarms in 91 minutes of normal traffic.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
   <meta property="og:title" content="Packet Analyzer · Zaid Ahmad">
-  <meta property="og:description" content="A small computer that watched my home network and learned to spot attacks. It caught a slow port scan that fixed alarms missed, with no false alarms in 91 normal minutes.">
+  <meta property="og:description" content="A program that monitored my home network from a Raspberry Pi. Its model caught a slow port scan that fixed limits missed, with no false alarms in 91 minutes of normal traffic.">
   <meta property="og:url" content="https://zaidahmad.dev/projects/rpi-packet-analyzer">
   <meta property="og:image" content="https://zaidahmad.dev/static/images/og/rpi-packet-analyzer.png?v=3">
   <meta property="og:image:width" content="2400">
@@ -53,184 +53,165 @@
   <div class="pp-words">
     <p class="pp-back"><a class="quiet" href="../index.html#work">All projects</a></p>
     <h1>Packet Analyzer</h1>
-    <p class="pp-lead">A small computer that watched my home network and learned to spot attacks.</p>
+    <p class="pp-lead">A program that monitored my home network from a Raspberry Pi and emailed me when a device did something unusual.</p>
     <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/rpi-packet-analyzer" target="_blank" rel="noopener">GitHub</a></p>
     <dl class="pp-facts">
-      <div><dt>Problem</dt><dd>Simple alarms only notice loud attacks. A slow, quiet one slips past them.</dd></div>
-      <div><dt>What I did</dt><dd>I wrote a program that reads traffic straight off the network card, and taught a model what a normal minute looks like for each device. Then I attacked it from my own laptop.</dd></div>
-      <div><dt>Result</dt><dd>The model caught the quiet attack that the alarms missed, with no false alarms in 91 normal minutes. The alarms caught a big upload that the model missed, so I ran both.</dd></div>
+      <div><dt>Problem</dt><dd>I couldn&rsquo;t see what the devices in my house were doing on the network, or tell when something was wrong. Wireshark can show the traffic, but only on a desktop while I&rsquo;m watching it.</dd></div>
+      <div><dt>What I did</dt><dd>I wrote the code that captures and decodes the traffic, in Python and C. Then I trained a model on normal traffic and tested it by scanning the Pi from my laptop.</dd></div>
+      <div><dt>Result</dt><dd>The model caught a slow port scan that fixed limits missed, and raised no false alarms in 91 minutes of normal traffic. It missed a large upload that the limits caught, so the program used both.</dd></div>
       <div><dt>Who and when</dt><dd>Just me, July to October 2026. I&rsquo;ve since switched it off.</dd></div>
       <div><dt>Made with</dt><dd>Python, C, scikit-learn, Raspberry Pi, Prometheus, Grafana, AWS</dd></div>
     </dl>
-    <p class="pp-more">Below is <a class="quiet" href="#steps">how the model spots something odd</a>, then <a class="quiet" href="#story">the full story</a>.</p>
+    <p class="pp-more">Below is <a class="quiet" href="#steps">how the model works</a>, then <a class="quiet" href="#story">the full story</a>.</p>
   </div>
   <figure class="pp-show">
     <table class="duel">
-      <thead><tr><td></td><th scope="col">Simple alarms</th><th scope="col">My model</th></tr></thead>
+      <thead><tr><td></td><th scope="col">Fixed limits</th><th scope="col">My model</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Normal traffic<span>91 minutes it had never seen</span></th><td><i class="minutes" aria-hidden="true"><i></i></i>1 false alarm</td><td><i class="minutes" aria-hidden="true"></i>No false alarms</td></tr>
-        <tr><th scope="row">Loud attack<span>About 500 ports tried a minute</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
-        <tr><th scope="row">Quiet attack<span>9 ports tried a minute</span></th><td><i class="hit" aria-hidden="true"></i>Missed</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
-        <tr><th scope="row">Big upload<span>150 MB in two minutes</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit" aria-hidden="true"></i>Missed</td></tr>
+        <tr><th scope="row">Normal traffic<span>91 minutes it wasn&rsquo;t trained on</span></th><td><i class="minutes" aria-hidden="true"><i></i></i>1 false alarm</td><td><i class="minutes" aria-hidden="true"></i>No false alarms</td></tr>
+        <tr><th scope="row">Fast port scan<span>About 500 ports a minute</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
+        <tr><th scope="row">Slow port scan<span>9 ports a minute</span></th><td><i class="hit" aria-hidden="true"></i>Missed</td><td><i class="hit is-on" aria-hidden="true"></i>Caught</td></tr>
+        <tr><th scope="row">Large upload<span>150 MB in two minutes</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit" aria-hidden="true"></i>Missed</td></tr>
       </tbody>
     </table>
-    <figcaption>The four tests I ran. A port is like a door into a computer, and trying many of them is how an attacker looks for one that opens.</figcaption>
+    <figcaption>In a port scan, one computer tries port after port on another to find one that answers. The fixed limits allowed 20 ports a minute, so the slow scan got past them.</figcaption>
   </figure>
 </section>
 
 <section class="pp-steps" id="steps">
   <div class="pp-steps-head">
-    <h2>How it spots something odd</h2>
-    <p>The model is called an Isolation Forest. It cuts the points at random, again and again, until the blue one is alone.</p>
-    <p>Something ordinary is buried in the crowd and takes many cuts. Something odd sits by itself and only takes a few.</p>
-    <p class="js-only">Drag the blue point and watch.</p>
+    <h2>How the model finds unusual traffic</h2>
+    <p>The model is called an Isolation Forest. Each point is what one device did in one minute, and 100 trees keep splitting the points at random places until the blue one is alone.</p>
+    <p>A normal minute has many others like it, so it takes a lot of splits to separate. An unusual one takes only a few.</p>
+    <p class="js-only">Drag the blue point to see how the number of splits changes.</p>
   </div>
   <figure class="forest js-only">
     <div class="tabs" role="group" aria-label="Where to put the blue point"></div>
-    <div class="forest-view"><canvas role="img" aria-label="A cloud of example points being cut apart until the blue one is alone, over a row of squares showing how many cuts each of the 100 trees needed"></canvas><button class="forest-point" type="button"></button></div>
-    <div class="forest-say"><p data-say role="status"></p><button class="btn btn--plain" type="button" data-again>Cut again</button></div>
-    <figcaption>I made these points up to show the idea with two numbers. The real model used ten numbers for every device and minute. The squares are its 100 trees, sorted by how many cuts each one needed.</figcaption>
+    <div class="forest-view"><canvas role="img" aria-label="A cloud of example points being split apart until the blue one is alone, over a row of squares showing how many splits each of the 100 trees needed"></canvas><button class="forest-point" type="button"></button></div>
+    <div class="forest-say"><p data-say role="status"></p><button class="btn btn--plain" type="button" data-again>Show another tree</button></div>
+    <figcaption>I made these points up to show the idea with two numbers. The real model used ten numbers for each device and minute. Each square at the bottom is one of the 100 trees, placed by how many splits it needed.</figcaption>
   </figure>
 </section>
 
 <section class="pp-story" id="story">
   <h2>The full story</h2>
-  <p>What&rsquo;s in it, why I wrote most of it by hand, and what went wrong. It takes about 17 minutes to read. <span class="js-only"><span class="by-mouse">Point at</span><span class="by-touch">Tap</span> a dotted word to see what it means.</span></p>
+  <p>How I trained and tested the model, how each part of the program works, and what went wrong. It takes about 16 minutes to read. <span class="js-only"><span class="by-mouse">Point at</span><span class="by-touch">Tap</span> a dotted word to see what it means.</span></p>
 </section>
 <div class="pp-body">
   <aside class="pp-rail">
     <details class="pp-toc" open>
       <summary>Contents</summary>
       <ol>
-        <li><a href="#the-result">The result</a></li>
         <li><a href="#what-it-does">What it does</a></li>
-        <li><a href="#the-stack">The stack</a></li>
-        <li><a href="#python-with-no-dependencies">Python, with no dependencies</a></li>
-        <li><a href="#decoding-by-hand-instead-of-scapy">Decoding by hand instead of Scapy</a></li>
-        <li><a href="#raw-sockets-instead-of-libpcap">Raw sockets instead of libpcap</a></li>
-        <li><a href="#a-c-engine-for-the-fast-path">A C engine for the fast path</a></li>
-        <li><a href="#a-browser-dashboard-over-server-sent-events">A browser dashboard over Server-Sent Events</a></li>
-        <li><a href="#history-in-prometheus-and-grafana">History in Prometheus and Grafana</a></li>
-        <li><a href="#alerts-through-aws">Alerts through AWS</a></li>
-        <li><a href="#an-isolation-forest-instead-of-more-thresholds">An Isolation Forest instead of more thresholds</a></li>
-        <li><a href="#built-to-run-for-weeks">Built to run for weeks</a></li>
+        <li><a href="#what-the-pi-could-see">What the Pi could see</a></li>
+        <li><a href="#the-model">The model</a></li>
+        <li><a href="#testing-the-model">Testing the model</a></li>
+        <li><a href="#decoding-packets-by-hand">Decoding packets by hand</a></li>
+        <li><a href="#capturing-traffic-on-linux">Capturing traffic on Linux</a></li>
+        <li><a href="#the-c-engine">The C engine</a></li>
+        <li><a href="#the-browser-dashboard">The browser dashboard</a></li>
+        <li><a href="#prometheus-and-grafana">Prometheus and Grafana</a></li>
+        <li><a href="#email-alerts-through-aws">Email alerts through AWS</a></li>
+        <li><a href="#running-for-weeks">Running for weeks</a></li>
         <li><a href="#what-i-learned">What I learned</a></li>
+        <li><a href="#the-tools">The tools</a></li>
       </ol>
     </details>
     <p class="pp-built"><b>Built with</b>C, Python, Linux raw sockets, scikit-learn, Raspberry Pi 5, Server-Sent Events, Prometheus, Grafana, Kubernetes (k3s), AWS SNS, AWS S3, systemd</p>
   </aside>
   <article class="pp-main">
 <section>
-  <p>I had a Raspberry Pi 5 on my home network that wasn’t doing much, and I kept wondering what all the devices in the house were actually saying to each other. Wireshark can answer that. But it’s a desktop app, and it does all the interesting work for you. I wanted something that ran on the Pi all the time, that I could check from my phone, and that I understood down to the byte because I’d written the byte-level part myself.</p>
-  <p>I built it over the summer of 2026. It’s called pktan, and you point it at a network interface. There are three ways to look at what it captures: one line per packet like tcpdump, a live dashboard in the terminal, or the same dashboard in a browser that any phone or laptop on the network can open. It ran until the end of October 2026, when I took it down. The code is still on GitHub.</p>
-</section>
-
-<section>
-  <h2 id="the-result">The result</h2>
-  <p>The C engine parses 3.8 million packets a second on the Pi. I decode 13 protocols by hand, and 60 tests check them, including one that throws thousands of mangled packets at the C code.</p>
-  <figure>
-      <img src="../static/images/rpi-packet-analyzer/dashboard-v2.webp" width="1440" height="830" loading="lazy" alt="The pktan web dashboard: throughput, packet and device counts, a two-minute bandwidth chart with a few spikes, a protocol table led by HTTPS, and top hosts named github.com, ubuntu.com, carleton.ca, kernel.org and wikipedia.org">
-      <figcaption>The browser dashboard after two minutes on my home Wi-Fi. The spike is me loading github.com from the Pi.</figcaption>
-    </figure>
+  <p>I had a Raspberry Pi 5 at home that wasn’t doing much, and I wanted to know what the devices in my house were sending to each other. Wireshark can show that, but it’s a desktop program and it does all the decoding for you. I wanted something that ran all the time and that I could check from my phone. I also wanted to write the decoding myself, so I would understand what is inside a packet.</p>
+  <p>I built it over the summer of 2026 and named it pktan. You tell it to listen on one network interface or on all of them, and it can print one line per packet like tcpdump, draw a live dashboard in the terminal, or show the same dashboard in a browser on any phone or laptop on the network. It also reads and saves capture files that Wireshark can open. I ran it until the end of October 2026 and then took it down. The code is still on GitHub.</p>
 </section>
 
 <section>
   <h2 id="what-it-does">What it does</h2>
-  <p>Every packet takes the same path. A <abbr class="means" title="A way to get network traffic straight from the operating system, before anything has been sorted or removed.">raw socket</abbr> hands over the bytes, the decoder peels off one header at a time, a filter decides whether you care about it, and a stats object adds it to the running totals: bandwidth per second, protocol mix, top hosts, conversations, <abbr class="means" title="DNS is the phone book of the internet. It turns a name like github.com into an address.">DNS lookups</abbr>, and the devices on the LAN.</p>
+  <p>Every packet goes through the same steps. A <abbr class="means" title="A way to get network traffic straight from the operating system, before anything has been sorted or removed.">raw socket</abbr> gives the program the bytes, the decoder reads one header at a time, and a filter decides whether to keep the packet. Then the program adds it to the running totals, which are bandwidth per second, protocols, the busiest hosts, conversations, <abbr class="means" title="DNS is the phone book of the internet. It turns a name like github.com into an address.">DNS lookups</abbr> and the devices on the network.</p>
+  <figure>
+      <img src="../static/images/rpi-packet-analyzer/dashboard-v2.webp" width="1440" height="830" loading="lazy" alt="The pktan web dashboard: throughput, packet and device counts, a two-minute bandwidth chart with a few spikes, a protocol table led by HTTPS, and top hosts named github.com, ubuntu.com, carleton.ca, kernel.org and wikipedia.org">
+      <figcaption>The browser dashboard after two minutes on my home Wi-Fi. The spike is me loading github.com from the Pi.</figcaption>
+    </figure>
   <pre>$ sudo python3 -m pktan sniff -f "dns or https"
 12:42:54.945 DNS       [2001:db8:ab:cd:68de:36f2:8889:7a2b]:43941 -&gt; [2001:db8:ffff::53]:53 len=101 query A github.com
 12:42:54.968 DNS       [2001:db8:ffff::53]:53 -&gt; [2001:db8:ab:cd:68de:36f2:8889:7a2b]:43941 len=117 response A github.com -&gt; 140.82.114.3
 12:42:54.998 HTTPS     10.0.0.249:56012 -&gt; 140.82.112.3:443 len=1490 [A] SNI=github.com
 12:43:27.929 HTTPS     10.0.0.249:42860 -&gt; 134.117.206.206:443 len=1434 [A] SNI=carleton.ca</pre>
-  <p>My favourite part is the names. IP headers don’t contain any, so pktan picks them up wherever they leak out. A DNS answer says which address github.com lives at. The first packet of an HTTPS connection carries the site’s name in plain text, in a field called SNI. Phones and PCs announce their own hostnames over <abbr class="means" title="How devices in a house tell each other their names.">mDNS</abbr>, and DHCP requests often include one too. Put all of that together and a wall of IP addresses turns into github.com, carleton.ca and “the Windows PC in the other room”.</p>
+  <p>IP headers only have addresses in them, so pktan collects names from other places. A DNS answer says which address github.com is at. The first packet of an HTTPS connection has the site’s name in plain text, in a field called SNI. Phones and PCs announce their own names over <abbr class="means" title="How devices in a house tell each other their names.">mDNS</abbr>, and their DHCP requests often include one too. With all of those, the dashboard can say github.com, carleton.ca or “the Windows PC in the other room” instead of showing an address.</p>
   <figure>
       <img src="../static/images/rpi-packet-analyzer/devices-v2.webp?v=2" width="950" height="420" loading="lazy" alt="The Devices on the network table listing eight devices with vendors such as Raspberry Pi, AzureWave, Hon Hai and Espressif, two devices with randomised MAC addresses (usually phones), and the IP addresses each one used">
       <figcaption>Devices on my network, labelled by manufacturer (names appear when a device announces one). I scrubbed the MAC and IPv6 addresses in these screenshots.</figcaption>
     </figure>
-  <p>It also raises an alert when something looks off: a new device joining, an IP address that suddenly belongs to a different MAC (the sign of <abbr class="means" title="When one computer pretends to be another on the same network.">ARP spoofing</abbr> or an IP conflict), one machine trying 25 ports in ten seconds, or anyone opening an unencrypted Telnet or FTP session.</p>
+  <p>It raises an alert when a new device joins, when an IP address suddenly belongs to a different <abbr class="means" title="The number a network card is given when it&rsquo;s made. It tells devices in the same house apart.">MAC address</abbr> (a sign of <abbr class="means" title="When one computer pretends to be another on the same network.">ARP spoofing</abbr> or an IP conflict), when one machine tries 25 ports in ten seconds, or when anyone opens an unencrypted Telnet or FTP session.</p>
 </section>
 
 <section>
-  <h2 id="the-stack">The stack</h2>
-  <h3>Capture and decoding</h3>
-  <dl class="pp-stack">
-    <div><dt>Python 3, standard library only</dt><dd>the whole project, with nothing to <code>pip install</code></dd></div>
-    <div><dt>Linux <code>AF_PACKET</code> sockets</dt><dd>live capture of every frame on an interface, or on all of them</dd></div>
-    <div><dt><code>struct</code> + <code>ipaddress</code></dt><dd>the hand-written decoders, one function per header</dd></div>
-  </dl>
-  <h3>C engine</h3>
-  <dl class="pp-stack">
-    <div><dt>C, TPACKET_V3 ring</dt><dd>reads packets from memory the kernel fills in 1 MiB blocks, with no system call per packet</dd></div>
-    <div><dt>Hash table + min-heap</dt><dd>per-source traffic in a fixed-size open-addressing table, and the top talkers picked with a size-K <abbr class="means" title="A way to keep track of the few largest things without sorting everything.">heap</abbr></dd></div>
-    <div><dt>AddressSanitizer</dt><dd>a fuzz test throws thousands of mangled packets at a sanitizer build</dd></div>
-  </dl>
-  <h3>Views</h3>
-  <dl class="pp-stack">
-    <div><dt>ANSI escape codes</dt><dd>the terminal views, <code>sniff</code> and <code>top</code></dd></div>
-    <div><dt><code>http.server</code> + Server-Sent Events</dt><dd>the web server and the live feed to the browser</dd></div>
-    <div><dt>Vanilla JavaScript + canvas</dt><dd>the dashboard page and its bandwidth chart</dd></div>
-  </dl>
-  <h3>Running it</h3>
-  <dl class="pp-stack">
-    <div><dt>Classic pcap</dt><dd>reads and saves captures that Wireshark can open</dd></div>
-    <div><dt>systemd</dt><dd>starts it on boot as a throwaway user with only the capture permissions</dd></div>
-    <div><dt><code>unittest</code></dt><dd>60 tests that build their own packets byte by byte</dd></div>
-  </dl>
-  <h3>Monitoring</h3>
-  <dl class="pp-stack">
-    <div><dt>Prometheus</dt><dd>scrapes pktan every 15 seconds and keeps 30 days of history</dd></div>
-    <div><dt>Grafana</dt><dd>the long-term dashboard, provisioned from a file</dd></div>
-    <div><dt>k3s (Kubernetes)</dt><dd>runs Prometheus and Grafana on the same Pi</dd></div>
-  </dl>
-  <h3>Machine learning</h3>
-  <dl class="pp-stack">
-    <div><dt>scikit-learn Isolation Forest</dt><dd>learns what a normal minute of traffic looks like for each device</dd></div>
-    <div><dt>Pure-Python scoring</dt><dd>the trained trees are exported to JSON, so the always-on service never loads numpy</dd></div>
-  </dl>
-  <h3>AWS</h3>
-  <dl class="pp-stack">
-    <div><dt>SNS</dt><dd>emails me alerts: new devices, port scans, ARP changes</dd></div>
-    <div><dt>S3</dt><dd>stores full capture files, deleted after 30 days</dd></div>
-    <div><dt>IAM</dt><dd>a user that can only send to that one topic and upload to that one folder</dd></div>
-    <div><dt>Signature Version 4, by hand</dt><dd>signs every AWS request with <code>hmac</code> and <code>hashlib</code>, so there’s still no SDK</dd></div>
-  </dl>
+  <h2 id="what-the-pi-could-see">What the Pi could see</h2>
+  <p>On Wi-Fi, the Pi only received its own traffic and what the other devices broadcast to everyone. That was enough to find the devices and the names they announce, but it couldn’t see what they were browsing. <abbr class="means" title="A setting that makes a network card keep every message it hears, even ones meant for somebody else.">Promiscuous mode</abbr> doesn’t change this, because the access point only sends each device the frames meant for it. To see everything, the Pi would have to be the router, sit between the router and a device, or plug into a switch port that copies all the traffic.</p>
+  <p>I already knew that switches forward frames by MAC address, but I only really understood it once I saw it in my own capture.</p>
 </section>
 
 <section>
-  <h2 id="python-with-no-dependencies">Python, with no dependencies</h2>
-  <p><b>Why.</b> My Pi runs Ubuntu, which, like recent Debian, won’t let you <code>pip install</code> into the system Python anymore. I wanted setup to be <code>git clone</code> and run, and I wanted it to keep working through OS updates. Python’s standard library already has raw sockets, <code>struct</code> for reading binary data, an HTTP server and threads, which turned out to be everything I needed. The core still has no dependencies. The C engine only needs a compiler, and scikit-learn is only needed to train the model, not to run it.</p>
-  <p><b>The tradeoff.</b> Speed. Python decodes far slower than C, and filtering happens in Python after capture instead of in the kernel. That’s what the C engine further down is for.</p>
+  <h2 id="the-model">The model</h2>
+  <p>A fixed limit such as “25 ports in 10 seconds is a scan” is easy to write, but a slower scan gets past it. It also knows nothing about what is normal on my network. I wanted something that could learn that from the traffic, so I used an Isolation Forest.</p>
+  <p>Every minute, pktan turns what each device did into ten numbers. They are the packets it sent, the bytes it sent and received, its average packet size, how many hosts and ports it reached, the <abbr class="means" title="A SYN is the first packet of a new connection. A lot of them in one minute can mean a scan.">SYNs</abbr> it sent, the <abbr class="means" title="A reset is what a computer sends back when nothing is listening on the port.">resets</abbr> it received, its DNS lookups and its ARP requests. The forest builds random trees that keep splitting those minutes apart, and a minute that ends up alone after very few splits is unusual.</p>
+  <p>I trained it with scikit-learn and exported the trees to JSON. The program on the Pi then scores each minute with about 35 lines of plain Python, so it never has to load numpy. One test checks that its scores match scikit-learn’s to within 1e-9. A device has to score above the limit two minutes in a row before pktan sends an alert, and the alert says which numbers were furthest from normal.</p>
 </section>
 
 <section>
-  <h2 id="decoding-by-hand-instead-of-scapy">Decoding by hand instead of Scapy</h2>
-  <p><b>Why.</b> Scapy could have done most of this in an afternoon. But I was building this to learn what’s inside a packet, and calling <code>packet.show()</code> wouldn’t have taught me that. Each decoder is a small function. It reads one header with <code>struct</code>, fills in a few fields, and hands the rest of the bytes to the next one. The Ethernet header says whether IP comes next, the IP header names the transport protocol, and the port usually tells you what the application is.</p>
+  <h2 id="testing-the-model">Testing the model</h2>
+  <p>I trained the model on about two hours of traffic from a single day. That is far too little to know what nights, weekends or software updates look like, so if I ran it again I would log a few days first. My own testing also got into the data. One capture had a port scan I’d run earlier, from both the laptop’s side and the Pi’s replies, and I had to drop those minutes before training.</p>
+  <p>The model was trained on the earlier 70% of the minutes and tested on the later 30%, which it had never seen. I also ran three attacks from my laptop and recorded them separately, so none of that traffic could end up in the training data. For comparison I ran the same tests against a set of fixed limits.</p>
+  <table class="duel">
+    <thead><tr><td></td><th scope="col">Fixed limits</th><th scope="col">Isolation Forest</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Normal traffic<span>91 minutes it wasn’t trained on</span></th><td><i class="minutes" aria-hidden="true"><i></i></i>1 false alarm</td><td><i class="minutes" aria-hidden="true"></i>No false alarms</td></tr>
+      <tr><th scope="row">Fast port scan<span>About 500 ports a minute</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit is-on" aria-hidden="true"></i>Caught, with a score of 0.77</td></tr>
+      <tr><th scope="row">Slow port scan<span>9 ports a minute for 3 minutes</span></th><td><i class="hit" aria-hidden="true"></i>Missed</td><td><i class="hit is-on" aria-hidden="true"></i>Caught, with a score of 0.75</td></tr>
+      <tr><th scope="row">Large upload<span>150 MB in two minutes</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit" aria-hidden="true"></i>Missed at 0.73, just under its 0.734 limit</td></tr>
+    </tbody>
+  </table>
+  <p>The slow scan stayed under every fixed limit, and the forest caught it every minute. The large upload scored just under the forest’s limit, but the fixed limit on bytes caught it, so pktan uses both. The one false alarm from the fixed limits was a device with a randomised MAC address, almost certainly a phone. It made 37 mDNS lookups in a minute when the limit was 30.</p>
+  <p>The model also found a bug in my own program. At 14:51 it sent an alert about the Pi itself, and when I checked, it was right. My S3 archiver had started capturing its own uploads. Every 50 MB file it sent created 50 MB of new traffic, which filled the next file, and that got uploaded too, one every three seconds. pktan now remembers the ports its own AWS connections use and leaves those packets out of what it saves and scores. I tested the fix by forcing a real 50 MB upload. One file went up and the next capture stayed small.</p>
+  <figure class="narrow">
+      <img src="../static/images/rpi-packet-analyzer/alert-emails.webp" width="812" height="1135" loading="lazy" alt="Two alert emails from AWS Notifications. 2:43 PM: Unusual traffic from an Intel device at 10.0.0.32, score 0.74 for 2 minutes, syn_out high and rst_in high. 2:51 PM: Unusual traffic from the Raspberry Pi at 10.0.0.249, score 0.78 for 2 minutes, syn_out high and dst_ips high.">
+      <figcaption>The two alert emails as they arrived on my phone. The first is the slow scan from my laptop at 2:43, and the second is the Pi reporting itself at 2:51. I hid the device half of each MAC address.</figcaption>
+    </figure>
   <figure>
-    <div class="model charts-only" data-model="packet"></div>
-    <figcaption class="charts-only">A whole DNS question for github.com, with correct checksums. Point at any byte. The MAC addresses are made up.</figcaption>
-  </figure>
-  <p><b>The struggle.</b> Real traffic is messier than the specs. DNS shortens names by pointing back at bytes earlier in the message, so a broken packet can point at itself forever. IPv6 can hide the TCP header behind a chain of extension headers. Some frames just arrive cut off.</p>
-  <p><b>The fix.</b> Every decoder treats bad input as normal. If a header is too short, decoding stops at that layer, and the packet still shows up, marked as malformed. One test takes every sample packet and chops it off every 7 bytes, and nothing is allowed to throw. Another test feeds in a DNS name that points to itself.</p>
-  <p>The bug that surprised me most was mDNS. The dashboard showed plenty of mDNS traffic but never learned a single device name. It turns out a device announcing itself doesn’t ask a question. It just answers, and the address records go in the “additional” section of the message, which my parser skipped. Once it read every section, an Android phone in the house showed up by name.</p>
-</section>
-
-<section>
-  <h2 id="raw-sockets-instead-of-libpcap">Raw sockets instead of libpcap</h2>
-  <p><b>Why.</b> tcpdump and Wireshark capture through libpcap, and using it from Python means installing a C binding, which breaks the no-dependencies rule. Linux has its own option built in. You open one <code>AF_PACKET</code> socket and the kernel gives you a copy of every frame, including the ones the Pi sends. With each frame it also says which interface it came from and what kind of link that is.</p>
-  <p><b>The struggle.</b> That last detail mattered more than I expected. My Pi runs Tailscale, and frames on a tunnel interface have no Ethernet header. They start straight at the IP header, so reading them like Ethernet produces garbage. The Pi also runs a small Kubernetes cluster, which adds a bridge plus a virtual interface per container, so “the first interface” was never a sensible default.</p>
-  <p><b>The fix.</b> pktan checks the link type the kernel reports for each frame and decodes tunnel traffic as bare IP. The default interface is whichever one carries the default route, read from <code>/proc/net/route</code>. On my Pi, that’s the Wi-Fi.</p>
-  <figure>
-      <img src="../static/images/rpi-packet-analyzer/top-v2.webp" width="957" height="746" loading="lazy" alt="The pktan top view in a terminal: a header with packet totals and throughput, a protocol table with bars, a top hosts column, recent DNS lookups, an alert, and a live packet feed coloured by protocol">
-      <figcaption><code>pktan top</code> is the same dashboard, drawn with ANSI codes for when I’m already SSHed into the Pi.</figcaption>
+      <img src="../static/images/rpi-packet-analyzer/anomaly.webp" width="1044" height="336" loading="lazy" alt="Grafana panel 'Anomaly score by device': most devices sit around 0.4; one line rises above the dashed alert threshold at about 0.73 from 14:39 to 14:45 during the scans, and another climbs to about 0.79 around 14:50">
+      <figcaption>The model’s score for each device, with the alert limit as a dashed line. My laptop crosses it during the scans from 14:39 to 14:45, and the Pi crosses it around 14:50, when the uploads started to repeat.</figcaption>
     </figure>
 </section>
 
 <section>
-  <h2 id="a-c-engine-for-the-fast-path">A C engine for the fast path</h2>
-  <p><b>Why.</b> Python was fine for my home network, but I wanted to see how far the capture side could go, and I wanted to write the part closest to the kernel in the language the kernel speaks. <code>pktcap</code> is about 600 lines of C. Instead of one system call per packet, it asks <abbr class="means" title="The core of the operating system, which talks to the hardware.">the kernel</abbr> for a TPACKET_V3 ring: 8 MiB of memory shared with the kernel, filled in 1 MiB blocks that the program reads directly. It parses Ethernet, VLAN tags, IPv4, IPv6, TCP and UDP itself. It keeps per-source counts in an open-addressing hash table with a fixed 8,192 slots, and when that’s three-quarters full it throws out the least recently seen half, so even a scan of a whole /16 can’t grow it. Once a second, a min-heap picks the top talkers.</p>
-  <p>The C side sends Python a fixed 76-byte summary for every packet. The raw bytes only go along when Python has to look deeper: DNS, DHCP, ARP, TLS hellos, or anything malformed. Everything else becomes a <code>Packet</code> without being parsed twice. A test compares both engines field by field on deliberately awkward packets (stacked VLAN tags, IPv6 extension headers, fragments, truncated frames), and another throws thousands of mangled packets at an <abbr class="means" title="A tool that stops a C program the moment it touches memory it shouldn&rsquo;t.">AddressSanitizer</abbr> build.</p>
-  <p><b>The struggle.</b> My first benchmark was humbling. The C parser was 210 times faster than Python, but the whole pipeline only got 1.2 times faster, because Python’s per-packet bookkeeping was now the slow part. A profiler showed most of that time was spent turning the same IP-address strings back into numbers, over and over, just to ask whether each one was on my LAN.</p>
-  <p><b>The fix.</b> Caching those answers made both engines roughly twice as fast. Then I found that turning on S3 archiving quietly switched the C fast path off, because the service asked for every raw frame and then decoded them all in Python anyway. Now the raw bytes for saving and the “needs decoding” flag are separate. These are the honest numbers on the Pi, on a real capture replayed 100 times:</p>
+  <h2 id="decoding-packets-by-hand">Decoding packets by hand</h2>
+  <p>The Scapy library could have done most of the decoding in an afternoon. I was building this to learn what is inside a packet, though, and calling <code>packet.show()</code> wouldn’t have taught me that. pktan has its own decoders for 13 protocols. Each one is a small function that reads one header with <code>struct</code>, fills in a few fields and passes the rest of the bytes to the next one. The Ethernet header says whether IP comes next, the IP header names the transport protocol, and the port usually tells you what the application is.</p>
+  <figure>
+    <div class="model charts-only" data-model="packet"></div>
+    <figcaption class="charts-only">A whole DNS question for github.com, with correct checksums. Point at any byte. The MAC addresses are made up.</figcaption>
+  </figure>
+  <p>Real traffic is messier than the specifications. DNS shortens names by pointing back at bytes earlier in the message, so a broken packet can point at itself forever. IPv6 can put a chain of extension headers in front of the TCP header, and some frames arrive cut off. When a header is too short, decoding stops at that layer and the packet is still listed, marked as malformed. The project has 60 tests. One of them takes every sample packet and cuts it off at every seventh byte to check that nothing crashes, and another uses a DNS name that points to itself.</p>
+  <p>The bug that surprised me most was in mDNS. The dashboard showed plenty of mDNS traffic but never learned a single device name. A device announcing itself sends an answer that nobody asked for, and the addresses go in the “additional” section of the message, which my parser skipped. Once it read every section, an Android phone in the house showed up by name.</p>
+</section>
+
+<section>
+  <h2 id="capturing-traffic-on-linux">Capturing traffic on Linux</h2>
+  <p>I wanted to be able to clone the repository onto the Pi and run it, and I wanted it to keep working through system updates. The Pi runs Ubuntu, which no longer lets you <code>pip install</code> into the system Python, so I only used the standard library. It already has raw sockets, <code>struct</code> for reading binary data, a web server and threads, and that was everything I needed. The C engine only needs a compiler, and scikit-learn is only needed for training the model.</p>
+  <p>tcpdump and Wireshark capture through a library called libpcap, and using that from Python means installing a C binding. Linux can also do it without a library. You open one <code>AF_PACKET</code> socket and the kernel gives you a copy of every frame, including the ones the Pi sends. It also says which interface each frame came from and what kind of link that is.</p>
+  <p>The kind of link mattered more than I expected. My Pi runs Tailscale, and frames on its tunnel start straight at the IP header, so reading them as Ethernet gives garbage. pktan checks what the kernel reports for each frame and decodes tunnel traffic as plain IP. The Pi also runs a small Kubernetes cluster, which adds a bridge and a virtual interface for each container, so I couldn’t use the first interface on the list. pktan uses whichever one has the default route, which it reads from <code>/proc/net/route</code>. On my Pi, that’s the Wi-Fi.</p>
+  <figure>
+      <img src="../static/images/rpi-packet-analyzer/top-v2.webp" width="957" height="746" loading="lazy" alt="The pktan top view in a terminal: a header with packet totals and throughput, a protocol table with bars, a top hosts column, recent DNS lookups, an alert, and a live packet feed coloured by protocol">
+      <figcaption><code>pktan top</code> is the same dashboard drawn in the terminal, for when I’m already connected to the Pi over SSH.</figcaption>
+    </figure>
+</section>
+
+<section>
+  <h2 id="the-c-engine">The C engine</h2>
+  <p>Python decodes far slower than C, and it filters packets after they’ve been captured, while libpcap can do that inside the kernel. It was still fast enough for my home network, but I wanted to see how fast the capture could go, so I wrote that part again in C. <code>pktcap</code> is about 600 lines. It asks <abbr class="means" title="The core of the operating system, which talks to the hardware.">the kernel</abbr> for a TPACKET_V3 ring, which is 8 MiB of memory that both of them can read. The kernel fills it in 1 MiB blocks and the program reads them directly, without a system call for every packet.</p>
+  <p>The C program parses Ethernet, VLAN tags, IPv4, IPv6, TCP and UDP. It counts the traffic from each source in an open-addressing hash table with a fixed 8,192 slots. When the table is three quarters full, it throws out the half that was seen least recently, so even a scan of a whole /16 can’t make it grow. Once a second, a <abbr class="means" title="A way to keep track of the few largest things without sorting everything.">min-heap</abbr> picks the busiest sources.</p>
+  <p>For every packet, the C side sends Python a summary of 76 bytes. The raw bytes only go along when Python has to look deeper, which is for DNS, DHCP, ARP, TLS hellos or anything malformed. One test compares both engines field by field on awkward packets (stacked VLAN tags, IPv6 extension headers, fragments, truncated frames). Another throws thousands of mangled packets at an <abbr class="means" title="A tool that stops a C program the moment it touches memory it shouldn&rsquo;t.">AddressSanitizer</abbr> build.</p>
+  <p>In my first benchmark the C parser was 210 times faster than the Python one, but the whole program only got 1.2 times faster. A profiler showed that Python was spending most of its time turning the same IP addresses from text back into numbers, just to check whether each one was on my network. Caching those answers made both engines roughly twice as fast.</p>
+  <p>Later I found that turning on S3 archiving also switched the C fast path off. The service asked for every raw frame and then decoded all of them in Python. Now there’s one flag for saving the raw bytes and a separate one for decoding them. These numbers are from the Pi, on a real capture replayed 100 times.</p>
   <figure class="plot" data-plot="bars">
     <div class="pp-table-wrap"><table class="pp-table">
       <thead><tr><th>What ran</th><th>Packets a second</th><th>Against Python</th></tr></thead>
@@ -245,77 +226,64 @@
 </section>
 
 <section>
-  <h2 id="a-browser-dashboard-over-server-sent-events">A browser dashboard over Server-Sent Events</h2>
-  <p><b>Why.</b> I wanted to check on the network from my phone without opening an SSH session. Data only goes one way here, from the Pi to the browser, once a second. Server-Sent Events do exactly that over plain HTTP. Python’s <code>http.server</code> can send them, and the browser’s <code>EventSource</code> reconnects on its own when the Pi restarts. WebSockets would have needed a library for a back channel I never use. The page is one HTML file with plain JavaScript and a chart drawn on a canvas. Nothing loads from a CDN, so it still works when the internet is down, which is exactly when you’d want to look at it.</p>
-  <p><b>The struggle.</b> The first time I ran it over SSH, 24 of the first 25 packets were SSH. The analyzer was mostly capturing its own output on its way to my laptop. The web dashboard had the same loop, because every update it sends is itself traffic.</p>
-  <p><b>The fix.</b> The web mode filters out its own port automatically. For the terminal views, the README tells you to add <code>-f "not port 22"</code>.</p>
+  <h2 id="the-browser-dashboard">The browser dashboard</h2>
+  <p>I wanted to check on the network from my phone without opening an SSH session. The data only goes one way, from the Pi to the browser, once a second, and Server-Sent Events do that over plain HTTP. Python’s <code>http.server</code> can send them, and the browser’s <code>EventSource</code> reconnects by itself when the Pi restarts. WebSockets would have needed a library. The page is one HTML file with plain JavaScript and a chart drawn on a canvas, and it loads nothing from other sites, so it still works when the internet is down.</p>
+  <p>The first time I ran pktan over SSH, 24 of the first 25 packets were SSH. It was mostly capturing its own output on the way to my laptop. The web dashboard had the same problem, because every update it sends is traffic too. The web mode now filters out its own port, and for the terminal views the README tells you to add <code>-f "not port 22"</code>.</p>
 </section>
 
 <section>
-  <h2 id="history-in-prometheus-and-grafana">History in Prometheus and Grafana</h2>
-  <p><b>Why.</b> The browser dashboard only knows the last two minutes, and it forgets everything when pktan restarts. I wanted to see what the network did overnight. So pktan serves a <code>/metrics</code> page in <abbr class="means" title="A program that collects numbers from other programs on a schedule and keeps their history.">Prometheus</abbr>’s text format: packet and byte counters per protocol, DNS queries, alerts by kind, and how many devices are active. I wrote that format by hand too, since it’s just lines of text. Prometheus pulls it every 15 seconds and stores 30 days of it, and <abbr class="means" title="A program that draws charts from that history.">Grafana</abbr> draws the graphs.</p>
-  <p>The Pi has no Docker, but it already runs k3s, a small <abbr class="means" title="A system that starts programs in sealed boxes and restarts them when they stop.">Kubernetes</abbr>. So Prometheus and Grafana run there as two deployments, with Prometheus’s data on a 2 GB volume and Grafana’s data source and dashboard loaded from files. pktan itself stays outside Kubernetes, because it needs raw access to the Pi’s network cards. Prometheus uses the host’s network and scrapes <code>127.0.0.1:8080</code>, so it keeps working when the router hands the Pi a new IP address.</p>
-  <p><b>The struggle.</b> My first dashboard lied in small ways. One alert showed up as “1.01”, because Prometheus estimates how much a counter grew over a window instead of counting exactly. A chart of alerts per 10 minutes drew that single alert as a dozen bars, because every window it slid over counted it again. And Grafana’s default colours turned a perfectly normal 486 kb/s red.</p>
-  <p><b>The fix.</b> Alert counts are rounded to whole numbers and shown as one total per kind over the last day. Colours only change when there’s something worth looking at, and the protocol list is sorted by size with empty rows left out. I checked every new query against the live Prometheus before shipping it.</p>
+  <h2 id="prometheus-and-grafana">Prometheus and Grafana</h2>
+  <p>The browser dashboard only covers the last two minutes, and it forgets everything when pktan restarts. I wanted to see what the network did overnight, so pktan also has a <code>/metrics</code> page in <abbr class="means" title="A program that collects numbers from other programs on a schedule and keeps their history.">Prometheus</abbr>’s text format. It lists packets and bytes per protocol, DNS queries, alerts by kind, and how many devices are active. The format is only lines of text, so I wrote that part by hand too. Prometheus reads the page every 15 seconds and keeps 30 days of it, and <abbr class="means" title="A program that draws charts from that history.">Grafana</abbr> draws the charts.</p>
+  <p>The Pi has no Docker, but it already ran k3s, a small <abbr class="means" title="A system that starts programs in sealed boxes and restarts them when they stop.">Kubernetes</abbr>, so Prometheus and Grafana run there as two deployments. Prometheus keeps its data on a 2 GB volume, and Grafana loads its data source and dashboard from files. pktan stays outside Kubernetes because it needs raw access to the network cards. Prometheus uses the host’s network and reads <code>127.0.0.1:8080</code>, so it keeps working when the router gives the Pi a new IP address.</p>
+  <p>My first Grafana dashboard had mistakes in it. One alert showed up as “1.01”, because Prometheus estimates how much a counter grew in a window instead of counting exactly. A chart of alerts per 10 minutes drew that single alert as a dozen bars, since every window it was in counted it again. Grafana’s default colours also turned a normal 486 kb/s red.</p>
+  <p>I rounded the alert counts to whole numbers and showed one total per kind for the last day. Colours now only change when there’s something worth looking at, and the protocol list is sorted by size with the empty rows left out. I checked every new query against the live Prometheus before using it.</p>
   <figure>
       <img src="../static/images/rpi-packet-analyzer/grafana-v2.webp" width="1600" height="1780" loading="lazy" alt="The pktan Grafana dashboard over two hours: throughput, active devices, LAN hosts and 30 alerts; bandwidth and packet charts with a large spike near 14:50; traffic by protocol led by HTTPS; a sorted top-protocols list; alerts by kind with 24 new-device, 3 port-scan and 3 anomaly; DNS queries per minute; anomaly scores per device with a dashed threshold; the most unusual devices right now; and the C engine's top talkers. Device and address labels are blurred.">
-      <figcaption>Grafana on the Pi over two hours. The big spike near 14:50 is the S3 upload loop described further down, and most of the 24 “new device” alerts are the false ones from the next section. I blurred the device and address labels.</figcaption>
+      <figcaption>Grafana on the Pi over two hours. The big spike near 14:50 is the archiver uploading its own uploads, and most of the 24 “new device” alerts are the false ones in the next section. I blurred the device and address labels.</figcaption>
     </figure>
 </section>
 
 <section>
-  <h2 id="alerts-through-aws">Alerts through AWS</h2>
-  <p><b>Why.</b> A dashboard only helps if I’m looking at it, so I wanted alerts to come to me. pktan publishes them to Amazon SNS, which emails me. It can also save its capture to a file, and every time that file fills up, it goes to S3 and is deleted from the Pi, so the SD card never fills. Old captures expire after 30 days. On a home network all of this costs a few cents a month at most. The Pi’s AWS user can’t do anything except send to that one topic and upload into that one folder.</p>
-  <p>I didn’t want to give up “no dependencies” just to talk to AWS, so I wrote the request signing myself. AWS Signature Version 4 is a chain of HMAC-SHA256 steps over a carefully formatted copy of the request. Before touching real AWS, I tested it against the examples AWS publishes, and it matched them exactly. The first real call worked on the first try.</p>
+  <h2 id="email-alerts-through-aws">Email alerts through AWS</h2>
+  <p>A dashboard only helps when I’m looking at it, so pktan publishes its alerts to Amazon SNS, which emails me. It can also save its capture to a file. Every time that file fills up, it’s uploaded to S3 and deleted from the Pi, so the SD card never fills, and S3 deletes it after 30 days. For a home network all of this costs a few cents a month at most. The Pi’s AWS user can only send to that one topic and upload into that one folder.</p>
+  <p>I didn’t want to add a library just to talk to AWS, so I wrote the request signing myself. AWS Signature Version 4 is a chain of HMAC-SHA256 steps over a formatted copy of the request, and Python’s <code>hmac</code> and <code>hashlib</code> can do all of it. I tested mine against the examples AWS publishes before using the real service. It matched them exactly, and the first real call worked.</p>
   <pre>10.0.0.32 tried 25 ports on 10.0.0.249 in 10s (port scan?)
 
 Seen by pktan on raspberrypi (wlan0) at 2026-07-29 13:55:51.</pre>
-  <p>That’s a real alert email, from a test where I knocked on 30 ports of the Pi from my laptop. Even the test taught me something. The first try produced nothing, because <code>raspberrypi.local</code> pointed at the Pi’s Ethernet port while pktan was listening on its Wi-Fi.</p>
-  <p><b>The struggle.</b> The next emails were wrong. They said a new device had joined, but one was a smart plug I’d already seen in a capture an hour and a half earlier, and another was the Pi’s own Ethernet port. pktan forgot the whole network every time it restarted, and I’d restarted it three times while testing. After a restart it only waited 90 seconds before calling a device new. Quiet devices like cameras and smart plugs can go minutes without saying anything, so each one got announced the moment it spoke. My tests had caught a similar problem earlier that day: a port scan that touched ports 21 and 23 also raised “unencrypted Telnet/FTP” alerts.</p>
-  <p><b>The fix.</b> pktan now keeps the list of every device it has ever seen in a small file in its state folder, so a reboot doesn’t re-announce anything. The Pi’s own network cards count as known from the start. On a first run with no saved list, it learns for 10 minutes before it alerts. The Telnet and FTP alert now waits for the server to accept the connection, so a scan’s knocking doesn’t count.</p>
+  <p>That’s a real alert email, from a test where I tried 30 ports on the Pi from my laptop. My first attempt at that test produced nothing, because <code>raspberrypi.local</code> pointed at the Pi’s Ethernet port while pktan was listening on its Wi-Fi.</p>
+  <p>The next emails were wrong. They said a new device had joined, but one was a smart plug I’d already seen in a capture an hour and a half earlier, and another was the Pi’s own Ethernet port. pktan forgot the whole network every time it restarted, and I’d restarted it three times while testing. After a restart it only waited 90 seconds before calling a device new, and quiet devices like cameras and smart plugs can go minutes without sending anything.</p>
+  <p>pktan now keeps a list of every device it has ever seen in a small file, so a restart doesn’t announce them again. The Pi’s own network cards count as known from the start. On a first run with no saved list, it learns for 10 minutes before it alerts.</p>
+  <p>My tests had caught a similar problem earlier that day. A port scan that touched ports 21 and 23 also raised the “unencrypted Telnet/FTP” alert. That alert now waits until the server accepts the connection, so a scan doesn’t set it off.</p>
 </section>
 
 <section>
-  <h2 id="an-isolation-forest-instead-of-more-thresholds">An Isolation Forest instead of more thresholds</h2>
-  <p><b>Why.</b> Fixed rules like “25 ports in 10 seconds is a scan” are easy to write and easy to fool. They also don’t know my network. In my held-out data, the one time the fixed limits went off, it was a device with a randomised MAC address, almost certainly a phone, doing its normal mDNS chatter: 37 lookups a minute against a limit of 30. So every minute, pktan sums up each device’s traffic in ten numbers: packets and bytes each way, packet size, how many hosts and ports it reached, SYNs sent, resets received, DNS lookups and ARP requests. An Isolation Forest learns what those minutes normally look like. It works by building random trees that keep splitting the data, and anything that gets isolated in very few splits is unusual.</p>
-  <p>Training uses scikit-learn. The trained trees are then exported to JSON, and the service scores each device-minute with about 35 lines of pure Python, so the always-on process never loads numpy. A test checks those scores match scikit-learn’s to within 1e-9. A device has to score above the threshold two minutes in a row before it raises an alert, and the alert says which numbers were furthest from normal.</p>
-  <p><b>The struggle.</b> Mostly honesty about the data. I trained on about two hours of that day’s traffic, which is far too little to know what nights, weekends or software updates look like. My own testing kept leaking into it, too: one capture included a port scan I’d run earlier, from both the laptop’s side and the Pi’s replies, so I had to drop those minutes before training. Then I tested it with three attacks from my laptop and recorded them separately, so attack traffic could never end up in training:</p>
-  <table class="duel">
-    <thead><tr><td></td><th scope="col">Fixed limits</th><th scope="col">Isolation Forest</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Ordinary traffic<span>91 minutes it had never seen</span></th><td><i class="minutes" aria-hidden="true"><i></i></i>1 false alarm</td><td><i class="minutes" aria-hidden="true"></i>No false alarms</td></tr>
-      <tr><th scope="row">Fast port scan<span>About 500 ports a minute</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit is-on" aria-hidden="true"></i>Caught, with a score of 0.77</td></tr>
-      <tr><th scope="row">Slow port scan<span>9 ports a minute for 3 minutes</span></th><td><i class="hit" aria-hidden="true"></i>Missed</td><td><i class="hit is-on" aria-hidden="true"></i>Caught, with a score of 0.75</td></tr>
-      <tr><th scope="row">Big upload<span>150 MB in two minutes</span></th><td><i class="hit is-on" aria-hidden="true"></i>Caught</td><td><i class="hit" aria-hidden="true"></i>Missed at 0.73, just under its 0.734 limit</td></tr>
-    </tbody>
-  </table>
-  <p>The slow scan is the case that matters. It stays under every fixed limit, and the forest caught it every minute. It missed the bulk upload by a hair, and the byte limit caught that one, so pktan keeps both.</p>
-  <p><b>The fix.</b> The most convincing result wasn’t planned. At 14:51 the model flagged the Pi itself. I checked, and it was right. My S3 archiver had started capturing its own uploads: every 50 MB file it sent produced 50 MB of new captured traffic, which filled the next file, which got uploaded too, one every three seconds. pktan now remembers the network ports of its own AWS connections and leaves those packets out of what it saves and what it scores. I tested the fix by forcing a real 50 MB rotation. One file went up and the next capture stayed small.</p>
-  <figure class="narrow">
-      <img src="../static/images/rpi-packet-analyzer/alert-emails.webp" width="812" height="1135" loading="lazy" alt="Two alert emails from AWS Notifications. 2:43 PM: Unusual traffic from an Intel device at 10.0.0.32, score 0.74 for 2 minutes, syn_out high and rst_in high. 2:51 PM: Unusual traffic from the Raspberry Pi at 10.0.0.249, score 0.78 for 2 minutes, syn_out high and dst_ips high.">
-      <figcaption>The two alert emails, as they arrived on my phone: the slow scan from my laptop at 2:43, and the Pi flagging itself at 2:51. I hid the device half of each MAC address.</figcaption>
-    </figure>
-  <figure>
-      <img src="../static/images/rpi-packet-analyzer/anomaly.webp" width="1044" height="336" loading="lazy" alt="Grafana panel 'Anomaly score by device': most devices sit around 0.4; one line rises above the dashed alert threshold at about 0.73 from 14:39 to 14:45 during the scans, and another climbs to about 0.79 around 14:50">
-      <figcaption>Anomaly scores per device. The dashed line is the alert threshold. My laptop crosses it during the scans at 14:39 to 14:45, and the Pi crosses it around 14:50, when the upload loop started.</figcaption>
-    </figure>
-</section>
-
-<section>
-  <h2 id="built-to-run-for-weeks">Built to run for weeks</h2>
-  <p>Anything that starts on boot and never stops can’t be allowed to grow forever. Every table pktan keeps (hosts, devices, conversations, names) has a ceiling, and when one fills up, the entries seen least recently are dropped. Logs are fixed-size queues. Saving to a pcap file has a size limit and rotates into a single backup, so it never uses more than twice the limit on disk. A test pushes 10,000 different hosts through and checks that the tables stay under 4,000.</p>
-  <p>The included systemd service doesn’t run as root either. Capturing only needs the <code>CAP_NET_RAW</code> capability, so the service runs as a throwaway user that systemd creates for it, with just the two network capabilities, a read-only filesystem except for its own state folder, and a 200 MB memory cap. A packet parser reads bytes from anyone on the network, and it shouldn’t run with full root powers while it does that.</p>
-  <p>The last fixes came from running it on my actual network instead of in tests. Most devices showed up as a bare MAC address, my router included, because I’d started with a small hand-written table of manufacturer prefixes. The full IEEE list is often already installed: the Pi had nmap’s copy, and my laptop had Debian’s. pktan now reads whichever one it finds. The “new device” alert also fired for every quiet device that happened to speak in the first minute, so it now waits 90 seconds before treating anything as new.</p>
+  <h2 id="running-for-weeks">Running for weeks</h2>
+  <p>pktan starts when the Pi boots and never stops, so nothing in it is allowed to grow forever. Every table it keeps (hosts, devices, conversations, names) has a limit, and when one fills up, the entries seen least recently are dropped. Its logs have a fixed size too. Saving to a pcap file has a size limit and keeps a single backup, so it never uses more than twice the limit on disk. One test pushes 10,000 different hosts through and checks that the tables stay under 4,000.</p>
+  <p>A program that reads bytes from anyone on the network shouldn’t run as root. Capturing only needs the <code>CAP_NET_RAW</code> capability, so systemd runs pktan as a temporary user with just the two network capabilities. That user can only write to its own state folder, and the program can’t use more than 200 MB of memory.</p>
+  <p>Some problems only showed up on my real network. Most devices appeared as a bare MAC address, my router included, because I’d started with a small table of manufacturers typed in by hand. The full IEEE list is often already installed. The Pi had nmap’s copy and my laptop had Debian’s, so pktan now reads whichever one it finds.</p>
 </section>
 
 <section>
   <h2 id="what-i-learned">What I learned</h2>
-  <p>The biggest lesson had nothing to do with code. Where a packet analyzer sits matters more than how well it’s written. On Wi-Fi, my Pi only sees its own traffic plus whatever gets broadcast to everyone. Promiscuous mode doesn’t change that, because the access point only sends each device the frames meant for it. To see everything, the Pi has to be the router, sit inline between the router and a device, or plug into a switch port that mirrors all the traffic. I knew in theory that switches forward frames by MAC address. Seeing it in my own capture is what made it stick.</p>
-  <p>I also learned how much of the network is in plain text, even with HTTPS everywhere. Encryption hides what you send, but not who you’re talking to. DNS lookups, the site name at the start of every TLS connection, and the hostnames that phones announce all go by readable. A Pi on a shelf can build a decent picture of a house from that alone.</p>
-  <p>Measuring beat guessing every time. “C is 210 times faster” was true and nearly useless. The number that mattered was the whole pipeline, and a profiler showed me where the time actually went. The same goes for the model: one table of what it caught and missed says more than any accuracy figure I could have quoted.</p>
-  <p>Networks are stranger than diagrams. My Pi has Wi-Fi and Ethernet on the same subnet, and Linux will happily answer for the Wi-Fi address on the Ethernet port. So my first “bulk upload” test arrived on an interface pktan wasn’t watching, and I only noticed because the capture was 82 MB of something else.</p>
-  <p>Alerts taught me that a wrong alarm is worse than no alarm. Five false “new device” emails in five minutes, and I’d have set up a filter for them and then missed the real one. Getting the logic right mattered more than getting the email delivered, and only real email in a real inbox showed me that.</p>
-  <p>Building the test packets byte by byte taught me the formats as well as parsing them did. Still, every test passed before I found the mDNS and vendor bugs. Those only showed up when I compared what the dashboard said with what I knew was in my house.</p>
+  <p>I learned to measure the whole program. “C is 210 times faster” was true and said almost nothing about how fast pktan was. For the model, one table of what it caught and missed told me more than a single accuracy number would have.</p>
+  <p>False alarms can do more harm than having no alarm. After five false “new device” emails in five minutes I would have set up a filter for them and then missed a real one. I only noticed this because the alerts went to my own inbox.</p>
+  <p>My Pi has Wi-Fi and Ethernet on the same subnet, and Linux will answer for the Wi-Fi address on the Ethernet port. My first large upload test arrived on an interface that pktan wasn’t listening to, and I only noticed because the capture was 82 MB of something else.</p>
+  <p>A lot of the network is still in plain text, even with HTTPS everywhere. HTTPS hides what you send, but anyone listening can see who you’re talking to from the DNS lookups, the site name at the start of every TLS connection and the names that phones announce. That is enough to learn a lot about a house.</p>
+  <p>Building the test packets byte by byte taught me the formats as well as decoding them did. Every test passed before I found the mDNS bug and the missing manufacturers, though. I only found those by comparing what the dashboard said with what I knew was in my house.</p>
+</section>
+
+<section>
+  <h2 id="the-tools">The tools</h2>
+  <dl class="pp-stack">
+    <div><dt>Python 3</dt><dd>the whole program, with only the standard library</dd></div>
+    <div><dt>C</dt><dd>captures and parses packets from memory it shares with the kernel</dd></div>
+    <div><dt>scikit-learn</dt><dd>trains the Isolation Forest</dd></div>
+    <div><dt>Prometheus</dt><dd>keeps 30 days of history</dd></div>
+    <div><dt>Grafana</dt><dd>draws the long-term charts and the anomaly scores</dd></div>
+    <div><dt>k3s (Kubernetes)</dt><dd>runs Prometheus and Grafana on the same Pi</dd></div>
+    <div><dt>AWS SNS and S3</dt><dd>email me the alerts and store full capture files</dd></div>
+    <div><dt>systemd</dt><dd>starts pktan when the Pi boots, with only the permissions it needs</dd></div>
+  </dl>
 </section>
 
   </article>

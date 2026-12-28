@@ -57,7 +57,7 @@
     <p class="acts"><a class="btn" href="https://ontariodrivetestmap.fyi" target="_blank" rel="noopener">Live site</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/OntarioDriveTestMap" target="_blank" rel="noopener">GitHub</a><a class="btn btn--plain pdf-view-link" href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, project report">Project report</a><a class="btn btn--plain pdf-view-link" href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, statistical report">Statistics report</a></p>
     <dl class="pp-facts">
       <div><dt>Problem</dt><dd>Ontario doesn&rsquo;t publish the routes. Learners trade guesses on Reddit, and none of the main route sites I checked had real ones.</dd></div>
-      <div><dt>What I did</dt><dd>I gathered people&rsquo;s own accounts of their tests and had a program read the street signs in 53 dashcam videos. 92% of what it read was no use, so most of the work was deciding what to trust.</dd></div>
+      <div><dt>What I did</dt><dd>I gathered people&rsquo;s own accounts of their tests and had a program read the street signs in 53 dashcam videos. 92% of what it read was wrong or no use, so most of the work was deciding what to trust.</dd></div>
       <div><dt>Result</dt><dd>13 routes at 3 test centres, free for anyone. The map shows how sure it is about every part of a route.</dd></div>
       <div><dt>Who and when</dt><dd>Just me, in four weeks. August and September 2026.</dd></div>
       <div><dt>Made with</dt><dd>Python, text recognition, clustering, PostgreSQL, React</dd></div>
@@ -75,7 +75,7 @@
       <li><button type="button" data-view="read" aria-pressed="true">Read every sign</button><div><p>53 videos of practice drives, side by side, each playing from top to bottom. A square is a second where the program thought it saw a street name. It thought so 13,473 times.</p></div></li>
       <li><button type="button" data-view="verdicts" aria-pressed="false">Throw out the wrong ones</button><div><p>92% weren&rsquo;t road signs near a test centre. The biggest group came from Winchester in England, because I was after Winchester in Ontario. Every kind of mistake needed its own check.</p></div></li>
       <li><button type="button" data-view="map" aria-pressed="false">Put the rest on a map</button><div><p>What was left goes on the street it names. The bigger the pile, the more often that sign was read.</p></div></li>
-      <li><button type="button" data-view="route" aria-pressed="false">Find the route</button><div><p>The solid lines are the six routes from the Walkley test centre. The marked squares say Colliston, a street that nine videos drove past and no route turns onto. A camera records what it passes, not where it turns.</p></div></li>
+      <li><button type="button" data-view="route" aria-pressed="false">Find the route</button><div><p>The solid lines are the six routes from the Walkley test centre. The marked squares say Colliston, a street that nine videos drove past and no route turns onto. The camera reads every sign it passes, even when the car goes straight.</p></div></li>
     </ol>
   </div>
   <div class="stage charts-only" role="img" aria-label="Street names read from dashcam videos, one square each. They fall into columns by video, then groups by what was wrong with them, then onto a map of south Ottawa with the test routes drawn on it."></div>
@@ -83,7 +83,7 @@
 
 <section class="pp-story" id="story">
   <h2>The full story</h2>
-  <p>How I got the data, everything that broke on the way, and how I checked the result. It takes about 16 minutes to read. <span class="js-only"><span class="by-mouse">Point at</span><span class="by-touch">Tap</span> a dotted word to see what it means.</span></p>
+  <p>How I got the data, what broke along the way, and how I checked the result. It takes about 16 minutes to read. <span class="js-only"><span class="by-mouse">Point at</span><span class="by-touch">Tap</span> a dotted word to see what it means.</span></p>
 </section>
 <div class="pp-body">
   <aside class="pp-rail">
@@ -91,18 +91,18 @@
       <summary>Contents</summary>
       <ol>
         <li><a href="#the-idea">The idea</a></li>
-        <li><a href="#the-stack-and-how-far-it-drifted-from-the-plan">The stack, and how far it drifted from the plan</a></li>
-        <li><a href="#getting-the-data-at-all">Getting the data at all</a></li>
-        <li><a href="#the-silent-failures">The silent failures</a></li>
-        <li><a href="#when-a-line-on-a-map-lies">When a line on a map lies</a></li>
-        <li><a href="#the-same-bug-five-times">The same bug, five times</a></li>
-        <li><a href="#the-street-every-camera-drove-past">The street every camera drove past</a></li>
-        <li><a href="#pictures-from-the-community">Pictures from the community</a></li>
-        <li><a href="#does-it-actually-work-the-numbers">Does it actually work? The numbers</a></li>
-        <li><a href="#from-dots-to-something-you-can-follow">From dots to something you can follow</a></li>
-        <li><a href="#shipping-it">Shipping it</a></li>
+        <li><a href="#what-its-built-with">What it’s built with</a></li>
+        <li><a href="#getting-the-data">Getting the data</a></li>
+        <li><a href="#errors-that-looked-like-results">Errors that looked like results</a></li>
+        <li><a href="#routes-that-were-wrong-on-the-map">Routes that were wrong on the map</a></li>
+        <li><a href="#one-bug-in-five-scripts">One bug in five scripts</a></li>
+        <li><a href="#the-colliston-problem">The Colliston problem</a></li>
+        <li><a href="#maps-that-people-drew">Maps that people drew</a></li>
+        <li><a href="#how-well-it-works">How well it works</a></li>
+        <li><a href="#drawing-the-routes">Drawing the routes</a></li>
+        <li><a href="#putting-it-online">Putting it online</a></li>
         <li><a href="#whats-on-the-site-now">What’s on the site now</a></li>
-        <li><a href="#what-id-keep">What I’d keep</a></li>
+        <li><a href="#what-i-learned">What I learned</a></li>
         <li><a href="#the-full-reports">The full reports</a></li>
       </ol>
     </details>
@@ -110,9 +110,9 @@
   </aside>
   <article class="pp-main">
 <section>
-  <p>If you’ve taken a road test in Ontario, you probably went looking for the route first. You’ll have found a handful of sites that claim to show it. Some charge per centre. When I went through the main ones, none of them had real route data. The best-known paid site says in its own disclaimer that its free sample route isn’t an actual test route. Another labels its map a schematic, not to scale.</p>
-  <p>The routes aren’t secret, exactly. They just aren’t published. DriveTest centres are run by Serco on behalf of the Ministry of Transportation, and the ministry doesn’t release them. The information is scattered across the internet: people write up their test on Reddit, sometimes turn by turn, and instructors and test-takers upload dashcam recordings to YouTube.</p>
-  <p>So I built OntarioDriveTestMap (<a href="https://ontariodrivetestmap.fyi" target="_blank" rel="noopener">ontariodrivetestmap.fyi</a>). It collects those accounts, turns them into routes on a real map, and shows how sure it is about every part of every route. It covers 13 routes at three test centres and costs about $10 a month to run. This post covers how it works, what I built it with, and the long list of things that broke.</p>
+  <p>If you’ve taken a road test in Ontario, you probably looked for the route first. A handful of sites claim to show it, and some charge per centre. I went through the main ones and none of them had real route data. The best-known paid site says in its own disclaimer that its free sample route isn’t an actual test route. Another calls its map a schematic that isn’t to scale.</p>
+  <p>DriveTest centres are run by Serco for the Ministry of Transportation, and the ministry doesn’t publish the routes. What people know about them is spread across the internet. Some write up their test on Reddit, sometimes turn by turn, and instructors and test-takers upload dashcam recordings to YouTube.</p>
+  <p>I built OntarioDriveTestMap (<a href="https://ontariodrivetestmap.fyi" target="_blank" rel="noopener">ontariodrivetestmap.fyi</a>) to collect those accounts and turn them into routes on a real map. It shows how sure it is about every part of every route. It covers 13 routes at three test centres and costs about $10 a month to run.</p>
   <figure>
       <img src="../static/images/odtm/competitor-canotek.webp" width="941" height="890" loading="lazy" alt="A competitor's route page for the Ottawa Canotek test centre, showing a sample route map and a turn-by-turn table">
       <figcaption>A competitor’s Canotek page. The map is captioned as a sample route. I did borrow its table layout for my own directions.</figcaption>
@@ -121,9 +121,9 @@
 
 <section>
   <h2 id="the-idea">The idea</h2>
-  <p>No single account of a route is trustworthy. A Reddit post covers part of the route. A dashcam video misses the first few minutes. Someone posts their own route, then pastes three more they got from YouTube. Nothing official confirms any of it.</p>
-  <p>The bet was that many weak accounts, handled honestly, add up to something useful. That only works if the site always shows its confidence. A segment that four independent people describe should look different from one that a single person mentioned once, and a road the software filled in should never look like a road someone actually reported.</p>
-  <p>I started with four centres: Walkley and Canotek in Ottawa, which have lots of public material, and Smiths Falls and Winchester, two small rural centres picked to test what happens when data is thin.</p>
+  <p>You can’t rely on a single account of a route. A Reddit post might only cover part of it, and a dashcam video might miss the first few minutes. Some people post their own route and then paste three more that they got from YouTube. Nothing official confirms any of it.</p>
+  <p>I thought that many weak accounts together could still be useful, as long as the site shows how sure it is. A street that four people described separately should look different from one that a single person mentioned once. A road that the software filled in should never look like a road somebody reported.</p>
+  <p>I started with four centres. Walkley and Canotek in Ottawa have lots of public material. Smiths Falls and Winchester are small rural centres, and I picked them to see what happens when there isn’t much data.</p>
   <figure>
     <div class="model charts-only" data-model="route"></div>
     <figcaption class="charts-only">A real 8.8 km test route from Canotek. The squares are the 17 public accounts of it, and the filled ones name that street.</figcaption>
@@ -131,9 +131,8 @@
 </section>
 
 <section>
-  <h2 id="the-stack-and-how-far-it-drifted-from-the-plan">The stack, and how far it drifted from the plan</h2>
-  <p>The plan on day one was Nominatim for <abbr class="means" title="Turning an address or a place name into a point on a map.">geocoding</abbr>, self-hosted OSRM in Docker, Postgres with PostGIS, Next.js with MapLibre, and Google Street View. Almost none of that survived.</p>
-  <p>What actually runs:</p>
+  <h2 id="what-its-built-with">What it’s built with</h2>
+  <p>The plan on day one was Nominatim for <abbr class="means" title="Turning an address or a place name into a point on a map.">geocoding</abbr>, self-hosted OSRM in Docker, Postgres with PostGIS, Next.js with MapLibre, and Google Street View. I ended up replacing almost all of it. This is what runs now.</p>
   <ul>
     <li>Python for the whole data pipeline</li>
     <li>YouTube’s Data API to find videos, and Reddit threads saved by hand</li>
@@ -145,23 +144,22 @@
     <li>React, Vite and Leaflet on the frontend</li>
     <li>Google sign-in, with Cloudflare for DNS</li>
   </ul>
-  <p>The constraints shaped all of it: a laptop with 7 GB of RAM, a budget of about $10 a month, and no ads.</p>
-  <p>The best change was dropping the geocoder. I wanted to turn “Walkley and Cedarwood” into a point on a map, and Nominatim doesn’t understand intersections. It got two out of three right only by coincidence. But an intersection is just a point shared by two named roads, and that information is already in the map data. One pass over a 47 MB file of Ottawa gave me every junction and every street name, with offline, instant lookups. That same afternoon Nominatim half-worked, Overpass timed out and a mirror returned HTTP 500. Relying on free public services for the core of the pipeline was never going to hold up.</p>
+  <p>I had a laptop with 7 GB of RAM and a budget of about $10 a month, and I didn’t want ads, so everything had to fit within that.</p>
+  <p>The best change was dropping the geocoder. I needed to turn “Walkley and Cedarwood” into a point on a map, and Nominatim doesn’t understand intersections. It got two out of three right, and only by coincidence. An intersection is a point shared by two named roads, though, and that is already in the map data. I went through a 47 MB file of Ottawa once and got every junction and every street name, and now I can look them up instantly without an internet connection. That same afternoon Nominatim half worked, Overpass timed out and a mirror returned HTTP 500, so I stopped using free public services for the main part of the pipeline.</p>
 </section>
 
 <section>
-  <h2 id="getting-the-data-at-all">Getting the data at all</h2>
-  <p>Reddit came first, and it failed three times in two days. The public JSON search endpoints <abbr class="means" title="The code a website sends back when it refuses a request.">returned 403</abbr>. Then creating an API app failed silently: the form returned HTTP 200 with <code>"success": true</code>, and nothing appeared. I spent three guesses on form validation and ad blockers before reading the actual response body, which said app creation now needs approval. The approval request was rejected overnight. So I saved the threads by hand and parsed them offline. That turned out better anyway, because the saved pages had the full comment text that an earlier export had cut short.</p>
-  <p>YouTube had its own problems. All 112 Walkley videos came back with “no transcript”, which looked like a finding. It was a library update that had changed its interface, plus an error handler that swallowed the error and returned “none”. Even once transcripts worked, they were useless for routes. Drivers say “turn left here”, not “turn left onto Heron Road”.</p>
-  <p>That left reading street signs straight off the video. Colab could only download 144p, because YouTube serves datacenter IP addresses degraded video. So I split the job: download and extract frames at home, where a normal internet connection gets full 1080p, upload the frames, and run only the <abbr class="means" title="Optical character recognition. Software that reads the text in a picture.">OCR</abbr> on Colab’s GPU.</p>
+  <h2 id="getting-the-data">Getting the data</h2>
+  <p>I started with Reddit, and it failed three times in two days. The public JSON search endpoints <abbr class="means" title="The code a website sends back when it refuses a request.">returned 403</abbr>. Then I tried to create an API app. The form returned HTTP 200 with <code>"success": true</code>, but no app appeared. I guessed three times at form validation and ad blockers before I read the response body, which said that new apps now need approval. My request for approval was rejected overnight. I ended up saving the threads by hand and parsing them offline. That worked better anyway, because the saved pages had the full text of comments that an earlier export had cut short.</p>
+  <p>On YouTube, all 112 Walkley videos came back with “no transcript”, and at first I believed it. The real cause was a library update that had changed its interface, and an error handler of mine that hid the error and returned “none”. Once transcripts worked, they still didn’t help with routes, because drivers say “turn left here” and never “turn left onto Heron Road”.</p>
+  <p>That left reading the street signs in the video itself. Colab could only download 144p, because YouTube gives lower quality video to datacenter IP addresses. A normal home connection gets full 1080p, so I downloaded the videos and extracted the frames at home, then uploaded the frames and ran only the <abbr class="means" title="Optical character recognition. Software that reads the text in a picture.">OCR</abbr> on Colab’s GPU.</p>
 </section>
 
 <section>
-  <h2 id="the-silent-failures">The silent failures</h2>
-  <p>These cost the most time, because each one looked like a result.</p>
-  <p>The first full OCR run reported 1,095 frames processed, zero with any text. That would have meant signs aren’t readable from dashcam footage and the whole approach was dead. In fact three things were broken at once. The OCR library crashed on every single frame, and a bare <code>except: continue</code> hid all 1,095 crashes. Downscaling the frames destroyed the small text on street signs. And cropping to the top of the frame cut off signs that sit lower than I assumed. After fixing all three, the same video went from 2 street readings to 114.</p>
-  <p>The clue had been there from the start. Dashcam footage always contains some text, so “zero frames with any text” was physically impossible. The lesson I kept relearning: a number that’s too clean is a bug report, not a finding.</p>
-  <p>Then there was the video that narrated itself. One Smiths Falls video burned an instruction for every turn into the picture, and OCR read them line by line into a complete route. That route matched, turn for turn, a Reddit account written by someone else.</p>
+  <h2 id="errors-that-looked-like-results">Errors that looked like results</h2>
+  <p>The first full OCR run said it had processed 1,095 frames and found no text in any of them. If that were true, signs couldn’t be read from dashcam footage and the whole idea wouldn’t work. Three things were broken at once. The OCR library crashed on every frame, and a bare <code>except: continue</code> in my code hid all 1,095 crashes. I was also shrinking the frames, which destroyed the small text on street signs, and cropping to the top of the picture, which cut off signs that sit lower than I assumed. After I fixed all three, the same video went from 2 street readings to 114.</p>
+  <p>I should have noticed sooner. Dashcam footage always has some text in it, so finding none in 1,095 frames was impossible. Since then I check for a bug first whenever a number looks too clean.</p>
+  <p>One Smiths Falls video helped a lot. Its owner had put an instruction for every turn on the screen, and the OCR read them line by line into a complete route. That route matched a Reddit account written by someone else, turn for turn.</p>
   <div class="pair">
     <figure>
       <img src="../static/images/odtm/sf-caption-1.webp" width="640" height="342" loading="lazy" alt="Dashcam frame from a Smiths Falls G2 test drive with an on-screen caption reading &quot;Turn left on to Percy St from the stop sign&quot;">
@@ -170,41 +168,41 @@
       <img src="../static/images/odtm/sf-caption-2.webp" width="640" height="342" loading="lazy" alt="Dashcam frame from a Smiths Falls G2 test drive with an on-screen caption reading &quot;Three-point turn on Lavinia St&quot;">
     </figure>
   </div>
-  <p class="pp-caption">Burned-in captions from a Smiths Falls G2 recording. OCR turned them into a full route, which matched an independent Reddit write-up.</p>
+  <p class="pp-caption">The instructions on screen in a recording of a Smiths Falls G2 test. The OCR turned them into a full route.</p>
 </section>
 
 <section>
-  <h2 id="when-a-line-on-a-map-lies">When a line on a map lies</h2>
-  <p>The first route I drew was missing a whole street. Every automated check said it was perfect: 10 of 10 junctions found, plausible length, no warnings. I caught it by looking at the map, because I know that neighbourhood and Fairlea Crescent wasn’t on it.</p>
-  <p>Fixing it took five rounds. Walkley Road is a divided road, so a rule picked the nearest matching junction, and for a crescent you enter and leave, that collapsed both ends into one point. The fix for that fired on every turn. The next fix picked the wrong midpoint. Then a routing setting I’d added without thinking allowed a U-turn at every waypoint. A road test never asks for a U-turn.</p>
-  <p>Other bugs showed up the same way. The router happily joined two separate routes into one smooth, believable 15 km loop that went back to the test centre twice. Airport Parkway had only two junctions in the whole index, because highway ramps usually have no name and a rule built to count named roads was throwing them away.</p>
-  <p>Canotek, the second centre, found four bugs in one day that Walkley never could have. OpenStreetMap spells it Montréal Road while everyone types Montreal. “East” was being treated as filler, which broke East Acres Road. A lookup table with only one row kept falling back to Walkley, so every Canotek route resolved 12 km away. And a rule tuned on a 200 m crescent sent routes kilometres off course on long arterial roads.</p>
-  <p>Smiths Falls taught the next lesson before it had any data at all. The plan said all four centres were inside one map extract. When I actually checked, there were zero junctions anywhere near Smiths Falls, and nothing would have errored. Every account would have quietly failed, which looks exactly like the “not enough rural data” result I was supposedly testing for.</p>
+  <h2 id="routes-that-were-wrong-on-the-map">Routes that were wrong on the map</h2>
+  <p>The first route I drew was missing a whole street. Every automated check passed. It had found 10 of 10 junctions, the length was plausible and there were no warnings. I only caught it because I know that neighbourhood, and when I looked at the map, Fairlea Crescent wasn’t on it.</p>
+  <p>It took five rounds to fix. Walkley Road is a divided road, so I had a rule that picked the nearest matching junction. A crescent meets the same road at both ends, and the rule turned both ends into one point. My fix for that applied to every turn, and the next one picked the wrong midpoint. Then a routing setting I’d added without thinking allowed a U-turn at every waypoint, which a road test never asks for.</p>
+  <p>I found more bugs by looking at the map. The router joined two separate routes into one believable 15 km loop that went back to the test centre twice. Airport Parkway only had two junctions in the whole index, because highway ramps usually have no name and one of my rules only counted named roads.</p>
+  <p>Adding Canotek, the second centre, turned up four bugs in one day that Walkley couldn’t have shown. OpenStreetMap spells it Montréal Road while everyone types Montreal. My code ignored the word “East”, which broke East Acres Road. A lookup table with only one row kept falling back to Walkley, so every Canotek route ended up 12 km away. A rule I had tuned on a 200 m crescent also sent routes kilometres off course on long main roads.</p>
+  <p>Smiths Falls had a problem before I collected any data for it. My plan said all four centres were inside one map file. When I checked, there wasn’t a single junction anywhere near Smiths Falls, and the program wouldn’t have reported an error. Every account would have failed without a message, and I would have thought there wasn’t enough data for a rural centre.</p>
 </section>
 
 <section>
-  <h2 id="the-same-bug-five-times">The same bug, five times</h2>
-  <p>Street-name cleanup lived in five scripts under five different function names. The same bug turned up in each one: stripping “Parkway” off the end turned Airport Parkway into “airport”, a completely different road inside the airport grounds. I fixed it locally every time, until the fifth occurrence made one script decide that “airport” and “airport parkway” were two competing streets at the same junction. The real fix was one shared module that everything imports. I should have made it the second time the bug appeared.</p>
+  <h2 id="one-bug-in-five-scripts">One bug in five scripts</h2>
+  <p>I had code for cleaning up street names in five scripts, under five different function names, and the same bug turned up in each of them. Removing “Parkway” from the end turned Airport Parkway into “airport”, which is a different road inside the airport grounds. I fixed it separately each time. The fifth time, one script decided that “airport” and “airport parkway” were two different streets at the same junction. I finally moved the code into one shared module that everything imports. I should have done that the second time I saw the bug.</p>
 </section>
 
 <section>
-  <h2 id="the-street-every-camera-drove-past">The street every camera drove past</h2>
-  <p>The best-supported turn in the whole Walkley data set was the one onto Colliston, with seven independent people and fifteen mentions in their videos. The route never makes it.</p>
+  <h2 id="the-colliston-problem">The Colliston problem</h2>
+  <p>In the Walkley data, the turn with the most support was the one onto Colliston. It came from seven different people, with fifteen mentions in their videos, and the route never makes that turn.</p>
   <figure>
       <img src="../static/images/odtm/colliston.webp" width="1600" height="900" loading="lazy" alt="A dashcam frame at a signalised intersection on Walkley Road, with overhead street signs reading Colliston on the left and Albion N on the right, and the car heading straight through">
-      <figcaption>The frame that settled it. Both street names are on overhead signs, the car goes straight, and the OCR read both correctly.</figcaption>
+      <figcaption>One of the frames. Both street names are on overhead signs, the car goes straight, and the OCR read both correctly.</figcaption>
     </figure>
-  <p>It passes straight through a signalised intersection whose overhead signs name both Colliston and Albion. The sign is real, the junction is real, and the OCR read is exact, so every filter on the video side lets it through. The only thing that separates it from a real turn is the text. None of the people who wrote out that route mentioned Colliston.</p>
-  <p>A camera records what it passes. A person records what they did. That one sentence changed how I thought about every source.</p>
+  <p>The route goes straight through an intersection with traffic lights, and the signs above it name both Colliston and Albion. The sign and the junction are real and the OCR read them correctly, so none of my video filters could catch it. I could only tell from the written accounts, because none of the people who wrote out that route mentioned Colliston.</p>
+  <p>A camera picks up every street it passes, while people write down where they turned. After this I stopped treating a video and a written account as the same kind of evidence.</p>
 </section>
 
 <section>
-  <h2 id="pictures-from-the-community">Pictures from the community</h2>
-  <p>Some of the most useful evidence came as maps people had drawn on and shared. I read those by hand and checked every street pair against the index before using anything.</p>
+  <h2 id="maps-that-people-drew">Maps that people drew</h2>
+  <p>Some of the most useful evidence was maps that people had drawn on and shared. I read them by hand and checked every pair of streets against my index before using anything.</p>
   <div class="pair">
     <figure>
       <img src="../static/images/odtm/community-sf-g.webp" width="1080" height="1593" loading="lazy" alt="A map of Smiths Falls with a hand-drawn G test loop and speed zones of 50, 80, 60 and 70">
-      <figcaption>A Smiths Falls G route shared on Reddit, with speed zones marked. At first it looked like it contradicted other accounts. It didn’t.</figcaption>
+      <figcaption>A Smiths Falls G route shared on Reddit, with speed zones marked. At first I thought it contradicted the other accounts, but it didn’t.</figcaption>
     </figure>
     <figure>
       <img src="../static/images/odtm/community-sf-g2.webp" width="1600" height="1608" loading="lazy" alt="A satellite view of Smiths Falls with a pink G2 route drawn on it and notes for a three-point turn and parallel parking">
@@ -213,20 +211,23 @@
   </div>
   <figure>
       <img src="../static/images/odtm/community-winchester.webp" width="1600" height="1133" loading="lazy" alt="A map of Winchester, Ontario with several coloured route lines and no legend">
-      <figcaption>Winchester. Several lines, no legend, so no way to tell which was which. I set it aside rather than guess.</figcaption>
+      <figcaption>A map of Winchester with several lines and no legend. I couldn’t tell which line was which, so I didn’t use it.</figcaption>
     </figure>
-  <p>Winchester ended up skipped altogether. All 16 “Winchester” videos I ran through the full pipeline turned out to be from Winchester, England. The OCR picked up UK road names and driving schools, and one frame showed GPS coordinates in Hampshire. The Ontario town’s own Reddit threads never named a single street.</p>
+  <p>In the end I left Winchester out. All 16 “Winchester” videos I ran through the pipeline were from Winchester in England. The OCR picked up UK road names and driving schools, and one frame showed GPS coordinates in Hampshire. The Reddit threads about the Ontario town never named a single street.</p>
 </section>
 
 <section>
-  <h2 id="does-it-actually-work-the-numbers">Does it actually work? The numbers</h2>
-  <p>Most of this project isn’t code. It’s deciding how much to trust what strangers wrote on the internet, and then checking whether those decisions were any good.</p>
-  <p><strong>How much of the internet is usable.</strong> I saved 1,259 Reddit posts and comments, mostly about Walkley, from 532 different people. Only 18 of them, 1.4%, described a route in order with street names. Most were about nerves, booking, or which manoeuvre someone failed. For Canotek I searched on purpose instead of stumbling across posts, and the rate roughly doubled to 2.7%. Video was the opposite: once turned into a route, 0 of 20 video traces failed to match the road network, against 11 of 20 written ones. A camera passes every street. A person remembering their test skips the boring connecting ones.</p>
+  <h2 id="how-well-it-works">How well it works</h2>
+  <p>Most of the work in this project was deciding how much to trust what strangers wrote on the internet, and then checking whether those decisions were any good.</p>
+  <h3>How much of it was usable</h3>
+  <p>I saved 1,259 Reddit posts and comments from 532 different people, mostly about Walkley. Only 18 of them (1.4%) described a route in order with street names. Most were about nerves, booking, or which manoeuvre someone failed. For Canotek I searched for route descriptions on purpose, and the rate roughly doubled to 2.7%. Video did much better. When I turned 20 videos into routes, all of them matched the road network, while 11 of 20 written accounts didn’t. A camera passes every street, and people tend to leave out the connecting ones when they write down their test.</p>
   <figure class="plot" data-plot="squares" data-n="1259" data-lit="18">
     <figcaption>1,259 Reddit posts and comments. The blue ones described a route in order, with street names.</figcaption>
   </figure>
-  <p><strong>How I scored it.</strong> There’s no official answer to check against, so I used a trick called leave-one-out. Hide one person’s account, build the route from everyone else, and see how much of the hidden account the rest predicts. Repeat for every account. The score is F1, which runs from 0 to 1 and rewards finding the right streets without adding wrong ones.</p>
-  <p><strong>The threshold I guessed was badly wrong.</strong> Before I had any data, I decided a street needed a total evidence score of 1.5 to go on the map. When I finally measured it, that setting scored 0.64 at Walkley and zero at both Canotek and Smiths Falls, because nothing there ever reached 1.5. The best settings were far lower and scored 0.79, 0.56 and 0.91. At Walkley, my guess was throwing away 48 correct streets to avoid 22 wrong ones.</p>
+  <h3>How I scored it</h3>
+  <p>There’s no official answer to check against, so I used a method called leave-one-out. I hide one person’s account, build the route from everyone else’s, and see how much of the hidden account it predicts. Then I repeat that for every account. The score is F1, which goes from 0 to 1 and is only high when the right streets are found without adding wrong ones.</p>
+  <h3>The threshold I guessed</h3>
+  <p>Before I had any data, I decided that a street needed a total evidence score of 1.5 to go on the map. When I finally measured it, that setting scored 0.64 at Walkley and zero at both Canotek and Smiths Falls, because nothing there ever reached 1.5. The best settings were far lower and scored 0.79, 0.56 and 0.91. At Walkley, my guess was throwing away 48 correct streets to avoid 22 wrong ones.</p>
   <figure class="plot" data-plot="lines" data-x="Evidence a street needs before it goes on the map" data-short="Evidence" data-max="1">
     <div class="pp-table-wrap"><table class="pp-table">
       <thead><tr><th>Evidence</th><th data-on data-at="4">Walkley</th><th data-at="1">Canotek</th><th data-at="2">Smiths Falls</th></tr></thead>
@@ -242,12 +243,16 @@
         <tr><td>3.00</td><td>0.17</td><td>0.00</td><td>0.00</td></tr>
       </tbody>
     </table></div>
-    <figcaption data-mark="1.5" data-label="My guess">Score at each centre as the bar goes up, where 1 is perfect. The dashed line is where I set it before measuring anything.</figcaption>
+    <figcaption data-mark="1.5" data-label="My guess">The score at each centre as a street needs more evidence, where 1 is perfect. The dashed line is where I set it before measuring anything.</figcaption>
   </figure>
-  <p><strong>My clever weighting didn’t beat simple counting.</strong> I’d built a scoring system that counts each person once, trusts video more than text, and discounts old posts. At Walkley it scored exactly the same as just counting how often a street is mentioned: 0.79 each. At Canotek it was worse, 0.56 against 0.77, because most Canotek posts are from 2021 and 2022 and my age penalty was crushing them. Relaxing the penalty (a 5-year <abbr class="means" title="How long it takes for a post to count half as much as a new one.">half-life</abbr> instead of 3) and adding more real posts brought it to 0.78 against 0.79. The two methods now differ by exactly five street segments, all from one older post that my system chose not to fully trust. So the weighting does something, but not much.</p>
-  <p><strong>About one prediction in five is wrong in a way no setting fixes.</strong> At Walkley, precision (how many predicted streets are right) sat between 0.75 and 0.84 whatever I did. The biggest reason is streets like Colliston: real, correctly read, and never turned onto.</p>
-  <p><strong>Splitting by route helped, until it didn’t.</strong> A test centre runs several routes, and mashing them into one average predicts the minority routes badly. Grouping accounts into routes first raised Walkley’s score from 0.79 to 0.88. But when I re-measured after collecting more data, the advantage had gone: both methods scored 0.74. With this few accounts, which route a post belongs to isn’t stable enough to lean on.</p>
-  <p><strong>The honest error bars are wide.</strong> Walkley’s evaluation covers 171 street segments, but those come from only 13 people, and one person’s posts tend to agree with each other. If every segment were independent, Walkley’s 0.79 would be accurate to about plus or minus 0.05. If each person counts only once, the plausible range is anywhere from 0.54 to 0.91. The truth is somewhere in between. The real limit on this project isn’t how many posts I can scrape. It’s how many different people bothered to write their route down.</p>
+  <h3>My weighting against simple counting</h3>
+  <p>I had built a scoring system that counts each person once, trusts video more than text and gives old posts less weight. At Walkley it scored 0.79, the same as if I had counted how often each street is mentioned. At Canotek it did worse, with 0.56 against 0.77, because most Canotek posts are from 2021 and 2022 and my age penalty was too harsh on them. Relaxing the penalty (a 5-year <abbr class="means" title="How long it takes for a post to count half as much as a new one.">half-life</abbr> instead of 3) and adding more real posts brought it to 0.78 against 0.79. The two methods now differ by five street segments, all from one older post that my system doesn’t fully trust. The weighting makes a difference, but a small one.</p>
+  <h3>What it still gets wrong</h3>
+  <p>At Walkley, precision (how many predicted streets are right) stayed between 0.75 and 0.84 whatever I changed, so about one prediction in five is wrong. The biggest reason is streets like Colliston, which are real and read correctly but never turned onto.</p>
+  <h3>Grouping accounts by route</h3>
+  <p>A test centre has several routes, and averaging them together predicts the less common ones badly. Grouping the accounts into routes first raised Walkley’s score from 0.79 to 0.88. When I collected more data and measured again, the advantage was gone and both methods scored 0.74. With this few accounts, which route a post belongs to isn’t stable enough to rely on.</p>
+  <h3>How far off the scores could be</h3>
+  <p>Walkley’s evaluation covers 171 street segments, but they come from only 13 people, and one person’s posts tend to agree with each other. If every segment were independent, the 0.79 would be accurate to about plus or minus 0.05. If each person only counts once, it could be anywhere from 0.54 to 0.91. The true range is somewhere in between. More posts from the same people wouldn’t narrow it. I’d need more people who wrote their route down.</p>
   <figure class="plot" data-plot="ranges" data-min="0" data-max="1" data-x="Score, where 1 is perfect">
     <div class="pp-table-wrap"><table class="pp-table">
       <thead><tr><th>Method</th><th>Score</th><th colspan="2">If every post is independent</th><th colspan="2">Counting each person once</th></tr></thead>
@@ -262,86 +267,83 @@
         <tr><td>Random guessing</td><td>0.35</td><td>0.22</td><td>0.49</td><td>0.07</td><td>0.69</td></tr>
       </tbody>
     </table></div>
-    <figcaption>The same scores with two kinds of error bar. Thick bars assume every post is independent; thin lines count each person once.</figcaption>
+    <figcaption>The same scores with two kinds of error bar. Thick bars assume every post is independent, and thin lines count each person once.</figcaption>
   </figure>
-  <p>One last caveat. Everything above measures how well sources agree with each other, not whether they’re right. If every camera reads the same sign the car drives past, they all agree, and they’re all wrong. That’s why the routes on the site today come from hand-checked video, with this crowd evidence underneath rather than in charge.</p>
+  <p>All of these scores measure how well the sources agree with each other, and they can agree on something wrong. If every camera reads the same sign that the car drives past, they’re all wrong together. That’s why the routes on the site today come from video that I checked by hand, and the crowd evidence only backs them up.</p>
 </section>
 
 <section>
-  <h2 id="from-dots-to-something-you-can-follow">From dots to something you can follow</h2>
-  <p>The first working version of the app was bare HTML: a list of centres and a map of blue dots.</p>
+  <h2 id="drawing-the-routes">Drawing the routes</h2>
+  <p>The first working version of the app was plain HTML with a list of centres and a map of blue dots.</p>
   <figure>
       <img src="../static/images/odtm/first-version.webp" width="988" height="765" loading="lazy" alt="The first version of the app: plain HTML with a list of centres and a map of Smiths Falls covered in blue dots">
-      <figcaption>The first version. No styling, and a map full of junctions that weren’t connected yet.</figcaption>
+      <figcaption>The first version, with no styling and a map full of junctions that weren’t connected yet.</figcaption>
     </figure>
   <figure>
       <img src="../static/images/odtm/canotek-dots.webp" width="484" height="492" loading="lazy" alt="A map of the Canotek area with a short orange route and many blue dots that aren't connected to anything">
       <figcaption>Canotek, with a few confirmed runs and a lot of loose dots.</figcaption>
     </figure>
-  <p>My first attempt to connect the dots drew straight lines between them. Those lines cut through blocks and buildings, so I reverted it.</p>
-  <p>The harder question was whether to connect confirmed points along real roads at all. Doing that draws road no source actually described, and a predicted turn that looks confirmed is more dangerous than one that’s obviously wrong, because someone might drive it on their real test. I only allowed it with rules. Bridges connect only points already known to belong to the same route. The software uses as few bridges as possible, with a distance limit. Every bridge is flagged in the data, and bridges are drawn in a style that never looks confirmed.</p>
+  <p>My first attempt to connect the dots drew straight lines between them. The lines cut through blocks and buildings, so I took them out.</p>
+  <p>I wasn’t sure I should connect confirmed points along real roads at all, because that draws road that no source described. A predicted turn that looks confirmed is more dangerous than one that is obviously wrong, since someone might drive it on their real test. I ended up allowing these bridges, with rules. A bridge can only join points that are already known to be on the same route. The software uses as few of them as possible, and each one has a distance limit. Every bridge is marked in the data and drawn in a style that never looks confirmed.</p>
   <div class="pair">
     <figure>
       <img src="../static/images/odtm/predicted-dotted.webp" width="335" height="287" loading="lazy" alt="A map with blue junction dots joined by dotted purple lines">
-      <figcaption>Predicted connections drawn as dotted purple lines, never solid.</figcaption>
+      <figcaption>Predicted connections are dotted purple lines and never solid ones.</figcaption>
     </figure>
     <figure>
       <img src="../static/images/odtm/predicted-labels.webp" width="444" height="348" loading="lazy" alt="A map where every predicted section carries a purple &quot;predicted&quot; label, cluttering the view">
-      <figcaption>Labelling every predicted piece was honest, but unreadable.</figcaption>
+      <figcaption>With a label on every predicted piece, the map was unreadable.</figcaption>
     </figure>
   </div>
   <figure>
       <img src="../static/images/odtm/confirmed-solid.webp" width="717" height="366" loading="lazy" alt="Confirmed Canotek route segments drawn in solid red along Montreal Road and through Beacon Hill">
-      <figcaption>Confirmed geometry in one solid colour.</figcaption>
+      <figcaption>The confirmed parts of the routes, in one solid colour.</figcaption>
     </figure>
-  <p>I also tried putting G and G2 side by side. The junction dots carry no test class, so both panels showed the same dots and it looked like a duplicate. It went back to one map with a switch.</p>
+  <p>I also tried putting G and G2 side by side. The dots don’t say which test they belong to, so both maps showed the same ones and it looked like a mistake. I went back to one map with a switch.</p>
   <figure>
       <img src="../static/images/odtm/side-by-side.webp" width="1199" height="706" loading="lazy" alt="Two map panels labelled G route and G2 route showing nearly identical dots around the Canotek test centre">
-      <figcaption>The rejected side-by-side layout.</figcaption>
+      <figcaption>The side by side layout that I didn’t keep.</figcaption>
     </figure>
-  <p>The turn-by-turn table had its own problems. Built straight from the router’s steps, it said “Arrive at destination” every few rows, because the router treats every waypoint as a destination.</p>
+  <p>I built the first turn-by-turn table straight from the router’s steps. It said “Arrive at destination” every few rows, because the router treats every waypoint as a destination.</p>
   <div class="pair">
     <figure>
       <img src="../static/images/odtm/directions-v1.webp" width="1141" height="825" loading="lazy" alt="A turn-by-turn table with repeated &quot;Arrive at destination&quot; rows and purple &quot;(predicted)&quot; tags">
-      <figcaption>The first directions table. Now only the final arrival survives, and predicted rows are shaded instead of tagged.</figcaption>
+      <figcaption>The first directions table. The site now only shows the final arrival, and predicted rows are shaded instead of tagged.</figcaption>
     </figure>
     <figure>
       <img src="../static/images/odtm/competitor-table.webp" width="516" height="852" loading="lazy" alt="A clean turn-by-turn table from a competitor's site, used as a layout reference">
       <figcaption>The competitor table I used as a layout reference.</figcaption>
     </figure>
   </div>
-  <p>In the end, automatic clustering couldn’t tell three short routes from one long route seen in pieces. So I transcribed real test videos street by street, by hand. That overturned the route counts I’d assumed: Walkley has three G routes, not one, and Canotek has two G and three G2. The 13 routes on the site now come from those transcriptions, routed on real roads, with the crowd-sourced evidence underneath. Stop signs, traffic lights and speed limits come from real OpenStreetMap tags, and each speed limit is looked up by location, because Walkley Road is 50 near the centre and 80 toward the airport.</p>
+  <p>In the end, automatic clustering couldn’t tell three short routes from one long route seen in pieces, so I transcribed real test videos by hand, street by street. I had assumed Walkley had one G route and it has three. Canotek has two G routes and three G2. The 13 routes on the site come from those transcriptions, drawn along real roads, with the crowd evidence backing them up. Stop signs, traffic lights and speed limits come from OpenStreetMap. Each speed limit is looked up by location, because Walkley Road is 50 near the centre and 80 toward the airport.</p>
 </section>
 
 <section>
-  <h2 id="shipping-it">Shipping it</h2>
-  <p>The first backend deploy crashed three times in a row. There was no Python 3.13 build of the Postgres driver, the auth library needed a package that had only ever been installed by accident on my laptop, and the service had no environment variables at all.</p>
-  <p>Then the backend imported files from outside its own folder, including an 18.6 MB database that had never been committed, and Railway builds only that folder. The frontend served every page as the home page because of one flag on the static server. And the moment the site moved to its real domain, every user looked logged out after every click. The session cookie was blocked on cross-site requests, and it had only worked locally because two localhost ports count as the same site. The fix was putting the API on <code>api.ontariodrivetestmap.fyi</code>, the same site as the frontend, rather than loosening the cookie.</p>
-  <p>A security audit found one real problem. A public analytics endpoint accepted a page path that ended up unescaped in an admin email, which meant anyone could <abbr class="means" title="Slip their own page code into a message, so it shows whatever they want.">inject HTML</abbr> into my inbox. That’s fixed, along with rate limiting across the API and length limits on every text field.</p>
+  <h2 id="putting-it-online">Putting it online</h2>
+  <p>The first backend deploy crashed three times in a row. There was no Python 3.13 build of the Postgres driver, the auth library needed a package that was only on my laptop by accident, and the service had no environment variables at all.</p>
+  <p>After that, the backend tried to import files from outside its own folder, including an 18.6 MB database that I had never committed, and Railway only builds that folder. The frontend showed the home page at every address because of one flag on the static server. When the site moved to its real domain, every user looked logged out after every click. The browser was blocking the session cookie on cross-site requests, and it had only worked on my laptop because two localhost ports count as the same site. I moved the API to <code>api.ontariodrivetestmap.fyi</code>, which is the same site as the frontend, so I didn’t have to loosen the cookie.</p>
+  <p>A security audit found one real problem. A public analytics endpoint accepted a page path that ended up unescaped in an email to me, so anyone could have <abbr class="means" title="Slipped their own page code into a message, so it shows whatever they want.">injected HTML</abbr> into my inbox. I fixed that, and added rate limiting across the API and length limits on every text field.</p>
 </section>
 
 <section>
   <h2 id="whats-on-the-site-now">What’s on the site now</h2>
-  <p>Three centres and 13 routes, with turn-by-turn directions, real stop signs and speed limits, and numbered turn pins on the map. There’s route playback, a mobile practice mode that follows your GPS in the car, community route submissions checked against the real road network as you type, a discussion board, and English and French. It’s free, there are no ads, and you don’t need an account to read anything.</p>
-  <p>What’s next: spoken turn-by-turn guidance in the practice drive, held back until every turn has a verified position on the map. More centres, starting with a second try at Winchester using searches scoped to Ontario. And official data, through a pending freedom-of-information request to the Ministry for current pass rates and failure reasons. Nothing on the map comes from the Ministry today.</p>
+  <p>The site has three centres and 13 routes, with turn-by-turn directions, real stop signs and speed limits, and numbered turns on the map. You can play a route back, or use a practice mode on your phone that follows your GPS in the car. People can submit their own routes, which are checked against the real road network as they type, and there’s a discussion board. It’s in English and French. It’s free, there are no ads, and you don’t need an account to read anything.</p>
+  <p>Next I want to add spoken directions to the practice drive, once every turn has a verified position on the map. I also want more centres, starting with a second try at Winchester that only searches in Ontario. I’m waiting on a freedom-of-information request to the Ministry for current pass rates and the reasons people fail. Nothing on the map comes from the Ministry today.</p>
 </section>
 
 <section>
-  <h2 id="what-id-keep">What I’d keep</h2>
-  <p>Check the instrument before you believe the result. The worst bugs never crashed. They returned zero, or “none”, or a route that looked right.</p>
-  <p>Look at the map. Automated checks measure what they were written to measure. A person who knows the area catches the missing crescent.</p>
-  <p>A new place is the best test. Every centre broke an assumption the last one hid.</p>
-  <p>When logic exists in two places, move it into one, the second time, not the fifth.</p>
-  <p>Make inference visible. Filling in a road is sometimes the right call, but only if it can never be mistaken for evidence.</p>
-  <p>And know when to stop auditing. Three sessions in a row ended with a longer to-do list than they started with. A fixed definition of “done” ended that in one step.</p>
+  <h2 id="what-i-learned">What I learned</h2>
+  <p>The worst bugs in this project never crashed. They returned zero, or “none”, or a route that looked right, so I learned to check my tools before believing a result. Automated checks also only measure what they were written to measure, so somebody who knows the area still has to look at the map.</p>
+  <p>Every new centre broke an assumption that the one before it had hidden, so trying a new place was the best test I had. Filling in a road turned out to be fine in some cases, as long as nobody can mistake it for evidence.</p>
+  <p>I also had to learn when to stop checking. Three sessions in a row ended with a longer to-do list than they started with, until I wrote down a fixed definition of “done”.</p>
 </section>
 
 <section>
   <h2 id="the-full-reports">The full reports</h2>
-  <p>This is the short version. Two longer write-ups cover the rest.</p>
+  <p>Two longer write-ups cover the rest.</p>
   <div class="reports">
-    <div><a class="pdf-view-link" href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, project report" tabindex="-1" aria-hidden="true"><img src="../static/images/reports/odtm-project.webp?v=1" width="396" height="512" loading="lazy" alt=""></a><div><h3>Building OntarioDriveTestMap</h3><p>The engineering story in 19 pages. What I planned against what I built, week by week, and every failure with what fixed it.</p><p class="acts"><a class="btn btn--plain btn--small pdf-view-link" href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, project report">Read the project report</a></p></div></div>
-    <div><a class="pdf-view-link" href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, statistical report" tabindex="-1" aria-hidden="true"><img src="../static/images/reports/odtm-statistics.webp?v=1" width="396" height="512" loading="lazy" alt=""></a><div><h3>Estimating Road-Test Routes from Partial, Non-Independent Crowd Reports</h3><p>The statistics in 19 pages. How I scored each street, how I tested the score, and how far it can be trusted.</p><p class="acts"><a class="btn btn--plain btn--small pdf-view-link" href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, statistical report">Read the statistics report</a></p></div></div>
+    <div><a class="pdf-view-link" href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, project report" tabindex="-1" aria-hidden="true"><img src="../static/images/reports/odtm-project.webp?v=1" width="396" height="512" loading="lazy" alt=""></a><div><h3>Building OntarioDriveTestMap</h3><p>The engineering side in 19 pages. It goes through what I planned and what I built each week, with every failure and what fixed it.</p><p class="acts"><a class="btn btn--plain btn--small pdf-view-link" href="../static/docs/odtm-project-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, project report">Read the project report</a></p></div></div>
+    <div><a class="pdf-view-link" href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, statistical report" tabindex="-1" aria-hidden="true"><img src="../static/images/reports/odtm-statistics.webp?v=1" width="396" height="512" loading="lazy" alt=""></a><div><h3>Estimating Road-Test Routes from Partial, Non-Independent Crowd Reports</h3><p>The statistics in 19 pages. It explains how I scored each street, how I tested the score and how far it can be trusted.</p><p class="acts"><a class="btn btn--plain btn--small pdf-view-link" href="../static/docs/odtm-statistical-report.pdf" target="_blank" rel="noopener" data-pdf-title="Ontario Drive Test Map, statistical report">Read the statistics report</a></p></div></div>
   </div>
 </section>
 

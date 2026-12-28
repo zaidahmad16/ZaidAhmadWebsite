@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ghost Hunting Simulation · Zaid Ahmad</title>
-  <meta name="description" content="A haunted house where four hunters look for proof of a ghost, and everyone moves at the same time. Written in C, and playable in the browser as the ghost.">
+  <meta name="description" content="A C program that simulates a team of hunters searching a haunted house, with the ghost and every hunter running at the same time. The page has a small game that shows how it works.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
   <meta property="og:title" content="Ghost Hunting Simulation · Zaid Ahmad">
-  <meta property="og:description" content="A haunted house where four hunters look for proof of a ghost, and everyone moves at the same time. Written in C, and playable in the browser as the ghost.">
+  <meta property="og:description" content="A C program that simulates a team of hunters searching a haunted house, with the ghost and every hunter running at the same time. The page has a small game that shows how it works.">
   <meta property="og:url" content="https://zaidahmad.dev/projects/c-simulation">
   <meta property="og:image" content="https://zaidahmad.dev/static/images/og/c-simulation.png?v=3">
   <meta property="og:image:width" content="2400">
@@ -53,18 +53,18 @@
   <div class="pp-words">
     <p class="pp-back"><a class="quiet" href="../index.html#work">All projects</a></p>
     <h1>Ghost Hunting Simulation</h1>
-    <p class="pp-lead">Four hunters search a dark house for proof of a ghost, and everyone moves at the same time. In the version below, you&rsquo;re the ghost.</p>
+    <p class="pp-lead">A C program that simulates a team of hunters searching a haunted house, with the ghost and every hunter running at the same time.</p>
     <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/COMP2401-Final-Project" target="_blank" rel="noopener">GitHub</a></p>
   </div>
     <dl class="pp-facts">
       <div><dt>Problem</dt><dd>When parts of a program run at the same time and share things, two of them can end up waiting for each other forever.</dd></div>
-      <div><dt>What I did</dt><dd>The ghost and every hunter run on their own, and every room has a lock. Anyone who needs two rooms locks them in the same order as everyone else, so nobody can block anybody.</dd></div>
+      <div><dt>What I did</dt><dd>The ghost and every hunter run on their own, and every room has a lock. Anyone who needs two rooms locks them in the same order as everyone else, so they can&rsquo;t block each other.</dd></div>
       <div><dt>Result</dt><dd>It ran for more than 1,000 turns without getting stuck, and gave back all the memory it used.</dd></div>
       <div><dt>Who and when</dt><dd>My final project for a systems programming course at Carleton (COMP 2401), fall 2025.</dd></div>
       <div><dt>Made with</dt><dd>C, POSIX threads, semaphores, Valgrind</dd></div>
     </dl>
-  <p class="pp-more">Under the game is <a class="quiet" href="#story">how the C program works</a>.</p>
-  <figure class="pp-show charts-only"><div class="model" data-model="ghost"></div><figcaption><span class="by-mouse">Click a room, or use the arrow keys,</span><span class="by-touch">Tap a room</span> to move the ghost. You leave proof behind wherever you go. Scare the hunters out before three pieces of it give you away.</figcaption></figure>
+  <p class="pp-more"><strong>The game and its pixel art are only a visual I made for this website. They aren&rsquo;t part of the project.</strong> The real program has no graphics. It runs in a terminal and <a class="quiet" href="#output">prints text</a>. Under the game is <a class="quiet" href="#story">how it works</a>.</p>
+  <figure class="pp-show charts-only"><div class="model" data-model="ghost"></div><figcaption><span class="by-mouse">Click a room, or use the arrow keys,</span><span class="by-touch">Tap a room</span> to move the ghost. You leave evidence behind wherever you go, and three pieces of it give you away. Scare the hunters out before they find it.</figcaption></figure>
 </section>
 
 <div id="story"></div>
@@ -74,9 +74,9 @@
       <summary>Contents</summary>
       <ol>
         <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="#deadlock-prevention">Deadlock prevention</a></li>
-        <li><a href="#the-game-and-the-program">The game and the C program</a></li>
-        <li><a href="#output">What the C program prints</a></li>
+        <li><a href="#avoiding-deadlock">Avoiding deadlock</a></li>
+        <li><a href="#output">What the program prints</a></li>
+        <li><a href="#the-game-on-this-page">The game on this page</a></li>
       </ol>
     </details>
     <p class="pp-built"><b>Built with</b>C, POSIX threads, semaphores, Linux</p>
@@ -86,26 +86,22 @@
 
 <section>
   <h2 id="how-it-works">How it works</h2>
-  <p>A team of hunters explores Willow House, a 13-room building, while a ghost moves around dropping evidence. Hunters collect it and the program uses <abbr class="means" title="Comparing two numbers one bit at a time, which is very quick.">bitwise ops</abbr> to match evidence against ghost types.</p>
-  <p>Each hunter and the ghost run on their own <abbr class="means" title="A part of a program that runs at the same time as the others.">POSIX thread</abbr>, so a game with four hunters has five. Every room has a <abbr class="means" title="A lock that a thread takes before it goes on, and gives back when it&rsquo;s done.">semaphore</abbr> that a thread must acquire before entering. The shared evidence file and stdin have their own semaphores too.</p>
-  <p>Hunters navigate with a breadcrumb stack, pushing rooms as they go and popping back when they need to return to the van. The ghost stays put while a hunter is in the room with it, and either leaves evidence or does nothing. It only wanders off when it’s alone. Hunters leave once they’re too scared or too bored, and the ghost leaves when it gets bored too.</p>
+  <p>A team of hunters explores Willow House, a building with 13 rooms, while a ghost moves around and leaves evidence. Each hunter carries one piece of equipment (an EMF reader, a thermometer, a radio and so on) and collects the evidence it can detect. The program uses <abbr class="means" title="Comparing two numbers one bit at a time, which is very quick.">bitwise operations</abbr> to match what they found against the types of ghost.</p>
+  <p>The ghost and each hunter run on their own <abbr class="means" title="A part of a program that runs at the same time as the others.">POSIX thread</abbr>, so a game with four hunters has five threads. Every room has a <abbr class="means" title="A lock that a thread takes before it goes on, and gives back when it&rsquo;s done.">semaphore</abbr> that a thread has to take before it enters. The shared evidence file and the keyboard input have their own semaphores too.</p>
+  <p>Hunters remember their path with a breadcrumb stack. They add each room to it as they go, and take rooms off it when they need to return to the van. The ghost stays in a room while a hunter is there, and either leaves evidence or does nothing. It only moves when it’s alone. A hunter leaves once their fear or boredom reaches 15, and the ghost leaves when it gets bored too.</p>
 </section>
 
 <section>
-  <h2 id="deadlock-prevention">Deadlock prevention</h2>
-  <p>When a thread needs to lock multiple rooms, it sorts them by memory address first, then locks in that order. Every thread follows the same sequence, so circular waits can’t form. There’s no retry logic and no backoff, only a consistent locking order that makes deadlocks structurally impossible.</p>
+  <h2 id="avoiding-deadlock">Avoiding deadlock</h2>
+  <p>A deadlock is when two threads each hold a room and wait forever for the other one’s. To prevent it, a thread that needs more than one room sorts them by memory address and locks them in that order. Every thread follows the same order, so they can never end up waiting for each other in a circle. The program doesn’t have to retry or back off.</p>
   <figure class="charts-only">
     <div class="model" data-model="ghost" data-locks></div>
-    <figcaption>A padlock is a room somebody is holding. Everyone starts out locking rooms in the same order. Let them take their own room first instead, and within a minute or so two of them are stuck for good.</figcaption>
+    <figcaption>The same visual, with the locks showing. A padlock means somebody is holding that room. Everyone starts out locking rooms in the same order. If they take their own room first instead, two of them get stuck for good within a minute or so.</figcaption>
   </figure>
 </section>
 
 <section>
-  <h2 id="the-game-and-the-program">The game and the C program</h2>
-  <p>Nobody plays the C program. Every move in it is random, and it prints what happens as text. The game above keeps its house, its 24 kinds of ghost, its 7 kinds of evidence, the limits on fear and boredom and the order the rooms are locked in. The drawings and the light are new, and it runs slowly enough to follow.</p>
-</section>
-<section>
-  <h2 id="output">What the C program prints</h2>
+  <h2 id="output">What the program prints</h2>
   <div class="pair">
     <figure>
       <img src="../static/images/c2401.png" width="1190" height="503" loading="lazy" alt="Terminal output. A jinn is detected in the garage, then four hunters are named and given an EMF reader, orbs, a radio and a thermometer">
@@ -117,13 +113,18 @@
     </figure>
     <figure>
       <img src="../static/images/c2401pt3.png" width="839" height="117" loading="lazy" alt="The command valgrind with full leak checking, starting the simulation">
-      <figcaption>The same program under Valgrind.</figcaption>
+      <figcaption>The same program running under <abbr class="means" title="A tool that watches a program run and reports memory it never gave back.">Valgrind</abbr>.</figcaption>
     </figure>
     <figure>
       <img src="../static/images/c2401pt4.png" width="657" height="208" loading="lazy" alt="Valgrind's summary: 283 allocations, 283 frees, no leaks are possible, 0 errors">
       <figcaption>Every block it allocated was freed, with no errors.</figcaption>
     </figure>
   </div>
+</section>
+
+<section>
+  <h2 id="the-game-on-this-page">The game on this page</h2>
+  <p>The game and the pixel art aren’t in the C program. They were made for this website to show what happens in a run. Nobody plays the real program, because every move in it is random. The game uses the same house, the same 24 kinds of ghost and 7 kinds of evidence, the same limits on fear and boredom, and the same order for locking rooms. It runs much slower so you can follow it.</p>
 </section>
 
   </article>

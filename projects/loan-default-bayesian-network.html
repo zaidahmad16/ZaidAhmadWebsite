@@ -96,11 +96,11 @@
       <summary>Contents</summary>
       <ol>
         <li><a href="#the-idea">The idea</a></li>
-        <li><a href="#by-the-numbers">By the numbers</a></li>
+        <li><a href="#the-main-result">The main result</a></li>
         <li><a href="#how-it-works">How it works</a></li>
         <li><a href="#datasets-and-validation">Datasets and validation</a></li>
-        <li><a href="#what-the-demo-shows">What the demo shows</a></li>
-        <li><a href="#results">Results</a></li>
+        <li><a href="#the-demo">The demo</a></li>
+        <li><a href="#all-the-results">All the results</a></li>
         <li><a href="#was-the-ordering-rule-worth-it">Was the ordering rule worth it?</a></li>
         <li><a href="#what-id-do-differently">What I’d do differently</a></li>
         <li><a href="#conclusion">Conclusion</a></li>
@@ -112,13 +112,14 @@
   <article class="pp-main">
 <section>
   <h2 id="the-idea">The idea</h2>
-  <p>This was my individual project for <strong>COMP 3106 (Introduction to Artificial Intelligence)</strong> at Carleton University in Fall 2026, graded on a proposal with a set accuracy target. I wrote every line of it myself.</p>
-  <p>When a bank decides on a loan, it wants two things: a good guess of whether the borrower will default, and a reason it can give for that guess. A <abbr class="means" title="A map of which facts depend on which others, with the chance of each one worked out from past data.">Bayesian network</abbr> fits well. It’s a directed graph over the borrower’s features plus a <abbr class="means" title="A table with the chance of each outcome, for every combination of the facts that point to it.">conditional probability table</abbr> per node, which together give you the full <abbr class="means" title="The chance of every possible combination of facts at once.">joint distribution</abbr> and let you ask queries like “what’s the chance of default given a shorter loan?”</p>
-  <p>The problem is that a network learned straight from data can draw arrows that make no sense, such as loan term “causing” the borrower’s age. A bank wouldn’t trust that. So I gave the structure search a simple rule: fix an ordering of the variables up front (fixed traits, then financial history, then loan terms, then default last) and only let an arrow point from an earlier variable to a later one. Then I compared a naive network, a network learned with no rules, and a network learned with the ordering rule, against <abbr class="means" title="A simple, fast method that treats every fact about a borrower as if it had nothing to do with the others.">naive Bayes</abbr>, a <abbr class="means" title="A method that asks one yes or no question after another until it reaches an answer.">decision tree</abbr> and <abbr class="means" title="A method that finds the past borrowers most like this one and copies what happened to them.">k-nearest neighbour</abbr>, on two public credit datasets. The question was whether forcing a fixed order on the search keeps a bank’s trust in the network without giving up much accuracy. My proposal set a target: the rule-ordered network should land within about 0.02 <abbr class="means" title="How well a model puts risky loans above safe ones. 1 is perfect and 0.5 is guessing.">AUC</abbr> of the best model, and its arrows should be more stable than the network without the rule.</p>
+  <p>This was my individual project for COMP 3106 (Introduction to Artificial Intelligence) at Carleton University in Fall 2026. It was graded on a proposal with a set accuracy target, and I wrote every line of it myself.</p>
+  <p>When a bank decides on a loan, it wants a good guess of whether the borrower will default, and a reason it can give for that guess. A <abbr class="means" title="A map of which facts depend on which others, with the chance of each one worked out from past data.">Bayesian network</abbr> can give both. It’s a graph whose arrows show which facts about the borrower depend on which others, with a <abbr class="means" title="A table with the chance of each outcome, for every combination of the facts that point to it.">conditional probability table</abbr> for each one. Together they give you the full <abbr class="means" title="The chance of every possible combination of facts at once.">joint distribution</abbr>, so you can ask questions like “what’s the chance of default given a shorter loan?”</p>
+  <p>A network learned straight from data can draw arrows that make no sense, such as loan term “causing” the borrower’s age, and a bank wouldn’t trust that. So I gave the structure search a simple rule. The variables are put in order up front (fixed traits, then financial history, then loan terms, then default last), and an arrow can only point from an earlier variable to a later one.</p>
+  <p>I compared three networks, which were a naive one, one learned with no rules and one learned with the ordering rule. I ran them against <abbr class="means" title="A simple, fast method that treats every fact about a borrower as if it had nothing to do with the others.">naive Bayes</abbr>, a <abbr class="means" title="A method that asks one yes or no question after another until it reaches an answer.">decision tree</abbr> and <abbr class="means" title="A method that finds the past borrowers most like this one and copies what happened to them.">k-nearest neighbour</abbr> on two public credit datasets. I wanted to know whether the rule gives a network that a bank could trust without giving up much accuracy. The target in my proposal was that the network with the rule should land within about 0.02 <abbr class="means" title="How well a model puts risky loans above safe ones. 1 is perfect and 0.5 is guessing.">AUC</abbr> of the best model, and that its arrows should be more stable than those of the network without it.</p>
 </section>
 
 <section>
-  <h2 id="by-the-numbers">By the numbers</h2>
+  <h2 id="the-main-result">The main result</h2>
   <p>I compared six models on two datasets, one with 1,000 borrowers and one with 150,000. On the large one the ordering rule cost 0.011 AUC against the best model’s 0.844. In return, the arrows it draws hardly change when the data does.</p>
   <figure class="plot" data-plot="squares">
     <div class="pp-table-wrap"><table class="pp-table">
@@ -138,25 +139,28 @@
     <div class="model charts-only" data-model="network"></div>
     <figcaption class="charts-only">The network it learned on German Credit, with the probabilities it really gives.</figcaption>
   </figure>
-  <p>All of the Bayesian network code is mine, including the structure search, the CPTs and inference. scikit-learn is only used for the models I compare against. Numeric columns get cut into bins (3, 5 or 8, chosen by <abbr class="means" title="Split the data into parts, train on all but one, test on the one left out, and repeat until every part has had a turn.">cross-validation</abbr>) so every feature is categorical. The structure search is <abbr class="means" title="Keep making the one small change that helps most, and stop when none of them help.">hill climbing</abbr>: starting from an empty graph, at each step try every legal move (add, remove or flip one arrow, with no cycles, at most three parents per node, and respecting the ordering when the rule is on), and take the move that improves the score most.</p>
-  <p>The score trades off fit against complexity: <code>score = fit &minus; w &times; penalty</code>, where the penalty grows with the number of table entries, so the search doesn’t build a network with more parents than a few hundred rows can support. Each CPT entry is filled in by counting training rows with Laplace smoothing (add 1 to every count) so no probability ends up at exactly zero.</p>
-  <p>Prediction asks the exact query P(default = 1 | evidence) by multiplying the CPT of default with the CPTs of its children and normalizing. No separate variable-elimination routine is needed, since default’s children are always observed. A what-if check changes one piece of evidence and re-asks the query; since default’s Markov blanket (its parents, children and children’s other parents) makes it conditionally independent of everything else, only blanket features can move the answer.</p>
+  <p>All of the Bayesian network code is mine, including the structure search, the probability tables and the inference. I only used scikit-learn for the models I compared it against. Numeric columns are cut into 3, 5 or 8 bins, chosen by <abbr class="means" title="Split the data into parts, train on all but one, test on the one left out, and repeat until every part has had a turn.">cross-validation</abbr>, so every feature is categorical.</p>
+  <p>The structure search is <abbr class="means" title="Keep making the one small change that helps most, and stop when none of them help.">hill climbing</abbr>. It starts from an empty graph, tries every legal move at each step, and takes the one that improves the score most. A move adds, removes or flips one arrow. It can’t create a cycle or give a node more than three parents, and it has to respect the ordering when the rule is on.</p>
+  <p>The score trades off fit against complexity, as <code>score = fit &minus; w &times; penalty</code>. The penalty grows with the number of table entries, so the search doesn’t build a network with more parents than a few hundred rows can support. Each table entry is filled in by counting training rows with Laplace smoothing, which adds 1 to every count so that no probability ends up at exactly zero.</p>
+  <p>To make a prediction, the program works out P(default = 1 | evidence) exactly. It multiplies default’s own table with the tables of its children and normalizes the result. It doesn’t need a separate variable-elimination routine, because default’s children are always observed. A what-if check changes one piece of evidence and asks again. Only the features in default’s <abbr class="means" title="The few facts that touch the answer directly. Once you know them, nothing else changes it.">Markov blanket</abbr> (its parents, its children and its children’s other parents) can move the answer, because default is conditionally independent of everything else.</p>
 </section>
 
 <section>
   <h2 id="datasets-and-validation">Datasets and validation</h2>
-  <p>German Credit (Hofmann, 1994) has 1,000 past loan applicants, 20 features and a 30% bad-loan rate, with a built-in cost rule: approving a bad borrower costs 5&times; what refusing a good one does. Give Me Some Credit (Kaggle, 2011) has 150,000 borrowers, 10 features and only 6.7% defaults. Plain accuracy is misleading there (saying “nobody defaults” scores 93%), so I track <abbr class="means" title="Of the loans the model flagged, the share that really went bad.">precision</abbr>, <abbr class="means" title="Of the loans that went bad, the share the model flagged.">recall</abbr>, <abbr class="means" title="One score that is only high when precision and recall both are.">F1</abbr> and AUC instead.</p>
-  <p>For each dataset I locked away 20% of the rows as a test set up front and didn’t touch it until the very end. The remaining 80% is used for 5-fold cross-validation, repeated 5 times, to fit every <abbr class="means" title="A setting you choose before training, such as how many questions a tree may ask.">hyperparameter</abbr>: the number of bins, the penalty weight w, tree depth, k for nearest neighbour, and the decision cutoff (lowest cost on German Credit, highest F1 on Give Me Some Credit). Every model is then refit on the full training set and scored once on the locked test rows.</p>
+  <p>German Credit (Hofmann, 1994) has 1,000 past loan applicants, 20 features and a 30% bad-loan rate. It comes with a cost rule, where approving a bad borrower costs 5&times; what refusing a good one does. Give Me Some Credit (Kaggle, 2011) has 150,000 borrowers, 10 features and only 6.7% defaults. Plain accuracy is misleading there, since saying “nobody defaults” scores 93%. I used <abbr class="means" title="Of the loans the model flagged, the share that really went bad.">precision</abbr>, <abbr class="means" title="Of the loans that went bad, the share the model flagged.">recall</abbr>, <abbr class="means" title="One score that is only high when precision and recall both are.">F1</abbr> and AUC instead.</p>
+  <p>For each dataset I set aside 20% of the rows as a test set at the start and didn’t touch it until the very end. I used the other 80% for 5-fold cross-validation, repeated 5 times, to choose every <abbr class="means" title="A setting you choose before training, such as how many questions a tree may ask.">hyperparameter</abbr>. Those were the number of bins, the penalty weight w, the tree depth, k for nearest neighbour, and the decision cutoff (lowest cost on German Credit, highest F1 on Give Me Some Credit). Then I refit every model on the full training set and scored it once on the test rows.</p>
 </section>
 
 <section>
-  <h2 id="what-the-demo-shows">What the demo shows</h2>
-  <p><code>demo.py</code> asks for just the features in default’s <abbr class="means" title="The few facts that touch the answer directly. Once you know them, nothing else changes it.">Markov blanket</abbr>, prints the predicted chance of default at the chosen cutoff, and ranks each feature by how far it swings the answer. On two German Credit borrowers, a 36-month loan with an overdrawn account gets flagged at a 0.737 chance of default, while a 12-month loan with no checking account at all gets approved at 0.079. The same table shows a rough edge: the chance doesn’t rise steadily with loan length. For overdrawn accounts it’s 0.375 up to 12 months, 0.267 for 13 to 15, 0.523 for 16 to 24, 0.357 for 25 to 30 and 0.737 after that. That traces back to how the months were cut into bins rather than anything about the rule. The two answers that dip were learned from only 13 and 12 loans.</p>
+  <h2 id="the-demo">The demo</h2>
+  <p><code>demo.py</code> only asks for the features in default’s Markov blanket. It prints the predicted chance of default and the decision at the chosen cutoff, and ranks each feature by how far it moves the answer. I ran it on two German Credit borrowers. A 36-month loan with an overdrawn account gets flagged at a 0.737 chance of default, and a 12-month loan with no checking account at all gets approved at 0.079.</p>
+  <p>The same table shows a weakness, because the chance doesn’t rise steadily with the length of the loan. For overdrawn accounts it’s 0.375 up to 12 months, 0.267 for 13 to 15, 0.523 for 16 to 24, 0.357 for 25 to 30 and 0.737 after that. This comes from how the months were cut into bins and has nothing to do with the rule. The two answers that dip were learned from only 13 and 12 loans.</p>
 </section>
 
 <section>
-  <h2 id="results">Results</h2>
-  <p>On Give Me Some Credit (150,000 borrowers, 10 features, 6.7% default rate), the rule costs very little accuracy: the network with rules scores 0.833 AUC on the locked test set against 0.844 for the best model (naive Bayes, the naive network and the decision tree are all within 0.003 of each other). On German Credit (1,000 borrowers, 20 features), the story flips. The naive network and scikit-learn’s naive Bayes, which share the same structure, win in cross-validation, and both learned networks fall 0.07 to 0.08 AUC behind them. With only 800 training rows, a structure search that scores the whole joint distribution doesn’t always pick the best classifier.</p>
+  <h2 id="all-the-results">All the results</h2>
+  <p>On Give Me Some Credit, the rule costs very little accuracy. The network with the rule scores 0.833 AUC on the test set, against 0.844 for the best model. Naive Bayes, the naive network and the decision tree are all within 0.003 of each other.</p>
+  <p>German Credit went the other way. The naive network and scikit-learn’s naive Bayes, which share the same structure, win in cross-validation, and both learned networks fall 0.07 to 0.08 AUC behind them. With only 800 training rows, a structure search that scores the whole joint distribution doesn’t always pick the best classifier.</p>
 
   <figure class="plot" data-plot="ranges" data-digits="3" data-min="0.6" data-max="0.9" data-x="Test AUC. 0.5 is guessing and 1 is perfect." data-groups="2:German Credit, 200 test loans|4:Give Me Some Credit, 30,000 test borrowers">
   <div class="pp-table-wrap">
@@ -174,9 +178,9 @@
       </tbody>
     </table>
   </div>
-  <figcaption>Each model on loans it had never seen, scored once. The bars on German Credit are 95% intervals from resampling. The numbers also have cross-validation, as mean &plusmn; s.d. over 5&times;5 repeats.</figcaption>
+  <figcaption>Each model’s score on loans it had never seen. The bars on German Credit are 95% intervals from resampling. The table also has the cross-validation scores, as mean &plusmn; s.d. over 5&times;5 repeats.</figcaption>
   </figure>
-  <p>Ranked by cost instead, the locked German loans tell a different story. Both learned networks made the cheapest mistakes, at 102. With 200 loans and 60 bad ones that gap is a handful of people, so I trust the cross-validation more.</p>
+  <p>On the 200 German test loans, both learned networks made the cheapest mistakes, at a cost of 102. Only 60 of those loans were bad, so that gap is a handful of people, and I trust the cross-validation more.</p>
   <figure class="plot" data-plot="bars">
     <div class="pp-table-wrap"><table class="pp-table">
       <thead><tr><th>Model</th><th>Cost</th></tr></thead>
@@ -191,29 +195,30 @@
         <tr><td>Approving everyone</td><td>300</td></tr>
       </tbody>
     </table></div>
-    <figcaption>What the mistakes cost on the 200 locked German loans, where a bad loan counts 5 and a refused good one counts 1.</figcaption>
+    <figcaption>What each model’s mistakes cost on the 200 German test loans, where a bad loan counts 5 and a refused good one counts 1.</figcaption>
   </figure>
 </section>
 
 <section>
   <h2 id="was-the-ordering-rule-worth-it">Was the ordering rule worth it?</h2>
-  <p>I ran three checks for whether the rule actually makes a network easier to trust, not just smaller: resampling the training data and seeing how often each arrow comes back, raising a feature by one bin and watching whether the predicted risk moves the direction you’d expect, and comparing the network’s blanket of default against the features a decision tree actually splits on. With the rule, arrows are far more stable. On Give Me Some Credit, 18 of the 20 distinct arrows show up in at least 80% of resamples, against 9 of 40 without it. Some of that gain is just the rule fixing which way a pair of features can point. If you ignore direction, German Credit has 24 stable arrows with the rule and 21 without, so it helps much less than the first count suggests.</p>
-  <p>The network learned with the rule on German Credit ends up with only two arrows into default, from checking account status and loan duration, and no arrow ever runs from a loan term back to a fixed trait like age, which is exactly what the rule guarantees. That’s a network a loan officer can read in full, even if, with only 800 training rows, the estimated effects underneath it aren’t perfectly steady.</p>
+  <p>I ran three checks to see whether the rule makes a network easier to trust, or only smaller. I resampled the training data to see how often each arrow comes back. I raised a feature by one bin to see whether the predicted risk moves the way you’d expect. I also compared the network’s blanket of default with the features that a decision tree splits on.</p>
+  <p>With the rule, the arrows are far more stable. On Give Me Some Credit, 18 of the 20 distinct arrows show up in at least 80% of resamples, against 9 of 40 without it. Some of that gain is only the rule fixing which way a pair of features can point. If you ignore direction, German Credit has 24 stable arrows with the rule and 21 without, so it helps much less than the first count suggests.</p>
+  <p>On German Credit, the network learned with the rule ends up with only two arrows into default, from checking account status and loan duration. No arrow runs from a loan term back to a fixed trait like age, because the rule doesn’t allow it. A loan officer could read that network in full, although with only 800 training rows, the effects it estimates aren’t perfectly steady.</p>
 </section>
 
 <section>
   <h2 id="what-id-do-differently">What I’d do differently</h2>
   <ul>
-    <li>Hill climbing from an empty graph runs once and can get stuck in a <abbr class="means" title="A spot where every small change makes things worse, even though a better answer exists further away.">local optimum</abbr>. Restarts, or a search over structures that encode the same independencies, would help.</li>
-    <li>I picked the variable ordering by hand, tier by tier, and never tested how sensitive the results are to that choice.</li>
-    <li>No <abbr class="means" title="A standard method that adds up the facts, each with its own weight, and turns the total into a chance.">logistic regression</abbr> baseline, a standard credit-scoring comparison I left out to keep the project scoped.</li>
-    <li>The explainability checks look best for the naive network precisely because it’s the least selective model (an arrow from default to every feature). They need sharpening before they can tell a genuinely trustworthy network from one that’s merely small.</li>
+    <li>Hill climbing from an empty graph runs once and can get stuck in a <abbr class="means" title="A spot where every small change makes things worse, even though a better answer exists further away.">local optimum</abbr>. Restarts would help, or a search over structures that encode the same independencies.</li>
+    <li>I picked the variable ordering by hand, tier by tier, and never tested how much the results depend on that choice.</li>
+    <li>I left out <abbr class="means" title="A standard method that adds up the facts, each with its own weight, and turns the total into a chance.">logistic regression</abbr>, a standard comparison in credit scoring, to keep the project small enough.</li>
+    <li>My explainability checks look best for the naive network because it’s the least selective model, with an arrow from default to every feature. They need to be sharper before they can tell a trustworthy network from one that is only small.</li>
   </ul>
 </section>
 
 <section>
   <h2 id="conclusion">Conclusion</h2>
-  <p>Bayesian networks written from scratch matched standard models on Give Me Some Credit and, with the ordering rule, lost only 0.011 AUC. On German Credit a plain naive network beat both learned networks in cross-validation, so my accuracy target was met on one dataset and missed on the other. The rule did make arrows more stable, but on German Credit most of that gain turned out to come from fixing which way an arrow points rather than from the ordering telling the search where to look. The small German Credit network can be read in full, since default depends on just checking status and loan duration. With only 800 training rows, a bank would still want more data before trusting what the arrows imply.</p>
+  <p>I met my accuracy target on Give Me Some Credit, where the network with the rule lost only 0.011 AUC. I missed it on German Credit, where a plain naive network beat both learned ones in cross-validation. The rule did make the arrows more stable, but on German Credit most of that came from fixing which way an arrow points, and little of it from telling the search where to look. A bank would still want more than 800 training rows before trusting what the arrows imply.</p>
 </section>
 
 <section>

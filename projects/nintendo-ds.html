@@ -57,7 +57,7 @@
     <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/DS_Business_Card" target="_blank" rel="noopener">GitHub</a></p>
     <dl class="pp-facts">
       <div><dt>What it does</dt><dd>The top screen sorts 64 coloured bars while you watch. The bottom screen shows my name and this site.</dd></div>
-      <div><dt>Problem</dt><dd>A DS has no operating system to lean on, so the program has to run the screens itself.</dd></div>
+      <div><dt>Problem</dt><dd>A DS has no operating system to draw the screens for you, so the program has to do it itself.</dd></div>
       <div><dt>What I did</dt><dd>I wrote it in C with no game engine. It puts every pixel straight into the memory the screens read from.</dd></div>
       <div><dt>Result</dt><dd>It runs in an emulator and on a real Nintendo 3DS XL.</dd></div>
       <div><dt>Who and when</dt><dd>Just me, October 2025.</dd></div>
@@ -84,16 +84,16 @@
 
 <section>
   <h2 id="how-it-works">How it works</h2>
-  <p>There’s no game engine and no operating system under it. It’s C, built with devkitARM and libnds, running on the DS’s main processor and writing pixels straight into video memory.</p>
+  <p>It’s written in C and built with devkitARM and libnds. It runs on the DS’s main processor with no game engine and no operating system under it, and it writes pixels straight into video memory.</p>
   <p>The top screen starts with 64 bars of random heights and colours. A <abbr class="means" title="A way of sorting that counts how many of each value there are, instead of comparing them one by one.">counting sort</abbr> puts them in order, and it stops after every bar to redraw the screen, so you can watch it happen. Then it shuffles them and starts over.</p>
   <p>The bottom screen is the card itself. When the program is built, a tool called grit turns the picture into the format the screen uses, and it’s copied into the lower screen’s memory once at the start.</p>
-  <p>It all ends up in one <code>.nds</code> file. I tested it in the melonDS <abbr class="means" title="A program that pretends to be another machine, here a Nintendo DS.">emulator</abbr> and on a real Nintendo 3DS XL.</p>
+  <p>Everything ends up in one <code>.nds</code> file. I tested it in the melonDS <abbr class="means" title="A program that pretends to be another machine, here a Nintendo DS.">emulator</abbr> and on a real Nintendo 3DS XL.</p>
 </section>
 
   </article>
 </div>
 
-<a class="pp-next" href="c-simulation.html"><span>Next project</span><div><b>Ghost Hunting Simulation</b><span>Play the ghost and scare four hunters out of a house</span></div></a>
+<a class="pp-next" href="c-simulation.html"><span>Next project</span><div><b>Ghost Hunting Simulation</b><span>A C program where hunters search a haunted house</span></div></a>
 </main>
 
 <footer class="foot">
