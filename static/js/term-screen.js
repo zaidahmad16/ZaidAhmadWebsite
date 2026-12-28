@@ -1,4 +1,4 @@
-/* term-screen.js — a tiny ncurses-style text screen for the terminal easter eggs (snake.js, htop.js).
+/* term-screen.js — a tiny ncurses-style text screen for htop.js in the terminal.
    It takes over #term-body with a <pre>, keeps a character buffer with a CSS class per cell, and
    flushes it as text with as few <span>s as possible. Cells can carry a data-act for click handling. */
 (function () {

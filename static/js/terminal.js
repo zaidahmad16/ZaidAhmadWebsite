@@ -58,7 +58,7 @@ function hello() {
   var here = make(out, 'div'); echo('fastfetch'); here.replaceWith(out.lastChild);
   print(COMMANDS.fastfetch.run([], null, term));
   print([[say('Try one of these.')]].concat([
-    ['train', 'teach a small neural network the loans and watch it learn'], ['sql', 'ask the 17,691 records a question'], ['ls projects', 'my projects as files'], ['htop', 'the projects as running processes'], ['snake', 'eat the letters of my name'], ['help', 'everything else']
+    ['train', 'teach a small neural network the loans and watch it learn'], ['sql', 'ask the 17,691 records a question'], ['ls projects', 'my projects as files'], ['htop', 'the projects as running processes'], ['snake', 'catch the mice and spell my name'], ['help', 'everything else']
   ].map(function (c) { return [{ t: c[0], run: c[0] }, { t: say(c[1]), c: 'dim', col: 14 }]; })));
 }
 /* keep the prompt above an on-screen keyboard */

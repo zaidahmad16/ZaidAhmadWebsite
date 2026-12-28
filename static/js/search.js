@@ -34,7 +34,7 @@ function build() {
   add('Do something', root.getAttribute('data-theme') === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', '', 'theme dark light', Site.toggleTheme, true);
   if (other) add('Do something', Site.french ? 'Read this page in English' : 'Lire cette page en fran\u00e7ais', '', 'french francais english anglais language langue', function () { other.click(); });
   if (copy) add('Do something', 'Copy my email address', copy.dataset.copy, 'contact mail', function () { copy.click(); });
-  [['snake', 'Play Snake', 'eat the letters of my name'], ['htop', 'Open htop', 'my projects as running processes'], ['pokemon', 'Battle N', 'the last battle of Pok\u00e9mon Black', 'pokemon game'], ['nullion', 'Play Nullion', 'my computer science trivia game', 'segfault']].forEach(function (g) {
+  [['snake', 'Play Snake', 'catch the mice and spell my name'], ['htop', 'Open htop', 'my projects as running processes'], ['pokemon', 'Battle N', 'the last battle of Pok\u00e9mon Black', 'pokemon game'], ['nullion', 'Play Nullion', 'my computer science trivia game', 'segfault']].forEach(function (g) {
     add('Do something', g[1], g[2], (g[3] || '') + ' ' + say('game easter egg hidden') + ' ' + g[0], function () { if (g[0] === 'snake' || g[0] === 'htop') Site.open('terminal', g[0]); else Site.open(g[0]); });
   });
   l.forEach(function (i) { i.low = plain(i.name); i.keys = plain(i.name + ' ' + i.note + ' ' + i.also + ' ' + say(i.group)); });

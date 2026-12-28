@@ -824,8 +824,8 @@ contact mail
 Play Snake
 => Jouer à Snake
 
-eat the letters of my name
-=> mangez les lettres de mon nom
+catch the mice and spell my name
+=> attrapez les souris et écrivez mon nom
 
 Open htop
 => Ouvrir htop
@@ -2173,9 +2173,6 @@ Unpacking {name} ...
 Setting up {name} ...
 => Paramétrage de {name} ...
 
-zaid-ahmad is installed.
-=> Le paquet zaid-ahmad est installé.
-
 Which game? There’s snake, pokemon and nullion.
 => Quel jeu? Il y a snake, pokemon et nullion.
 
@@ -2202,82 +2199,94 @@ Removing 17,691 records.
 
 # ── Snake ──
 
-Snake game. Arrow keys to move, P to pause, Q to quit.
-=> Jeu du serpent. Flèches pour bouger, P pour la pause, Q pour quitter.
+Snake. Arrow keys turn, P pauses, Q quits.
+=> Snake. Les flèches font tourner, P met en pause, Q quitte.
 
-lvl {n}
-=> niv. {n}
+Catch the mice in order and spell my name.
+=> Attrapez les souris dans l'ordre pour écrire mon nom.
 
-L{n}
-=> N{n}
+Speed
+=> Vitesse
 
-score {n}
-=> score {n}
+Slow
+=> Lent
 
-hi {n}
-=> max {n}
+Normal
+=> Normal
 
-muted
-=> muet
+Fast
+=> Rapide
 
-level
-=> niveau
+Arrow keys to turn, P to pause.
+=> Les flèches pour tourner, P pour la pause.
 
-mute
-=> muet
+Swipe to turn.
+=> Glissez le doigt pour tourner.
 
-unmute
-=> son
+Your best time is {time}.
+=> Votre meilleur temps est de {time}.
 
-quit
-=> quitter
+Paused
+=> En pause
 
-retry
-=> rejouer
+Keep playing
+=> Continuer
 
-move
-=> bouger
+Quit
+=> Quitter
 
-resume
-=> reprendre
+Sound
+=> Son
 
-pause
-=> pause
+Pause
+=> Pause
 
-Level
-=> Niveau
+Play again
+=> Rejouer
 
-best
-=> record
+You ran into the flower bed.
+=> Vous avez foncé dans les fleurs.
 
-eat the letters in order:
-=> mangez les lettres en ordre :
+You ran into the railing.
+=> Vous avez foncé dans la clôture.
 
-PAUSED
-=> PAUSE
+You ran into the hedge.
+=> Vous avez foncé dans la haie.
 
-game over
-=> partie terminée
+You bit your own tail.
+=> Le serpent s'est mordu la queue.
 
-up
-=> haut
+You spelled {word}. One letter to go.
+=> Vous avez écrit {word}. Il reste une lettre.
 
-down
-=> bas
+You spelled {word}. {n} letters to go.
+=> Vous avez écrit {word}. Il reste {n} lettres.
 
-left
-=> gauche
+The first letter is Z.
+=> La première lettre est Z.
 
-right
-=> droite
+You spelled my name in {time}.
+=> Vous avez écrit mon nom en {time}.
 
-Score {score}, best {best} on level {level}.
-=> Score {score}, record {best} au niveau {level}.
+That’s your best time.
+=> C'est votre meilleur temps.
+
+Open my resume
+=> Ouvrir mon CV
+
+{done} of {all} letters
+=> {done} lettres sur {all}
+
+This browser can’t draw the game.
+=> Ce navigateur ne peut pas dessiner le jeu.
 
 plays again
 => pour rejouer
 
 # ── htop ──
+
+quit
+=> quitter
 
 htop process viewer. Arrow keys to move, Enter to open a project, F10 to quit.
 => Liste de processus htop. Flèches pour se déplacer, Entrée pour ouvrir un projet, F10 pour quitter.
@@ -2314,9 +2323,6 @@ SortBy
 
 Kill
 => Tuer
-
-Quit
-=> Quitter
 
 Next
 => Suivant

@@ -426,18 +426,18 @@ C.train.long = 'train [--hidden 8] [--passes 160] [--rate 0.003] [--decay 0.002]
 
 /* ── Games ── */
 var GAMES = {
-  snake: { about: 'eat the letters of my name', size: 42, play: function (term) { term.app(function (body, done) { TermSnake.start({ body: body, onExit: done }); }, snakeOver); } },
+  snake: { about: 'catch the mice and spell my name', size: 84, play: function (term) { term.app(function (body, done) { TermSnake.start({ body: body, onExit: done }); }, snakeOver); } },
   pokemon: { about: 'the last battle of Pok\u00e9mon Black', size: 649, play: function (term) { term.leave(function () { Site.open('pokemon'); }); } },
   nullion: { about: 'my computer science trivia game', size: 700, play: function (term) { term.leave(function () { Site.open('nullion'); }); } }
 };
 function snakeOver(r, term) {
-  if (!r.won) return term.print([[dim(say('Score {score}, best {best} on level {level}.', { score: r.score, best: r.best, level: r.level }) + '  '), { t: 'snake', run: 'snake' }, dim('  ' + say('plays again'))]]);
-  term.slowly([say('Setting up {name} ...', { name: 'zaid-ahmad (2027.05)' }), [{ t: say('zaid-ahmad is installed.'), c: 'strong' }], say('Looking for a data science internship for summer 2027.'), [dim(say('Opening the resume.'))]], 420).then(function () { term.leave(function () { Site.open('resume'); }); });
+  if (r.resume) return term.leave(function () { Site.open('resume'); });
+  term.print([(r.said ? [r.said + '  '] : []).concat({ t: 'snake', run: 'snake' }, dim('  ' + say('plays again')))]);
 }
-/* apt, quicker than the real one. Any key skips the wait. */
+/* apt, quicker than the real one. The game loads while the lines go by, and any key skips the wait. */
 function install(name, term) {
   var g = GAMES[name], put = { name: name, size: num(g.size) };
-  return term.slowly([say('Reading package lists... Done'), say('Building dependency tree... Done'), say('The following NEW packages will be installed:'), '  ' + name, say('Need to get {size} kB of archives.', put), say('Get:1 zaidahmad.dev {name} [{size} kB]', put), say('Unpacking {name} ...', put), say('Setting up {name} ...', put)], 190).then(function () { g.play(term); return []; });
+  return Promise.all([Site.part(name).catch(function () { throw fail('That file didn\u2019t load. Are you offline?'); }), term.slowly([say('Reading package lists... Done'), say('Building dependency tree... Done'), say('The following NEW packages will be installed:'), '  ' + name, say('Need to get {size} kB of archives.', put), say('Get:1 zaidahmad.dev {name} [{size} kB]', put), say('Unpacking {name} ...', put), say('Setting up {name} ...', put)], 190)]).then(function () { if (term.going()) g.play(term); return []; });
 }
 Object.keys(GAMES).forEach(function (n) { add(n, GAMES[n].about, n, function (args, input, term) { return install(n, term); }); });
 C.segfault = Object.assign({}, C.nullion, { extra: true });               // its first name

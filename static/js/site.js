@@ -36,7 +36,8 @@ function load(paths) { return Promise.all(paths.map(function (p) { return fetchO
 
 var PARTS = {
   search: { files: ['static/css/search.css', 'static/js/search.js'], open: 'openSearch' },
-  terminal: { files: ['static/css/terminal.css', 'static/css/term-apps.css', 'static/js/term-screen.js', 'static/js/snake.js', 'static/js/htop.js', 'static/js/db.js', 'static/js/term-net.js', 'static/js/term-art.js', 'static/js/term-commands.js', 'static/js/terminal.js'], open: 'openPortfolioTerm' },
+  terminal: { files: ['static/css/terminal.css', 'static/css/term-apps.css', 'static/js/term-screen.js', 'static/js/htop.js', 'static/js/db.js', 'static/js/term-net.js', 'static/js/term-art.js', 'static/js/term-commands.js', 'static/js/terminal.js'], open: 'openPortfolioTerm' },
+  snake: { files: ['static/css/snake.css', 'static/js/snake/garden.js', 'static/js/snake/animals.js', 'static/js/snake/stage.js', 'static/js/snake.js'], open: 'TermSnake' },      // played in the terminal
   resume: { files: ['static/css/viewer.css', 'static/js/viewer.js', 'static/js/viz/field.js', 'static/js/hollow-purple-fx.js', 'static/js/resume.js'], open: 'openResume' },
   pdf: { files: ['static/css/viewer.css', 'static/js/viewer.js'], open: 'openPdf' },
   pokemon: { files: ['static/css/pokemon-battle.css'].concat(['data', 'engine', 'audio', 'scene', 'fx', 'menu'].map(function (n) { return 'static/js/pb/' + n + '.js'; }), 'static/js/pokemon-battle.js'), open: 'startPokemonBattle' },
@@ -215,7 +216,7 @@ document.addEventListener('keydown', function (e) {
   if (k === 'l' && e.shiftKey && !window.openPortfolioTerm) { e.preventDefault(); open('terminal'); }
 });
 
-Site.root = ROOT; Site.home = HOME; Site.calm = calm; Site.moves = moves; Site.grows = grows; Site.glide = glide; Site.OUT = OUT; Site.load = load; Site.open = open; Site.lock = lock; Site.toggleTheme = toggleTheme; Site.theme = theme;
+Site.root = ROOT; Site.home = HOME; Site.calm = calm; Site.moves = moves; Site.grows = grows; Site.glide = glide; Site.OUT = OUT; Site.load = load; Site.part = part; Site.open = open; Site.lock = lock; Site.toggleTheme = toggleTheme; Site.theme = theme;
 Site.projectUrl = projectUrl; Site.placeUrl = placeUrl; Site.chapterUrl = chapterUrl;
 Site.french = !!FR; Site.say = say; Site.num = num; Site.pct = pct; Site.many = many;
 Site.skillId = function (name) { return 'skill-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'); };
