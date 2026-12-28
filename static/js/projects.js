@@ -19,7 +19,7 @@ var projects = [
   { key: 'pet', id: 'esp32-tamagotchi', name: 'ESP32 Tamagotchi', short: 'Tamagotchi', at: 'smaller', year: 2026,
     line: 'A pet dragon on a bare circuit board', code: 'https://github.com/zaidahmad16/esp32-tamagotchi' },
   { key: 'ds', id: 'nintendo-ds', name: 'Nintendo DS Business Card', short: 'DS business card', at: 'smaller', year: 2025,
-    line: 'My contact details at the end of a game', code: 'https://github.com/zaidahmad16/DS_Business_Card' },
+    line: 'A business card that runs on a Nintendo DS', code: 'https://github.com/zaidahmad16/DS_Business_Card' },
   { key: 'ghost', id: 'c-simulation', name: 'Ghost Hunting Simulation', short: 'Ghost simulation', at: 'smaller', year: 2024,
     line: 'Every ghost and hunter is its own thread', code: 'https://github.com/zaidahmad16/COMP2401-Final-Project' }
 ];

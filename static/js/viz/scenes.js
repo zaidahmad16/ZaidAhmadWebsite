@@ -3,7 +3,7 @@
    Stage(host, records, options) puts its layers inside one element: a canvas under the squares, the squares, a canvas
    over them, and text labels. A scene only says where each square goes and what is drawn around them. field.js moves
    the squares there from wherever they are. The home page picks scenes by scrolling (home/story.js) and project pages
-   with buttons (figure.js).
+   with buttons (project.js). A page may load only some of the records, and then only their scenes work.
 
    options.area(W, H, wide)     the rectangle charts may fill, by default the whole element
    options.skyline(W, H, wide)  the same for the opening chart
@@ -166,6 +166,22 @@ scene.sift = function () {
   }
 };
 
+/* The same readings again, sorted by what became of them */
+var FATE = [[1, 'from the wrong Winchester, the one in England'], [2, 'from maps drawn over the video'], [3, 'from logos that never left the screen'], [4, 'on streets that don\u2019t meet the ones around them'], [0, 'real signs']];
+scene.verdicts = function () {
+  var b = area(), title = wide ? 23 : 19, gap = wide ? 20 : 11, kinds = [[], [], [], [], []], y = b.y, p, across, i; only(0, S.n);
+  for (i = 0; i < S.n; i++) kinds[S.why[i]].push(i);
+  for (p = whole(8); p > whole(1); p -= 1 / D) {
+    across = Math.floor(b.w / p); var spare = b.h - kinds.reduce(function (h, l) { return h + title + gap + Math.ceil(l.length / across) * p; }, -gap);
+    if (spare >= 0) { gap += Math.min(22, spare / 4); break; }
+  }
+  FATE.forEach(function (f) {
+    var list = kinds[f[0]], real = !f[0]; label('<b>' + num(list.length) + '</b> ' + f[1], b.x, y); y += title;
+    list.forEach(function (i, n) { F.put(i, b.x + (n % across) * p, y + Math.floor(n / across) * p, p > 3 ? p - 1 : p - 1 / D, real ? col.accent : col.ink3, real ? 1 : col.quiet); });
+    y += Math.ceil(list.length / across) * p + gap;
+  });
+};
+
 /* ── The map, seen through a camera that can move. Metres from the test centre, north up. ── */
 var roads = null, routes = null, cams = {}, camFrom = null;
 var VIEW = { map: [-1700, -3150, 1500, 3500], mapNarrow: [-1400, -600, 1300, 3300], route: [-620, 1500, 1330, 3220] };
@@ -237,24 +253,24 @@ function fade(ctx) {
 /* Every kept reading from a Walkley video, stacked along the street it names. Only the street is known, not the spot,
    so they are spread evenly. `clear` keeps the middle free for a route line. */
 function pile(cam, pitch, clear) {
-  var streets = {};
+  var streets = {}, left = area().x;
   for (var i = 0; i < N; i++) {
     if (i < S.n && !S.why[i] && S.videos[S.video[i]].centre === 0 && M.streets[S.street[i]]) (streets[S.street[i]] = streets[S.street[i]] || []).push(i);
     else hide(i);
   }
   Object.keys(streets).forEach(function (k) {
-    var pts = M.streets[k].pts, slots = [], left = pitch / 2, colour = clear && M.streets[k].name === MISSED ? col.ink : col.accent;
+    var pts = M.streets[k].pts, slots = [], next = pitch / 2, colour = clear && M.streets[k].name === MISSED ? col.ink : col.accent;
     for (var j = 2; j < pts.length; j += 2) {
       var ax = X(cam, pts[j - 2]), ay = Y(cam, pts[j - 1]), bx = X(cam, pts[j]), by = Y(cam, pts[j + 1]), d = Math.hypot(bx - ax, by - ay);
       if (!d || Math.hypot(pts[j] - pts[j - 2], pts[j + 1] - pts[j - 1]) > 190) continue;      // a gap in the street
-      while (left <= d) { slots.push([ax + (bx - ax) * left / d, ay + (by - ay) * left / d, (ay - by) / d, (bx - ax) / d]); left += pitch; }
-      left -= d;
+      while (next <= d) { slots.push([ax + (bx - ax) * next / d, ay + (by - ay) * next / d, (ay - by) / d, (bx - ax) / d]); next += pitch; }
+      next -= d;
     }
     if (!slots.length) slots.push([X(cam, pts[0]), Y(cam, pts[1]), 0, 1]);
     streets[k].forEach(function (i, n) {
       var s = slots[n % slots.length], row = Math.floor(n / slots.length), side = row % 2 ? 1 : -1, z = pitch - 1;
       var off = side * (clear ? clear + Math.floor(row / 2) * pitch : Math.ceil(row / 2) * pitch);
-      F.put(i, s[0] + s[2] * off - z / 2, s[1] + s[3] * off - z / 2, z, colour, 1);
+      F.put(i, s[0] + s[2] * off - z / 2, s[1] + s[3] * off - z / 2, z, colour, wide && o.fade ? Math.max(0, Math.min(1, (s[0] - left + 90) / 140)) : 1);
     });
   });
   return streets;
@@ -285,14 +301,14 @@ scene.answers = function () {                                             // the
   var b = area(), side = wide ? 132 : 0, w = (b.w - side) / 5, h = (b.h - 28) / 4, box = {}, p, per, i; only(LOANS, COURSES);
   for (i = 0; i < L.n; i++) { var k = L.account[i] + '-' + L.length[i]; (box[k] = box[k] || []).push(i); }
   var fullest = Object.keys(box).reduce(function (m, k) { return Math.max(m, box[k].length); }, 0);
-  for (p = 12; p > 2; p--) { per = Math.floor((w - 14) / p); if (per > 3 && Math.ceil(fullest / per) * p <= h - (wide ? 44 : 26)) break; }
+  for (p = 12; p > 2; p -= wide ? 1 : 1 / D) { per = Math.floor((w - 14) / p); if (per > 3 && Math.ceil(fullest / per) * p <= h - (wide ? 44 : 42)) break; }
   (wide ? LENGTH : LENGTH_SHORT).forEach(function (t, c) { label(t, b.x + side + c * w + 1, b.y - 4, 'faint'); });
   ACCOUNT.forEach(function (name, r) {
     var y = b.y + 24 + r * h; under.fillStyle = css(col.rule); under.fillRect(b.x, Math.round(y), b.w, 1);
-    if (wide) label(name, b.x, y + 11);
+    label(name, b.x, y + (wide ? 11 : 2), wide ? '' : 'faint');
     LENGTH.forEach(function (_, c) {
-      var x = b.x + side + c * w; label('<b>' + Math.round(L.answers[r][c] * 100) + '%</b>', x + 1, y + (wide ? 8 : 3), wide ? 'big' : '');
-      (box[r + '-' + c] || []).sort(badFirst).forEach(function (i, n) { loan(i, x + (n % per) * p, y + (wide ? 38 : 22) + Math.floor(n / per) * p, p - 1); });
+      var x = b.x + side + c * w; label('<b>' + Math.round(L.answers[r][c] * 100) + '%</b>', x + 1, y + (wide ? 8 : 18), wide ? 'big' : '');
+      (box[r + '-' + c] || []).sort(badFirst).forEach(function (i, n) { loan(i, x + (n % per) * p, y + (wide ? 38 : 37) + Math.floor(n / per) * p, p - 1); });
     });
   });
 };
@@ -333,6 +349,29 @@ scene.cutoff = function () {
   emit('cutoff', outcomes[cut]);
 };
 
+/* What the model said against what happened. Loans it gave about the same risk stand together, at the share of them that
+   went bad. On the line, the two are the same number. */
+var said = [];
+for (i = 0; i < L.n; i++) { var tenth = Math.min(6, Math.floor(L.risk[i] * 10 + 1e-9)), g = said[tenth] = said[tenth] || { list: [], sum: 0, bad: 0 }; g.list.push(i); g.sum += L.risk[i]; g.bad += L.bad[i]; }
+scene.honest = function () {
+  var b = area(), left = b.x + (wide ? 52 : 34), floor = b.y + b.h - (wide ? 62 : 50), w = b.x + b.w - left - (wide ? 0 : 10), h = floor - b.y, top = 0.82, p = wide ? 5 : 3; only(LOANS, COURSES);
+  var x = function (v) { return left + v / top * w; }, y = function (v) { return floor - v / top * h; };
+  under.fillStyle = css(col.rule);
+  [0, 0.2, 0.4, 0.6, 0.8].forEach(function (v) {
+    under.fillRect(left, Math.round(y(v)), w, 1); label(Math.round(v * 100) + '%', left - 9, y(v) - 9, 'end faint'); label(Math.round(v * 100) + '%', x(v), floor + 9, 'faint');
+  });
+  label('What the model said', left, floor + 32); label('How many went bad', left, b.y - 27);
+  under.strokeStyle = css(col.ink3); under.lineWidth = 1.25; under.beginPath(); under.moveTo(x(0), y(0)); under.lineTo(x(top), y(top)); under.stroke();
+  meter.font = '500 13px ' + SANS; var half = meter.measureText('Said 00%, was 00%').width / 2 + 7;
+  var items = said.map(function (g, k) {
+    var across = Math.ceil(Math.sqrt(g.list.length)), down = Math.ceil(g.list.length / across), mean = g.sum / g.list.length, share = g.bad / g.list.length, x0 = Math.round(x(mean) - across * p / 2), y0 = Math.round(y(share) - down * p / 2);
+    g.list.sort(badFirst).forEach(function (i, n) { loan(i, x0 + (n % across) * p, y0 + (down - 1 - Math.floor(n / across)) * p, p - 1); });
+    under.clearRect(x0 - 2, y0 - 2, across * p + 3, down * p + 3);         // the line stays behind them
+    return { text: 'Said ' + Math.round(mean * 100) + '%, was ' + Math.round(share * 100) + '%', at: [[x0 + across * p, y0 + down * p - 8], [x0 + across * p, y0 + 8], [Math.min(x0 + across * p / 2, b.x + b.w + 6 - half), y0 + down * p]], cls: k === 6 ? 'tag hot' : 'tag' };
+  });
+  place(wide ? items : [items[6], items[0], items[3]], { x: left, y: b.y - 6, w: b.x + b.w - left + 8, h: floor - b.y });
+};
+
 /* ═══ Courses, in columns by how long the chain of prerequisites behind them is ═══ */
 var byDepth = [], spot = [];
 for (i = 0; i < C.n; i++) (byDepth[C.depth[i]] = byDepth[C.depth[i]] || []).push(i);
@@ -369,6 +408,38 @@ scene.trace = function () {
   place([course].concat(back).slice(0, wide ? 22 : 7).map(function (k) { return { text: C.code[k], at: [[spot[k][0] + z, spot[k][1] + z]], cls: k === course ? 'tag hot' : 'tag' }; }),
     { x: Math.max(0, r.b.x - 40), y: (o.top || 0) + 8, w: W - Math.max(0, r.b.x - 40) - 12, h: H - (o.top || 0) - 26 });
   emit('trace', { course: course, code: C.code[course], name: C.name[course], back: back.length, on: on.length });
+};
+
+/* Every course as big as the number of others that lead back to it. The biggest come first, in rows, and smaller ones
+   stand on top of each other where a row has room left. */
+var reach = null;
+function reaches() {
+  if (!reach) { reach = []; for (var k = 0; k < C.n; k++) reach[k] = C.chain(k, 'next').length; }
+  return reach;
+}
+scene.reach = function () {
+  var b = area(), r = reaches(), order = reach.map(function (_, k) { return k; }).filter(function (k) { return r[k]; }).sort(function (a, b) { return r[b] - r[a] || a - b; });
+  var none = C.n - order.length, u, spots, y, tiny = whole(wide ? 3 : 2), step = tiny + whole(1), across = Math.floor(b.w / step), foot = Math.ceil(none / across) * step + (wide ? 34 : 28), limit = F.biggest / D; only(COURSES, N);
+  function pack() {
+    var x = b.x, tall = 0, colW = 0, used = 0, gap = wide ? 3 : 2, row = [], c = 0; spots = []; y = b.y;
+    function spread() { var rest = b.x + b.w - x - colW; row.forEach(function (q) { q[1] += Math.round(rest * q[4] / Math.max(1, c)); }); }       // a full row reaches the right edge
+    return order.every(function (k) {
+      var z = Math.max(tiny, Math.round(u * Math.sqrt(r[k])));
+      if (!tall) { tall = colW = z; used = 0; }
+      else if (used + gap + z <= tall) used += gap;
+      else if (x + colW + gap + z > b.x + b.w) { spread(); x = b.x; y += tall + gap; tall = colW = z; used = c = 0; row = []; }
+      else { x += colW + gap; colW = z; used = 0; c++; }
+      row.push(spots[spots.push([k, x, y + used, z, c]) - 1]); used += z;
+      return y + tall <= b.y + b.h - foot;
+    });
+  }
+  for (u = Math.min(wide ? 7 : 5, limit / Math.sqrt(r[order[0]])); u > 0.4; u -= 0.05) if (pack()) break;
+  spots.forEach(function (q) {
+    var k = q[0], math = C.subjects[C.subject[k]] === 'MATH'; F.put(COURSES + k, q[1], q[2], q[3], math ? col.accent : col.ink3, math ? 1 : col.quiet + 0.1);
+    if (q[3] >= 48) label('<b>' + C.code[k].replace(' ', '<br>') + '</b>' + (q[3] >= 62 ? '<br>' + r[k] : ''), q[1] + 6, q[2] + 4, math ? 'on' : 'over');
+  });
+  y = b.y + b.h - foot + (wide ? 27 : 23); label('<b>' + num(none) + '</b> lead nowhere else', b.x, y - (wide ? 22 : 20));
+  for (var n = 0, c = 0; c < C.n; c++) if (!r[c]) { F.put(COURSES + c, b.x + (n % across) * step, y + Math.floor(n / across) * step, tiny, col.ink3, col.quiet); n++; }
 };
 
 /* ═══ The answer to a query: the opening charts again, with the chosen records pulled out ═══ */
@@ -424,6 +495,9 @@ var WAIT = {
   loans: function (i) { return noise(i) * (i >= LOANS && i < COURSES ? 420 : 160); },
   answers: function (i) { return noise(i) * 280; },
   risk: function (i) { return noise(i) * 280; },
+  verdicts: function (i) { return i < S.n ? noise(i) * 380 : 0; },
+  honest: function (i) { return noise(i) * 280; },
+  reach: function (i) { return noise(i) * 420; },
   graph: function (i) { return i >= COURSES ? C.depth[i - COURSES] * 55 + noise(i) * 140 : 0; },
   pick: function (i) { return noise(i) * 400; },
   block: function (i) { return noise(i) * 500; },
@@ -461,7 +535,7 @@ function prepare(name) {
 /* ── Pointing at a square says what it is ── */
 function point(i) {
   if (i < 0) { tip.hidden = ring.hidden = true; return; }
-  var t = R.tell(i), z = Math.max(9, F.s[i] + 6); tip.textContent = ''; add(tip, 'b').textContent = t[0]; add(tip, 'span').textContent = t[1]; tip.style.visibility = 'hidden'; tip.hidden = ring.hidden = false;
+  var t = R.tell(i), z = Math.max(9, F.s[i] + 6); if (now === 'reach') t[1] = (reach[i - COURSES] || 'No') + (reach[i - COURSES] === 1 ? ' other course leads' : ' other courses lead') + ' back to it.'; tip.textContent = ''; add(tip, 'b').textContent = t[0]; add(tip, 'span').textContent = t[1]; tip.style.visibility = 'hidden'; tip.hidden = ring.hidden = false;
   ring.style.cssText = 'width:' + z + 'px;height:' + z + 'px;transform:translate(' + (F.x[i] - z / 2) + 'px,' + (F.y[i] - z / 2) + 'px)';
   var w = tip.offsetWidth, h = tip.offsetHeight, x = Math.max(12, Math.min(W - w - 12, F.x[i] - w / 2)), y = F.y[i] - h - 14;
   if (y < (o.top || 0) + 6 && !o.loose) y = F.y[i] + 16;
@@ -524,6 +598,14 @@ stages.push(stage);
 host.stage = stage;
 return stage;
 }
+
+/* The home page and the project pages both have a column of text on the left, and charts take the rest */
+function gutter(W) { return Math.max(20, W * 0.045); }
+Stage.gutter = gutter;
+Stage.beside = function (W, H) {
+  var g = gutter(W), x = Math.max(g + Math.min(W * 0.31, Math.max(400, W * 0.25)) + 68, W * 0.37);
+  return { x: x, y: 108, w: W - x - g, h: H - 160 };
+};
 
 Stage.noise = noise; Stage.num = num; Stage.colours = readColours; Stage.css = css; Stage.calm = calm;
 window.Stage = Stage;

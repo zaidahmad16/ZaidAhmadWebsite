@@ -7,17 +7,12 @@ var root = document.documentElement, host = document.querySelector('.story .stag
 var steps = Array.prototype.slice.call(document.querySelectorAll('[data-step]')), texts = steps.map(function (s) { return s.querySelector('.step-text'); });
 var NARROW = 900;
 
-function gutter(W) { return Math.max(20, W * 0.045); }
 var layout = {
   wide: NARROW, top: 64, fade: true,
   /* right of the text, or the whole width of the chart on a narrow screen */
-  area: function (W, H, wide) {
-    if (!wide) return { x: 20, y: 94, w: W - 40, h: H - 128 };
-    var g = gutter(W), x = Math.max(g + Math.min(W * 0.31, Math.max(400, W * 0.25)) + 68, W * 0.37);
-    return { x: x, y: 108, w: W - x - g, h: H - 160 };
-  },
+  area: function (W, H, wide) { return wide ? Stage.beside(W, H) : { x: 20, y: 94, w: W - 40, h: H - 128 }; },
   skyline: function (W, H, wide) {
-    var g = gutter(W), from = host.getBoundingClientRect(), lines = Array.prototype.map.call(texts[0].children, function (line) {
+    var g = Stage.gutter(W), from = host.getBoundingClientRect(), lines = Array.prototype.map.call(texts[0].children, function (line) {
       var range = document.createRange(), box; range.selectNodeContents(line); box = range.getBoundingClientRect();
       return { right: box.right - from.left, bottom: box.bottom - from.top };
     });

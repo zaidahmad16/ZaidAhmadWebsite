@@ -3,195 +3,191 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CarletonCourseMap · Zaid Ahmad</title>
-  <meta name="description" content="A prerequisite map and semester planner for every program at Carleton, used by 4.5K+ students.">
+  <title>Carleton Course Map · Zaid Ahmad</title>
+  <meta name="description" content="A prerequisite map and semester planner for every undergraduate program at Carleton, used by more than 4,500 students. How the courses were scraped, stored as a graph and drawn.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
-  <meta property="og:title" content="CarletonCourseMap · Zaid Ahmad">
-  <meta property="og:description" content="A prerequisite map and semester planner for every program at Carleton, used by 4.5K+ students.">
+  <meta property="og:title" content="Carleton Course Map · Zaid Ahmad">
+  <meta property="og:description" content="A prerequisite map and semester planner for every undergraduate program at Carleton, used by more than 4,500 students. How the courses were scraped, stored as a graph and drawn.">
   <meta property="og:url" content="https://zaidahmad.dev/projects/carleton-course-map">
   <meta property="og:image" content="https://zaidahmad.dev/static/images/og/carleton-course-map.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fcfcfc">
+  <link rel="canonical" href="https://zaidahmad.dev/projects/carleton-course-map">
   <link rel="icon" href="../favicon.ico" sizes="48x48">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <script src="../static/js/theme.js?v=1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../tokens.css?v=4">
-  <link rel="stylesheet" href="../static/css/styles.css?v=50">
-  <link rel="stylesheet" href="../static/css/project.css?v=12">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../tokens.css?v=5">
+  <link rel="stylesheet" href="../static/css/site.css?v=1">
+  <link rel="stylesheet" href="../static/css/project.css?v=13">
 </head>
 <body>
-  <div class="proj-page">
+<a class="skip" href="#main">Skip to the page</a>
 
-    <div class="pp-topbar">
-      <a href="../index.html#work" class="back-link">&#8592; All projects</a>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-        <svg class="att-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible">
-          <defs><mask id="att-mask"><rect x="0" y="0" width="24" height="24" fill="white"/><circle class="att-mc" cx="33" cy="0" r="9" fill="black"/></mask></defs>
-          <circle class="att-body" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#att-mask)"/>
-          <g class="att-rays">
-            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="5.64" y1="5.64" x2="4.22" y2="4.22"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-            <line x1="5.64" y1="18.36" x2="4.22" y2="19.78"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          </g>
-        </svg>
-      </button>
-    </div>
-
-    <header class="pp-header">
-      <h1 class="pp-title">Carleton Course Map</h1>
-      <p class="pp-lead">A prerequisite map and semester planner for every program at Carleton, used by 4.5K+ students. Prerequisites are stored as a DAG behind a REST API, with a drag-and-drop planner on top.</p>
-    </header>
-
-    <figure class="pp-model">
-      <div class="model" data-model="courses"><noscript>This working model needs JavaScript.</noscript></div>
-      <figcaption>Real prerequisites. Where the calendar offers a choice, this shows the computer science course.</figcaption>
-    </figure>
-
-    <div class="pp-body">
-      <aside class="pp-rail">
-        <p class="pp-facts">2025<br>web &middot; fullstack</p>
-        <div class="pp-links">
-          <a href="https://carletoncoursemap.ca" target="_blank" rel="noopener" class="pp-link">carletoncoursemap.ca &#8599;</a>
-          <a href="https://github.com/zaidahmad16/CarletonCourseMap" target="_blank" rel="noopener" class="pp-link">GitHub &#8599;</a>
-        </div>
-        <p class="pp-built"><span class="pp-label">Built with</span>Python, Parsel, FastAPI, PostgreSQL, Next.js, React Flow, Railway</p>
-        <details class="pp-toc" open>
-          <summary class="pp-label">On this page</summary>
-          <ol>
-            <li><a href="#the-problem">The problem</a></li>
-            <li><a href="#what-it-does">What it does</a></li>
-            <li><a href="#how-it-got-here">How it got here</a></li>
-            <li><a href="#scraping-carleton-central">Scraping Carleton Central</a></li>
-            <li><a href="#database-backend">Database &amp; backend</a></li>
-            <li><a href="#frontend">Frontend</a></li>
-            <li><a href="#the-arrow-problem">The arrow problem</a></li>
-            <li><a href="#deployment">Deployment</a></li>
-            <li><a href="#what-i-learned">What I learned</a></li>
-          </ol>
-        </details>
-      </aside>
-      <main class="pp-main">
-    <section class="pp-section">
-      <h2 id="the-problem">The problem</h2>
-      <p>My friend in Engineering showed me the course tree his department gives to first-years. A PDF, just a grid. Every required course, what unlocks what, four years on one page. His whole degree, readable at a glance.</p>
-      <p>My program didn't have one. So you just pieced it together yourself. Academic calendar in one tab, prerequisite lists buried in paragraph form in another. I'd done it. It takes longer than it should, you still miss things, and it shouldn't work that way.</p>
-      <p>I built a map for every Carleton program. I had no idea how many things were going to break first.</p>
-      <div class="pp-stats">
-        <div class="pp-stat"><strong>4.5K+</strong><span>students</span></div>
-        <div class="pp-stat"><strong>304+</strong><span>programs indexed</span></div>
-        <div class="pp-stat"><strong>3,218+</strong><span>courses indexed</span></div>
-      </div>
-    </section>
-
-    <section class="pp-section pp-images-section">
-      <div class="pp-images pp-images--single">
-        <figure>
-          <img src="../static/images/coursemap/coursemap-screenshot-1.png" alt="CarletonCourseMap landing page">
-          <figcaption>Landing page — search any Carleton program to open its map</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="pp-section">
-      <h2 id="what-it-does">What it does</h2>
-      <p>Pick a program, get a four-year prerequisite map. Courses in a grid by year and semester. Fall left, Winter right. Arrows for prerequisites, dashed for concurrent. Color tells you the course type: black border for required, green for Math and Science, orange for electives, red for complementary studies. The scheme matches Carleton Engineering's own PDFs so students already know what it means.</p>
-      <p>Click a course and you get the description, credit weight, which semesters it runs, and professor info with RateMyProfessors ratings updated monthly. Elective slots show up as placeholders so the grid doesn't look wrong where a semester has open choices. It works on mobile. More students check it on their phones than I expected, mid-registration, trying to figure out whether they actually qualify for something.</p>
-    </section>
-
-    <section class="pp-section pp-images-section">
-      <div class="pp-images pp-images--single">
-        <figure>
-          <img src="../static/images/coursemap/coursemap-screenshot-2.png" alt="CarletonCourseMap — CS AI and Machine Learning degree map">
-          <figcaption>Computer Science Artificial Intelligence and Machine Learning B.C.S. — four-year prerequisite map</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="pp-section pp-images-section">
-      <h2 id="how-it-got-here">How it got here</h2>
-      <div class="pp-images pp-images--single">
-        <figure>
-          <img src="../static/images/coursemap/coursemap-7.webp" alt="Early version of the course map">
-          <figcaption>Early version — basic grid layout, no dark theme, no legend</figcaption>
-        </figure>
-      </div>
-      <div class="pp-images pp-images--single">
-        <figure>
-          <img src="../static/images/coursemap/coursemap-9.webp" alt="Mid-development version with dark theme and arrows">
-          <figcaption>Mid-development — dark theme added, prerequisite arrows working, color coding in place</figcaption>
-        </figure>
-      </div>
-      <div class="pp-images pp-images--single">
-        <figure>
-          <img src="../static/images/coursemap/coursemap-screenshot-2.png" alt="Current version of CarletonCourseMap">
-          <figcaption>Current — polished nav, program tabs, search, and the full map below</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="pp-section">
-      <h2 id="scraping-carleton-central">Scraping Carleton Central</h2>
-      <p>All the data comes from Carleton Central. Getting it clean took way longer than expected and involved throwing away the first scraper entirely.</p>
-      <p>I started with Beautiful Soup. It's well documented and gets you somewhere fast, which is exactly what it did, until the scraper got complex enough that "somewhere fast" wasn't where I needed to be. Selector syntax got clunky. Performance dragged. When you're parsing prerequisites formatted differently per department and per year the course was added, you need more precision than Beautiful Soup gives you cleanly.</p>
-      <p>I switched to Parsel, which is what Scrapy runs on. XPath let me navigate inconsistent HTML without stacking workarounds on top of each other. Rewriting working code hurts. Still the right call.</p>
-      <p>The prerequisite parsing was the worst part. Prerequisites at Carleton come in every shape: AND chains, OR choices, nested combinations, minimum grades, year standing thresholds, all in plain English prose with no consistent format. "Prerequisite: COMP 1405 or COMP 1406" from one department. "Prerequisite(s): One of COMP 1405, COMP 1406 with a grade of C- or higher" from another. Some list year standing instead of specific courses. Some formats showed up exactly once in the entire catalog.</p>
-      <p>Every time I thought I'd handled every case, a new program found another one I hadn't. I lost count of how many times I rewrote pieces of the parser. For semester offerings, a lot of courses have no explicit data in the system. Rather than leaving them off the map, I use a heuristic. Odd course numbers tend to run in Fall, even in Winter. It holds up well enough across most departments. Real data takes priority where it exists.</p>
-    </section>
-
-    <section class="pp-section">
-      <h2 id="database-backend">Database &amp; backend</h2>
-      <p>Prerequisite logic doesn't map neatly to rows and columns. Courses can have multiple prerequisites that AND or OR together, and it nests. I used JSONB in PostgreSQL to store the AND/OR tree directly rather than building a separate prerequisites table with its own relationship logic. Database is on Neon, backend is FastAPI.</p>
-      <p>Setting them up had its moments. I once pasted a database connection string into <code>.env</code> twice, merging two URLs into one broken string. The error looked like an application crash. I stared at code that was completely fine for a while before thinking to check the environment variable itself. Another time I accidentally pasted my actual Neon password into a chat window while asking for help with something unrelated. Stopped everything and rotated credentials. The kind of afternoon where you just close the laptop for a bit.</p>
-    </section>
-
-    <section class="pp-section">
-      <h2 id="frontend">Frontend</h2>
-      <p>Frontend is Next.js. The map is React Flow. Node rendering, edges, zoom, pan. For positioning courses I used dagre, which calculates layout from the graph automatically. Without it I'd have been hardcoding positions for hundreds of nodes.</p>
-      <p>Tailwind v4 broke things early. Deep incompatibilities with Turbopack. Classes not applying, builds failing, nothing pointing clearly at Tailwind. I spent too long assuming the issue was in my Next.js config. Downgraded to v3, fixed. Still pinned there.</p>
-      <p>Then the dev server started dying randomly. Turned out I had two <code>next.config.js</code> files in different locations. Next.js loaded both, Turbopack spun up duplicate processes, and memory went sideways. Deleted the extra file, capped the Node.js heap at 2GB. Stable after that.</p>
-    </section>
-
-    <section class="pp-section">
-      <h2 id="the-arrow-problem">The arrow problem</h2>
-      <p>This took longer than anything else, and the fix ended up having nothing to do with what I kept trying to fix.</p>
-      <p>Edges from the same source node were stacking into one thick line. I tried different edge types, smoothstep and step. I built a custom component that drew right-angle paths and tried to spread edges to different handle positions along node height. Some things helped in some cases, made others worse, and the code got worse with every change.</p>
-      <p>What I eventually figured out was that some of the arrows were wrong, not just overlapping. A connection like COMP 1805 → MATH 1104 → STAT 2605 was appearing because I was generating arrows by regex-parsing the raw prerequisites text on each course. The parser found course codes mentioned in a description and drew an arrow whether the implied relationship actually existed or not. The map looked like a rendering bug. It was a data bug.</p>
-      <p>The fix was to stop generating arrows from text. I added a <code>program_edges</code> table. Source course, target course, edge type, per program. A seeding script populated initial edges from the official Carleton maps, getting roughly 70% right, with the rest fixable via a PUT endpoint per program. Once set, stored permanently.</p>
-      <p>With correct explicit edges and single centered handles, React Flow's smoothstep routing worked fine without any help. The custom edge component got deleted. The whole thing got shorter and cleaner. I'd spent days trying to fix a rendering problem that didn't exist.</p>
-    </section>
-
-    <section class="pp-section">
-      <h2 id="deployment">Deployment</h2>
-      <p>Three platforms. Two failures.</p>
-      <p>Vercel first. The monorepo needed explicit config pointing to the right build directory. Got that wrong, fixed it, then hit Cloudflare proxy conflicts where the errors looked like application problems but weren't. Moved on after spending more time than I should have.</p>
-      <p>Render next, for the backend. I'd briefly tried Fly.io earlier and left a generated Dockerfile sitting in the repo. Render found it and used it instead of detecting a Python app. The deployment was broken in ways that didn't say why. Took a long time to find the file. Deleting it fixed everything immediately.</p>
-      <p>Railway just worked. Simple config, never had to think about it again.</p>
-    </section>
-
-    <section class="pp-section">
-      <h2 id="what-i-learned">What I learned</h2>
-      <p>There's a pattern I kept running into. The arrow problem was in the data layer, not the rendering layer. The Render failure was in a forgotten file, not the application. The <code>.env</code> crash was a paste error, not a code bug. A lot of debugging time went to the right symptoms and the wrong cause.</p>
-      <p>Switching scrapers mid-project cost time upfront and saved more later. Keeping the repo clean isn't glamorous advice but a leftover Dockerfile genuinely cost me an afternoon. And at some point you ship something that isn't done. The site isn't perfect. It works, and 4.5K+ students have found it useful.</p>
-      <p><a href="https://carletoncoursemap.ca" target="_blank" rel="noopener">carletoncoursemap.ca &#8599;</a></p>
-    </section>
-      </main>
-    </div>
-
-    <a class="pp-next" href="linux-kernel-patch.html">
-      <span class="pp-label">Next project</span>
-      <span class="pp-next-name">Linux Wireless Kernel Patch <span aria-hidden="true">&#8594;</span></span>
-    </a>
+<header class="bar">
+  <a class="me" href="../index.html">Zaid Ahmad</a>
+  <nav aria-label="Main">
+    <a class="bar-link" href="../index.html#road-tests" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="../index.html#experience">Experience</a>
+    <a class="bar-link" href="../index.html#contact">Contact</a>
+    <a class="bar-link" href="../static/docs/ZaidAhmadResume.pdf">Resume</a>
+  </nav>
+  <button class="bar-link bar-menu" type="button" data-menu>Menu</button>
+  <div class="bar-tools js-only">
+    <button class="bar-tool" type="button" data-open="search" aria-label="Search" title="Search (Ctrl K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button class="bar-tool" type="button" data-open="terminal" aria-label="Terminal" title="Terminal (Ctrl Shift L)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 5.5 5.5-5.5 5.5M13 18h7"/></svg></button>
+    <button class="bar-tool theme-toggle" type="button" aria-label="Dark theme" title="Light or dark"><svg class="att-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><defs><mask id="att-mask"><rect width="24" height="24" fill="#fff"/><circle class="att-mc" cx="33" cy="0" r="9" fill="#000"/></mask></defs><circle class="att-body" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#att-mask)"/><path class="att-rays" d="M12 1v2M12 21v2M1 12h2M21 12h2M5.64 5.64 4.22 4.22M18.36 5.64l1.42-1.42M5.64 18.36l-1.42 1.42M18.36 18.36l1.42 1.42"/></svg></button>
   </div>
-  <script src="../static/js/models-data.js?v=1"></script>
-  <script src="../static/js/models.js?v=1"></script>
-  <script src="../static/js/project.js?v=1"></script>
-  <script src="../static/js/cinematic.js?v=4"></script>
-  <script src="../static/js/script.js?v=12"></script>
+</header>
+
+<main id="main">
+<section class="pp-open" data-load="courses">
+  <div class="stage charts-only"></div>
+  <div class="pp-words">
+    <div class="pp-head">
+      <h1>Carleton Course Map</h1>
+      <p class="pp-lead">A prerequisite map and semester planner for every undergraduate program at Carleton, used by more than 4,500 students. Prerequisites are stored as a DAG behind a REST API, with a drag-and-drop planner on top.</p>
+      <p class="acts"><a class="btn" href="https://carletoncoursemap.ca" target="_blank" rel="noopener">Open the live site</a><a class="btn btn--plain" href="https://github.com/zaidahmad16/CarletonCourseMap" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+    <ul class="pp-views charts-only">
+      <li><button type="button" data-view="trace" aria-pressed="true">Trace any course</button><div>
+        <div class="finder"><label class="field"><span>Course</span><input class="input" type="text" autocomplete="off" spellcheck="false" placeholder="A code or a name"></label></div>
+        <p><span data-back>Its prerequisites lead back to <b>39 courses</b>.</span> <span data-on>It leads on to <b>3 more</b>.</span></p></div></li>
+      <li><button type="button" data-view="graph" aria-pressed="false">All 3,218 courses</button><div><p>Courses on the left need nothing first. The far right is the end of a chain 14 courses long.</p></div></li>
+      <li><button type="button" data-view="reach" aria-pressed="false">What everything leads back to</button><div><p>The bigger the square, the more courses lead back to it, and the blue ones are math. Precalculus is first with 533, and math has the eleven biggest. Another 2,344 lead nowhere else.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<div class="pp-body">
+  <aside class="pp-rail">
+    <details class="pp-toc" open>
+      <summary>On this page</summary>
+      <ol>
+        <li><a href="#the-problem">The problem</a></li>
+        <li><a href="#what-it-does">What it does</a></li>
+        <li><a href="#how-it-got-here">How it got here</a></li>
+        <li><a href="#scraping-carleton-central">Scraping the calendar</a></li>
+        <li><a href="#database-backend">Database &amp; backend</a></li>
+        <li><a href="#frontend">Frontend</a></li>
+        <li><a href="#the-arrow-problem">The arrow problem</a></li>
+        <li><a href="#deployment">Deployment</a></li>
+        <li><a href="#what-i-learned">What I learned</a></li>
+      </ol>
+    </details>
+    <p class="pp-built"><b>Built with</b>Python, Parsel, FastAPI, PostgreSQL, Next.js, React Flow, Railway</p>
+  </aside>
+  <article class="pp-main">
+<section>
+  <h2 id="the-problem">The problem</h2>
+  <p>My friend in Engineering showed me the course tree his department gives to first-years. A PDF, just a grid. Every required course, what unlocks what, four years on one page. His whole degree, readable at a glance.</p>
+  <p>My program didn’t have one. So you just pieced it together yourself. Academic calendar in one tab, prerequisite lists buried in paragraph form in another. I’d done it. It takes longer than it should, you still miss things, and it shouldn’t work that way.</p>
+  <p>I built a map for every Carleton program. I had no idea how many things were going to break first.</p>
+  <p>It covers 304 programs and 3,218 courses today, and more than 4,500 students have used it.</p>
+</section>
+
+<section>
+  <figure>
+      <img src="../static/images/coursemap/coursemap-screenshot-1.png" width="1902" height="927" loading="lazy" alt="The course map's first page, with a search box over a list of programs">
+      <figcaption>The first page. Search for any Carleton program to open its map.</figcaption>
+    </figure>
+</section>
+
+<section>
+  <h2 id="what-it-does">What it does</h2>
+  <p>Pick a program, get a four-year prerequisite map. Courses in a grid by year and semester. Fall left, Winter right. Arrows for prerequisites, dashed for concurrent. Color tells you the course type: black border for required, green for Math and Science, orange for electives, red for complementary studies. The scheme matches Carleton Engineering’s own PDFs so students already know what it means.</p>
+  <p>Click a course and you get the description, credit weight, which semesters it runs, and professor info with RateMyProfessors ratings updated monthly. Elective slots show up as placeholders so the grid doesn’t look wrong where a semester has open choices. It works on mobile. More students check it on their phones than I expected, mid-registration, trying to figure out whether they actually qualify for something.</p>
+</section>
+
+<section>
+  <figure>
+      <img src="../static/images/coursemap/coursemap-screenshot-2.png" width="1907" height="933" loading="lazy" alt="The four year map of the Computer Science degree with the AI and Machine Learning stream, courses in a grid joined by arrows">
+      <figcaption>The four years of the B.C.S. in Artificial Intelligence and Machine Learning.</figcaption>
+    </figure>
+</section>
+
+<section>
+  <h2 id="how-it-got-here">How it got here</h2>
+  <div class="pair">
+    <figure>
+      <img src="../static/images/coursemap/coursemap-7.webp" width="1050" height="1029" loading="lazy" alt="An early version of the map, white boxes in a plain grid">
+      <figcaption>An early version, with a basic grid, no dark theme and no legend.</figcaption>
+    </figure>
+    <figure>
+      <img src="../static/images/coursemap/coursemap-9.webp" width="911" height="376" loading="lazy" alt="A later version on a dark background with coloured boxes and arrows">
+      <figcaption>Halfway, with the dark theme, working arrows and the colours in place. The map above is what it became.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2 id="scraping-carleton-central">Scraping the calendar</h2>
+  <p>The courses and prerequisites come from Carleton’s undergraduate calendar. Carleton Central only adds who is teaching each course. Getting it clean took way longer than expected and involved throwing away the first scraper entirely.</p>
+  <p>I started with Beautiful Soup. It’s well documented and gets you somewhere fast, which is exactly what it did, until the scraper got complex enough that “somewhere fast” wasn’t where I needed to be. Selector syntax got clunky. Performance dragged. When you’re parsing prerequisites formatted differently per department and per year the course was added, you need more precision than Beautiful Soup gives you cleanly.</p>
+  <p>I switched to Parsel, which is what Scrapy runs on. XPath let me navigate inconsistent HTML without stacking workarounds on top of each other. Rewriting working code hurts. Still the right call.</p>
+  <p>The prerequisite parsing was the worst part. Prerequisites at Carleton come in every shape: AND chains, OR choices, nested combinations, minimum grades, year standing thresholds, all in plain English prose with no consistent format. “Prerequisite: COMP 1405 or COMP 1406” from one department. “Prerequisite(s): One of COMP 1405, COMP 1406 with a grade of C- or higher” from another. Some list year standing instead of specific courses. Some formats showed up exactly once in the entire catalog.</p>
+  <p>Every time I thought I’d handled every case, a new program found another one I hadn’t. I lost count of how many times I rewrote pieces of the parser. For semester offerings, a lot of courses have no explicit data in the system. Rather than leaving them off the map, I use a heuristic. Odd course numbers tend to run in Fall, even in Winter. It holds up well enough across most departments. Real data takes priority where it exists.</p>
+</section>
+
+<section>
+  <h2 id="database-backend">Database &amp; backend</h2>
+  <p>Prerequisite logic doesn’t map neatly to rows and columns. Courses can have multiple prerequisites that AND or OR together, and it nests. I used JSONB in PostgreSQL to store the AND/OR tree directly rather than building a separate prerequisites table with its own relationship logic. Database is on Neon, backend is FastAPI.</p>
+  <p>Setting them up had its moments. I once pasted a database connection string into <code>.env</code> twice, merging two URLs into one broken string. The error looked like an application crash. I stared at code that was completely fine for a while before thinking to check the environment variable itself. Another time I accidentally pasted my actual Neon password into a chat window while asking for help with something unrelated. Stopped everything and rotated credentials. The kind of afternoon where you just close the laptop for a bit.</p>
+</section>
+
+<section>
+  <h2 id="frontend">Frontend</h2>
+  <p>Frontend is Next.js. The map is React Flow. Node rendering, edges, zoom, pan. For positioning courses I used dagre, which calculates layout from the graph automatically. Without it I’d have been hardcoding positions for hundreds of nodes.</p>
+  <p>Tailwind v4 broke things early. Deep incompatibilities with Turbopack. Classes not applying, builds failing, nothing pointing clearly at Tailwind. I spent too long assuming the issue was in my Next.js config. Downgraded to v3, fixed. Still pinned there.</p>
+  <p>Then the dev server started dying randomly. Turned out I had two <code>next.config.js</code> files in different locations. Next.js loaded both, Turbopack spun up duplicate processes, and memory went sideways. Deleted the extra file, capped the Node.js heap at 2GB. Stable after that.</p>
+</section>
+
+<section>
+  <h2 id="the-arrow-problem">The arrow problem</h2>
+  <p>This took longer than anything else, and the fix ended up having nothing to do with what I kept trying to fix.</p>
+  <p>Edges from the same source node were stacking into one thick line. I tried different edge types, smoothstep and step. I built a custom component that drew right-angle paths and tried to spread edges to different handle positions along node height. Some things helped in some cases, made others worse, and the code got worse with every change.</p>
+  <p>What I eventually figured out was that some of the arrows were wrong, not just overlapping. A connection like COMP 1805 → MATH 1104 → STAT 2605 was appearing because I was generating arrows by regex-parsing the raw prerequisites text on each course. The parser found course codes mentioned in a description and drew an arrow whether the implied relationship actually existed or not. The map looked like a rendering bug. It was a data bug.</p>
+  <p>The fix was to stop generating arrows from text. I added a <code>program_edges</code> table. Source course, target course, edge type, per program. A seeding script populated initial edges from the official Carleton maps, getting roughly 70% right, with the rest fixable via a PUT endpoint per program. Once set, stored permanently.</p>
+  <p>With correct explicit edges and single centered handles, React Flow’s smoothstep routing worked fine without any help. The custom edge component got deleted. The whole thing got shorter and cleaner. I’d spent days trying to fix a rendering problem that didn’t exist.</p>
+</section>
+
+<section>
+  <h2 id="deployment">Deployment</h2>
+  <p>Three platforms. Two failures.</p>
+  <p>Vercel first. The monorepo needed explicit config pointing to the right build directory. Got that wrong, fixed it, then hit Cloudflare proxy conflicts where the errors looked like application problems but weren’t. Moved on after spending more time than I should have.</p>
+  <p>Render next, for the backend. I’d briefly tried Fly.io earlier and left a generated Dockerfile sitting in the repo. Render found it and used it instead of detecting a Python app. The deployment was broken in ways that didn’t say why. Took a long time to find the file. Deleting it fixed everything immediately.</p>
+  <p>Railway just worked. Simple config, never had to think about it again.</p>
+</section>
+
+<section>
+  <h2 id="what-i-learned">What I learned</h2>
+  <p>There’s a pattern I kept running into. The arrow problem was in the data layer, not the rendering layer. The Render failure was in a forgotten file, not the application. The <code>.env</code> crash was a paste error, not a code bug. A lot of debugging time went to the right symptoms and the wrong cause.</p>
+  <p>Switching scrapers mid-project cost time upfront and saved more later. Keeping the repo clean isn’t glamorous advice but a leftover Dockerfile genuinely cost me an afternoon. And at some point you ship something that isn’t done. The site isn’t perfect. It works, and more than 4,500 students have used it.</p>
+
+</section>
+
+  </article>
+</div>
+
+<a class="pp-next" href="rpi-packet-analyzer.html"><span>Next project</span><div><b>Packet Analyzer</b><span>Anomaly detection on a Raspberry Pi</span></div></a>
+</main>
+
+<footer class="foot">
+  <p>Built by Zaid Ahmad, 2026. <button class="quiet js-only" type="button" data-open="terminal">Open the terminal</button></p>
+</footer>
+
+<script src="../static/js/projects.js?v=1"></script>
+<script src="../static/js/site.js?v=1"></script>
+<script src="../static/js/viz/field.js?v=1"></script>
+<script src="../static/js/viz/records.js?v=1"></script>
+<script src="../static/js/viz/scenes.js?v=1"></script>
+<script src="../static/js/viz/controls.js?v=1"></script>
+<script src="../static/js/project.js?v=1"></script>
 </body>
 </html>

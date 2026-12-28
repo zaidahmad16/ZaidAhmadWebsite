@@ -23,6 +23,7 @@ function Field(canvas, n) {
   f.onframe = null;                                                         // (progress 0 to 1, now) after every frame
   f.busy = null;                                                            // (now) true to keep frames coming
   f.gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
+  f.biggest = f.gl ? f.gl.getParameter(f.gl.ALIASED_POINT_SIZE_RANGE)[1] : 4096;      // the largest square it can draw, in real pixels
   if (!f.gl) { f.flat = canvas.getContext('2d'); return; }
   f.setup();
   canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
@@ -133,7 +134,7 @@ Field.prototype.near = function (px, py, reach) {
   var best = -1, least = reach * reach;
   for (var i = 0; i < this.n; i++) {
     if (this.c[i * 4 + 3] < 0.05) continue;
-    var dx = this.x[i] - px, dy = this.y[i] - py, q = dx * dx + dy * dy;
+    var z = this.s[i] / 2, dx = Math.max(0, Math.abs(this.x[i] - px) - z), dy = Math.max(0, Math.abs(this.y[i] - py) - z), q = dx * dx + dy * dy;      // from its edge, since some are large
     if (q < least) { least = q; best = i; }
   }
   return best;

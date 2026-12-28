@@ -1,8 +1,11 @@
-/* server.js — who can reach what on the media server. Squares are requests, and the wall drops the ones it should. */
+/* gate.js — who can reach what on the media server. Squares are requests, and the wall drops the ones it should. The home
+   page and the server's own page both have it. */
 (function () {
 'use strict';
 
-var box = document.querySelector('.gate'), canvas = box.querySelector('canvas'), c = canvas.getContext('2d'), tabs = box.querySelector('.tabs'), say = box.querySelector('figcaption');
+var box = document.querySelector('.gate');
+if (!box) return;
+var canvas = box.querySelector('canvas'), c = canvas.getContext('2d'), tabs = box.querySelector('.tabs'), say = box.querySelector('figcaption');
 var DOORS = ['WireGuard', 'Jellyfin', 'Request site', 'Media programs', 'Command line', 'Remote desktop'];
 var SENDERS = [
   { name: 'A stranger on the internet', open: [0], say: 'One encrypted door answers. Everything else is dropped without a reply.' },
@@ -62,8 +65,4 @@ new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; g
 new ResizeObserver(function () { size(); if (Site.calm.matches) still(); else draw(); }).observe(canvas);
 new MutationObserver(function () { readColours(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 document.addEventListener('visibilitychange', go); Site.calm.addEventListener('change', go);
-
-/* the smaller builds next to it run only while they are on screen */
-var models = new IntersectionObserver(function (list) { list.forEach(function (e) { var m = Models.mount(e.target); if (m) m.set(e.isIntersecting); }); }, { rootMargin: '80px' });
-Array.prototype.forEach.call(document.querySelectorAll('.trio .model'), function (m) { models.observe(m); });
 }());

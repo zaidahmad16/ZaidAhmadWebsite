@@ -1,5 +1,6 @@
 /* site.css — what every page shares: type, buttons, fields, the bar and its menu, charts made of squares, the small
-   working models and the footer. Colours, fonts and radii come from tokens.css. */
+   working models and the footer. Colours, fonts and radii come from tokens.css.
+   ".charts" on <html> (theme.js) means the moving charts are on. It comes off again if the data can't load. */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
@@ -8,6 +9,7 @@
   color-scheme: light;
   --gutter: clamp(20px, 4.5vw, 400px);
   --bar: 64px;
+  --col: min(31vw, max(400px, 25vw));                                      /* the text beside a chart. scenes.js knows this number too. */
   --press: 120ms ease-out;
   --sel: color-mix(in oklab, var(--color-ink) 10%, transparent);             /* the row the arrow keys are on */
   /* what sits above what */
@@ -28,9 +30,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 body { overflow-x: clip; }
+html:not(.charts) .charts-only, html:not(.js) .js-only, .charts .plain-only { display: none !important; }
 
 /* ── Type ── */
 h1, h2, h3 { text-wrap: balance; font-weight: 650; }
+h1 { font-weight: 700; }
 h2 { font-size: clamp(28px, 2.5vw, 42px); line-height: 1.12; letter-spacing: -0.028em; }
 h3 { font-size: clamp(23px, 1.9vw, 31px); line-height: 1.18; letter-spacing: -0.022em; }
 p, li, dt, dd, figcaption { color: var(--color-ink-2); text-wrap: pretty; }
@@ -110,6 +114,17 @@ button { font: inherit; color: inherit; }
 .finder li b { flex: none; font-variant-numeric: tabular-nums; }
 .finder li[aria-selected="true"] { background: var(--sel); color: var(--color-ink); }
 .finder li.none { cursor: default; color: var(--color-ink-3); }
+
+/* a row of choices, one of them on */
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.tabs button { min-height: 38px; padding: 0; font: 500 15px/1.4 var(--font-body); color: var(--color-ink-3); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: color var(--press); }
+.tabs button[aria-pressed="true"] { color: var(--color-ink); border-color: var(--color-accent); }
+@media (hover: hover) { .tabs button:hover { color: var(--color-ink); } }
+
+/* ── Text with something beside it ── */
+.split { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 48px max(68px, calc(37vw - var(--gutter) - var(--col))); align-items: center; }
+.text > * + * { margin-top: 18px; }
+@media (max-width: 899px) { .split { grid-template-columns: minmax(0, 1fr); } .text { max-width: 34rem; } }
 
 /* ── The bar ── */
 .bar {
@@ -193,6 +208,9 @@ button { font: inherit; color: inherit; }
 .lab.tag { padding: 1px 6px; font-weight: 500; color: var(--color-ink); background: var(--color-paper); border-radius: 3px; }
 .lab.hot { color: var(--color-paper); background: var(--color-ink); }
 .lab.hot i { color: inherit; opacity: 0.72; }
+.lab.on, .lab.on b { color: var(--color-accent-ink); }
+.lab.over, .lab.over b { color: var(--color-ink); }
+.lab.on, .lab.over { font-size: 12.5px; line-height: 1.25; }
 .lab.cap a { display: block; pointer-events: auto; text-decoration: none; }
 .lab.cap b { font-size: 15px; }
 @media (hover: hover) { .lab.cap a:hover b { text-decoration: underline; text-underline-offset: 3px; } }
@@ -202,7 +220,7 @@ button { font: inherit; color: inherit; }
 .tip b { display: block; color: inherit; }
 .tip span { opacity: 0.82; }
 
-/* ── Small working models (models.js) ── */
+/* ── Small working models (js/models) ── */
 .model-view { position: relative; height: 250px; }
 .model-view canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .model-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; min-height: 58px; padding-top: 10px; }
@@ -217,6 +235,31 @@ button { font: inherit; color: inherit; }
 .model-field b { min-width: 1ch; }
 @media (hover: hover) { .model-btn:hover { background: var(--color-paper-3); } }
 @media (pointer: coarse) { .model-btn, .model-field select, .model-field input { min-height: 44px; } }
+
+/* ── Fixed limits against the model ── */
+.duel { width: 100%; border-collapse: collapse; }
+.duel th, .duel td { padding: 18px 28px 18px 0; text-align: left; vertical-align: top; }
+.duel thead th { padding-block: 0 12px; font-weight: 600; }
+.duel tbody tr { border-top: 1px solid var(--color-rule); }
+.duel tbody th { font-weight: 550; }
+.duel tbody th span { display: block; font-weight: 400; font-size: 14px; color: var(--color-ink-3); }
+.duel tbody td { font-size: 15px; color: var(--color-ink-2); }
+.minutes, .hit { display: block; margin: 3px 0 9px; }
+/* 91 squares, 13 by 7, one for each minute of the test */
+.minutes {
+  --on: #000 0 9px, transparent 9px 11px;
+  position: relative; width: 141px; height: 75px; background: color-mix(in srgb, var(--color-ink-3) 50%, transparent);
+  -webkit-mask: repeating-linear-gradient(90deg, var(--on)), repeating-linear-gradient(var(--on)); -webkit-mask-composite: source-in;
+  mask: repeating-linear-gradient(90deg, var(--on)), repeating-linear-gradient(var(--on)); mask-composite: intersect;
+}
+.minutes i { position: absolute; left: 55px; top: 33px; width: 9px; height: 9px; background: var(--color-accent); }
+.hit { width: 24px; height: 24px; border: 2px solid var(--color-line); }
+.hit.is-on { background: var(--color-accent); border-color: var(--color-accent); }
+@media (max-width: 520px) { .duel th, .duel td { padding-right: 12px; } .duel tbody th span { font-size: 13px; } .minutes { zoom: 0.66; } }
+
+/* ── Who can reach the media server (viz/gate.js) ── */
+.gate canvas { display: block; width: 100%; height: 330px; margin: 18px 0 10px; }
+.gate figcaption { min-height: 1.6em; font-size: 15px; }
 
 /* ── Footer ── */
 .foot { margin-top: clamp(72px, 11vh, 120px); padding: 22px var(--gutter) 30px; border-top: 1px solid var(--color-rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 40px; }

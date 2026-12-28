@@ -1,10 +1,6 @@
-/* home.css — the home page. Everything reads as a plain page of text first. ".charts" on <html> (theme.js) means the
-   moving charts are on, and home/story.js takes it off again if the data can't load. */
+/* home.css — the home page. Everything reads as a plain page of text first, and home/story.js adds the moving charts. */
 
-:root { --col: min(31vw, max(400px, 25vw)); }          /* home/story.js knows this number too */
-html:not(.charts) .charts-only, html:not(.js) .js-only, .charts .plain-only { display: none !important; }
-
-h1 { font-size: clamp(52px, 6.6vw, 96px); font-weight: 700; line-height: 0.98; letter-spacing: -0.04em; }
+h1 { font-size: clamp(52px, 6.6vw, 96px); line-height: 0.98; letter-spacing: -0.04em; }
 
 /* ── The story: a chart that stays put while the text scrolls past it ── */
 .story { position: relative; }
@@ -59,39 +55,6 @@ html:not(.charts) .step[id] { margin-top: 90px; }
 
 /* ── The sections after it ── */
 .band { padding: clamp(80px, 13vh, 150px) var(--gutter) 0; }
-.split { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 48px max(68px, calc(37vw - var(--gutter) - var(--col))); align-items: center; }
-.text > * + * { margin-top: 18px; }
-@media (max-width: 899px) { .split { grid-template-columns: minmax(0, 1fr); } .text { max-width: 34rem; } }
-
-/* fixed limits against the model */
-.duel { width: 100%; border-collapse: collapse; }
-.duel th, .duel td { padding: 18px 28px 18px 0; text-align: left; vertical-align: top; }
-.duel thead th { padding-block: 0 12px; font-weight: 600; }
-.duel tbody tr { border-top: 1px solid var(--color-rule); }
-.duel tbody th { font-weight: 550; }
-.duel tbody th span { display: block; font-weight: 400; font-size: 14px; color: var(--color-ink-3); }
-.duel tbody td { font-size: 15px; color: var(--color-ink-2); }
-.minutes, .hit { display: block; margin: 3px 0 9px; }
-/* 91 squares, 13 by 7, one for each minute of the test */
-.minutes {
-  --on: #000 0 9px, transparent 9px 11px;
-  position: relative; width: 141px; height: 75px; background: color-mix(in srgb, var(--color-ink-3) 50%, transparent);
-  -webkit-mask: repeating-linear-gradient(90deg, var(--on)), repeating-linear-gradient(var(--on)); -webkit-mask-composite: source-in;
-  mask: repeating-linear-gradient(90deg, var(--on)), repeating-linear-gradient(var(--on)); mask-composite: intersect;
-}
-.minutes i { position: absolute; left: 55px; top: 33px; width: 9px; height: 9px; background: var(--color-accent); }
-.hit { width: 24px; height: 24px; border: 2px solid var(--color-line); }
-.hit.is-on { background: var(--color-accent); border-color: var(--color-accent); }
-@media (max-width: 520px) { .duel th, .duel td { padding-right: 12px; } .duel tbody th span { font-size: 13px; } .minutes { zoom: 0.66; } }
-
-/* who can reach the media server */
-.tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.tabs button { min-height: 38px; padding: 0; font: 500 15px/1.4 var(--font-body); color: var(--color-ink-3); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: color var(--press); }
-.tabs button[aria-pressed="true"] { color: var(--color-ink); border-color: var(--color-accent); }
-@media (hover: hover) { .tabs button:hover { color: var(--color-ink); } }
-.gate canvas { display: block; width: 100%; height: 330px; margin: 18px 0 10px; }
-.gate figcaption { min-height: 1.6em; font-size: 15px; }
-
 /* the three small ones */
 .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 40px; margin-top: 36px; }
 .trio h3 { font-size: 20px; }

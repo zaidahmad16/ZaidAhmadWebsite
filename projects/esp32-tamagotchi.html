@@ -4,148 +4,142 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ESP32 Tamagotchi · Zaid Ahmad</title>
-  <meta name="description" content="A virtual pet dragon that lives on a bare ESP32. It serves its own LCD-style web page over Wi-Fi, saves to flash, and catches up on the time it spent unplugged.">
+  <meta name="description" content="A virtual pet dragon that lives on a bare ESP32 board. It serves its own screen as a web page, saves itself to flash, and catches up on the time it spent unplugged.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zaid Ahmad">
   <meta property="og:title" content="ESP32 Tamagotchi · Zaid Ahmad">
-  <meta property="og:description" content="A virtual pet dragon that lives on a bare ESP32. It serves its own LCD-style web page over Wi-Fi, saves to flash, and catches up on the time it spent unplugged.">
+  <meta property="og:description" content="A virtual pet dragon that lives on a bare ESP32 board. It serves its own screen as a web page, saves itself to flash, and catches up on the time it spent unplugged.">
   <meta property="og:url" content="https://zaidahmad.dev/projects/esp32-tamagotchi">
   <meta property="og:image" content="https://zaidahmad.dev/static/images/og/esp32-tamagotchi.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fcfcfc">
+  <link rel="canonical" href="https://zaidahmad.dev/projects/esp32-tamagotchi">
   <link rel="icon" href="../favicon.ico" sizes="48x48">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <script src="../static/js/theme.js?v=1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../tokens.css?v=4">
-  <link rel="stylesheet" href="../static/css/styles.css?v=50">
-  <link rel="stylesheet" href="../static/css/project.css?v=12">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../tokens.css?v=5">
+  <link rel="stylesheet" href="../static/css/site.css?v=1">
+  <link rel="stylesheet" href="../static/css/project.css?v=13">
 </head>
 <body>
-  <div class="proj-page">
+<a class="skip" href="#main">Skip to the page</a>
 
-    <div class="pp-topbar">
-      <a href="../index.html#work" class="back-link">&#8592; All projects</a>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-        <svg class="att-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible">
-          <defs><mask id="att-mask"><rect x="0" y="0" width="24" height="24" fill="white"/><circle class="att-mc" cx="33" cy="0" r="9" fill="black"/></mask></defs>
-          <circle class="att-body" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#att-mask)"/>
-          <g class="att-rays">
-            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="5.64" y1="5.64" x2="4.22" y2="4.22"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-            <line x1="5.64" y1="18.36" x2="4.22" y2="19.78"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          </g>
-        </svg>
-      </button>
-    </div>
+<header class="bar">
+  <a class="me" href="../index.html">Zaid Ahmad</a>
+  <nav aria-label="Main">
+    <a class="bar-link" href="../index.html#road-tests" data-menu>Projects<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></a>
+    <a class="bar-link" href="../index.html#experience">Experience</a>
+    <a class="bar-link" href="../index.html#contact">Contact</a>
+    <a class="bar-link" href="../static/docs/ZaidAhmadResume.pdf">Resume</a>
+  </nav>
+  <button class="bar-link bar-menu" type="button" data-menu>Menu</button>
+  <div class="bar-tools js-only">
+    <button class="bar-tool" type="button" data-open="search" aria-label="Search" title="Search (Ctrl K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button class="bar-tool" type="button" data-open="terminal" aria-label="Terminal" title="Terminal (Ctrl Shift L)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 5.5 5.5-5.5 5.5M13 18h7"/></svg></button>
+    <button class="bar-tool theme-toggle" type="button" aria-label="Dark theme" title="Light or dark"><svg class="att-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><defs><mask id="att-mask"><rect width="24" height="24" fill="#fff"/><circle class="att-mc" cx="33" cy="0" r="9" fill="#000"/></mask></defs><circle class="att-body" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#att-mask)"/><path class="att-rays" d="M12 1v2M12 21v2M1 12h2M21 12h2M5.64 5.64 4.22 4.22M18.36 5.64l1.42-1.42M5.64 18.36l-1.42 1.42M18.36 18.36l1.42 1.42"/></svg></button>
+  </div>
+</header>
 
-    <header class="pp-header">
-      <h1 class="pp-title">ESP32 Tamagotchi</h1>
+<main id="main">
+<section class="pp-open split">
+  <div class="pp-words">
+    <div class="pp-head">
+      <h1>ESP32 Tamagotchi</h1>
       <p class="pp-lead">A virtual pet dragon that lives on a bare ESP32 dev board. The board keeps it alive, saves it to flash, and serves its LCD screen as a web page on my home Wi-Fi. No extra parts, and it picks up where it left off after being unplugged.</p>
-    </header>
+      <p class="acts"><a class="btn" href="https://github.com/zaidahmad16/esp32-tamagotchi" target="_blank" rel="noopener">See the code</a></p>
+    </div>
+  </div>
+  <figure class="pp-show charts-only"><div class="model" data-model="pet"></div><figcaption>The same dragon, sprites and rules as on the board, living thirty times faster.</figcaption></figure>
+</section>
 
-    <figure class="pp-model">
-      <div class="model" data-model="pet"><noscript>This working model needs JavaScript.</noscript></div>
-      <figcaption>The same dragon, screen and hunger rates as the board. Time runs 30 times faster here.</figcaption>
+<div class="pp-body">
+  <aside class="pp-rail">
+    <details class="pp-toc" open>
+      <summary>On this page</summary>
+      <ol>
+        <li><a href="#the-result">The result</a></li>
+        <li><a href="#one-loop-six-jobs">One loop, six jobs</a></li>
+        <li><a href="#time-while-its-unplugged">Time while it’s unplugged</a></li>
+        <li><a href="#sick-never-dead">Sick, never dead</a></li>
+        <li><a href="#saving-without-wearing-out-the-flash">Saving without wearing out the flash</a></li>
+      </ol>
+    </details>
+    <p class="pp-built"><b>Built with</b>MicroPython, ESP32, asyncio, HTTP, NTP, mDNS, Canvas</p>
+  </aside>
+  <article class="pp-main">
+<section>
+  <p>I had an ESP32 dev board with nothing attached to it: a dual-core 240 MHz chip, 520 KB of RAM, 4 MB of flash, Wi-Fi, one button and one LED. That’s far too little memory for Linux, but plenty for something small that lives entirely on the board.</p>
+  <p>So it runs a pet. Plug the board into any USB charger and a dragon comes back to life. Open <code>boardpet.local</code> on a laptop and you get its screen: feed it, play with it, clean up after it, put it to bed. It hatches from an egg, grows up over a few days, and gets hungry while you’re away, even if the board was unplugged the whole time.</p>
+</section>
+
+<section>
+  <h2 id="the-result">The result</h2>
+  <p>It runs in 520 KB of memory with nothing else attached. The whole page is 6 KB gzipped, and the pet catches up on as much as seven days unplugged.</p>
+  <figure class="narrow">
+      <img src="../static/images/esp32-tamagotchi/page.webp?v=2" width="840" height="1218" loading="lazy" alt="The pet's page: an LCD-style screen showing a pixel dragon hatchling and one poop, with Full, Happy, Energy and Clean meters and Feed, Snack, Play, Clean, Medicine and Lights off buttons">
+      <figcaption>The page the board serves. Clean is outlined because it’s needed.</figcaption>
     </figure>
+</section>
 
-    <div class="pp-body">
-      <aside class="pp-rail">
-        <p class="pp-facts">2026<br>embedded &middot; micropython &middot; esp32</p>
-        <div class="pp-links">
-          <a href="https://github.com/zaidahmad16/esp32-tamagotchi" target="_blank" rel="noopener" class="pp-link">GitHub &#8599;</a>
-        </div>
-        <p class="pp-built"><span class="pp-label">Built with</span>MicroPython, ESP32, asyncio, HTTP, NTP, mDNS, Canvas</p>
-        <details class="pp-toc" open>
-          <summary class="pp-label">On this page</summary>
-          <ol>
-            <li><a href="#the-result">The result</a></li>
-            <li><a href="#one-loop-six-jobs">One loop, six jobs</a></li>
-            <li><a href="#time-while-its-unplugged">Time while it's unplugged</a></li>
-            <li><a href="#sick-never-dead">Sick, never dead</a></li>
-            <li><a href="#saving-without-wearing-out-the-flash">Saving without wearing out the flash</a></li>
-          </ol>
-        </details>
-      </aside>
-      <main class="pp-main">
-    <section class="pp-section">
-      <p>I had an ESP32 dev board with nothing attached to it: a dual-core 240 MHz chip, 520 KB of RAM, 4 MB of flash, Wi-Fi, one button and one LED. That's far too little memory for Linux, but plenty for something small that lives entirely on the board.</p>
-      <p>So it runs a pet. Plug the board into any USB charger and a dragon comes back to life. Open <code>boardpet.local</code> on a laptop and you get its screen: feed it, play with it, clean up after it, put it to bed. It hatches from an egg, grows up over a few days, and gets hungry while you're away, even if the board was unplugged the whole time.</p>
-    </section>
+<section>
+  <h2 id="one-loop-six-jobs">One loop, six jobs</h2>
+  <p>The board runs MicroPython, which starts <code>main.py</code> on every power-up. There are no threads to lean on, so everything shares one asyncio loop: the web server, a Wi-Fi reconnect loop, the internet clock, a once-a-second simulation tick, the LED blink pattern and the BOOT button. Each task yields often enough that a page request never waits on the others.</p>
+  <p>The page is a single HTML file with its CSS and JavaScript inline. The dragon is drawn on a canvas from bitmaps written as strings, one per growth stage, mirrored when it turns around. Gzipped, the whole page is 5.9 KB, and the board streams it in 1 KB chunks so it never holds the file in RAM.</p>
+  <p>The pet’s rules live in a separate file with no hardware imports. The same <code>pet.py</code> runs on the board, in 11 desktop tests, and behind a mock server I used to work on the page without flashing anything.</p>
+  <figure>
+      <img src="../static/images/esp32-tamagotchi/stages.webp?v=2" width="1528" height="1028" loading="lazy" alt="Four LCD screens showing the growth stages: an egg, a small hatchling dragon, a young dragon and an adult dragon with wings">
+      <figcaption>Egg, hatchling, young dragon, adult. The egg hatches after five minutes; adulthood takes three days.</figcaption>
+    </figure>
+</section>
 
-    <section class="pp-section">
-      <h2 id="the-result">The result</h2>
-      <div class="pp-stats">
-        <div class="pp-stat"><strong>520 KB</strong><span>RAM, no external memory</span></div>
-        <div class="pp-stat"><strong>6 KB</strong><span>whole page, gzipped</span></div>
-        <div class="pp-stat"><strong>7 days</strong><span>of unplugged time caught up</span></div>
-      </div>
-      <div class="pp-images pp-images--single pp-images--narrow">
-        <figure>
-          <img src="../static/images/esp32-tamagotchi/page.webp?v=2" alt="The pet's page: an LCD-style screen showing a pixel dragon hatchling and one poop, with Full, Happy, Energy and Clean meters and Feed, Snack, Play, Clean, Medicine and Lights off buttons" loading="lazy">
-          <figcaption>The page the board serves. Clean is outlined because it's needed.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="pp-section">
-      <h2 id="one-loop-six-jobs">One loop, six jobs</h2>
-      <p>The board runs MicroPython, which starts <code>main.py</code> on every power-up. There are no threads to lean on, so everything shares one asyncio loop: the web server, a Wi-Fi reconnect loop, the internet clock, a once-a-second simulation tick, the LED blink pattern and the BOOT button. Each task yields often enough that a page request never waits on the others.</p>
-      <p>The page is a single HTML file with its CSS and JavaScript inline. The dragon is drawn on a canvas from bitmaps written as strings, one per growth stage, mirrored when it turns around. Gzipped, the whole page is 5.9 KB, and the board streams it in 1 KB chunks so it never holds the file in RAM.</p>
-      <p>The pet's rules live in a separate file with no hardware imports. The same <code>pet.py</code> runs on the board, in 11 desktop tests, and behind a mock server I used to work on the page without flashing anything.</p>
-      <div class="pp-images pp-images--single">
-        <figure>
-          <img src="../static/images/esp32-tamagotchi/stages.webp?v=2" alt="Four LCD screens showing the growth stages: an egg, a small hatchling dragon, a young dragon and an adult dragon with wings" loading="lazy">
-          <figcaption>Egg, hatchling, young dragon, adult. The egg hatches after five minutes; adulthood takes three days.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="pp-section">
-      <h2 id="time-while-its-unplugged">Time while it's unplugged</h2>
-      <p>The ESP32 has no clock battery. Pull the plug and it forgets what time it is, so on its own it can't know whether it was off for a minute or a week. Every save records the time, and on boot the board gets the real time from the internet over NTP. It works out when it booted (now minus its uptime), takes the gap since the last save, and replays that gap through the simulation in one-minute steps, capped at seven days.</p>
-      <p>My first version got this wrong in a way that only showed up on real hardware. Before the clock syncs, the pet still runs on the chip's internal timer, and those seconds were meant to be subtracted from the gap so they wouldn't count twice. But it subtracted the seconds from the current boot, which aren't part of the gap at all. After a hard reset the board reported being unplugged for &minus;27 seconds. The fix was to subtract only what the previous run had simulated without a clock.</p>
-      <p>To test it without waiting hours, I rewound the saved timestamp by three hours and hard-reset the board:</p>
-      <div class="pp-code">BoardPet starting: Patrick egg
+<section>
+  <h2 id="time-while-its-unplugged">Time while it’s unplugged</h2>
+  <p>The ESP32 has no clock battery. Pull the plug and it forgets what time it is, so on its own it can’t know whether it was off for a minute or a week. Every save records the time, and on boot the board gets the real time from the internet over NTP. It works out when it booted (now minus its uptime), takes the gap since the last save, and replays that gap through the simulation in one-minute steps, capped at seven days.</p>
+  <p>My first version got this wrong in a way that only showed up on real hardware. Before the clock syncs, the pet still runs on the chip’s internal timer, and those seconds were meant to be subtracted from the gap so they wouldn’t count twice. But it subtracted the seconds from the current boot, which aren’t part of the gap at all. After a hard reset the board reported being unplugged for &minus;27 seconds. The fix was to subtract only what the previous run had simulated without a clock.</p>
+  <p>To test it without waiting hours, I rewound the saved timestamp by three hours and hard-reset the board:</p>
+  <pre>BoardPet starting: Patrick egg
 wifi up: http://boardpet.local  (10.0.0.214)
 clock set (2026, 11, 19, 19, 45, 11, 3, 323)
 unplugged for 10803.0 s
 
-after: age 3.05h  stage hatchling  hunger 43</div>
-      <p>The egg had hatched and hunger had dropped from 80 to 43, which matches the rates: hunger empties in about eight hours, and nothing drains while it's still an egg.</p>
-    </section>
+after: age 3.05h  stage hatchling  hunger 43</pre>
+  <p>The egg had hatched and hunger had dropped from 80 to 43, which matches the rates: hunger empties in about eight hours, and nothing drains while it’s still an egg.</p>
+</section>
 
-    <section class="pp-section">
-      <h2 id="sick-never-dead">Sick, never dead</h2>
-      <p>Real Tamagotchis die. This one doesn't: I wanted unplugging it for a week to feel like coming home to a grumpy pet, not a funeral. The meters stop at zero. If one stays there for an hour, or three poops pile up, the dragon gets sick, the LED on the board blinks fast, and happiness drains twice as quickly until it gets medicine. Asleep, everything drains four times slower while energy refills.</p>
-      <div class="pp-images pp-images--single">
-        <figure>
-          <img src="../static/images/esp32-tamagotchi/moods.webp?v=2" alt="Three LCD screens: the dragon asleep with the lights dimmed, a hungry dragon under a rain cloud next to two poops, and a sick adult dragon with three poops" loading="lazy">
-          <figcaption>Asleep with the lights off, hungry with a mess to clean, and sick.</figcaption>
-        </figure>
-      </div>
-    </section>
+<section>
+  <h2 id="sick-never-dead">Sick, never dead</h2>
+  <p>Real Tamagotchis die. This one doesn’t: I wanted unplugging it for a week to feel like coming home to a grumpy pet, not a funeral. The meters stop at zero. If one stays there for an hour, or three poops pile up, the dragon gets sick, the LED on the board blinks fast, and happiness drains twice as quickly until it gets medicine. Asleep, everything drains four times slower while energy refills.</p>
+  <figure>
+      <img src="../static/images/esp32-tamagotchi/moods.webp?v=2" width="2304" height="502" loading="lazy" alt="Three LCD screens: the dragon asleep with the lights dimmed, a hungry dragon under a rain cloud next to two poops, and a sick adult dragon with three poops">
+      <figcaption>Asleep with the lights off, hungry with a mess to clean, and sick.</figcaption>
+    </figure>
+</section>
 
-    <section class="pp-section">
-      <h2 id="saving-without-wearing-out-the-flash">Saving without wearing out the flash</h2>
-      <p>Flash memory wears out with writes, so the board doesn't save every second. It saves after every action and every five minutes. Losing up to five minutes of idle time on a power cut costs nothing, because the next boot replays from the last saved timestamp anyway. Each save writes to a temporary file and renames it over the old one, so pulling the plug halfway through a write leaves the previous save intact instead of a corrupt one.</p>
-    </section>
-      </main>
-    </div>
+<section>
+  <h2 id="saving-without-wearing-out-the-flash">Saving without wearing out the flash</h2>
+  <p>Flash memory wears out with writes, so the board doesn’t save every second. It saves after every action and every five minutes. Losing up to five minutes of idle time on a power cut costs nothing, because the next boot replays from the last saved timestamp anyway. Each save writes to a temporary file and renames it over the old one, so pulling the plug halfway through a write leaves the previous save intact instead of a corrupt one.</p>
+</section>
 
-    <a class="pp-next" href="carleton-course-map.html">
-      <span class="pp-label">Next project</span>
-      <span class="pp-next-name">Carleton Course Map <span aria-hidden="true">&#8594;</span></span>
-    </a>
-  </div>
-  <script src="../static/js/models-data.js?v=1"></script>
-  <script src="../static/js/models.js?v=1"></script>
-  <script src="../static/js/project.js?v=1"></script>
-  <script src="../static/js/cinematic.js?v=4"></script>
-  <script src="../static/js/script.js?v=12"></script>
+  </article>
+</div>
+
+<a class="pp-next" href="nintendo-ds.html"><span>Next project</span><div><b>Nintendo DS Business Card</b><span>A business card that runs on a Nintendo DS</span></div></a>
+</main>
+
+<footer class="foot">
+  <p>Built by Zaid Ahmad, 2026. <button class="quiet js-only" type="button" data-open="terminal">Open the terminal</button></p>
+</footer>
+
+<script src="../static/js/projects.js?v=1"></script>
+<script src="../static/js/site.js?v=1"></script>
+<script src="../static/js/models/stage.js?v=1"></script>
+<script src="../static/js/models/pet.js?v=1"></script>
+<script src="../static/js/project.js?v=1"></script>
 </body>
 </html>
