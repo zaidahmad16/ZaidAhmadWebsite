@@ -5,6 +5,7 @@
   2. What's written in two places says the same thing (project list, skills, buttons, sitemap, share cards).
   3. Every link, file and #place exists, and every id is used once.
   4. Nothing private or left over is about to be published.
+  5. The pages keep the shape and the look that design.md describes.
 
 Prints what's wrong and exits with 1, or one line when all is well. Needs Python and Node, nothing else.
 A new number in the copy gets a line in CLAIMS below."""
@@ -25,6 +26,7 @@ def check(fine, what):
     done += 1
     if not fine:
         wrong.append(what)
+    return bool(fine)
 
 
 def words(page):
@@ -177,7 +179,13 @@ rows = [(html.unescape(re.sub('<[^>]+>', '', a)).strip(), [html.unescape(re.sub(
         for a, b in re.findall(r'<dt[^>]*>([\s\S]*?)</dt>\s*<dd[^>]*>([\s\S]*?)</dd>', table)]
 check(rows == [(n, [short[k] for k in used.split()]) for g in skills for n, used in g['list']],
       'The skills on the home page and in projects.js differ: ' + ', '.join(sorted({a for a, b in rows} ^ {n for g in skills for n, _ in g['list']}) or ['same names, different places or order']))
-check(len(data['commits']) == len(projects), 'static/data/commits.json has %d projects. Run scripts/data/commits.py.' % len(data['commits']))
+histories = [name for name, _ in data['commits']]
+year = max(day for _, days in data['commits'] for day in days)[:4]
+for name in histories:
+    check(name in [p['id'] for p in projects] + ['ccss', 'website'], 'static/data/commits.json has %s, which is not a project' % name)
+for p in projects:
+    if 'code' in p and str(p['year']) == year:
+        check(p['id'] in histories, '%s is missing from the commit chart. Run scripts/data/commits.py with it.' % p['name'])
 
 for path, page in pages.items():
     here = 'https://zaidahmad.dev/' + ('' if path == HOME else path[:-5])
@@ -221,7 +229,7 @@ for path in re.findall(r"'(static/[\w./-]+\.(?:js|css))'", read('static/js/site.
 ignored = read('.assetsignore').split('\n')
 for name in os.listdir('.'):
     if name.endswith('.md') or name in ('scripts', 'wrangler.jsonc'):
-        check(name in ignored, '%s would be published. Add it to .assetsignore.' % name)
+        check(name in ignored or '*' + os.path.splitext(name)[1] in ignored, '%s would be published. Add it to .assetsignore.' % name)
 for path, page in pages.items():
     check('\u2014' not in text[path], '%s has a long dash in its text' % path)
     check(not re.search(r'\b(lorem|TODO|FIXME|XXX)\b', page), '%s still has a placeholder in it' % path)
@@ -231,6 +239,76 @@ if shutil.which('pdftotext'):
         if name.endswith('.pdf'):
             inside = subprocess.run(['pdftotext', 'static/docs/' + name, '-'], capture_output=True, text=True).stdout
             check(not re.search(r'(?<![\d.])1\d{8}(?!\d)', inside), 'static/docs/%s has a nine digit number in it, which could be a student number' % name)
+
+# ── 5. The shape and the look ──────────────────────────────────────────────────────────────────────────────
+
+
+def plain(s):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
+
+
+def inside(pattern, page):
+    found = re.search(pattern, page)
+    return found.group(0) if found else ''
+
+
+FACTS = ['What it does', 'Problem', 'What I did', 'Result', 'Who and when', 'Made with']      # only the first may be left out
+by_file, after_it = {p['id'] + '.html': p for p in projects}, {}
+top_bar = inside(r'<header class="bar">[\s\S]*?</header>', pages.get('projects/%s.html' % projects[0]['id'], ''))
+for p in projects:
+    path = 'projects/%s.html' % p['id']
+    page = pages.get(path)
+    if not page:
+        continue
+    facts = [plain(x) for x in re.findall(r'<dt>(.*?)</dt>', inside(r'<dl class="pp-facts">[\s\S]*?</dl>', page))]
+    check(facts in (FACTS, FACTS[1:]), '%s should have these facts in this order: %s. It has: %s' % (path, ', '.join(FACTS), ', '.join(facts)))
+    check(plain(inside(r'<p class="pp-lead">.*?</p>', page)), '%s has no sentence under its name that says what it is' % path)
+    check(inside(r'<header class="bar">[\s\S]*?</header>', page) == top_bar, '%s has a different bar at the top than the other project pages' % path)
+    if 'pp-main' in page:
+        sections = [(i, plain(t)) for i, t in re.findall(r'<h2 id="([^"]+)"[^>]*>([\s\S]*?)</h2>', page[page.index('pp-main'):])]
+        contents = [(i, plain(t)) for i, t in re.findall(r'<a href="#([^"]+)">([\s\S]*?)</a>', inside(r'<details class="pp-toc[\s\S]*?</details>', page))]
+        check(contents == sections or (not contents and len(sections) < 3), '%s has a list of contents that differs from its headings' % path)
+    following = re.search(r'<a class="pp-next" href="([^"]+)"><span>Next project</span><div><b>(.*?)</b><span>(.*?)</span>', page)
+    if check(following and following.group(1) in by_file, '%s has no next project that is in projects.js' % path):
+        q = by_file[following.group(1)]
+        after_it[p['id']] = q['id']
+        check((plain(following.group(2)), plain(following.group(3))) == (q['name'], q['line']), '%s describes the next project differently than projects.js' % path)
+round_trip = [projects[0]['id']]
+while after_it.get(round_trip[-1]) not in [None] + round_trip:
+    round_trip.append(after_it[round_trip[-1]])
+check(len(round_trip) == len(projects), 'Following "Next project" misses: ' + ', '.join(p['name'] for p in projects if p['id'] not in round_trip))
+
+for row in re.findall(r'<article class="row"[\s\S]*?</article>', home):
+    check([plain(x) for x in re.findall(r'<dt>(.*?)</dt>', row)] == ['Problem', 'What I did', 'Result', 'Made with'], 'The home page row "%s" should say Problem, What I did, Result and Made with' % plain(inside(r'<h3>.*?</h3>', row)))
+how_many = dict(zip(('two', 'three', 'four', 'five', 'six', 'seven', 'eight'), range(2, 9)))
+said = re.search(r'All (\w+) are running', text[HOME])
+check(said and how_many.get(said.group(1)) == len(re.findall(r'<article', inside(r'<div class="four">[\s\S]*?\n  </div>', home))), 'The home page says how many smaller projects there are, and it is not the number shown')
+
+# a figure only works when the page also loads what draws it
+NEEDS = [('class="btn', ['buttons']), ('data-plot=', ['viz/plot']), ('data-lender', ['viz/lender', 'viz/records']), ('class="hills', ['viz/hills']), ('class="forest', ['viz/forest']),
+         ('data-chart=', ['viz/field', 'viz/records', 'viz/scenes', 'viz/controls', 'viz/pictures']), ('data-load=', ['viz/field', 'viz/records', 'viz/scenes', 'viz/controls'])]
+styles = {f: re.sub(r'/\*[\s\S]*?\*/|mask(?:-image)?:[^;}]*', '', read('static/css/%s.css' % f)) for f in ('site', 'home', 'project')}      # a mask only fades an edge
+scripted = ' '.join(read(os.path.join(d, f)) for d, _, names in os.walk('static/js') for f in names if f.endswith('.js'))
+styled = {f: set(re.findall(r'\.([a-zA-Z][\w-]*)', s)) for f, s in styles.items()}
+for path, page in pages.items():
+    needed = ['theme', 'projects', 'site'] + ([] if path == HOME else ['project']) + [n for mark, names in NEEDS if mark in page for n in names]
+    needed += [n for m in re.findall(r'data-model="(\w+)"', page) for n in ('models/stage', 'models/' + m)]
+    for name in dict.fromkeys(needed):
+        check(re.search(r'<script src="(\.\./)?static/js/%s\.js' % name, page), '%s needs static/js/%s.js' % (path, name))
+    check(not re.search(r'\sstyle="|<style\b', page), '%s has styles of its own. Use what is in static/css.' % path)
+    check(not re.search(r'<[^>]+\son[a-z]+="', page), '%s has a script inside a tag, which the site\'s own rules (_headers) block' % path)
+    known = styled['site'] | styled['home' if path == HOME else 'project']
+    unknown = sorted({c for names in re.findall(r'\sclass="([^"]*)"', page) for c in names.split() if c not in known and c not in scripted})
+    check(not unknown, '%s uses classes that no stylesheet has: %s' % (path, ', '.join(unknown)))
+
+NOT_OURS = [('a colour of its own. Every colour comes from tokens.css', r'#(?!000\b)[0-9a-fA-F]{3,8}\b(?=[^{}]*[;}])|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\((?!0 0 0 /)'),
+            ('a shadow', r'(?:box|text)-shadow:(?!\s*0 0 0 \d+px var\(--)|drop-shadow\('), ('a gradient', r'gradient\('), ('blurred glass', r'backdrop-filter|blur\('),
+            ('capitals', r'text-transform:\s*uppercase'), ('another font', r'font-family:(?!\s*var\(--font-)|(?<![\w-])font:(?!\s*inherit)(?![^;}]*var\(--font-)'), ('corners rounder than 6px', r'border-radius:\s*(?:[7-9]|\d\d+)px'),
+            ('a stripe down the side', r'border-(?:left|right):\s*(?:[3-9]|\d\d+)px')]
+for name, s in styles.items():
+    for what, pattern in NOT_OURS:
+        found = re.search(pattern, s)
+        check(not found, 'static/css/%s.css has %s: %s' % (name, what, s[max(0, found.start() - 30):found.end() + 25].strip() if found else ''))
 
 for w in wrong:
     print('-', w)

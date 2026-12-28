@@ -6,9 +6,7 @@
 .hallmark
 .impeccable
 .wrangler
-design.md
-PRODUCT.md
-README.md
+*.md
 scripts
 wrangler.jsonc
 # original DS photo: its screen shows an old graduation date

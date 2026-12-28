@@ -164,7 +164,7 @@ button { font: inherit; color: inherit; }
 [data-theme="dark"] .att-mc { cx: 17px; cy: 8px; }
 [data-theme="dark"] .att-rays { opacity: 0; transform: scale(0) rotate(-30deg); }
 
-/* ── The menu under it. All eight projects, and on a phone the rest of the bar too. ── */
+/* ── The menu under it. Every project, and on a phone the rest of the bar too. ── */
 .menu {
   position: fixed; inset: var(--bar) 0 auto; z-index: var(--z-menu); max-height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain;
   padding: 26px var(--gutter) 34px; background: var(--color-paper); border-bottom: 1px solid var(--color-line);

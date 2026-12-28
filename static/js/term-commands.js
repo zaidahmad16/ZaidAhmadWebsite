@@ -364,7 +364,7 @@ function facts() {
   var used = Site.skills[0].list.slice(0, 6).map(function (s) { return s[0]; });
   return [
     ['Degree', ['Computer science at Carleton, AI and ML stream']], ['Minor', ['Statistics']], ['Graduating', ['May 2029']], ['Looking for', [{ t: 'A data science internship for summer 2027', c: 'strong' }]],
-    ['Uses', [used.join(', ')]], ['Projects', [{ t: 'eight of them', run: 'ls projects' }]], ['Data', ['13,473 street names, 3,218 courses, 1,000 loans']],
+    ['Uses', [used.join(', ')]], ['Projects', [{ t: Site.projects.length + ' of them', run: 'ls projects' }]], ['Data', ['13,473 street names, 3,218 courses, 1,000 loans']],
     ['Commits', ['counting']],
     ['Laptop', ['Linux Mint 22.3, Cinnamon, Ryzen 5 5500U']], ['Server', ['Arch Linux on an old laptop, core i5, 8 GB']],
     ['You', [browser() + ', here for ' + span(performance.now())]]
