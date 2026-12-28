@@ -66,7 +66,7 @@
     scripts(SQUARES, function () {
       Records.load(chart[0]).then(function (R) {
         var stage = new Stage(document.querySelector('.stage'), R, {
-          wide: 900, fade: true,
+          wide: 900, fade: true, plain: key === 'road',                    // the odd street in black needs the words on its page
           area: function (W, H) { return { x: 512, y: key === 'loan' ? 40 : 58, w: W - 512 - 52, h: H - (key === 'loan' ? 40 : 116) }; }
         });
         if (key === 'loan') stage.cutoff(4);
