@@ -10,6 +10,7 @@
 
 Prints what's wrong and exits with 1, or one line when all is well. Needs Python and Node, nothing else.
 A new number in the copy gets a line in CLAIMS below."""
+import glob
 import collections, html, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -354,6 +355,13 @@ for path, sentences in french.missing.items():
     check(not sentences, '%s has %d sentences without French. python3 scripts/french.py --check lists them' % (path, len(sentences)))
 for problem in french.problems:
     check(False, problem)
+
+# apt in the terminal says how big a game is, in kB. The music isn't in it, because it only loads when somebody plays
+terminal = read('static/js/term-commands.js')
+for game, files in {'snake': ['static/css/snake.css', 'static/js/snake.js', 'static/js/snake/*', 'static/fonts/jersey10.woff2'],
+                    'pokemon': ['static/css/pokemon-battle.css', 'static/js/pokemon-battle.js', 'static/js/pb/*', 'static/images/pb/*', 'static/audio/reshiram.mp3', 'static/audio/zekrom.mp3']}.items():
+    size, said = sum(os.path.getsize(f) for g in files for f in glob.glob(g)) / 1000, re.search(r'\n  %s: \{.*?size: (\d+),' % game, terminal)
+    check(said and abs(int(said.group(1)) - size) <= 2, 'The terminal says %s is %s kB, and it is %d' % (game, said and said.group(1), size))
 
 for w in wrong:
     print('-', w)

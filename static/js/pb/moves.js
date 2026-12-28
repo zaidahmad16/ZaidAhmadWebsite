@@ -99,8 +99,8 @@ var FX = {
   } },
 
   // all its thoughts in its forehead, and then the forehead
-  'zen-headbutt': { dur: 2.0, hit: 0.98, cue: [[0.05, 'psychic'], [0.68, 'fall'], [0.98, 'thud']], draw: function (t, g, me, foe, s) {
-    var u = cl((t - 0.68) / 0.3), v = t - 0.98, back = io((v - 0.52) / 0.45), p = go(g, me, foe, v < 0 ? inn(u) * 1.0 - 0.06 * Math.sin(Math.PI * cl((t - 0.4) / 0.4)) : 1 - back, v < 0 ? Math.sin(u * Math.PI * 0.5) * 0.5 : 0.5 * (1 - out(v / 0.3)) + Math.sin(back * Math.PI) * 0.35);
+  'zen-headbutt': { dur: 2.2, hit: 0.98, cue: [[0.05, 'psychic'], [0.68, 'fall'], [0.98, 'thud']], draw: function (t, g, me, foe, s) {
+    var u = cl((t - 0.68) / 0.3), v = t - 0.98, back = io((v - 0.7) / 0.45), p = go(g, me, foe, v < 0 ? inn(u) * 1.0 - 0.06 * Math.sin(Math.PI * cl((t - 0.4) / 0.4)) : 1 - back, v < 0 ? Math.sin(u * Math.PI * 0.5) * 0.5 : 0.5 * (1 - out(v / 0.3)) + Math.sin(back * Math.PI) * 0.35);
     var head = [p[0] + g.eyes[0] - me[0], p[1] + g.eyes[1] - me[1] + 0.12, p[2] + g.eyes[2] - me[2] + 0.12], aim = body(foe, 1.55, 0.4), i, r, w, lit = cl(t / 0.2) * (1 - cl(v / 0.12));
     g.gather(head, t, 0.7, 60, 1.7, MIND, 140);
     w = (t - 0.15) / 0.42; if (w > 0 && w < 1) { r = 1.25 - 1.02 * out(w); g.orb(6, head, r, r, 0.6 * w, 0, { hue: [3.2, 1.3, 3.8] }); }
@@ -111,7 +111,7 @@ var FX = {
       g.burst(aim, v, 60, { life: 0.8, speed: 5, up: 3.4, fall: 3, seed: 150, c: MIND, size: 0.055, chips: 6 }); g.puff([foe[0] - 0.6, 0.35, foe[2] + 0.8], 0.9, v / 0.8, 3, 0.2); g.puff([foe[0] + 0.9, 0.3, foe[2] + 0.5], 0.75, v / 0.7, 8, 0.2);
       g.shake = 0.16 * s * Math.exp(-v * 5); g.wave = { at: aim, r: 0.5 * out(v / 0.5), k: 0.024 * (1 - cl(v / 0.45)) }; g.tint = [0.6, 0.12, 0.6, 0.6 * Math.exp(-Math.pow(v / 0.25, 2))];
     }
-    g.dim = 0.5 * cl(t / 0.35) * (1 - cl((v - 0.25) / 0.6)); g.light([head[0], head[1], head[2] + 0.9], 8, S.times([2.1, 0.8, 2.5], s * Math.max(lit * cl(t / 0.5), v > 0 ? Math.exp(-v * 5) * 1.5 : 0)));
+    g.dim = 0.5 * cl(t / 0.35) * (1 - cl((v - 0.25) / 0.6)); g.light([head[0], head[1], head[2] + 0.9], 8, S.times([2.1, 0.8, 2.5], s * Math.max(lit * cl(t / 0.5), v > 0 ? Math.exp(-v * 3.5) * 0.8 : 0)));
   } },
 
   // it charges for a second and then burns straight through the hall
@@ -135,11 +135,11 @@ var FX = {
     var lit = k * (1 - cl(v / 0.2));
     for (i = 0; i < 60 && lit; i++) { w = (t * 0.9 + rnd(i, 180)) % 1; a = w * 9 + i % 3 * 2.094; r = 1.75 - 0.9 * w; g.bit([p[0] + Math.cos(a) * r, p[1] + 0.1 + w * 2.9, p[2] + Math.sin(a) * r * 0.75], 0.05 + 0.07 * rnd(i, 181), (i % 3 ? GOLD : MIND)[i % 2 + 1], lit * Math.sin(w * Math.PI)); }
     g.orb(5, [mid[0], mid[1] + 0.1, mid[2] - 0.7], 1.9 * (0.6 + 0.4 * k), 1.8 * (0.6 + 0.4 * k), 0.5 * lit, 2); for (i = 0; i < 3; i++) { w = (t * 0.8 + i / 3) % 1; if (t < 1.1) g.ring([me[0], 0.05, me[2]], 3.4 * (1 - w) + 0.6, 0.05 * w, GOLD[1], 0.55 * k * w); }
-    if (run) { a = S.one([foe[0] - me[0], 0, foe[2] - me[2]]); g.orb(0, add(mid, S.times(a, 0.75)), 1.15 * run, 1.35 * run, 0.75 * run, 4); for (i = 0; i < 12; i++) { q = [p[0] + (rnd(i, 183) - 0.5) * 2.1, 0.3 + p[1] + rnd(i, 184) * 2.6, p[2] + (rnd(i, 185) - 0.3)]; g.line(add(q, S.times(a, -(1 + 2.6 * rnd(i, 186)) * run)), q, 0, 0.035, GOLD[i % 2], 0.8 * run); } }
+    if (run) { a = S.one([foe[0] - me[0], 0, foe[2] - me[2]]); g.orb(0, add(mid, S.times(a, 0.75)), 1.15 * run, 1.35 * run, 0.75 * run, 4); for (i = 0; i < 9; i++) { q = [p[0] + (rnd(i, 183) - 0.5) * 2.1, 0.3 + p[1] + rnd(i, 184) * 2.6, p[2] + (rnd(i, 185) - 0.3)]; g.line(add(q, S.times(a, -(1 + 2.6 * rnd(i, 186)) * run)), q, 0, 0.035, GOLD[i % 2], 0.5 * run); } }
     if (v > 0) {
       g.star(aim, 3.5 * s, v / 0.46, [3.8, 1.9, 0.3], 0.8); r = out(v / 0.3) * 3.4;
-      for (i = 0; i < 9; i++) { a = i / 9 * 6.283 + 0.2; g.bolt([foe[0] + Math.cos(a) * 0.3, 0.06, foe[2] + Math.sin(a) * 0.3], [foe[0] + Math.cos(a) * r * (0.7 + 0.5 * rnd(i, 190)), 0.05, foe[2] + Math.sin(a) * r * 0.9], 6, 0.2, 0.05 * (1 - cl(v / 1.1)), GOLD[1], 1 - cl((v - 0.5) / 0.6), 700 + i); }
-      g.ring([foe[0], 0.05, foe[2]], 6.6 * out(v / 0.55), 0.1 * (1 - cl(v / 0.55)), GOLD[1], 0.7 * (1 - cl(v / 0.55))); g.burst(body(foe, 0.6, 0.3), v, 70, { life: 1.2, speed: 6.2, up: 5.4, fall: 5, seed: 191, c: GOLD, size: 0.055, chips: 2 });
+      for (i = 0; i < 9; i++) { a = i / 9 * 6.283 + 0.2; g.bolt([foe[0] + Math.cos(a) * 0.3, 0.06, foe[2] + Math.sin(a) * 0.3], [foe[0] + Math.cos(a) * r * (0.7 + 0.5 * rnd(i, 190)), 0.05, foe[2] + Math.sin(a) * r * 0.9], 6, 0.2, 0.05 * (1 - cl(v / 1.1)), GOLD[2], 0.8 * (1 - cl((v - 0.5) / 0.6)), 700 + i); }
+      g.ring([foe[0], 0.05, foe[2]], 6.6 * out(v / 0.55), 0.1 * (1 - cl(v / 0.55)), GOLD[1], 0.7 * (1 - cl(v / 0.55))); g.burst(body(foe, 0.6, 0.3), v, 60, { life: 1.2, speed: 6.2, up: 5.4, fall: 5, seed: 191, c: GOLD, size: 0.055, chips: 2 });
       for (i = 0; i < 9; i++) { a = i / 9 * 6.283; r = 0.7 + 2.1 * out(v / 0.9); g.puff([foe[0] + Math.cos(a) * r, 0.45 + 0.25 * (i % 3) + 0.4 * v, foe[2] + Math.sin(a) * r * 0.75], 0.9 + 0.3 * (i % 2), (v - 0.04) / 1.35, i * 1.7 + 2, 0.15); }
       g.shake = 0.24 * s * Math.exp(-v * 3.4); g.wave = { at: aim, r: 0.7 * out(v / 0.7), k: 0.034 * (1 - cl(v / 0.6)) }; g.tint = [0.9, 0.55, 0.2, 0.7 * Math.exp(-Math.pow(v / 0.3, 2))]; g.knock = 0.3 * Math.exp(-v * 4);
     }
@@ -153,7 +153,7 @@ var FX = {
   // when no other move is left
   'struggle': { dur: 1.4, hit: 0.55, cue: [[0.2, 'fall'], [0.55, 'thud']], draw: function (t, g, me, foe, s) {
     var v = t - 0.55, aim = body(foe, 1.3, 0.5); go(g, me, foe, v < 0 ? inn(t / 0.55) * 0.9 : 0.9 * (1 - io((v - 0.4) / 0.4)), Math.sin(cl(t / 0.55) * Math.PI) * 0.4);
-    if (v > 0) { g.star(aim, 1.3 * s, v / 0.45, [2.4, 2.4, 2.6], 1); g.burst(aim, v, 30, { life: 0.7, speed: 4, up: 2.6, fall: 3, seed: 200, c: STEEL, chips: 4 }); g.puff([foe[0], 0.35, foe[2] + 0.8], 0.95, v / 0.75, 5, 0); g.shake = 0.11 * Math.exp(-v * 6); g.light([aim[0], aim[1], aim[2] + 0.8], 7, S.times([1.1, 1.1, 1.2], Math.exp(-v * 7))); }
+    if (v > 0) { g.star(aim, 1.3 * s, v / 0.45, [2.4, 2.4, 2.6], 1); g.burst(aim, v, 30, { life: 0.7, speed: 4, up: 2.6, fall: 3, seed: 200, c: STEEL, chips: 4 }); g.puff([foe[0], 0.35, foe[2] + 0.8], 0.95, v / 0.75, 5, 0); g.shake = 0.11 * Math.exp(-v * 6); g.light([aim[0], aim[1], aim[2] + 0.8], 7, S.times([0.5, 0.5, 0.6], Math.exp(-v * 4))); }
   } }
 };
 

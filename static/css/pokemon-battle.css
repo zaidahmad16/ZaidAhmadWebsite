@@ -57,7 +57,7 @@
 .pb-move { display: grid; grid-template-columns: calc(60 * var(--x)) minmax(0, 1fr) auto; column-gap: calc(14 * var(--x)); align-items: center; padding-right: calc(18 * var(--x)) !important; }
 .pb-type { align-self: stretch; display: grid; place-items: center; } .pb svg { display: block; width: calc(36 * var(--x)); height: calc(36 * var(--x)); fill: currentColor; }
 .pb-move b { display: block; font-size: var(--l); line-height: calc(34 * var(--x)); white-space: nowrap; }
-.pb-move small { display: block; font-size: var(--s); line-height: calc(18 * var(--x)); color: var(--i2); white-space: nowrap; } .pb-move.is-good small { color: var(--a); }
+.pb-move small { display: block; font-size: var(--s); line-height: calc(18 * var(--x)); color: var(--i2); white-space: nowrap; } .pb-move.is-good small { color: color-mix(in srgb, var(--a) 78%, currentColor); }
 .pb-pp { color: var(--i2); white-space: nowrap; }
 .pb-act { padding: 0 calc(16 * var(--x)) !important; }
 .pb button:disabled { cursor: default; } .pb-move:disabled > .pb-type { filter: grayscale(1); opacity: .45; } .pb-move:disabled b { color: var(--i2); }
@@ -98,7 +98,7 @@
   .pb-tools { top: 14px; right: 14px; gap: 6px; } .pb-skip { position: fixed; left: var(--edge); right: var(--edge); bottom: 34px; height: 46px; background: var(--well) !important; clip-path: var(--key); }
 }
 @media (max-width: 560px) and (max-height: 620px) { .pb { --deck: 312; --low: 312; --slim: 300; } .pb-acts, .pb[data-state="say"] .pb-acts { height: 236px; } .pb-list { height: 166px; } .pb-mon { height: 142px; margin-top: 24px; } .pb-side { grid-auto-rows: 42px; margin-top: 6px; } .pb-say { padding-top: 8px; } .pb-skip { bottom: 22px; } }
-@media (max-width: 560px) and (max-height: 500px) { .pb { --deck: 250; --low: 250; --slim: 238; } .pb-acts, .pb[data-state="say"] .pb-acts { height: 174px; } .pb-list { height: 124px; } .pb-mon { height: 104px; margin-top: 20px; } .pb-side { grid-auto-rows: 36px; margin-top: 5px; } .pb-foe { top: 4px; padding-block: 3px 5px; } .pb-state { padding: 0; line-height: 16px; } .pb-me { bottom: calc(var(--deck) * 1px + 5px); padding-block: 3px 5px; } .pb-tools { top: 4px; } .pb-skip { bottom: 9px; height: 40px; } }
+@media (max-width: 560px) and (max-height: 500px) { .pb { --deck: 250; --low: 250; --slim: 238; } .pb-acts, .pb[data-state="say"] .pb-acts { height: 174px; } .pb-list { height: 124px; } .pb-mon { height: 104px; margin-top: 20px; } .pb-side { grid-auto-rows: 36px; margin-top: 5px; } .pb-foe { top: 4px; padding-block: 3px 5px; } .pb-state { display: none; } .pb-me { bottom: calc(var(--deck) * 1px + 5px); padding-block: 3px 5px; } .pb-tools { top: 4px; } .pb-skip { bottom: 9px; height: 40px; } }
 @media (max-width: 345px) { .pb { --s: 16px; --edge: 10px; } .pb-foe { width: 216px; padding-right: 48px; } .pb-tools { right: 10px; } .pb-move, .pb-bag .pb-move { grid-template-columns: 34px minmax(0, 1fr); column-gap: 7px; } .pb-bag .pb-pp { right: 9px; } }
 
 /* a phone held sideways, short and wide */

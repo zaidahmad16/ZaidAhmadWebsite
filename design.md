@@ -132,6 +132,18 @@ Projects and skills come before courses, because there are 3,218 courses and eig
 
 The one place that's dark in both themes. It opens on `fastfetch`, answers real commands about the site and can train a small neural network on the loans. Snake, `htop`, the Pokémon battle and Nullion live in there. They're extras, so nothing a recruiter needs is behind them.
 
+## The two games
+
+Snake and the battle are places and not pages, so each has its own look. What they share with the site is the plain wording, light and dark, and one blue for what matters.
+
+- Snake is a garden by the canal. A python catches mice to spell my name, and the seasons change on the way.
+- The battle is the last one of Pokémon Black and White, in the throne room after a dragon came through the wall. In light it's day and you have Reshiram. In dark it's night and you have Zekrom.
+- The throne room is a real 3D model covered in pixel art. Its light is worked out once by `scripts/hall-light.cjs` and stored as a picture. A computer without a graphics chip gets a still picture of the hall and the same fight.
+- Somebody who never played either one should do well. Every move says how good it is before it's picked, and the text says what just happened and why.
+- Nothing may flash more than three times a second. An attack lights up the hall once, lightning keeps its shape, and the camera shakes slowly and stops soon.
+- Both work with keys, a mouse and a finger, in English and in French. For people who asked for less motion, nothing moves by itself.
+- The letters are Jersey 10, only in sizes where its pixels stay sharp.
+
 ## Speed
 
 - No framework, no build. A page loads what it shows, and the rest (search, terminal, games, resume, reports, SQLite) waits until somebody asks for it.
