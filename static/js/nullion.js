@@ -1,12 +1,12 @@
 /* nullion.js — opens Nullion, the daily CS trivia game, over the page. The game runs on its own Worker
    (source in ~/Documents/GitHub/Projects/Segfault) and is framed here full-screen. It was called Segfault first:
-   the 'segfault:' message names are kept, and so is the address until nullion.zaidahmad.dev is live.
+   the 'segfault:' message names are kept.
    Started from the terminal, from search, or by adding ?nullion to the address (site.js). */
 (function () {
 'use strict';
 
 var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-var ORIGIN = LOCAL ? 'http://' + location.hostname + ':3051' : 'https://segfault.zaidahmad.dev';
+var ORIGIN = LOCAL ? 'http://' + location.hostname + ':3051' : 'https://nullion.zaidahmad.dev';
 var open = null;
 
 function theme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }

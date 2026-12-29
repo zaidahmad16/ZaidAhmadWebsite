@@ -1,7 +1,7 @@
 # Security headers for every page and file (Cloudflare Workers static assets read this file).
 # The policy allows this site's own scripts and nothing else, plus what the pages really use: Google Fonts, the Web3Forms
 # contact form, PokeAPI sprites and cries from raw.githubusercontent.com, Cloudflare Web Analytics (Cloudflare adds its
-# script at the edge) and the Nullion game, framed from its own Worker (segfault.zaidahmad.dev before the rename).
+# script at the edge) and the Nullion game, framed from its own Worker (nullion.zaidahmad.dev).
 # 'wasm-unsafe-eval' lets a page start SQLite, which is WebAssembly. It doesn't allow eval or any outside script.
 /*
   Strict-Transport-Security: max-age=31536000
