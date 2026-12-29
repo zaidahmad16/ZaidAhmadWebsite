@@ -22,7 +22,7 @@ function many(n, one, more, put) { return say(n === 1 || FR && !n ? one : more, 
 if (FR) Site.projects.concat(Site.jobs).forEach(function (p) { ['name', 'short', 'line'].concat(p.from ? 'at' : []).forEach(function (k) { if (p[k]) p[k] = say(p[k]); }); });      // a project's `at` is a place on the page, a job's is a name
 
 /* ── Files that wait until they are needed ── */
-var V = 32, got = {};                                                     // raise it when any of these files change
+var V = 33, got = {};                                                     // raise it when any of these files change
 function fetchOne(path) {
   if (!got[path] && document.querySelector('script[src*="' + path + '"], link[href*="' + path + '"]')) got[path] = Promise.resolve();   // the page has it already
   return got[path] || (got[path] = new Promise(function (done, fail) {
